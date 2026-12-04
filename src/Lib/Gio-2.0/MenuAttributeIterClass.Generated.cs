@@ -25,11 +25,8 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int getNextOffset = (int)((byte*)&layout.GetNext - (byte*)&layout);
-            RegisterVirtualMethod(getNextOffset, GetNextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetNext>(getNextOffset);
         }
-
-        /// <include file="MenuAttributeIterClass.xmldoc" path="declaration/member[@name='_GetNext']/*" />
-        public delegate bool _GetNext(out GISharp.Runtime.UnownedUtf8 outName, out GISharp.Lib.GLib.Variant value);
 
         /// <summary>
         /// Unmanaged callback
@@ -50,46 +47,10 @@ byte** outName,
 GISharp.Lib.GLib.Variant.UnmanagedStruct** value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetNext"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetNext"/> methods.
         /// </summary>
         public static unsafe class GetNextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetNext Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGetNext(GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* iter_, byte** outName_, GISharp.Lib.GLib.Variant.UnmanagedStruct** value_)
-                {
-                    try
-                    {
-                        var iter = GISharp.Lib.Gio.MenuAttributeIter.GetInstance<GISharp.Lib.Gio.MenuAttributeIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
-                        var doGetNext = (_GetNext)methodInfo.CreateDelegate(typeof(_GetNext), iter);
-                        var ret = doGetNext(out var outName,out var value);
-                        if (outName_ is not null)
-                        {
-                            *outName_ = (byte*)outName.UnsafeHandle;
-                        }
-
-                        if (value_ is not null)
-                        {
-                            *value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)value.Take();
-                        }
-
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGetNext;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* iter_, byte** outName_, GISharp.Lib.GLib.Variant.UnmanagedStruct** value_)
             {

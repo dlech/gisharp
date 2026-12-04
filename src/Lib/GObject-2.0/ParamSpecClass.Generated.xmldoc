@@ -59,21 +59,6 @@ Checks if contents of <c>value</c> comply with the specifications
 <member name='UnmanagedStruct.Dummy2'>
 </member>
 
-<member name='_Finalize'>
-</member>
-
-<member name='_ValueSetDefault'>
-</member>
-
-<member name='_ValueValidate'>
-</member>
-
-<member name='_ValuesCmp'>
-</member>
-
-<member name='_ValueIsValid'>
-</member>
-
 <member name='ParamSpecClass'>
 <summary>
 The class structure for the GParamSpec type.

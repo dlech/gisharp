@@ -33,9 +33,6 @@ The parent class.
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_Activate'>
-</member>
-
 <member name='ListBoxRowClass'>
 </member>
 

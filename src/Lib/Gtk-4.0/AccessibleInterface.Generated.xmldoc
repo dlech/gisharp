@@ -31,24 +31,6 @@ retrieve the accessible state
 <member name='UnmanagedStruct.GetAccessibleId'>
 </member>
 
-<member name='_GetPlatformState'>
-</member>
-
-<member name='_GetAccessibleParent'>
-</member>
-
-<member name='_GetFirstAccessibleChild'>
-</member>
-
-<member name='_GetNextAccessibleSibling'>
-</member>
-
-<member name='_GetBounds'>
-</member>
-
-<member name='_GetAccessibleId'>
-</member>
-
 <member name='AccessibleInterface'>
 <summary>
 The common interface for accessible objects.

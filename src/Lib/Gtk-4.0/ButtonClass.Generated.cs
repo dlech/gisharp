@@ -52,13 +52,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int clickedOffset = (int)((byte*)&layout.Clicked - (byte*)&layout);
-            RegisterVirtualMethod(clickedOffset, ClickedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedClicked>(clickedOffset);
             int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
-            RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivate>(activateOffset);
         }
-
-        /// <include file="ButtonClass.xmldoc" path="declaration/member[@name='_Clicked']/*" />
-        public delegate void _Clicked();
 
         /// <summary>
         /// Unmanaged callback
@@ -73,32 +70,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Button.UnmanagedStruct* button);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Clicked"/> methods.
+        /// Class for marshalling <see cref="UnmanagedClicked"/> methods.
         /// </summary>
         public static unsafe class ClickedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedClicked Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedClicked(GISharp.Lib.Gtk.Button.UnmanagedStruct* button_)
-                {
-                    try
-                    {
-                        var button = GISharp.Lib.Gtk.Button.GetInstance<GISharp.Lib.Gtk.Button>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
-                        var doClicked = (_Clicked)methodInfo.CreateDelegate(typeof(_Clicked), button);
-                        doClicked();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedClicked;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Button.UnmanagedStruct* button_)
             {
@@ -124,9 +99,6 @@ GISharp.Lib.Gtk.Button.UnmanagedStruct* button);
             }
         }
 
-        /// <include file="ButtonClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
-        public delegate void _Activate();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -140,32 +112,10 @@ GISharp.Lib.Gtk.Button.UnmanagedStruct* button);
 GISharp.Lib.Gtk.Button.UnmanagedStruct* button);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Activate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivate"/> methods.
         /// </summary>
         public static unsafe class ActivateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivate(GISharp.Lib.Gtk.Button.UnmanagedStruct* button_)
-                {
-                    try
-                    {
-                        var button = GISharp.Lib.Gtk.Button.GetInstance<GISharp.Lib.Gtk.Button>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
-                        var doActivate = (_Activate)methodInfo.CreateDelegate(typeof(_Activate), button);
-                        doActivate();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Button.UnmanagedStruct* button_)
             {

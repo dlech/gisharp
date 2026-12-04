@@ -49,11 +49,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
-            RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivate>(activateOffset);
         }
-
-        /// <include file="ListBoxRowClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
-        public delegate void _Activate();
 
         /// <summary>
         /// Unmanaged callback
@@ -68,32 +65,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Activate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivate"/> methods.
         /// </summary>
         public static unsafe class ActivateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivate(GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row_)
-                {
-                    try
-                    {
-                        var row = GISharp.Lib.Gtk.ListBoxRow.GetInstance<GISharp.Lib.Gtk.ListBoxRow>((System.IntPtr)row_, GISharp.Runtime.Transfer.None)!;
-                        var doActivate = (_Activate)methodInfo.CreateDelegate(typeof(_Activate), row);
-                        doActivate();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row_)
             {

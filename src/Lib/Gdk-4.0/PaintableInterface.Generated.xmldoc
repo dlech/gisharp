@@ -52,24 +52,6 @@ The preferred aspect ratio for this object
 </summary>
 </member>
 
-<member name='_Snapshot'>
-</member>
-
-<member name='_GetCurrentImage'>
-</member>
-
-<member name='_GetFlags'>
-</member>
-
-<member name='_GetIntrinsicWidth'>
-</member>
-
-<member name='_GetIntrinsicHeight'>
-</member>
-
-<member name='_GetIntrinsicAspectRatio'>
-</member>
-
 <member name='PaintableInterface'>
 <summary>
 The list of functions that can be implemented for the `GdkPaintable`

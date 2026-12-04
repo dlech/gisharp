@@ -67,19 +67,16 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int getInputStreamOffset = (int)((byte*)&layout.GetInputStream - (byte*)&layout);
-            RegisterVirtualMethod(getInputStreamOffset, GetInputStreamMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetInputStream>(getInputStreamOffset);
             int getOutputStreamOffset = (int)((byte*)&layout.GetOutputStream - (byte*)&layout);
-            RegisterVirtualMethod(getOutputStreamOffset, GetOutputStreamMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetOutputStream>(getOutputStreamOffset);
             int closeFnOffset = (int)((byte*)&layout.CloseFn - (byte*)&layout);
-            RegisterVirtualMethod(closeFnOffset, CloseFnMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCloseFn>(closeFnOffset);
             int closeAsyncOffset = (int)((byte*)&layout.CloseAsync - (byte*)&layout);
-            RegisterVirtualMethod(closeAsyncOffset, CloseAsyncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCloseAsync>(closeAsyncOffset);
             int closeFinishOffset = (int)((byte*)&layout.CloseFinish - (byte*)&layout);
-            RegisterVirtualMethod(closeFinishOffset, CloseFinishMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCloseFinish>(closeFinishOffset);
         }
-
-        /// <include file="IOStreamClass.xmldoc" path="declaration/member[@name='_GetInputStream']/*" />
-        public delegate GISharp.Lib.Gio.InputStream _GetInputStream();
 
         /// <summary>
         /// Unmanaged callback
@@ -94,36 +91,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetInputStream"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetInputStream"/> methods.
         /// </summary>
         public static unsafe class GetInputStreamMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetInputStream Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.InputStream.UnmanagedStruct* unmanagedGetInputStream(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_)
-                {
-                    try
-                    {
-                        var stream = GISharp.Lib.Gio.IOStream.GetInstance<GISharp.Lib.Gio.IOStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var doGetInputStream = (_GetInputStream)methodInfo.CreateDelegate(typeof(_GetInputStream), stream);
-                        var ret = doGetInputStream();
-                        var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.UnsafeHandle;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
-                }
-
-                return unmanagedGetInputStream;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_)
             {
@@ -153,9 +124,6 @@ GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream);
             }
         }
 
-        /// <include file="IOStreamClass.xmldoc" path="declaration/member[@name='_GetOutputStream']/*" />
-        public delegate GISharp.Lib.Gio.OutputStream _GetOutputStream();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -169,36 +137,10 @@ GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream);
 GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetOutputStream"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetOutputStream"/> methods.
         /// </summary>
         public static unsafe class GetOutputStreamMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetOutputStream Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.OutputStream.UnmanagedStruct* unmanagedGetOutputStream(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_)
-                {
-                    try
-                    {
-                        var stream = GISharp.Lib.Gio.IOStream.GetInstance<GISharp.Lib.Gio.IOStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var doGetOutputStream = (_GetOutputStream)methodInfo.CreateDelegate(typeof(_GetOutputStream), stream);
-                        var ret = doGetOutputStream();
-                        var ret_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)ret.UnsafeHandle;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.OutputStream.UnmanagedStruct*);
-                }
-
-                return unmanagedGetOutputStream;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.OutputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_)
             {
@@ -228,9 +170,6 @@ GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream);
             }
         }
 
-        /// <include file="IOStreamClass.xmldoc" path="declaration/member[@name='_CloseFn']/*" />
-        public delegate void _CloseFn(GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -250,40 +189,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CloseFn"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCloseFn"/> methods.
         /// </summary>
         public static unsafe class CloseFnMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCloseFn Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedCloseFn(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var stream = GISharp.Lib.Gio.IOStream.GetInstance<GISharp.Lib.Gio.IOStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doCloseFn = (_CloseFn)methodInfo.CreateDelegate(typeof(_CloseFn), stream);
-                        doCloseFn(cancellable);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedCloseFn;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -317,9 +226,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="IOStreamClass.xmldoc" path="declaration/member[@name='_CloseAsync']/*" />
-        public delegate void _CloseAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -345,35 +251,10 @@ delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.
 System.IntPtr userData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CloseAsync"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCloseAsync"/> methods.
         /// </summary>
         public static unsafe class CloseAsyncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCloseAsync Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCloseAsync(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
-                {
-                    try
-                    {
-                        var stream = GISharp.Lib.Gio.IOStream.GetInstance<GISharp.Lib.Gio.IOStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var ioPriority = (int)ioPriority_;
-                        var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doCloseAsync = (_CloseAsync)methodInfo.CreateDelegate(typeof(_CloseAsync), stream);
-                        doCloseAsync(ioPriority, callback, cancellable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCloseAsync;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
@@ -402,9 +283,6 @@ System.IntPtr userData);
             }
         }
 
-        /// <include file="IOStreamClass.xmldoc" path="declaration/member[@name='_CloseFinish']/*" />
-        public delegate void _CloseFinish(GISharp.Lib.Gio.IAsyncResult result);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -424,40 +302,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CloseFinish"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCloseFinish"/> methods.
         /// </summary>
         public static unsafe class CloseFinishMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCloseFinish Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedCloseFinish(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var stream = GISharp.Lib.Gio.IOStream.GetInstance<GISharp.Lib.Gio.IOStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
-                        var doCloseFinish = (_CloseFinish)methodInfo.CreateDelegate(typeof(_CloseFinish), stream);
-                        doCloseFinish(result);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedCloseFinish;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.IOStream.UnmanagedStruct* stream_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

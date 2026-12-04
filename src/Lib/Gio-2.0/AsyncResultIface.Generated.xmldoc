@@ -24,15 +24,6 @@ Checks if a result is tagged with a particular source.
 </summary>
 </member>
 
-<member name='_GetUserData'>
-</member>
-
-<member name='_GetSourceObject'>
-</member>
-
-<member name='_IsTagged'>
-</member>
-
 <member name='AsyncResultIface'>
 <summary>
 Interface definition for <see cref="IAsyncResult"/>.

@@ -40,21 +40,18 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int sortColumnChangedOffset = (int)((byte*)&layout.SortColumnChanged - (byte*)&layout);
-            RegisterVirtualMethod(sortColumnChangedOffset, SortColumnChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSortColumnChanged>(sortColumnChangedOffset);
             int getSortColumnIdOffset = (int)((byte*)&layout.GetSortColumnId - (byte*)&layout);
-            RegisterVirtualMethod(getSortColumnIdOffset, GetSortColumnIdMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetSortColumnId>(getSortColumnIdOffset);
             int setSortColumnIdOffset = (int)((byte*)&layout.SetSortColumnId - (byte*)&layout);
-            RegisterVirtualMethod(setSortColumnIdOffset, SetSortColumnIdMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetSortColumnId>(setSortColumnIdOffset);
             int setSortFuncOffset = (int)((byte*)&layout.SetSortFunc - (byte*)&layout);
-            RegisterVirtualMethod(setSortFuncOffset, SetSortFuncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetSortFunc>(setSortFuncOffset);
             int setDefaultSortFuncOffset = (int)((byte*)&layout.SetDefaultSortFunc - (byte*)&layout);
-            RegisterVirtualMethod(setDefaultSortFuncOffset, SetDefaultSortFuncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetDefaultSortFunc>(setDefaultSortFuncOffset);
             int hasDefaultSortFuncOffset = (int)((byte*)&layout.HasDefaultSortFunc - (byte*)&layout);
-            RegisterVirtualMethod(hasDefaultSortFuncOffset, HasDefaultSortFuncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedHasDefaultSortFunc>(hasDefaultSortFuncOffset);
         }
-
-        /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_SortColumnChanged']/*" />
-        public delegate void _SortColumnChanged();
 
         /// <summary>
         /// Unmanaged callback
@@ -69,32 +66,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SortColumnChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSortColumnChanged"/> methods.
         /// </summary>
         public static unsafe class SortColumnChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSortColumnChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSortColumnChanged(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
-                {
-                    try
-                    {
-                        var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
-                        var doSortColumnChanged = (_SortColumnChanged)methodInfo.CreateDelegate(typeof(_SortColumnChanged), sortable);
-                        doSortColumnChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSortColumnChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
             {
@@ -120,9 +95,6 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
             }
         }
 
-        /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_GetSortColumnId']/*" />
-        public delegate bool _GetSortColumnId(out int sortColumnId, out GISharp.Lib.Gtk.SortType order);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -142,46 +114,10 @@ int* sortColumnId,
 GISharp.Lib.Gtk.SortType* order);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetSortColumnId"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetSortColumnId"/> methods.
         /// </summary>
         public static unsafe class GetSortColumnIdMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetSortColumnId Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGetSortColumnId(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int* sortColumnId_, GISharp.Lib.Gtk.SortType* order_)
-                {
-                    try
-                    {
-                        var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetSortColumnId = (_GetSortColumnId)methodInfo.CreateDelegate(typeof(_GetSortColumnId), sortable);
-                        var ret = doGetSortColumnId(out var sortColumnId,out var order);
-                        if (sortColumnId_ is not null)
-                        {
-                            *sortColumnId_ = (int)sortColumnId;
-                        }
-
-                        if (order_ is not null)
-                        {
-                            *order_ = (GISharp.Lib.Gtk.SortType)order;
-                        }
-
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGetSortColumnId;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int* sortColumnId_, GISharp.Lib.Gtk.SortType* order_)
             {
@@ -221,9 +157,6 @@ GISharp.Lib.Gtk.SortType* order);
             }
         }
 
-        /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_SetSortColumnId']/*" />
-        public delegate void _SetSortColumnId(int sortColumnId, GISharp.Lib.Gtk.SortType order);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -243,34 +176,10 @@ int sortColumnId,
 GISharp.Lib.Gtk.SortType order);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetSortColumnId"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetSortColumnId"/> methods.
         /// </summary>
         public static unsafe class SetSortColumnIdMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetSortColumnId Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetSortColumnId(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, GISharp.Lib.Gtk.SortType order_)
-                {
-                    try
-                    {
-                        var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
-                        var sortColumnId = (int)sortColumnId_;
-                        var order = (GISharp.Lib.Gtk.SortType)order_;
-                        var doSetSortColumnId = (_SetSortColumnId)methodInfo.CreateDelegate(typeof(_SetSortColumnId), sortable);
-                        doSetSortColumnId(sortColumnId, order);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetSortColumnId;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, GISharp.Lib.Gtk.SortType order_)
             {
@@ -298,9 +207,6 @@ GISharp.Lib.Gtk.SortType order);
             }
         }
 
-        /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_SetSortFunc']/*" />
-        public delegate void _SetSortFunc(int sortColumnId, GISharp.Lib.Gtk.TreeIterCompareFunc sortFunc);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -326,34 +232,10 @@ System.IntPtr userData,
 delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetSortFunc"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetSortFunc"/> methods.
         /// </summary>
         public static unsafe class SetSortFuncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetSortFunc Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetSortFunc(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
-                {
-                    try
-                    {
-                        var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
-                        var sortColumnId = (int)sortColumnId_;
-                        var sortFunc = GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.FromPointer(sortFunc_, userData_);
-                        var doSetSortFunc = (_SetSortFunc)methodInfo.CreateDelegate(typeof(_SetSortFunc), sortable);
-                        doSetSortFunc(sortColumnId, sortFunc);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetSortFunc;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
             {
@@ -381,9 +263,6 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
             }
         }
 
-        /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_SetDefaultSortFunc']/*" />
-        public delegate void _SetDefaultSortFunc(GISharp.Lib.Gtk.TreeIterCompareFunc sortFunc);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -406,33 +285,10 @@ System.IntPtr userData,
 delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetDefaultSortFunc"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetDefaultSortFunc"/> methods.
         /// </summary>
         public static unsafe class SetDefaultSortFuncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetDefaultSortFunc Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetDefaultSortFunc(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
-                {
-                    try
-                    {
-                        var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
-                        var sortFunc = GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.FromPointer(sortFunc_, userData_);
-                        var doSetDefaultSortFunc = (_SetDefaultSortFunc)methodInfo.CreateDelegate(typeof(_SetDefaultSortFunc), sortable);
-                        doSetDefaultSortFunc(sortFunc);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetDefaultSortFunc;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
             {
@@ -459,9 +315,6 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
             }
         }
 
-        /// <include file="TreeSortableIface.xmldoc" path="declaration/member[@name='_HasDefaultSortFunc']/*" />
-        public delegate bool _HasDefaultSortFunc();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -475,36 +328,10 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_HasDefaultSortFunc"/> methods.
+        /// Class for marshalling <see cref="UnmanagedHasDefaultSortFunc"/> methods.
         /// </summary>
         public static unsafe class HasDefaultSortFuncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedHasDefaultSortFunc Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedHasDefaultSortFunc(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
-                {
-                    try
-                    {
-                        var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
-                        var doHasDefaultSortFunc = (_HasDefaultSortFunc)methodInfo.CreateDelegate(typeof(_HasDefaultSortFunc), sortable);
-                        var ret = doHasDefaultSortFunc();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedHasDefaultSortFunc;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
             {

@@ -46,25 +46,22 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int isMutableOffset = (int)((byte*)&layout.IsMutable - (byte*)&layout);
-            RegisterVirtualMethod(isMutableOffset, IsMutableMarshal.Create);
+            RegisterVirtualMethod<UnmanagedIsMutable>(isMutableOffset);
             int getNItemsOffset = (int)((byte*)&layout.GetNItems - (byte*)&layout);
-            RegisterVirtualMethod(getNItemsOffset, GetNItemsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetNItems>(getNItemsOffset);
             int getItemAttributesOffset = (int)((byte*)&layout.GetItemAttributes - (byte*)&layout);
-            RegisterVirtualMethod(getItemAttributesOffset, GetItemAttributesMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetItemAttributes>(getItemAttributesOffset);
             int iterateItemAttributesOffset = (int)((byte*)&layout.IterateItemAttributes - (byte*)&layout);
-            RegisterVirtualMethod(iterateItemAttributesOffset, IterateItemAttributesMarshal.Create);
+            RegisterVirtualMethod<UnmanagedIterateItemAttributes>(iterateItemAttributesOffset);
             int getItemAttributeValueOffset = (int)((byte*)&layout.GetItemAttributeValue - (byte*)&layout);
-            RegisterVirtualMethod(getItemAttributeValueOffset, GetItemAttributeValueMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetItemAttributeValue>(getItemAttributeValueOffset);
             int getItemLinksOffset = (int)((byte*)&layout.GetItemLinks - (byte*)&layout);
-            RegisterVirtualMethod(getItemLinksOffset, GetItemLinksMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetItemLinks>(getItemLinksOffset);
             int iterateItemLinksOffset = (int)((byte*)&layout.IterateItemLinks - (byte*)&layout);
-            RegisterVirtualMethod(iterateItemLinksOffset, IterateItemLinksMarshal.Create);
+            RegisterVirtualMethod<UnmanagedIterateItemLinks>(iterateItemLinksOffset);
             int getItemLinkOffset = (int)((byte*)&layout.GetItemLink - (byte*)&layout);
-            RegisterVirtualMethod(getItemLinkOffset, GetItemLinkMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetItemLink>(getItemLinkOffset);
         }
-
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_IsMutable']/*" />
-        public delegate bool _IsMutable();
 
         /// <summary>
         /// Unmanaged callback
@@ -79,36 +76,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
 
         /// <summary>
-        /// Class for marshalling <see cref="_IsMutable"/> methods.
+        /// Class for marshalling <see cref="UnmanagedIsMutable"/> methods.
         /// </summary>
         public static unsafe class IsMutableMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedIsMutable Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedIsMutable(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var doIsMutable = (_IsMutable)methodInfo.CreateDelegate(typeof(_IsMutable), model);
-                        var ret = doIsMutable();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedIsMutable;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
             {
@@ -138,9 +109,6 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetNItems']/*" />
-        public delegate int _GetNItems();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -154,36 +122,10 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
 GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetNItems"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetNItems"/> methods.
         /// </summary>
         public static unsafe class GetNItemsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetNItems Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedGetNItems(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var doGetNItems = (_GetNItems)methodInfo.CreateDelegate(typeof(_GetNItems), model);
-                        var ret = doGetNItems();
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedGetNItems;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
             {
@@ -213,9 +155,6 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetItemAttributes']/*" />
-        public delegate void _GetItemAttributes(int itemIndex, out GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant> attributes);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -238,37 +177,10 @@ int itemIndex,
 GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetItemAttributes"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetItemAttributes"/> methods.
         /// </summary>
         public static unsafe class GetItemAttributesMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetItemAttributes Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetItemAttributes(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var itemIndex = (int)itemIndex_;
-                        var doGetItemAttributes = (_GetItemAttributes)methodInfo.CreateDelegate(typeof(_GetItemAttributes), model);
-                        doGetItemAttributes(itemIndex,out var attributes);
-                        if (attributes_ is not null)
-                        {
-                            *attributes_ = (GISharp.Lib.GLib.HashTable.UnmanagedStruct*)attributes.Take();
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetItemAttributes;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes_)
             {
@@ -299,9 +211,6 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_IterateItemAttributes']/*" />
-        public delegate GISharp.Lib.Gio.MenuAttributeIter _IterateItemAttributes(int itemIndex);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -318,37 +227,10 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model,
 int itemIndex);
 
         /// <summary>
-        /// Class for marshalling <see cref="_IterateItemAttributes"/> methods.
+        /// Class for marshalling <see cref="UnmanagedIterateItemAttributes"/> methods.
         /// </summary>
         public static unsafe class IterateItemAttributesMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedIterateItemAttributes Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* unmanagedIterateItemAttributes(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var itemIndex = (int)itemIndex_;
-                        var doIterateItemAttributes = (_IterateItemAttributes)methodInfo.CreateDelegate(typeof(_IterateItemAttributes), model);
-                        var ret = doIterateItemAttributes(itemIndex);
-                        var ret_ = (GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*);
-                }
-
-                return unmanagedIterateItemAttributes;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
             {
@@ -379,9 +261,6 @@ int itemIndex);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetItemAttributeValue']/*" />
-        public delegate GISharp.Lib.GLib.Variant? _GetItemAttributeValue(int itemIndex, string attribute, GISharp.Lib.GLib.VariantType? expectedType);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -404,39 +283,10 @@ byte* attribute,
 GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetItemAttributeValue"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetItemAttributeValue"/> methods.
         /// </summary>
         public static unsafe class GetItemAttributeValueMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetItemAttributeValue Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.Variant.UnmanagedStruct* unmanagedGetItemAttributeValue(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* attribute_, GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var itemIndex = (int)itemIndex_;
-                        var attribute = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)attribute_)!;
-                        var expectedType = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)expectedType_, GISharp.Runtime.Transfer.None);
-                        var doGetItemAttributeValue = (_GetItemAttributeValue)methodInfo.CreateDelegate(typeof(_GetItemAttributeValue), model);
-                        var ret = doGetItemAttributeValue(itemIndex, attribute, expectedType);
-                        var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
-                }
-
-                return unmanagedGetItemAttributeValue;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* attribute_, GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType_)
             {
@@ -469,9 +319,6 @@ GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetItemLinks']/*" />
-        public delegate void _GetItemLinks(int itemIndex, out GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel> links);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -494,37 +341,10 @@ int itemIndex,
 GISharp.Lib.GLib.HashTable.UnmanagedStruct** links);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetItemLinks"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetItemLinks"/> methods.
         /// </summary>
         public static unsafe class GetItemLinksMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetItemLinks Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetItemLinks(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** links_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var itemIndex = (int)itemIndex_;
-                        var doGetItemLinks = (_GetItemLinks)methodInfo.CreateDelegate(typeof(_GetItemLinks), model);
-                        doGetItemLinks(itemIndex,out var links);
-                        if (links_ is not null)
-                        {
-                            *links_ = (GISharp.Lib.GLib.HashTable.UnmanagedStruct*)links.Take();
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetItemLinks;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** links_)
             {
@@ -555,9 +375,6 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** links);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_IterateItemLinks']/*" />
-        public delegate GISharp.Lib.Gio.MenuLinkIter _IterateItemLinks(int itemIndex);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -574,37 +391,10 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model,
 int itemIndex);
 
         /// <summary>
-        /// Class for marshalling <see cref="_IterateItemLinks"/> methods.
+        /// Class for marshalling <see cref="UnmanagedIterateItemLinks"/> methods.
         /// </summary>
         public static unsafe class IterateItemLinksMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedIterateItemLinks Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct* unmanagedIterateItemLinks(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var itemIndex = (int)itemIndex_;
-                        var doIterateItemLinks = (_IterateItemLinks)methodInfo.CreateDelegate(typeof(_IterateItemLinks), model);
-                        var ret = doIterateItemLinks(itemIndex);
-                        var ret_ = (GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*);
-                }
-
-                return unmanagedIterateItemLinks;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
             {
@@ -635,9 +425,6 @@ int itemIndex);
             }
         }
 
-        /// <include file="MenuModelClass.xmldoc" path="declaration/member[@name='_GetItemLink']/*" />
-        public delegate GISharp.Lib.Gio.MenuModel? _GetItemLink(int itemIndex, string link);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -657,38 +444,10 @@ int itemIndex,
 byte* link);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetItemLink"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetItemLink"/> methods.
         /// </summary>
         public static unsafe class GetItemLinkMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetItemLink Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.MenuModel.UnmanagedStruct* unmanagedGetItemLink(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* link_)
-                {
-                    try
-                    {
-                        var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
-                        var itemIndex = (int)itemIndex_;
-                        var link = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)link_)!;
-                        var doGetItemLink = (_GetItemLink)methodInfo.CreateDelegate(typeof(_GetItemLink), model);
-                        var ret = doGetItemLink(itemIndex, link);
-                        var ret_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.MenuModel.UnmanagedStruct*);
-                }
-
-                return unmanagedGetItemLink;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.MenuModel.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* link_)
             {

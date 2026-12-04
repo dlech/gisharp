@@ -52,30 +52,6 @@ the virtual function pointer for <see cref="Action.Activate(GISharp.Lib.Gio.IAct
 </summary>
 </member>
 
-<member name='_GetName'>
-</member>
-
-<member name='_GetParameterType'>
-</member>
-
-<member name='_GetStateType'>
-</member>
-
-<member name='_GetStateHint'>
-</member>
-
-<member name='_GetEnabled'>
-</member>
-
-<member name='_GetState'>
-</member>
-
-<member name='_ChangeState'>
-</member>
-
-<member name='_Activate'>
-</member>
-
 <member name='ActionInterface'>
 <summary>
 The virtual function table for <see cref="IAction"/>.

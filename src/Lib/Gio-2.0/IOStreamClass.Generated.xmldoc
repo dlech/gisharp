@@ -48,21 +48,6 @@
 <member name='UnmanagedStruct.GReserved10'>
 </member>
 
-<member name='_GetInputStream'>
-</member>
-
-<member name='_GetOutputStream'>
-</member>
-
-<member name='_CloseFn'>
-</member>
-
-<member name='_CloseAsync'>
-</member>
-
-<member name='_CloseFinish'>
-</member>
-
 <member name='IOStreamClass'>
 </member>
 

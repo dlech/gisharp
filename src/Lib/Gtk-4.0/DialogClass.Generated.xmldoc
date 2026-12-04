@@ -42,12 +42,6 @@ Signal emitted when the user uses a keybinding to close the dialog.
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_Response'>
-</member>
-
-<member name='_Close'>
-</member>
-
 <member name='DialogClass'>
 </member>
 

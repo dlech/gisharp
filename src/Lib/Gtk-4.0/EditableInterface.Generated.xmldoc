@@ -30,33 +30,6 @@
 <member name='UnmanagedStruct.GetDelegate'>
 </member>
 
-<member name='_InsertText'>
-</member>
-
-<member name='_DeleteText'>
-</member>
-
-<member name='_Changed'>
-</member>
-
-<member name='_GetText'>
-</member>
-
-<member name='_DoInsertText'>
-</member>
-
-<member name='_DoDeleteText'>
-</member>
-
-<member name='_GetSelectionBounds'>
-</member>
-
-<member name='_SetSelectionBounds'>
-</member>
-
-<member name='_GetDelegate'>
-</member>
-
 <member name='EditableInterface'>
 </member>
 

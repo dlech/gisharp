@@ -87,45 +87,6 @@ the virtual function pointer for <see cref="ActionGroup.TryQueryAction(GISharp.L
 </summary>
 </member>
 
-<member name='_HasAction'>
-</member>
-
-<member name='_ListActions'>
-</member>
-
-<member name='_GetActionEnabled'>
-</member>
-
-<member name='_GetActionParameterType'>
-</member>
-
-<member name='_GetActionStateType'>
-</member>
-
-<member name='_GetActionStateHint'>
-</member>
-
-<member name='_GetActionState'>
-</member>
-
-<member name='_ChangeActionState'>
-</member>
-
-<member name='_ActivateAction'>
-</member>
-
-<member name='_ActionAdded'>
-</member>
-
-<member name='_ActionRemoved'>
-</member>
-
-<member name='_ActionEnabledChanged'>
-</member>
-
-<member name='_ActionStateChanged'>
-</member>
-
 <member name='ActionGroupInterface'>
 <summary>
 The virtual function table for <see cref="IActionGroup"/>.

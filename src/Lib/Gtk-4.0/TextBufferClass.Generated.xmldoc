@@ -108,48 +108,6 @@ The class handler for the `GtkTextBuffer::redo` signal
 <member name='UnmanagedStruct.GtkReserved4'>
 </member>
 
-<member name='_InsertText'>
-</member>
-
-<member name='_InsertPaintable'>
-</member>
-
-<member name='_DeleteRange'>
-</member>
-
-<member name='_Changed'>
-</member>
-
-<member name='_ModifiedChanged'>
-</member>
-
-<member name='_MarkSet'>
-</member>
-
-<member name='_MarkDeleted'>
-</member>
-
-<member name='_ApplyTag'>
-</member>
-
-<member name='_RemoveTag'>
-</member>
-
-<member name='_BeginUserAction'>
-</member>
-
-<member name='_EndUserAction'>
-</member>
-
-<member name='_PasteDone'>
-</member>
-
-<member name='_Undo'>
-</member>
-
-<member name='_Redo'>
-</member>
-
 <member name='TextBufferClass'>
 <summary>
 The class structure for `GtkTextBuffer`.

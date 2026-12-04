@@ -89,35 +89,32 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int startupOffset = (int)((byte*)&layout.Startup - (byte*)&layout);
-            RegisterVirtualMethod(startupOffset, StartupMarshal.Create);
+            RegisterVirtualMethod<UnmanagedStartup>(startupOffset);
             int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
-            RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivate>(activateOffset);
             int openOffset = (int)((byte*)&layout.Open - (byte*)&layout);
-            RegisterVirtualMethod(openOffset, OpenMarshal.Create);
+            RegisterVirtualMethod<UnmanagedOpen>(openOffset);
             int commandLineOffset = (int)((byte*)&layout.CommandLine - (byte*)&layout);
-            RegisterVirtualMethod(commandLineOffset, CommandLineMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCommandLine>(commandLineOffset);
             int localCommandLineOffset = (int)((byte*)&layout.LocalCommandLine - (byte*)&layout);
-            RegisterVirtualMethod(localCommandLineOffset, LocalCommandLineMarshal.Create);
+            RegisterVirtualMethod<UnmanagedLocalCommandLine>(localCommandLineOffset);
             int beforeEmitOffset = (int)((byte*)&layout.BeforeEmit - (byte*)&layout);
-            RegisterVirtualMethod(beforeEmitOffset, BeforeEmitMarshal.Create);
+            RegisterVirtualMethod<UnmanagedBeforeEmit>(beforeEmitOffset);
             int afterEmitOffset = (int)((byte*)&layout.AfterEmit - (byte*)&layout);
-            RegisterVirtualMethod(afterEmitOffset, AfterEmitMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAfterEmit>(afterEmitOffset);
             int addPlatformDataOffset = (int)((byte*)&layout.AddPlatformData - (byte*)&layout);
-            RegisterVirtualMethod(addPlatformDataOffset, AddPlatformDataMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAddPlatformData>(addPlatformDataOffset);
             int quitMainloopOffset = (int)((byte*)&layout.QuitMainloop - (byte*)&layout);
-            RegisterVirtualMethod(quitMainloopOffset, QuitMainloopMarshal.Create);
+            RegisterVirtualMethod<UnmanagedQuitMainloop>(quitMainloopOffset);
             int runMainloopOffset = (int)((byte*)&layout.RunMainloop - (byte*)&layout);
-            RegisterVirtualMethod(runMainloopOffset, RunMainloopMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRunMainloop>(runMainloopOffset);
             int shutdownOffset = (int)((byte*)&layout.Shutdown - (byte*)&layout);
-            RegisterVirtualMethod(shutdownOffset, ShutdownMarshal.Create);
+            RegisterVirtualMethod<UnmanagedShutdown>(shutdownOffset);
             int handleLocalOptionsOffset = (int)((byte*)&layout.HandleLocalOptions - (byte*)&layout);
-            RegisterVirtualMethod(handleLocalOptionsOffset, HandleLocalOptionsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedHandleLocalOptions>(handleLocalOptionsOffset);
             int nameLostOffset = (int)((byte*)&layout.NameLost - (byte*)&layout);
-            RegisterVirtualMethod(nameLostOffset, NameLostMarshal.Create);
+            RegisterVirtualMethod<UnmanagedNameLost>(nameLostOffset);
         }
-
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Startup']/*" />
-        public delegate void _Startup();
 
         /// <summary>
         /// Unmanaged callback
@@ -132,32 +129,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Startup"/> methods.
+        /// Class for marshalling <see cref="UnmanagedStartup"/> methods.
         /// </summary>
         public static unsafe class StartupMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedStartup Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedStartup(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var doStartup = (_Startup)methodInfo.CreateDelegate(typeof(_Startup), application);
-                        doStartup();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedStartup;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
             {
@@ -183,9 +158,6 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
-        public delegate void _Activate();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -199,32 +171,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Activate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivate"/> methods.
         /// </summary>
         public static unsafe class ActivateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivate(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var doActivate = (_Activate)methodInfo.CreateDelegate(typeof(_Activate), application);
-                        doActivate();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
             {
@@ -250,9 +200,6 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Open']/*" />
-        public delegate void _Open(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -277,34 +224,10 @@ int nFiles,
 byte* hint);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Open"/> methods.
+        /// Class for marshalling <see cref="UnmanagedOpen"/> methods.
         /// </summary>
         public static unsafe class OpenMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedOpen Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedOpen(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.Gio.File.UnmanagedStruct** files_, int nFiles_, byte* hint_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var files = new GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile>(files_, (int)nFiles_);
-                        var hint = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)hint_)!;
-                        var doOpen = (_Open)methodInfo.CreateDelegate(typeof(_Open), application);
-                        doOpen(files, hint);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedOpen;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.Gio.File.UnmanagedStruct** files_, int nFiles_, byte* hint_)
             {
@@ -332,9 +255,6 @@ byte* hint);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_CommandLine']/*" />
-        public delegate int _CommandLine(GISharp.Lib.Gio.ApplicationCommandLine commandLine);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -351,37 +271,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application,
 GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* commandLine);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CommandLine"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCommandLine"/> methods.
         /// </summary>
         public static unsafe class CommandLineMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCommandLine Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedCommandLine(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* commandLine_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var commandLine = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)commandLine_, GISharp.Runtime.Transfer.None)!;
-                        var doCommandLine = (_CommandLine)methodInfo.CreateDelegate(typeof(_CommandLine), application);
-                        var ret = doCommandLine(commandLine);
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedCommandLine;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* commandLine_)
             {
@@ -412,9 +305,6 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* commandLine);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_LocalCommandLine']/*" />
-        public delegate bool _LocalCommandLine(ref GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> arguments, out int exitStatus);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -436,47 +326,10 @@ byte*** arguments,
 int* exitStatus);
 
         /// <summary>
-        /// Class for marshalling <see cref="_LocalCommandLine"/> methods.
+        /// Class for marshalling <see cref="UnmanagedLocalCommandLine"/> methods.
         /// </summary>
         public static unsafe class LocalCommandLineMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedLocalCommandLine Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedLocalCommandLine(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, byte*** arguments_, int* exitStatus_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var arguments = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)arguments_, -1, GISharp.Runtime.Transfer.Full);
-                        var doLocalCommandLine = (_LocalCommandLine)methodInfo.CreateDelegate(typeof(_LocalCommandLine), application);
-                        var ret = doLocalCommandLine(ref arguments,out var exitStatus);
-                        if (arguments_ is not null)
-                        {
-                            *arguments_ = (byte**)arguments.Take();
-                        }
-
-                        if (exitStatus_ is not null)
-                        {
-                            *exitStatus_ = (int)exitStatus;
-                        }
-
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedLocalCommandLine;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, byte*** arguments_, int* exitStatus_)
             {
@@ -517,9 +370,6 @@ int* exitStatus);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_BeforeEmit']/*" />
-        public delegate void _BeforeEmit(GISharp.Lib.GLib.Variant platformData);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -536,33 +386,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application,
 GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_BeforeEmit"/> methods.
+        /// Class for marshalling <see cref="UnmanagedBeforeEmit"/> methods.
         /// </summary>
         public static unsafe class BeforeEmitMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedBeforeEmit Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedBeforeEmit(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var platformData = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)platformData_, GISharp.Runtime.Transfer.None)!;
-                        var doBeforeEmit = (_BeforeEmit)methodInfo.CreateDelegate(typeof(_BeforeEmit), application);
-                        doBeforeEmit(platformData);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedBeforeEmit;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData_)
             {
@@ -589,9 +416,6 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_AfterEmit']/*" />
-        public delegate void _AfterEmit(GISharp.Lib.GLib.Variant platformData);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -608,33 +432,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application,
 GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AfterEmit"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAfterEmit"/> methods.
         /// </summary>
         public static unsafe class AfterEmitMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAfterEmit Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAfterEmit(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var platformData = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)platformData_, GISharp.Runtime.Transfer.None)!;
-                        var doAfterEmit = (_AfterEmit)methodInfo.CreateDelegate(typeof(_AfterEmit), application);
-                        doAfterEmit(platformData);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAfterEmit;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData_)
             {
@@ -661,9 +462,6 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* platformData);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_AddPlatformData']/*" />
-        public delegate void _AddPlatformData(GISharp.Lib.GLib.VariantBuilder builder);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -680,33 +478,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application,
 GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AddPlatformData"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAddPlatformData"/> methods.
         /// </summary>
         public static unsafe class AddPlatformDataMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAddPlatformData Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAddPlatformData(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.GLib.VariantBuilder.GetInstance<GISharp.Lib.GLib.VariantBuilder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var doAddPlatformData = (_AddPlatformData)methodInfo.CreateDelegate(typeof(_AddPlatformData), application);
-                        doAddPlatformData(builder);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAddPlatformData;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder_)
             {
@@ -733,9 +508,6 @@ GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_QuitMainloop']/*" />
-        public delegate void _QuitMainloop();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -749,32 +521,10 @@ GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct* builder);
 GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
         /// <summary>
-        /// Class for marshalling <see cref="_QuitMainloop"/> methods.
+        /// Class for marshalling <see cref="UnmanagedQuitMainloop"/> methods.
         /// </summary>
         public static unsafe class QuitMainloopMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedQuitMainloop Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedQuitMainloop(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var doQuitMainloop = (_QuitMainloop)methodInfo.CreateDelegate(typeof(_QuitMainloop), application);
-                        doQuitMainloop();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedQuitMainloop;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
             {
@@ -800,9 +550,6 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_RunMainloop']/*" />
-        public delegate void _RunMainloop();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -816,32 +563,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RunMainloop"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRunMainloop"/> methods.
         /// </summary>
         public static unsafe class RunMainloopMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRunMainloop Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRunMainloop(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var doRunMainloop = (_RunMainloop)methodInfo.CreateDelegate(typeof(_RunMainloop), application);
-                        doRunMainloop();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRunMainloop;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
             {
@@ -867,9 +592,6 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_Shutdown']/*" />
-        public delegate void _Shutdown();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -883,32 +605,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Shutdown"/> methods.
+        /// Class for marshalling <see cref="UnmanagedShutdown"/> methods.
         /// </summary>
         public static unsafe class ShutdownMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedShutdown Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedShutdown(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var doShutdown = (_Shutdown)methodInfo.CreateDelegate(typeof(_Shutdown), application);
-                        doShutdown();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedShutdown;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
             {
@@ -934,9 +634,6 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_HandleLocalOptions']/*" />
-        public delegate int _HandleLocalOptions(GISharp.Lib.GLib.VariantDict options);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -953,37 +650,10 @@ GISharp.Lib.Gio.Application.UnmanagedStruct* application,
 GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options);
 
         /// <summary>
-        /// Class for marshalling <see cref="_HandleLocalOptions"/> methods.
+        /// Class for marshalling <see cref="UnmanagedHandleLocalOptions"/> methods.
         /// </summary>
         public static unsafe class HandleLocalOptionsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedHandleLocalOptions Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedHandleLocalOptions(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var options = GISharp.Lib.GLib.VariantDict.GetInstance<GISharp.Lib.GLib.VariantDict>((System.IntPtr)options_, GISharp.Runtime.Transfer.None)!;
-                        var doHandleLocalOptions = (_HandleLocalOptions)methodInfo.CreateDelegate(typeof(_HandleLocalOptions), application);
-                        var ret = doHandleLocalOptions(options);
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedHandleLocalOptions;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_, GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options_)
             {
@@ -1014,9 +684,6 @@ GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_NameLost']/*" />
-        public delegate bool _NameLost();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1030,36 +697,10 @@ GISharp.Lib.GLib.VariantDict.UnmanagedStruct* options);
 GISharp.Lib.Gio.Application.UnmanagedStruct* application);
 
         /// <summary>
-        /// Class for marshalling <see cref="_NameLost"/> methods.
+        /// Class for marshalling <see cref="UnmanagedNameLost"/> methods.
         /// </summary>
         public static unsafe class NameLostMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedNameLost Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedNameLost(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gio.Application.GetInstance<GISharp.Lib.Gio.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var doNameLost = (_NameLost)methodInfo.CreateDelegate(typeof(_NameLost), application);
-                        var ret = doNameLost();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedNameLost;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Application.UnmanagedStruct* application_)
             {

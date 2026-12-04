@@ -45,12 +45,6 @@ Signal emitted when a `GtkWindow` is removed from
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_WindowAdded'>
-</member>
-
-<member name='_WindowRemoved'>
-</member>
-
 <member name='ApplicationClass'>
 </member>
 

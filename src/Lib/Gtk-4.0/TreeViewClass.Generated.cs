@@ -115,39 +115,36 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int rowActivatedOffset = (int)((byte*)&layout.RowActivated - (byte*)&layout);
-            RegisterVirtualMethod(rowActivatedOffset, RowActivatedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRowActivated>(rowActivatedOffset);
             int testExpandRowOffset = (int)((byte*)&layout.TestExpandRow - (byte*)&layout);
-            RegisterVirtualMethod(testExpandRowOffset, TestExpandRowMarshal.Create);
+            RegisterVirtualMethod<UnmanagedTestExpandRow>(testExpandRowOffset);
             int testCollapseRowOffset = (int)((byte*)&layout.TestCollapseRow - (byte*)&layout);
-            RegisterVirtualMethod(testCollapseRowOffset, TestCollapseRowMarshal.Create);
+            RegisterVirtualMethod<UnmanagedTestCollapseRow>(testCollapseRowOffset);
             int rowExpandedOffset = (int)((byte*)&layout.RowExpanded - (byte*)&layout);
-            RegisterVirtualMethod(rowExpandedOffset, RowExpandedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRowExpanded>(rowExpandedOffset);
             int rowCollapsedOffset = (int)((byte*)&layout.RowCollapsed - (byte*)&layout);
-            RegisterVirtualMethod(rowCollapsedOffset, RowCollapsedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRowCollapsed>(rowCollapsedOffset);
             int columnsChangedOffset = (int)((byte*)&layout.ColumnsChanged - (byte*)&layout);
-            RegisterVirtualMethod(columnsChangedOffset, ColumnsChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedColumnsChanged>(columnsChangedOffset);
             int cursorChangedOffset = (int)((byte*)&layout.CursorChanged - (byte*)&layout);
-            RegisterVirtualMethod(cursorChangedOffset, CursorChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCursorChanged>(cursorChangedOffset);
             int moveCursorOffset = (int)((byte*)&layout.MoveCursor - (byte*)&layout);
-            RegisterVirtualMethod(moveCursorOffset, MoveCursorMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMoveCursor>(moveCursorOffset);
             int selectAllOffset = (int)((byte*)&layout.SelectAll - (byte*)&layout);
-            RegisterVirtualMethod(selectAllOffset, SelectAllMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSelectAll>(selectAllOffset);
             int unselectAllOffset = (int)((byte*)&layout.UnselectAll - (byte*)&layout);
-            RegisterVirtualMethod(unselectAllOffset, UnselectAllMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUnselectAll>(unselectAllOffset);
             int selectCursorRowOffset = (int)((byte*)&layout.SelectCursorRow - (byte*)&layout);
-            RegisterVirtualMethod(selectCursorRowOffset, SelectCursorRowMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSelectCursorRow>(selectCursorRowOffset);
             int toggleCursorRowOffset = (int)((byte*)&layout.ToggleCursorRow - (byte*)&layout);
-            RegisterVirtualMethod(toggleCursorRowOffset, ToggleCursorRowMarshal.Create);
+            RegisterVirtualMethod<UnmanagedToggleCursorRow>(toggleCursorRowOffset);
             int expandCollapseCursorRowOffset = (int)((byte*)&layout.ExpandCollapseCursorRow - (byte*)&layout);
-            RegisterVirtualMethod(expandCollapseCursorRowOffset, ExpandCollapseCursorRowMarshal.Create);
+            RegisterVirtualMethod<UnmanagedExpandCollapseCursorRow>(expandCollapseCursorRowOffset);
             int selectCursorParentOffset = (int)((byte*)&layout.SelectCursorParent - (byte*)&layout);
-            RegisterVirtualMethod(selectCursorParentOffset, SelectCursorParentMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSelectCursorParent>(selectCursorParentOffset);
             int startInteractiveSearchOffset = (int)((byte*)&layout.StartInteractiveSearch - (byte*)&layout);
-            RegisterVirtualMethod(startInteractiveSearchOffset, StartInteractiveSearchMarshal.Create);
+            RegisterVirtualMethod<UnmanagedStartInteractiveSearch>(startInteractiveSearchOffset);
         }
-
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_RowActivated']/*" />
-        public delegate void _RowActivated(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeViewColumn? column);
 
         /// <summary>
         /// Unmanaged callback
@@ -168,34 +165,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
 GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RowActivated"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRowActivated"/> methods.
         /// </summary>
         public static unsafe class RowActivatedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRowActivated Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRowActivated(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var column = GISharp.Lib.Gtk.TreeViewColumn.GetInstance<GISharp.Lib.Gtk.TreeViewColumn>((System.IntPtr)column_, GISharp.Runtime.Transfer.None);
-                        var doRowActivated = (_RowActivated)methodInfo.CreateDelegate(typeof(_RowActivated), treeView);
-                        doRowActivated(path, column);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRowActivated;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column_)
             {
@@ -223,9 +196,6 @@ GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_TestExpandRow']/*" />
-        public delegate bool _TestExpandRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -245,38 +215,10 @@ GISharp.Lib.Gtk.TreeIter* iter,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_TestExpandRow"/> methods.
+        /// Class for marshalling <see cref="UnmanagedTestExpandRow"/> methods.
         /// </summary>
         public static unsafe class TestExpandRowMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedTestExpandRow Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedTestExpandRow(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doTestExpandRow = (_TestExpandRow)methodInfo.CreateDelegate(typeof(_TestExpandRow), treeView);
-                        var ret = doTestExpandRow(iter, path);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedTestExpandRow;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
@@ -308,9 +250,6 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_TestCollapseRow']/*" />
-        public delegate bool _TestCollapseRow(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -330,38 +269,10 @@ GISharp.Lib.Gtk.TreeIter* iter,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_TestCollapseRow"/> methods.
+        /// Class for marshalling <see cref="UnmanagedTestCollapseRow"/> methods.
         /// </summary>
         public static unsafe class TestCollapseRowMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedTestCollapseRow Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedTestCollapseRow(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doTestCollapseRow = (_TestCollapseRow)methodInfo.CreateDelegate(typeof(_TestCollapseRow), treeView);
-                        var ret = doTestCollapseRow(iter, path);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedTestCollapseRow;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
@@ -393,9 +304,6 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_RowExpanded']/*" />
-        public delegate void _RowExpanded(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -415,34 +323,10 @@ GISharp.Lib.Gtk.TreeIter* iter,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RowExpanded"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRowExpanded"/> methods.
         /// </summary>
         public static unsafe class RowExpandedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRowExpanded Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRowExpanded(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doRowExpanded = (_RowExpanded)methodInfo.CreateDelegate(typeof(_RowExpanded), treeView);
-                        doRowExpanded(iter, path);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRowExpanded;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
@@ -470,9 +354,6 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_RowCollapsed']/*" />
-        public delegate void _RowCollapsed(in GISharp.Lib.Gtk.TreeIter iter, GISharp.Lib.Gtk.TreePath path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -492,34 +373,10 @@ GISharp.Lib.Gtk.TreeIter* iter,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RowCollapsed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRowCollapsed"/> methods.
         /// </summary>
         public static unsafe class RowCollapsedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRowCollapsed Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRowCollapsed(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TreeIter>(iter_);
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doRowCollapsed = (_RowCollapsed)methodInfo.CreateDelegate(typeof(_RowCollapsed), treeView);
-                        doRowCollapsed(iter, path);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRowCollapsed;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
@@ -547,9 +404,6 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_ColumnsChanged']/*" />
-        public delegate void _ColumnsChanged();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -563,32 +417,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ColumnsChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedColumnsChanged"/> methods.
         /// </summary>
         public static unsafe class ColumnsChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedColumnsChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedColumnsChanged(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doColumnsChanged = (_ColumnsChanged)methodInfo.CreateDelegate(typeof(_ColumnsChanged), treeView);
-                        doColumnsChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedColumnsChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
@@ -614,9 +446,6 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_CursorChanged']/*" />
-        public delegate void _CursorChanged();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -630,32 +459,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CursorChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCursorChanged"/> methods.
         /// </summary>
         public static unsafe class CursorChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCursorChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCursorChanged(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doCursorChanged = (_CursorChanged)methodInfo.CreateDelegate(typeof(_CursorChanged), treeView);
-                        doCursorChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCursorChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
@@ -680,9 +487,6 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->CursorChanged = &Callback;
             }
         }
-
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_MoveCursor']/*" />
-        public delegate bool _MoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extend, bool modify);
 
         /// <summary>
         /// Unmanaged callback
@@ -709,40 +513,10 @@ GISharp.Runtime.Boolean extend,
 GISharp.Runtime.Boolean modify);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MoveCursor"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMoveCursor"/> methods.
         /// </summary>
         public static unsafe class MoveCursorMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMoveCursor Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedMoveCursor(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, GISharp.Runtime.Boolean modify_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var step = (GISharp.Lib.Gtk.MovementStep)step_;
-                        var count = (int)count_;
-                        var extend = GISharp.Runtime.BooleanExtensions.IsTrue(extend_);
-                        var modify = GISharp.Runtime.BooleanExtensions.IsTrue(modify_);
-                        var doMoveCursor = (_MoveCursor)methodInfo.CreateDelegate(typeof(_MoveCursor), treeView);
-                        var ret = doMoveCursor(step, count, extend, modify);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedMoveCursor;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, GISharp.Runtime.Boolean modify_)
             {
@@ -776,9 +550,6 @@ GISharp.Runtime.Boolean modify);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_SelectAll']/*" />
-        public delegate bool _SelectAll();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -792,36 +563,10 @@ GISharp.Runtime.Boolean modify);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SelectAll"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSelectAll"/> methods.
         /// </summary>
         public static unsafe class SelectAllMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSelectAll Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedSelectAll(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doSelectAll = (_SelectAll)methodInfo.CreateDelegate(typeof(_SelectAll), treeView);
-                        var ret = doSelectAll();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedSelectAll;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
@@ -851,9 +596,6 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_UnselectAll']/*" />
-        public delegate bool _UnselectAll();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -867,36 +609,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_UnselectAll"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUnselectAll"/> methods.
         /// </summary>
         public static unsafe class UnselectAllMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUnselectAll Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedUnselectAll(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doUnselectAll = (_UnselectAll)methodInfo.CreateDelegate(typeof(_UnselectAll), treeView);
-                        var ret = doUnselectAll();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedUnselectAll;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
@@ -926,9 +642,6 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_SelectCursorRow']/*" />
-        public delegate bool _SelectCursorRow(bool startEditing);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -945,37 +658,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
 GISharp.Runtime.Boolean startEditing);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SelectCursorRow"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSelectCursorRow"/> methods.
         /// </summary>
         public static unsafe class SelectCursorRowMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSelectCursorRow Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedSelectCursorRow(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean startEditing_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var startEditing = GISharp.Runtime.BooleanExtensions.IsTrue(startEditing_);
-                        var doSelectCursorRow = (_SelectCursorRow)methodInfo.CreateDelegate(typeof(_SelectCursorRow), treeView);
-                        var ret = doSelectCursorRow(startEditing);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedSelectCursorRow;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean startEditing_)
             {
@@ -1006,9 +692,6 @@ GISharp.Runtime.Boolean startEditing);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_ToggleCursorRow']/*" />
-        public delegate bool _ToggleCursorRow();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1022,36 +705,10 @@ GISharp.Runtime.Boolean startEditing);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ToggleCursorRow"/> methods.
+        /// Class for marshalling <see cref="UnmanagedToggleCursorRow"/> methods.
         /// </summary>
         public static unsafe class ToggleCursorRowMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedToggleCursorRow Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedToggleCursorRow(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doToggleCursorRow = (_ToggleCursorRow)methodInfo.CreateDelegate(typeof(_ToggleCursorRow), treeView);
-                        var ret = doToggleCursorRow();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedToggleCursorRow;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
@@ -1081,9 +738,6 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_ExpandCollapseCursorRow']/*" />
-        public delegate bool _ExpandCollapseCursorRow(bool logical, bool expand, bool openAll);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1106,39 +760,10 @@ GISharp.Runtime.Boolean expand,
 GISharp.Runtime.Boolean openAll);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ExpandCollapseCursorRow"/> methods.
+        /// Class for marshalling <see cref="UnmanagedExpandCollapseCursorRow"/> methods.
         /// </summary>
         public static unsafe class ExpandCollapseCursorRowMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedExpandCollapseCursorRow Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedExpandCollapseCursorRow(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean logical_, GISharp.Runtime.Boolean expand_, GISharp.Runtime.Boolean openAll_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var logical = GISharp.Runtime.BooleanExtensions.IsTrue(logical_);
-                        var expand = GISharp.Runtime.BooleanExtensions.IsTrue(expand_);
-                        var openAll = GISharp.Runtime.BooleanExtensions.IsTrue(openAll_);
-                        var doExpandCollapseCursorRow = (_ExpandCollapseCursorRow)methodInfo.CreateDelegate(typeof(_ExpandCollapseCursorRow), treeView);
-                        var ret = doExpandCollapseCursorRow(logical, expand, openAll);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedExpandCollapseCursorRow;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean logical_, GISharp.Runtime.Boolean expand_, GISharp.Runtime.Boolean openAll_)
             {
@@ -1171,9 +796,6 @@ GISharp.Runtime.Boolean openAll);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_SelectCursorParent']/*" />
-        public delegate bool _SelectCursorParent();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1187,36 +809,10 @@ GISharp.Runtime.Boolean openAll);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SelectCursorParent"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSelectCursorParent"/> methods.
         /// </summary>
         public static unsafe class SelectCursorParentMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSelectCursorParent Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedSelectCursorParent(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doSelectCursorParent = (_SelectCursorParent)methodInfo.CreateDelegate(typeof(_SelectCursorParent), treeView);
-                        var ret = doSelectCursorParent();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedSelectCursorParent;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
@@ -1246,9 +842,6 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             }
         }
 
-        /// <include file="TreeViewClass.xmldoc" path="declaration/member[@name='_StartInteractiveSearch']/*" />
-        public delegate bool _StartInteractiveSearch();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1262,36 +855,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_StartInteractiveSearch"/> methods.
+        /// Class for marshalling <see cref="UnmanagedStartInteractiveSearch"/> methods.
         /// </summary>
         public static unsafe class StartInteractiveSearchMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedStartInteractiveSearch Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedStartInteractiveSearch(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
-                {
-                    try
-                    {
-                        var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
-                        var doStartInteractiveSearch = (_StartInteractiveSearch)methodInfo.CreateDelegate(typeof(_StartInteractiveSearch), treeView);
-                        var ret = doStartInteractiveSearch();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedStartInteractiveSearch;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {

@@ -44,21 +44,18 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getPlatformStateOffset = (int)((byte*)&layout.GetPlatformState - (byte*)&layout);
-            RegisterVirtualMethod(getPlatformStateOffset, GetPlatformStateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetPlatformState>(getPlatformStateOffset);
             int getAccessibleParentOffset = (int)((byte*)&layout.GetAccessibleParent - (byte*)&layout);
-            RegisterVirtualMethod(getAccessibleParentOffset, GetAccessibleParentMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetAccessibleParent>(getAccessibleParentOffset);
             int getFirstAccessibleChildOffset = (int)((byte*)&layout.GetFirstAccessibleChild - (byte*)&layout);
-            RegisterVirtualMethod(getFirstAccessibleChildOffset, GetFirstAccessibleChildMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetFirstAccessibleChild>(getFirstAccessibleChildOffset);
             int getNextAccessibleSiblingOffset = (int)((byte*)&layout.GetNextAccessibleSibling - (byte*)&layout);
-            RegisterVirtualMethod(getNextAccessibleSiblingOffset, GetNextAccessibleSiblingMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetNextAccessibleSibling>(getNextAccessibleSiblingOffset);
             int getBoundsOffset = (int)((byte*)&layout.GetBounds - (byte*)&layout);
-            RegisterVirtualMethod(getBoundsOffset, GetBoundsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetBounds>(getBoundsOffset);
             int getAccessibleIdOffset = (int)((byte*)&layout.GetAccessibleId - (byte*)&layout);
-            RegisterVirtualMethod(getAccessibleIdOffset, GetAccessibleIdMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetAccessibleId>(getAccessibleIdOffset);
         }
-
-        /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetPlatformState']/*" />
-        public delegate bool _GetPlatformState(GISharp.Lib.Gtk.AccessiblePlatformState state);
 
         /// <summary>
         /// Unmanaged callback
@@ -76,37 +73,10 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self,
 GISharp.Lib.Gtk.AccessiblePlatformState state);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetPlatformState"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetPlatformState"/> methods.
         /// </summary>
         public static unsafe class GetPlatformStateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetPlatformState Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGetPlatformState(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_, GISharp.Lib.Gtk.AccessiblePlatformState state_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var state = (GISharp.Lib.Gtk.AccessiblePlatformState)state_;
-                        var doGetPlatformState = (_GetPlatformState)methodInfo.CreateDelegate(typeof(_GetPlatformState), self);
-                        var ret = doGetPlatformState(state);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGetPlatformState;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_, GISharp.Lib.Gtk.AccessiblePlatformState state_)
             {
@@ -137,9 +107,6 @@ GISharp.Lib.Gtk.AccessiblePlatformState state);
             }
         }
 
-        /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetAccessibleParent']/*" />
-        public delegate GISharp.Lib.Gtk.IAccessible? _GetAccessibleParent();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -153,36 +120,10 @@ GISharp.Lib.Gtk.AccessiblePlatformState state);
 GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetAccessibleParent"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetAccessibleParent"/> methods.
         /// </summary>
         public static unsafe class GetAccessibleParentMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetAccessibleParent Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.Accessible.UnmanagedStruct* unmanagedGetAccessibleParent(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetAccessibleParent = (_GetAccessibleParent)methodInfo.CreateDelegate(typeof(_GetAccessibleParent), self);
-                        var ret = doGetAccessibleParent();
-                        var ret_ = (GISharp.Lib.Gtk.Accessible.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.Accessible.UnmanagedStruct*);
-                }
-
-                return unmanagedGetAccessibleParent;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.Accessible.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
             {
@@ -212,9 +153,6 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetFirstAccessibleChild']/*" />
-        public delegate GISharp.Lib.Gtk.IAccessible? _GetFirstAccessibleChild();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -228,36 +166,10 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetFirstAccessibleChild"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetFirstAccessibleChild"/> methods.
         /// </summary>
         public static unsafe class GetFirstAccessibleChildMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetFirstAccessibleChild Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.Accessible.UnmanagedStruct* unmanagedGetFirstAccessibleChild(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetFirstAccessibleChild = (_GetFirstAccessibleChild)methodInfo.CreateDelegate(typeof(_GetFirstAccessibleChild), self);
-                        var ret = doGetFirstAccessibleChild();
-                        var ret_ = (GISharp.Lib.Gtk.Accessible.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.Accessible.UnmanagedStruct*);
-                }
-
-                return unmanagedGetFirstAccessibleChild;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.Accessible.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
             {
@@ -287,9 +199,6 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetNextAccessibleSibling']/*" />
-        public delegate GISharp.Lib.Gtk.IAccessible? _GetNextAccessibleSibling();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -303,36 +212,10 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetNextAccessibleSibling"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetNextAccessibleSibling"/> methods.
         /// </summary>
         public static unsafe class GetNextAccessibleSiblingMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetNextAccessibleSibling Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.Accessible.UnmanagedStruct* unmanagedGetNextAccessibleSibling(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetNextAccessibleSibling = (_GetNextAccessibleSibling)methodInfo.CreateDelegate(typeof(_GetNextAccessibleSibling), self);
-                        var ret = doGetNextAccessibleSibling();
-                        var ret_ = (GISharp.Lib.Gtk.Accessible.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.Accessible.UnmanagedStruct*);
-                }
-
-                return unmanagedGetNextAccessibleSibling;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.Accessible.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
             {
@@ -362,9 +245,6 @@ GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetBounds']/*" />
-        public delegate bool _GetBounds(out int x, out int y, out int width, out int height);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -390,56 +270,10 @@ int* width,
 int* height);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetBounds"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetBounds"/> methods.
         /// </summary>
         public static unsafe class GetBoundsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetBounds Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGetBounds(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_, int* x_, int* y_, int* width_, int* height_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetBounds = (_GetBounds)methodInfo.CreateDelegate(typeof(_GetBounds), self);
-                        var ret = doGetBounds(out var x,out var y,out var width,out var height);
-                        if (x_ is not null)
-                        {
-                            *x_ = (int)x;
-                        }
-
-                        if (y_ is not null)
-                        {
-                            *y_ = (int)y;
-                        }
-
-                        if (width_ is not null)
-                        {
-                            *width_ = (int)width;
-                        }
-
-                        if (height_ is not null)
-                        {
-                            *height_ = (int)height;
-                        }
-
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGetBounds;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_, int* x_, int* y_, int* width_, int* height_)
             {
@@ -489,9 +323,6 @@ int* height);
             }
         }
 
-        /// <include file="AccessibleInterface.xmldoc" path="declaration/member[@name='_GetAccessibleId']/*" />
-        public delegate string? _GetAccessibleId();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -505,36 +336,10 @@ int* height);
 GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetAccessibleId"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetAccessibleId"/> methods.
         /// </summary>
         public static unsafe class GetAccessibleIdMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetAccessibleId Create(System.Reflection.MethodInfo methodInfo)
-            {
-                byte* unmanagedGetAccessibleId(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessible>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetAccessibleId = (_GetAccessibleId)methodInfo.CreateDelegate(typeof(_GetAccessibleId), self);
-                        var ret = doGetAccessibleId();
-                        var ret_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(byte*);
-                }
-
-                return unmanagedGetAccessibleId;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gtk.Accessible.UnmanagedStruct* self_)
             {

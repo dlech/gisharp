@@ -49,11 +49,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int editedOffset = (int)((byte*)&layout.Edited - (byte*)&layout);
-            RegisterVirtualMethod(editedOffset, EditedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEdited>(editedOffset);
         }
-
-        /// <include file="CellRendererTextClass.xmldoc" path="declaration/member[@name='_Edited']/*" />
-        public delegate void _Edited(string path, string newText);
 
         /// <summary>
         /// Unmanaged callback
@@ -74,34 +71,10 @@ byte* path,
 byte* newText);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Edited"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEdited"/> methods.
         /// </summary>
         public static unsafe class EditedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEdited Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedEdited(GISharp.Lib.Gtk.CellRendererText.UnmanagedStruct* cellRendererText_, byte* path_, byte* newText_)
-                {
-                    try
-                    {
-                        var cellRendererText = GISharp.Lib.Gtk.CellRendererText.GetInstance<GISharp.Lib.Gtk.CellRendererText>((System.IntPtr)cellRendererText_, GISharp.Runtime.Transfer.None)!;
-                        var path = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)path_)!;
-                        var newText = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_)!;
-                        var doEdited = (_Edited)methodInfo.CreateDelegate(typeof(_Edited), cellRendererText);
-                        doEdited(path, newText);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedEdited;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRendererText.UnmanagedStruct* cellRendererText_, byte* path_, byte* newText_)
             {

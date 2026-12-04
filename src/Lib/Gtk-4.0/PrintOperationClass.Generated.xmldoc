@@ -103,30 +103,6 @@ Emitted after change of selected printer.
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_Done'>
-</member>
-
-<member name='_BeginPrint'>
-</member>
-
-<member name='_Paginate'>
-</member>
-
-<member name='_DrawPage'>
-</member>
-
-<member name='_EndPrint'>
-</member>
-
-<member name='_StatusChanged'>
-</member>
-
-<member name='_CustomWidgetApply'>
-</member>
-
-<member name='_Preview'>
-</member>
-
 <member name='PrintOperationClass'>
 </member>
 

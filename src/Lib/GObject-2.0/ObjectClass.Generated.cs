@@ -70,25 +70,22 @@ namespace GISharp.Lib.GObject
         {
             var layout = default(UnmanagedStruct);
             int constructorOffset = (int)((byte*)&layout.Constructor - (byte*)&layout);
-            RegisterVirtualMethod(constructorOffset, ConstructorMarshal.Create);
+            RegisterVirtualMethod<UnmanagedConstructor>(constructorOffset);
             int setPropertyOffset = (int)((byte*)&layout.SetProperty - (byte*)&layout);
-            RegisterVirtualMethod(setPropertyOffset, SetPropertyMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetProperty>(setPropertyOffset);
             int getPropertyOffset = (int)((byte*)&layout.GetProperty - (byte*)&layout);
-            RegisterVirtualMethod(getPropertyOffset, GetPropertyMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetProperty>(getPropertyOffset);
             int disposeOffset = (int)((byte*)&layout.Dispose - (byte*)&layout);
-            RegisterVirtualMethod(disposeOffset, DisposeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDispose>(disposeOffset);
             int finalizeOffset = (int)((byte*)&layout.Finalize - (byte*)&layout);
-            RegisterVirtualMethod(finalizeOffset, FinalizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedFinalize>(finalizeOffset);
             int dispatchPropertiesChangedOffset = (int)((byte*)&layout.DispatchPropertiesChanged - (byte*)&layout);
-            RegisterVirtualMethod(dispatchPropertiesChangedOffset, DispatchPropertiesChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDispatchPropertiesChanged>(dispatchPropertiesChangedOffset);
             int notifyOffset = (int)((byte*)&layout.Notify - (byte*)&layout);
-            RegisterVirtualMethod(notifyOffset, NotifyMarshal.Create);
+            RegisterVirtualMethod<UnmanagedNotify>(notifyOffset);
             int constructedOffset = (int)((byte*)&layout.Constructed - (byte*)&layout);
-            RegisterVirtualMethod(constructedOffset, ConstructedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedConstructed>(constructedOffset);
         }
-
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Constructor']/*" />
-        public delegate GISharp.Lib.GObject.Object _Constructor(uint nConstructProperties, ref GISharp.Lib.GObject.ObjectConstructParam constructProperties);
 
         /// <summary>
         /// Unmanaged callback
@@ -107,43 +104,6 @@ uint nConstructProperties,
 /* <type name="ObjectConstructParam" type="GObjectConstructParam*" is-pointer="1" /> */
 /* transfer-ownership:none direction:in */
 GISharp.Lib.GObject.ObjectConstructParam* constructProperties);
-
-        /// <summary>
-        /// Class for marshalling <see cref="_Constructor"/> methods.
-        /// </summary>
-        public static unsafe class ConstructorMarshal
-        {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedConstructor Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GObject.Object.UnmanagedStruct* unmanagedConstructor(GISharp.Runtime.GType type_, uint nConstructProperties_, GISharp.Lib.GObject.ObjectConstructParam* constructProperties_)
-                {
-                    try
-                    {
-                        var type = (GISharp.Runtime.GType)type_;
-                        var nConstructProperties = (uint)nConstructProperties_;
-                        ref var constructProperties = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.ObjectConstructParam>(constructProperties_);
-                        var doConstructor = (_Constructor)methodInfo.CreateDelegate(typeof(_Constructor), type);
-                        var ret = doConstructor(nConstructProperties, ref constructProperties);
-                        var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
-                }
-
-                return unmanagedConstructor;
-            }
-        }
-
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_SetProperty']/*" />
-        public delegate void _SetProperty(uint propertyId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec);
 
         /// <summary>
         /// Unmanaged callback
@@ -167,35 +127,10 @@ GISharp.Lib.GObject.Value* value,
 GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetProperty"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetProperty"/> methods.
         /// </summary>
         public static unsafe class SetPropertyMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetProperty Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetProperty(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint propertyId_, GISharp.Lib.GObject.Value* value_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var propertyId = (uint)propertyId_;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        var doSetProperty = (_SetProperty)methodInfo.CreateDelegate(typeof(_SetProperty), @object);
-                        doSetProperty(propertyId, value, pspec);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetProperty;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint propertyId_, GISharp.Lib.GObject.Value* value_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
             {
@@ -224,9 +159,6 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
             }
         }
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_GetProperty']/*" />
-        public delegate void _GetProperty(uint propertyId, ref GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -249,35 +181,10 @@ GISharp.Lib.GObject.Value* value,
 GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetProperty"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetProperty"/> methods.
         /// </summary>
         public static unsafe class GetPropertyMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetProperty Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetProperty(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint propertyId_, GISharp.Lib.GObject.Value* value_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var propertyId = (uint)propertyId_;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        var doGetProperty = (_GetProperty)methodInfo.CreateDelegate(typeof(_GetProperty), @object);
-                        doGetProperty(propertyId, ref value, pspec);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetProperty;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint propertyId_, GISharp.Lib.GObject.Value* value_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
             {
@@ -306,9 +213,6 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
             }
         }
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Dispose']/*" />
-        public delegate void _Dispose();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -322,32 +226,10 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Dispose"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDispose"/> methods.
         /// </summary>
         public static unsafe class DisposeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDispose Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDispose(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var doDispose = (_Dispose)methodInfo.CreateDelegate(typeof(_Dispose), @object);
-                        doDispose();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDispose;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
             {
@@ -373,9 +255,6 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
             }
         }
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Finalize']/*" />
-        public delegate void _Finalize();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -389,32 +268,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
 GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Finalize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedFinalize"/> methods.
         /// </summary>
         public static unsafe class FinalizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedFinalize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedFinalize(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var doFinalize = (_Finalize)methodInfo.CreateDelegate(typeof(_Finalize), @object);
-                        doFinalize();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedFinalize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
             {
@@ -440,9 +297,6 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
             }
         }
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_DispatchPropertiesChanged']/*" />
-        public delegate void _DispatchPropertiesChanged(uint nPspecs, GISharp.Lib.GObject.ParamSpec pspecs);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -462,34 +316,10 @@ uint nPspecs,
 GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspecs);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DispatchPropertiesChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDispatchPropertiesChanged"/> methods.
         /// </summary>
         public static unsafe class DispatchPropertiesChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDispatchPropertiesChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDispatchPropertiesChanged(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint nPspecs_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspecs_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var nPspecs = (uint)nPspecs_;
-                        var pspecs = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspecs_, GISharp.Runtime.Transfer.None)!;
-                        var doDispatchPropertiesChanged = (_DispatchPropertiesChanged)methodInfo.CreateDelegate(typeof(_DispatchPropertiesChanged), @object);
-                        doDispatchPropertiesChanged(nPspecs, pspecs);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDispatchPropertiesChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, uint nPspecs_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspecs_)
             {
@@ -517,9 +347,6 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspecs);
             }
         }
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Notify']/*" />
-        public delegate void _Notify(GISharp.Lib.GObject.ParamSpec pspec);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -536,33 +363,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object,
 GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Notify"/> methods.
+        /// Class for marshalling <see cref="UnmanagedNotify"/> methods.
         /// </summary>
         public static unsafe class NotifyMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedNotify Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedNotify(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        var doNotify = (_Notify)methodInfo.CreateDelegate(typeof(_Notify), @object);
-                        doNotify(pspec);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedNotify;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
             {
@@ -589,9 +393,6 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
             }
         }
 
-        /// <include file="ObjectClass.xmldoc" path="declaration/member[@name='_Constructed']/*" />
-        public delegate void _Constructed();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -605,32 +406,10 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Constructed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedConstructed"/> methods.
         /// </summary>
         public static unsafe class ConstructedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedConstructed Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedConstructed(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
-                {
-                    try
-                    {
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None)!;
-                        var doConstructed = (_Constructed)methodInfo.CreateDelegate(typeof(_Constructed), @object);
-                        doConstructed();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedConstructed;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.Object.UnmanagedStruct* @object_)
             {

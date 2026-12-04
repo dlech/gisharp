@@ -31,15 +31,12 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int getUserDataOffset = (int)((byte*)&layout.GetUserData - (byte*)&layout);
-            RegisterVirtualMethod(getUserDataOffset, GetUserDataMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetUserData>(getUserDataOffset);
             int getSourceObjectOffset = (int)((byte*)&layout.GetSourceObject - (byte*)&layout);
-            RegisterVirtualMethod(getSourceObjectOffset, GetSourceObjectMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetSourceObject>(getSourceObjectOffset);
             int isTaggedOffset = (int)((byte*)&layout.IsTagged - (byte*)&layout);
-            RegisterVirtualMethod(isTaggedOffset, IsTaggedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedIsTagged>(isTaggedOffset);
         }
-
-        /// <include file="AsyncResultIface.xmldoc" path="declaration/member[@name='_GetUserData']/*" />
-        public delegate System.IntPtr _GetUserData();
 
         /// <summary>
         /// Unmanaged callback
@@ -54,36 +51,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetUserData"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetUserData"/> methods.
         /// </summary>
         public static unsafe class GetUserDataMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetUserData Create(System.Reflection.MethodInfo methodInfo)
-            {
-                System.IntPtr unmanagedGetUserData(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_)
-                {
-                    try
-                    {
-                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
-                        var doGetUserData = (_GetUserData)methodInfo.CreateDelegate(typeof(_GetUserData), res);
-                        var ret = doGetUserData();
-                        var ret_ = (System.IntPtr)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(System.IntPtr);
-                }
-
-                return unmanagedGetUserData;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static System.IntPtr Callback(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_)
             {
@@ -113,9 +84,6 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
             }
         }
 
-        /// <include file="AsyncResultIface.xmldoc" path="declaration/member[@name='_GetSourceObject']/*" />
-        public delegate GISharp.Lib.GObject.Object? _GetSourceObject();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -129,36 +97,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
 GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetSourceObject"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetSourceObject"/> methods.
         /// </summary>
         public static unsafe class GetSourceObjectMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetSourceObject Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GObject.Object.UnmanagedStruct* unmanagedGetSourceObject(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_)
-                {
-                    try
-                    {
-                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
-                        var doGetSourceObject = (_GetSourceObject)methodInfo.CreateDelegate(typeof(_GetSourceObject), res);
-                        var ret = doGetSourceObject();
-                        var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
-                }
-
-                return unmanagedGetSourceObject;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_)
             {
@@ -188,9 +130,6 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res);
             }
         }
 
-        /// <include file="AsyncResultIface.xmldoc" path="declaration/member[@name='_IsTagged']/*" />
-        public delegate bool _IsTagged(System.IntPtr sourceTag);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -207,37 +146,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res,
 System.IntPtr sourceTag);
 
         /// <summary>
-        /// Class for marshalling <see cref="_IsTagged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedIsTagged"/> methods.
         /// </summary>
         public static unsafe class IsTaggedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedIsTagged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedIsTagged(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, System.IntPtr sourceTag_)
-                {
-                    try
-                    {
-                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
-                        var sourceTag = (System.IntPtr)sourceTag_;
-                        var doIsTagged = (_IsTagged)methodInfo.CreateDelegate(typeof(_IsTagged), res);
-                        var ret = doIsTagged(sourceTag);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedIsTagged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, System.IntPtr sourceTag_)
             {

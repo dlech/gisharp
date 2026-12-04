@@ -52,13 +52,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int closedOffset = (int)((byte*)&layout.Closed - (byte*)&layout);
-            RegisterVirtualMethod(closedOffset, ClosedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedClosed>(closedOffset);
             int activateDefaultOffset = (int)((byte*)&layout.ActivateDefault - (byte*)&layout);
-            RegisterVirtualMethod(activateDefaultOffset, ActivateDefaultMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivateDefault>(activateDefaultOffset);
         }
-
-        /// <include file="PopoverClass.xmldoc" path="declaration/member[@name='_Closed']/*" />
-        public delegate void _Closed();
 
         /// <summary>
         /// Unmanaged callback
@@ -73,32 +70,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Closed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedClosed"/> methods.
         /// </summary>
         public static unsafe class ClosedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedClosed Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedClosed(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_)
-                {
-                    try
-                    {
-                        var popover = GISharp.Lib.Gtk.Popover.GetInstance<GISharp.Lib.Gtk.Popover>((System.IntPtr)popover_, GISharp.Runtime.Transfer.None)!;
-                        var doClosed = (_Closed)methodInfo.CreateDelegate(typeof(_Closed), popover);
-                        doClosed();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedClosed;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_)
             {
@@ -124,9 +99,6 @@ GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover);
             }
         }
 
-        /// <include file="PopoverClass.xmldoc" path="declaration/member[@name='_ActivateDefault']/*" />
-        public delegate void _ActivateDefault();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -140,32 +112,10 @@ GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover);
 GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ActivateDefault"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivateDefault"/> methods.
         /// </summary>
         public static unsafe class ActivateDefaultMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivateDefault Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivateDefault(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_)
-                {
-                    try
-                    {
-                        var popover = GISharp.Lib.Gtk.Popover.GetInstance<GISharp.Lib.Gtk.Popover>((System.IntPtr)popover_, GISharp.Runtime.Transfer.None)!;
-                        var doActivateDefault = (_ActivateDefault)methodInfo.CreateDelegate(typeof(_ActivateDefault), popover);
-                        doActivateDefault();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivateDefault;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_)
             {

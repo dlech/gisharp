@@ -52,13 +52,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int responseOffset = (int)((byte*)&layout.Response - (byte*)&layout);
-            RegisterVirtualMethod(responseOffset, ResponseMarshal.Create);
+            RegisterVirtualMethod<UnmanagedResponse>(responseOffset);
             int closeOffset = (int)((byte*)&layout.Close - (byte*)&layout);
-            RegisterVirtualMethod(closeOffset, CloseMarshal.Create);
+            RegisterVirtualMethod<UnmanagedClose>(closeOffset);
         }
-
-        /// <include file="DialogClass.xmldoc" path="declaration/member[@name='_Response']/*" />
-        public delegate void _Response(int responseId);
 
         /// <summary>
         /// Unmanaged callback
@@ -76,33 +73,10 @@ GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog,
 int responseId);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Response"/> methods.
+        /// Class for marshalling <see cref="UnmanagedResponse"/> methods.
         /// </summary>
         public static unsafe class ResponseMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedResponse Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedResponse(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_, int responseId_)
-                {
-                    try
-                    {
-                        var dialog = GISharp.Lib.Gtk.Dialog.GetInstance<GISharp.Lib.Gtk.Dialog>((System.IntPtr)dialog_, GISharp.Runtime.Transfer.None)!;
-                        var responseId = (int)responseId_;
-                        var doResponse = (_Response)methodInfo.CreateDelegate(typeof(_Response), dialog);
-                        doResponse(responseId);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedResponse;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_, int responseId_)
             {
@@ -129,9 +103,6 @@ int responseId);
             }
         }
 
-        /// <include file="DialogClass.xmldoc" path="declaration/member[@name='_Close']/*" />
-        public delegate void _Close();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -145,32 +116,10 @@ int responseId);
 GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Close"/> methods.
+        /// Class for marshalling <see cref="UnmanagedClose"/> methods.
         /// </summary>
         public static unsafe class CloseMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedClose Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedClose(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_)
-                {
-                    try
-                    {
-                        var dialog = GISharp.Lib.Gtk.Dialog.GetInstance<GISharp.Lib.Gtk.Dialog>((System.IntPtr)dialog_, GISharp.Runtime.Transfer.None)!;
-                        var doClose = (_Close)methodInfo.CreateDelegate(typeof(_Close), dialog);
-                        doClose();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedClose;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_)
             {

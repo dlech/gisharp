@@ -49,19 +49,16 @@ namespace GISharp.Lib.GObject
         {
             var layout = default(UnmanagedStruct);
             int finalizeOffset = (int)((byte*)&layout.Finalize - (byte*)&layout);
-            RegisterVirtualMethod(finalizeOffset, FinalizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedFinalize>(finalizeOffset);
             int valueSetDefaultOffset = (int)((byte*)&layout.ValueSetDefault - (byte*)&layout);
-            RegisterVirtualMethod(valueSetDefaultOffset, ValueSetDefaultMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValueSetDefault>(valueSetDefaultOffset);
             int valueValidateOffset = (int)((byte*)&layout.ValueValidate - (byte*)&layout);
-            RegisterVirtualMethod(valueValidateOffset, ValueValidateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValueValidate>(valueValidateOffset);
             int valuesCmpOffset = (int)((byte*)&layout.ValuesCmp - (byte*)&layout);
-            RegisterVirtualMethod(valuesCmpOffset, ValuesCmpMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValuesCmp>(valuesCmpOffset);
             int valueIsValidOffset = (int)((byte*)&layout.ValueIsValid - (byte*)&layout);
-            RegisterVirtualMethod(valueIsValidOffset, ValueIsValidMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValueIsValid>(valueIsValidOffset);
         }
-
-        /// <include file="ParamSpecClass.xmldoc" path="declaration/member[@name='_Finalize']/*" />
-        public delegate void _Finalize();
 
         /// <summary>
         /// Unmanaged callback
@@ -76,32 +73,10 @@ namespace GISharp.Lib.GObject
 GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Finalize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedFinalize"/> methods.
         /// </summary>
         public static unsafe class FinalizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedFinalize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedFinalize(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
-                {
-                    try
-                    {
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        var doFinalize = (_Finalize)methodInfo.CreateDelegate(typeof(_Finalize), pspec);
-                        doFinalize();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedFinalize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_)
             {
@@ -127,9 +102,6 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec);
             }
         }
 
-        /// <include file="ParamSpecClass.xmldoc" path="declaration/member[@name='_ValueSetDefault']/*" />
-        public delegate void _ValueSetDefault(ref GISharp.Lib.GObject.Value value);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -146,33 +118,10 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec,
 GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValueSetDefault"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValueSetDefault"/> methods.
         /// </summary>
         public static unsafe class ValueSetDefaultMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValueSetDefault Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedValueSetDefault(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value_)
-                {
-                    try
-                    {
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var doValueSetDefault = (_ValueSetDefault)methodInfo.CreateDelegate(typeof(_ValueSetDefault), pspec);
-                        doValueSetDefault(ref value);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedValueSetDefault;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value_)
             {
@@ -199,9 +148,6 @@ GISharp.Lib.GObject.Value* value);
             }
         }
 
-        /// <include file="ParamSpecClass.xmldoc" path="declaration/member[@name='_ValueValidate']/*" />
-        public delegate bool _ValueValidate(ref GISharp.Lib.GObject.Value value);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -218,37 +164,10 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec,
 GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValueValidate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValueValidate"/> methods.
         /// </summary>
         public static unsafe class ValueValidateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValueValidate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedValueValidate(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value_)
-                {
-                    try
-                    {
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var doValueValidate = (_ValueValidate)methodInfo.CreateDelegate(typeof(_ValueValidate), pspec);
-                        var ret = doValueValidate(ref value);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedValueValidate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value_)
             {
@@ -279,9 +198,6 @@ GISharp.Lib.GObject.Value* value);
             }
         }
 
-        /// <include file="ParamSpecClass.xmldoc" path="declaration/member[@name='_ValuesCmp']/*" />
-        public delegate int _ValuesCmp(in GISharp.Lib.GObject.Value value1, in GISharp.Lib.GObject.Value value2);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -301,38 +217,10 @@ GISharp.Lib.GObject.Value* value1,
 GISharp.Lib.GObject.Value* value2);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValuesCmp"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValuesCmp"/> methods.
         /// </summary>
         public static unsafe class ValuesCmpMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValuesCmp Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedValuesCmp(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value1_, GISharp.Lib.GObject.Value* value2_)
-                {
-                    try
-                    {
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        ref var value1 = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value1_);
-                        ref var value2 = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value2_);
-                        var doValuesCmp = (_ValuesCmp)methodInfo.CreateDelegate(typeof(_ValuesCmp), pspec);
-                        var ret = doValuesCmp(value1, value2);
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedValuesCmp;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value1_, GISharp.Lib.GObject.Value* value2_)
             {
@@ -364,9 +252,6 @@ GISharp.Lib.GObject.Value* value2);
             }
         }
 
-        /// <include file="ParamSpecClass.xmldoc" path="declaration/member[@name='_ValueIsValid']/*" />
-        public delegate bool _ValueIsValid(in GISharp.Lib.GObject.Value value);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -383,37 +268,10 @@ GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec,
 GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValueIsValid"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValueIsValid"/> methods.
         /// </summary>
         public static unsafe class ValueIsValidMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValueIsValid Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedValueIsValid(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value_)
-                {
-                    try
-                    {
-                        var pspec = GISharp.Lib.GObject.ParamSpec.GetInstance<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)pspec_, GISharp.Runtime.Transfer.None)!;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var doValueIsValid = (_ValueIsValid)methodInfo.CreateDelegate(typeof(_ValueIsValid), pspec);
-                        var ret = doValueIsValid(value);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedValueIsValid;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.GObject.ParamSpec.UnmanagedStruct* pspec_, GISharp.Lib.GObject.Value* value_)
             {

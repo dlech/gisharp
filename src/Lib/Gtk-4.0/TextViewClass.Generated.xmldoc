@@ -123,42 +123,6 @@ The class handler for the `GtkTextView::insert-emoji` signal.
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_MoveCursor'>
-</member>
-
-<member name='_SetAnchor'>
-</member>
-
-<member name='_InsertAtCursor'>
-</member>
-
-<member name='_DeleteFromCursor'>
-</member>
-
-<member name='_Backspace'>
-</member>
-
-<member name='_CutClipboard'>
-</member>
-
-<member name='_CopyClipboard'>
-</member>
-
-<member name='_PasteClipboard'>
-</member>
-
-<member name='_ToggleOverwrite'>
-</member>
-
-<member name='_SnapshotLayer'>
-</member>
-
-<member name='_ExtendSelection'>
-</member>
-
-<member name='_InsertEmoji'>
-</member>
-
 <member name='TextViewClass'>
 </member>
 

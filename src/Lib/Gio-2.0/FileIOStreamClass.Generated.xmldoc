@@ -45,33 +45,6 @@
 <member name='UnmanagedStruct.GReserved5'>
 </member>
 
-<member name='_Tell'>
-</member>
-
-<member name='_CanSeek'>
-</member>
-
-<member name='_Seek'>
-</member>
-
-<member name='_CanTruncate'>
-</member>
-
-<member name='_TruncateFn'>
-</member>
-
-<member name='_QueryInfo'>
-</member>
-
-<member name='_QueryInfoAsync'>
-</member>
-
-<member name='_QueryInfoFinish'>
-</member>
-
-<member name='_GetEtag'>
-</member>
-
 <member name='FileIOStreamClass'>
 </member>
 

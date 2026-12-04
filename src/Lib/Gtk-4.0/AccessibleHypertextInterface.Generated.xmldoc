@@ -12,12 +12,6 @@
 <member name='UnmanagedStruct.GetLinkAt'>
 </member>
 
-<member name='_GetNLinks'>
-</member>
-
-<member name='_GetLinkAt'>
-</member>
-
 <member name='AccessibleHypertextInterface'>
 <summary>
 The interface vtable for accessible objects containing links.

@@ -54,27 +54,6 @@ Signal class closure for `GdkContentProvider::content-changed`
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_ContentChanged'>
-</member>
-
-<member name='_AttachClipboard'>
-</member>
-
-<member name='_DetachClipboard'>
-</member>
-
-<member name='_RefFormats'>
-</member>
-
-<member name='_RefStorableFormats'>
-</member>
-
-<member name='_WriteMimeTypeAsync'>
-</member>
-
-<member name='_WriteMimeTypeFinish'>
-</member>
-
 <member name='ContentProviderClass'>
 <summary>
 Class structure for `GdkContentProvider`.

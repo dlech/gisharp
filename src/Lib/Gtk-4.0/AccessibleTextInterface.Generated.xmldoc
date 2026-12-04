@@ -33,18 +33,6 @@
 <member name='UnmanagedStruct.SetSelection'>
 </member>
 
-<member name='_GetContents'>
-</member>
-
-<member name='_GetCaretPosition'>
-</member>
-
-<member name='_GetDefaultAttributes'>
-</member>
-
-<member name='_SetCaretPosition'>
-</member>
-
 <member name='AccessibleTextInterface'>
 <summary>
 The interface vtable for accessible objects containing text.

@@ -64,21 +64,18 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int playOffset = (int)((byte*)&layout.Play - (byte*)&layout);
-            RegisterVirtualMethod(playOffset, PlayMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPlay>(playOffset);
             int pauseOffset = (int)((byte*)&layout.Pause - (byte*)&layout);
-            RegisterVirtualMethod(pauseOffset, PauseMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPause>(pauseOffset);
             int seekOffset = (int)((byte*)&layout.Seek - (byte*)&layout);
-            RegisterVirtualMethod(seekOffset, SeekMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSeek>(seekOffset);
             int updateAudioOffset = (int)((byte*)&layout.UpdateAudio - (byte*)&layout);
-            RegisterVirtualMethod(updateAudioOffset, UpdateAudioMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUpdateAudio>(updateAudioOffset);
             int realizeOffset = (int)((byte*)&layout.Realize - (byte*)&layout);
-            RegisterVirtualMethod(realizeOffset, RealizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRealize>(realizeOffset);
             int unrealizeOffset = (int)((byte*)&layout.Unrealize - (byte*)&layout);
-            RegisterVirtualMethod(unrealizeOffset, UnrealizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUnrealize>(unrealizeOffset);
         }
-
-        /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Play']/*" />
-        public delegate bool _Play();
 
         /// <summary>
         /// Unmanaged callback
@@ -93,36 +90,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Play"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPlay"/> methods.
         /// </summary>
         public static unsafe class PlayMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPlay Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedPlay(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doPlay = (_Play)methodInfo.CreateDelegate(typeof(_Play), self);
-                        var ret = doPlay();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedPlay;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
             {
@@ -152,9 +123,6 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Pause']/*" />
-        public delegate void _Pause();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -168,32 +136,10 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
 GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Pause"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPause"/> methods.
         /// </summary>
         public static unsafe class PauseMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPause Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPause(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doPause = (_Pause)methodInfo.CreateDelegate(typeof(_Pause), self);
-                        doPause();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPause;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
             {
@@ -219,9 +165,6 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Seek']/*" />
-        public delegate void _Seek(long timestamp);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -238,33 +181,10 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self,
 long timestamp);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Seek"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSeek"/> methods.
         /// </summary>
         public static unsafe class SeekMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSeek Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSeek(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, long timestamp_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var timestamp = (long)timestamp_;
-                        var doSeek = (_Seek)methodInfo.CreateDelegate(typeof(_Seek), self);
-                        doSeek(timestamp);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSeek;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, long timestamp_)
             {
@@ -291,9 +211,6 @@ long timestamp);
             }
         }
 
-        /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_UpdateAudio']/*" />
-        public delegate void _UpdateAudio(bool muted, double volume);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -313,34 +230,10 @@ GISharp.Runtime.Boolean muted,
 double volume);
 
         /// <summary>
-        /// Class for marshalling <see cref="_UpdateAudio"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUpdateAudio"/> methods.
         /// </summary>
         public static unsafe class UpdateAudioMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUpdateAudio Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedUpdateAudio(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Runtime.Boolean muted_, double volume_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var muted = GISharp.Runtime.BooleanExtensions.IsTrue(muted_);
-                        var volume = (double)volume_;
-                        var doUpdateAudio = (_UpdateAudio)methodInfo.CreateDelegate(typeof(_UpdateAudio), self);
-                        doUpdateAudio(muted, volume);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedUpdateAudio;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Runtime.Boolean muted_, double volume_)
             {
@@ -368,9 +261,6 @@ double volume);
             }
         }
 
-        /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Realize']/*" />
-        public delegate void _Realize(GISharp.Lib.Gdk.Surface surface);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -387,33 +277,10 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self,
 GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Realize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRealize"/> methods.
         /// </summary>
         public static unsafe class RealizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRealize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRealize(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var surface = GISharp.Lib.Gdk.Surface.GetInstance<GISharp.Lib.Gdk.Surface>((System.IntPtr)surface_, GISharp.Runtime.Transfer.None)!;
-                        var doRealize = (_Realize)methodInfo.CreateDelegate(typeof(_Realize), self);
-                        doRealize(surface);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRealize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
             {
@@ -440,9 +307,6 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
             }
         }
 
-        /// <include file="MediaStreamClass.xmldoc" path="declaration/member[@name='_Unrealize']/*" />
-        public delegate void _Unrealize(GISharp.Lib.Gdk.Surface surface);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -459,33 +323,10 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self,
 GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Unrealize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUnrealize"/> methods.
         /// </summary>
         public static unsafe class UnrealizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUnrealize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedUnrealize(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var surface = GISharp.Lib.Gdk.Surface.GetInstance<GISharp.Lib.Gdk.Surface>((System.IntPtr)surface_, GISharp.Runtime.Transfer.None)!;
-                        var doUnrealize = (_Unrealize)methodInfo.CreateDelegate(typeof(_Unrealize), self);
-                        doUnrealize(surface);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedUnrealize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
             {

@@ -29,13 +29,10 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int convertOffset = (int)((byte*)&layout.Convert - (byte*)&layout);
-            RegisterVirtualMethod(convertOffset, ConvertMarshal.Create);
+            RegisterVirtualMethod<UnmanagedConvert>(convertOffset);
             int resetOffset = (int)((byte*)&layout.Reset - (byte*)&layout);
-            RegisterVirtualMethod(resetOffset, ResetMarshal.Create);
+            RegisterVirtualMethod<UnmanagedReset>(resetOffset);
         }
-
-        /// <include file="ConverterIface.xmldoc" path="declaration/member[@name='_Convert']/*" />
-        public delegate GISharp.Lib.Gio.ConverterResult _Convert(System.ReadOnlySpan<byte> inbuf, System.Span<byte> outbuf, GISharp.Lib.Gio.ConverterFlags flags, out int bytesRead, out int bytesWritten);
 
         /// <summary>
         /// Unmanaged callback
@@ -78,53 +75,10 @@ nuint* bytesWritten,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Convert"/> methods.
+        /// Class for marshalling <see cref="UnmanagedConvert"/> methods.
         /// </summary>
         public static unsafe class ConvertMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedConvert Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.ConverterResult unmanagedConvert(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_, byte* inbuf_, nuint inbufSize_, byte* outbuf_, nuint outbufSize_, GISharp.Lib.Gio.ConverterFlags flags_, nuint* bytesRead_, nuint* bytesWritten_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var converter = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IConverter>((System.IntPtr)converter_, GISharp.Runtime.Transfer.None)!;
-                        var inbuf = new System.ReadOnlySpan<byte>(inbuf_, (int)inbufSize_);
-                        var outbuf = new System.Span<byte>(outbuf_, (int)outbufSize_);
-                        var flags = (GISharp.Lib.Gio.ConverterFlags)flags_;
-                        var doConvert = (_Convert)methodInfo.CreateDelegate(typeof(_Convert), converter);
-                        var ret = doConvert(inbuf, outbuf, flags,out var bytesRead,out var bytesWritten);
-                        if (bytesRead_ is not null)
-                        {
-                            *bytesRead_ = (nuint)bytesRead;
-                        }
-
-                        if (bytesWritten_ is not null)
-                        {
-                            *bytesWritten_ = (nuint)bytesWritten;
-                        }
-
-                        var ret_ = (GISharp.Lib.Gio.ConverterResult)ret;
-                        return ret_;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.ConverterResult);
-                }
-
-                return unmanagedConvert;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.ConverterResult Callback(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_, byte* inbuf_, nuint inbufSize_, byte* outbuf_, nuint outbufSize_, GISharp.Lib.Gio.ConverterFlags flags_, nuint* bytesRead_, nuint* bytesWritten_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -171,9 +125,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="ConverterIface.xmldoc" path="declaration/member[@name='_Reset']/*" />
-        public delegate void _Reset();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -187,32 +138,10 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 GISharp.Lib.Gio.Converter.UnmanagedStruct* converter);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Reset"/> methods.
+        /// Class for marshalling <see cref="UnmanagedReset"/> methods.
         /// </summary>
         public static unsafe class ResetMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedReset Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedReset(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_)
-                {
-                    try
-                    {
-                        var converter = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IConverter>((System.IntPtr)converter_, GISharp.Runtime.Transfer.None)!;
-                        var doReset = (_Reset)methodInfo.CreateDelegate(typeof(_Reset), converter);
-                        doReset();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedReset;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_)
             {

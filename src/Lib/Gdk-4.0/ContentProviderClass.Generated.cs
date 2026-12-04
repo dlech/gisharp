@@ -70,23 +70,20 @@ namespace GISharp.Lib.Gdk
         {
             var layout = default(UnmanagedStruct);
             int contentChangedOffset = (int)((byte*)&layout.ContentChanged - (byte*)&layout);
-            RegisterVirtualMethod(contentChangedOffset, ContentChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedContentChanged>(contentChangedOffset);
             int attachClipboardOffset = (int)((byte*)&layout.AttachClipboard - (byte*)&layout);
-            RegisterVirtualMethod(attachClipboardOffset, AttachClipboardMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAttachClipboard>(attachClipboardOffset);
             int detachClipboardOffset = (int)((byte*)&layout.DetachClipboard - (byte*)&layout);
-            RegisterVirtualMethod(detachClipboardOffset, DetachClipboardMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDetachClipboard>(detachClipboardOffset);
             int refFormatsOffset = (int)((byte*)&layout.RefFormats - (byte*)&layout);
-            RegisterVirtualMethod(refFormatsOffset, RefFormatsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRefFormats>(refFormatsOffset);
             int refStorableFormatsOffset = (int)((byte*)&layout.RefStorableFormats - (byte*)&layout);
-            RegisterVirtualMethod(refStorableFormatsOffset, RefStorableFormatsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRefStorableFormats>(refStorableFormatsOffset);
             int writeMimeTypeAsyncOffset = (int)((byte*)&layout.WriteMimeTypeAsync - (byte*)&layout);
-            RegisterVirtualMethod(writeMimeTypeAsyncOffset, WriteMimeTypeAsyncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedWriteMimeTypeAsync>(writeMimeTypeAsyncOffset);
             int writeMimeTypeFinishOffset = (int)((byte*)&layout.WriteMimeTypeFinish - (byte*)&layout);
-            RegisterVirtualMethod(writeMimeTypeFinishOffset, WriteMimeTypeFinishMarshal.Create);
+            RegisterVirtualMethod<UnmanagedWriteMimeTypeFinish>(writeMimeTypeFinishOffset);
         }
-
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_ContentChanged']/*" />
-        public delegate void _ContentChanged();
 
         /// <summary>
         /// Unmanaged callback
@@ -101,32 +98,10 @@ namespace GISharp.Lib.Gdk
 GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ContentChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedContentChanged"/> methods.
         /// </summary>
         public static unsafe class ContentChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedContentChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedContentChanged(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var doContentChanged = (_ContentChanged)methodInfo.CreateDelegate(typeof(_ContentChanged), provider);
-                        doContentChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedContentChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
             {
@@ -152,9 +127,6 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
             }
         }
 
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_AttachClipboard']/*" />
-        public delegate void _AttachClipboard(GISharp.Lib.Gdk.Clipboard clipboard);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -171,33 +143,10 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider,
 GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AttachClipboard"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAttachClipboard"/> methods.
         /// </summary>
         public static unsafe class AttachClipboardMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAttachClipboard Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAttachClipboard(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
-                        var doAttachClipboard = (_AttachClipboard)methodInfo.CreateDelegate(typeof(_AttachClipboard), provider);
-                        doAttachClipboard(clipboard);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAttachClipboard;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
             {
@@ -224,9 +173,6 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
             }
         }
 
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_DetachClipboard']/*" />
-        public delegate void _DetachClipboard(GISharp.Lib.Gdk.Clipboard clipboard);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -243,33 +189,10 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider,
 GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DetachClipboard"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDetachClipboard"/> methods.
         /// </summary>
         public static unsafe class DetachClipboardMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDetachClipboard Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDetachClipboard(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
-                        var doDetachClipboard = (_DetachClipboard)methodInfo.CreateDelegate(typeof(_DetachClipboard), provider);
-                        doDetachClipboard(clipboard);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDetachClipboard;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
             {
@@ -296,9 +219,6 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
             }
         }
 
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_RefFormats']/*" />
-        public delegate GISharp.Lib.Gdk.ContentFormats _RefFormats();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -312,36 +232,10 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RefFormats"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRefFormats"/> methods.
         /// </summary>
         public static unsafe class RefFormatsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRefFormats Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* unmanagedRefFormats(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var doRefFormats = (_RefFormats)methodInfo.CreateDelegate(typeof(_RefFormats), provider);
-                        var ret = doRefFormats();
-                        var ret_ = (GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*);
-                }
-
-                return unmanagedRefFormats;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
             {
@@ -371,9 +265,6 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
             }
         }
 
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_RefStorableFormats']/*" />
-        public delegate GISharp.Lib.Gdk.ContentFormats _RefStorableFormats();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -387,36 +278,10 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
 GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RefStorableFormats"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRefStorableFormats"/> methods.
         /// </summary>
         public static unsafe class RefStorableFormatsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRefStorableFormats Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* unmanagedRefStorableFormats(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var doRefStorableFormats = (_RefStorableFormats)methodInfo.CreateDelegate(typeof(_RefStorableFormats), provider);
-                        var ret = doRefStorableFormats();
-                        var ret_ = (GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*);
-                }
-
-                return unmanagedRefStorableFormats;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
             {
@@ -445,9 +310,6 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*, GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->RefStorableFormats = &Callback;
             }
         }
-
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_WriteMimeTypeAsync']/*" />
-        public delegate void _WriteMimeTypeAsync(string mimeType, GISharp.Lib.Gio.OutputStream stream, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <summary>
         /// Unmanaged callback
@@ -480,37 +342,10 @@ delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.
 System.IntPtr userData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_WriteMimeTypeAsync"/> methods.
+        /// Class for marshalling <see cref="UnmanagedWriteMimeTypeAsync"/> methods.
         /// </summary>
         public static unsafe class WriteMimeTypeAsyncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedWriteMimeTypeAsync Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedWriteMimeTypeAsync(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, byte* mimeType_, GISharp.Lib.Gio.OutputStream.UnmanagedStruct* stream_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var mimeType = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)mimeType_)!;
-                        var stream = GISharp.Lib.Gio.OutputStream.GetInstance<GISharp.Lib.Gio.OutputStream>((System.IntPtr)stream_, GISharp.Runtime.Transfer.None)!;
-                        var ioPriority = (int)ioPriority_;
-                        var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doWriteMimeTypeAsync = (_WriteMimeTypeAsync)methodInfo.CreateDelegate(typeof(_WriteMimeTypeAsync), provider);
-                        doWriteMimeTypeAsync(mimeType, stream, ioPriority, callback, cancellable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedWriteMimeTypeAsync;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, byte* mimeType_, GISharp.Lib.Gio.OutputStream.UnmanagedStruct* stream_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
@@ -541,9 +376,6 @@ System.IntPtr userData);
             }
         }
 
-        /// <include file="ContentProviderClass.xmldoc" path="declaration/member[@name='_WriteMimeTypeFinish']/*" />
-        public delegate void _WriteMimeTypeFinish(GISharp.Lib.Gio.IAsyncResult result);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -563,40 +395,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_WriteMimeTypeFinish"/> methods.
+        /// Class for marshalling <see cref="UnmanagedWriteMimeTypeFinish"/> methods.
         /// </summary>
         public static unsafe class WriteMimeTypeFinishMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedWriteMimeTypeFinish Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedWriteMimeTypeFinish(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
-                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
-                        var doWriteMimeTypeFinish = (_WriteMimeTypeFinish)methodInfo.CreateDelegate(typeof(_WriteMimeTypeFinish), provider);
-                        doWriteMimeTypeFinish(result);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedWriteMimeTypeFinish;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

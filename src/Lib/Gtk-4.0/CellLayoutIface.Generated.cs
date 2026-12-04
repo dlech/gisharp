@@ -49,27 +49,24 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int packStartOffset = (int)((byte*)&layout.PackStart - (byte*)&layout);
-            RegisterVirtualMethod(packStartOffset, PackStartMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPackStart>(packStartOffset);
             int packEndOffset = (int)((byte*)&layout.PackEnd - (byte*)&layout);
-            RegisterVirtualMethod(packEndOffset, PackEndMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPackEnd>(packEndOffset);
             int clearOffset = (int)((byte*)&layout.Clear - (byte*)&layout);
-            RegisterVirtualMethod(clearOffset, ClearMarshal.Create);
+            RegisterVirtualMethod<UnmanagedClear>(clearOffset);
             int addAttributeOffset = (int)((byte*)&layout.AddAttribute - (byte*)&layout);
-            RegisterVirtualMethod(addAttributeOffset, AddAttributeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAddAttribute>(addAttributeOffset);
             int setCellDataFuncOffset = (int)((byte*)&layout.SetCellDataFunc - (byte*)&layout);
-            RegisterVirtualMethod(setCellDataFuncOffset, SetCellDataFuncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetCellDataFunc>(setCellDataFuncOffset);
             int clearAttributesOffset = (int)((byte*)&layout.ClearAttributes - (byte*)&layout);
-            RegisterVirtualMethod(clearAttributesOffset, ClearAttributesMarshal.Create);
+            RegisterVirtualMethod<UnmanagedClearAttributes>(clearAttributesOffset);
             int reorderOffset = (int)((byte*)&layout.Reorder - (byte*)&layout);
-            RegisterVirtualMethod(reorderOffset, ReorderMarshal.Create);
+            RegisterVirtualMethod<UnmanagedReorder>(reorderOffset);
             int getCellsOffset = (int)((byte*)&layout.GetCells - (byte*)&layout);
-            RegisterVirtualMethod(getCellsOffset, GetCellsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetCells>(getCellsOffset);
             int getAreaOffset = (int)((byte*)&layout.GetArea - (byte*)&layout);
-            RegisterVirtualMethod(getAreaOffset, GetAreaMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetArea>(getAreaOffset);
         }
-
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_PackStart']/*" />
-        public delegate void _PackStart(GISharp.Lib.Gtk.CellRenderer cell, bool expand);
 
         /// <summary>
         /// Unmanaged callback
@@ -90,34 +87,10 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
 GISharp.Runtime.Boolean expand);
 
         /// <summary>
-        /// Class for marshalling <see cref="_PackStart"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPackStart"/> methods.
         /// </summary>
         public static unsafe class PackStartMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPackStart Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPackStart(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Runtime.Boolean expand_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var expand = GISharp.Runtime.BooleanExtensions.IsTrue(expand_);
-                        var doPackStart = (_PackStart)methodInfo.CreateDelegate(typeof(_PackStart), cellLayout);
-                        doPackStart(cell, expand);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPackStart;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Runtime.Boolean expand_)
             {
@@ -145,9 +118,6 @@ GISharp.Runtime.Boolean expand);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_PackEnd']/*" />
-        public delegate void _PackEnd(GISharp.Lib.Gtk.CellRenderer cell, bool expand);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -167,34 +137,10 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
 GISharp.Runtime.Boolean expand);
 
         /// <summary>
-        /// Class for marshalling <see cref="_PackEnd"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPackEnd"/> methods.
         /// </summary>
         public static unsafe class PackEndMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPackEnd Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPackEnd(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Runtime.Boolean expand_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var expand = GISharp.Runtime.BooleanExtensions.IsTrue(expand_);
-                        var doPackEnd = (_PackEnd)methodInfo.CreateDelegate(typeof(_PackEnd), cellLayout);
-                        doPackEnd(cell, expand);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPackEnd;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Runtime.Boolean expand_)
             {
@@ -222,9 +168,6 @@ GISharp.Runtime.Boolean expand);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_Clear']/*" />
-        public delegate void _Clear();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -238,32 +181,10 @@ GISharp.Runtime.Boolean expand);
 GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Clear"/> methods.
+        /// Class for marshalling <see cref="UnmanagedClear"/> methods.
         /// </summary>
         public static unsafe class ClearMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedClear Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedClear(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var doClear = (_Clear)methodInfo.CreateDelegate(typeof(_Clear), cellLayout);
-                        doClear();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedClear;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
             {
@@ -289,9 +210,6 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_AddAttribute']/*" />
-        public delegate void _AddAttribute(GISharp.Lib.Gtk.CellRenderer cell, string attribute, int column);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -314,35 +232,10 @@ byte* attribute,
 int column);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AddAttribute"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAddAttribute"/> methods.
         /// </summary>
         public static unsafe class AddAttributeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAddAttribute Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAddAttribute(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, byte* attribute_, int column_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var attribute = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)attribute_)!;
-                        var column = (int)column_;
-                        var doAddAttribute = (_AddAttribute)methodInfo.CreateDelegate(typeof(_AddAttribute), cellLayout);
-                        doAddAttribute(cell, attribute, column);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAddAttribute;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, byte* attribute_, int column_)
             {
@@ -371,9 +264,6 @@ int column);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_SetCellDataFunc']/*" />
-        public delegate void _SetCellDataFunc(GISharp.Lib.Gtk.CellRenderer cell, GISharp.Lib.Gtk.CellLayoutDataFunc? func);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -399,34 +289,10 @@ System.IntPtr funcData,
 delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetCellDataFunc"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetCellDataFunc"/> methods.
         /// </summary>
         public static unsafe class SetCellDataFuncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetCellDataFunc Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetCellDataFunc(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func_, System.IntPtr funcData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var func = func_ is null ? default(GISharp.Lib.Gtk.CellLayoutDataFunc) : GISharp.Lib.Gtk.CellLayoutDataFuncMarshal.FromPointer(func_, funcData_);
-                        var doSetCellDataFunc = (_SetCellDataFunc)methodInfo.CreateDelegate(typeof(_SetCellDataFunc), cellLayout);
-                        doSetCellDataFunc(cell, func);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetCellDataFunc;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void> func_, System.IntPtr funcData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
             {
@@ -454,9 +320,6 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_ClearAttributes']/*" />
-        public delegate void _ClearAttributes(GISharp.Lib.Gtk.CellRenderer cell);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -473,33 +336,10 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout,
 GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ClearAttributes"/> methods.
+        /// Class for marshalling <see cref="UnmanagedClearAttributes"/> methods.
         /// </summary>
         public static unsafe class ClearAttributesMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedClearAttributes Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedClearAttributes(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var doClearAttributes = (_ClearAttributes)methodInfo.CreateDelegate(typeof(_ClearAttributes), cellLayout);
-                        doClearAttributes(cell);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedClearAttributes;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
             {
@@ -526,9 +366,6 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_Reorder']/*" />
-        public delegate void _Reorder(GISharp.Lib.Gtk.CellRenderer cell, int position);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -548,34 +385,10 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
 int position);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Reorder"/> methods.
+        /// Class for marshalling <see cref="UnmanagedReorder"/> methods.
         /// </summary>
         public static unsafe class ReorderMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedReorder Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedReorder(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, int position_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var position = (int)position_;
-                        var doReorder = (_Reorder)methodInfo.CreateDelegate(typeof(_Reorder), cellLayout);
-                        doReorder(cell, position);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedReorder;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, int position_)
             {
@@ -603,9 +416,6 @@ int position);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_GetCells']/*" />
-        public delegate GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer> _GetCells();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -621,36 +431,10 @@ int position);
 GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetCells"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetCells"/> methods.
         /// </summary>
         public static unsafe class GetCellsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetCells Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.List.UnmanagedStruct* unmanagedGetCells(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var doGetCells = (_GetCells)methodInfo.CreateDelegate(typeof(_GetCells), cellLayout);
-                        var ret = doGetCells();
-                        var ret_ = (GISharp.Lib.GLib.List.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.List.UnmanagedStruct*);
-                }
-
-                return unmanagedGetCells;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.List.UnmanagedStruct* Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
             {
@@ -680,9 +464,6 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
             }
         }
 
-        /// <include file="CellLayoutIface.xmldoc" path="declaration/member[@name='_GetArea']/*" />
-        public delegate GISharp.Lib.Gtk.CellArea? _GetArea();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -696,36 +477,10 @@ GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
 GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetArea"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetArea"/> methods.
         /// </summary>
         public static unsafe class GetAreaMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetArea Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.CellArea.UnmanagedStruct* unmanagedGetArea(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
-                {
-                    try
-                    {
-                        var cellLayout = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellLayout>((System.IntPtr)cellLayout_, GISharp.Runtime.Transfer.None)!;
-                        var doGetArea = (_GetArea)methodInfo.CreateDelegate(typeof(_GetArea), cellLayout);
-                        var ret = doGetArea();
-                        var ret_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.CellArea.UnmanagedStruct*);
-                }
-
-                return unmanagedGetArea;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.CellArea.UnmanagedStruct* Callback(GISharp.Lib.Gtk.CellLayout.UnmanagedStruct* cellLayout_)
             {

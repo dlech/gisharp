@@ -34,17 +34,14 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getActionNameOffset = (int)((byte*)&layout.GetActionName - (byte*)&layout);
-            RegisterVirtualMethod(getActionNameOffset, GetActionNameMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetActionName>(getActionNameOffset);
             int setActionNameOffset = (int)((byte*)&layout.SetActionName - (byte*)&layout);
-            RegisterVirtualMethod(setActionNameOffset, SetActionNameMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetActionName>(setActionNameOffset);
             int getActionTargetValueOffset = (int)((byte*)&layout.GetActionTargetValue - (byte*)&layout);
-            RegisterVirtualMethod(getActionTargetValueOffset, GetActionTargetValueMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetActionTargetValue>(getActionTargetValueOffset);
             int setActionTargetValueOffset = (int)((byte*)&layout.SetActionTargetValue - (byte*)&layout);
-            RegisterVirtualMethod(setActionTargetValueOffset, SetActionTargetValueMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetActionTargetValue>(setActionTargetValueOffset);
         }
-
-        /// <include file="ActionableInterface.xmldoc" path="declaration/member[@name='_GetActionName']/*" />
-        public delegate GISharp.Runtime.NullableUnownedUtf8 _GetActionName();
 
         /// <summary>
         /// Unmanaged callback
@@ -59,36 +56,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetActionName"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetActionName"/> methods.
         /// </summary>
         public static unsafe class GetActionNameMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetActionName Create(System.Reflection.MethodInfo methodInfo)
-            {
-                byte* unmanagedGetActionName(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
-                {
-                    try
-                    {
-                        var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetActionName = (_GetActionName)methodInfo.CreateDelegate(typeof(_GetActionName), actionable);
-                        var ret = doGetActionName();
-                        var ret_ = (byte*)ret.UnsafeHandle;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(byte*);
-                }
-
-                return unmanagedGetActionName;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
             {
@@ -118,9 +89,6 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
             }
         }
 
-        /// <include file="ActionableInterface.xmldoc" path="declaration/member[@name='_SetActionName']/*" />
-        public delegate void _SetActionName(string? actionName);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -137,33 +105,10 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable,
 byte* actionName);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetActionName"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetActionName"/> methods.
         /// </summary>
         public static unsafe class SetActionNameMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetActionName Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetActionName(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, byte* actionName_)
-                {
-                    try
-                    {
-                        var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
-                        var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_);
-                        var doSetActionName = (_SetActionName)methodInfo.CreateDelegate(typeof(_SetActionName), actionable);
-                        doSetActionName(actionName);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetActionName;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, byte* actionName_)
             {
@@ -190,9 +135,6 @@ byte* actionName);
             }
         }
 
-        /// <include file="ActionableInterface.xmldoc" path="declaration/member[@name='_GetActionTargetValue']/*" />
-        public delegate GISharp.Lib.GLib.Variant? _GetActionTargetValue();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -206,36 +148,10 @@ byte* actionName);
 GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetActionTargetValue"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetActionTargetValue"/> methods.
         /// </summary>
         public static unsafe class GetActionTargetValueMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetActionTargetValue Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.Variant.UnmanagedStruct* unmanagedGetActionTargetValue(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
-                {
-                    try
-                    {
-                        var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetActionTargetValue = (_GetActionTargetValue)methodInfo.CreateDelegate(typeof(_GetActionTargetValue), actionable);
-                        var ret = doGetActionTargetValue();
-                        var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
-                }
-
-                return unmanagedGetActionTargetValue;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
             {
@@ -265,9 +181,6 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
             }
         }
 
-        /// <include file="ActionableInterface.xmldoc" path="declaration/member[@name='_SetActionTargetValue']/*" />
-        public delegate void _SetActionTargetValue(GISharp.Lib.GLib.Variant? targetValue);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -284,33 +197,10 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable,
 GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetActionTargetValue"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetActionTargetValue"/> methods.
         /// </summary>
         public static unsafe class SetActionTargetValueMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetActionTargetValue Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetActionTargetValue(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue_)
-                {
-                    try
-                    {
-                        var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
-                        var targetValue = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)targetValue_, GISharp.Runtime.Transfer.None);
-                        var doSetActionTargetValue = (_SetActionTargetValue)methodInfo.CreateDelegate(typeof(_SetActionTargetValue), actionable);
-                        doSetActionTargetValue(targetValue);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetActionTargetValue;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue_)
             {

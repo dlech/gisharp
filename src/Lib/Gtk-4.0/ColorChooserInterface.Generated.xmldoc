@@ -51,12 +51,6 @@
 <member name='UnmanagedStruct.Padding11'>
 </member>
 
-<member name='_SetRgba'>
-</member>
-
-<member name='_ColorActivated'>
-</member>
-
 <member name='ColorChooserInterface'>
 </member>
 

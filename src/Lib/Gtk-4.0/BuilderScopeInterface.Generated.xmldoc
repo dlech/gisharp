@@ -33,15 +33,6 @@ Create a closure with the given arguments. See <see cref="Builder.CreateClosure(
 </summary>
 </member>
 
-<member name='_GetTypeFromName'>
-</member>
-
-<member name='_GetTypeFromFunction'>
-</member>
-
-<member name='_CreateClosure'>
-</member>
-
 <member name='BuilderScopeInterface'>
 <summary>
 The virtual function table to implement for `GtkBuilderScope` implementations.

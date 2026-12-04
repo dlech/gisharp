@@ -44,12 +44,6 @@ Signal that causes the button to animate press then
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_Clicked'>
-</member>
-
-<member name='_Activate'>
-</member>
-
 <member name='ButtonClass'>
 </member>
 

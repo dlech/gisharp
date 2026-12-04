@@ -23,12 +23,6 @@ Begins editing on a cell_editable.
 </summary>
 </member>
 
-<member name='_EditingDone'>
-</member>
-
-<member name='_RemoveWidget'>
-</member>
-
 <member name='CellEditableIface'>
 </member>
 

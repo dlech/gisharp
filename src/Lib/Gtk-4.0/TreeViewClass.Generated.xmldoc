@@ -96,51 +96,6 @@
 <member name='UnmanagedStruct.Reserved15'>
 </member>
 
-<member name='_RowActivated'>
-</member>
-
-<member name='_TestExpandRow'>
-</member>
-
-<member name='_TestCollapseRow'>
-</member>
-
-<member name='_RowExpanded'>
-</member>
-
-<member name='_RowCollapsed'>
-</member>
-
-<member name='_ColumnsChanged'>
-</member>
-
-<member name='_CursorChanged'>
-</member>
-
-<member name='_MoveCursor'>
-</member>
-
-<member name='_SelectAll'>
-</member>
-
-<member name='_UnselectAll'>
-</member>
-
-<member name='_SelectCursorRow'>
-</member>
-
-<member name='_ToggleCursorRow'>
-</member>
-
-<member name='_ExpandCollapseCursorRow'>
-</member>
-
-<member name='_SelectCursorParent'>
-</member>
-
-<member name='_StartInteractiveSearch'>
-</member>
-
 <member name='TreeViewClass'>
 </member>
 

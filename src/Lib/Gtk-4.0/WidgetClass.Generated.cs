@@ -124,55 +124,52 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int showOffset = (int)((byte*)&layout.Show - (byte*)&layout);
-            RegisterVirtualMethod(showOffset, ShowMarshal.Create);
+            RegisterVirtualMethod<UnmanagedShow>(showOffset);
             int hideOffset = (int)((byte*)&layout.Hide - (byte*)&layout);
-            RegisterVirtualMethod(hideOffset, HideMarshal.Create);
+            RegisterVirtualMethod<UnmanagedHide>(hideOffset);
             int mapOffset = (int)((byte*)&layout.Map - (byte*)&layout);
-            RegisterVirtualMethod(mapOffset, MapMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMap>(mapOffset);
             int unmapOffset = (int)((byte*)&layout.Unmap - (byte*)&layout);
-            RegisterVirtualMethod(unmapOffset, UnmapMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUnmap>(unmapOffset);
             int realizeOffset = (int)((byte*)&layout.Realize - (byte*)&layout);
-            RegisterVirtualMethod(realizeOffset, RealizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRealize>(realizeOffset);
             int unrealizeOffset = (int)((byte*)&layout.Unrealize - (byte*)&layout);
-            RegisterVirtualMethod(unrealizeOffset, UnrealizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUnrealize>(unrealizeOffset);
             int rootOffset = (int)((byte*)&layout.Root - (byte*)&layout);
-            RegisterVirtualMethod(rootOffset, RootMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRoot>(rootOffset);
             int unrootOffset = (int)((byte*)&layout.Unroot - (byte*)&layout);
-            RegisterVirtualMethod(unrootOffset, UnrootMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUnroot>(unrootOffset);
             int sizeAllocateOffset = (int)((byte*)&layout.SizeAllocate - (byte*)&layout);
-            RegisterVirtualMethod(sizeAllocateOffset, SizeAllocateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSizeAllocate>(sizeAllocateOffset);
             int stateFlagsChangedOffset = (int)((byte*)&layout.StateFlagsChanged - (byte*)&layout);
-            RegisterVirtualMethod(stateFlagsChangedOffset, StateFlagsChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedStateFlagsChanged>(stateFlagsChangedOffset);
             int directionChangedOffset = (int)((byte*)&layout.DirectionChanged - (byte*)&layout);
-            RegisterVirtualMethod(directionChangedOffset, DirectionChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDirectionChanged>(directionChangedOffset);
             int getRequestModeOffset = (int)((byte*)&layout.GetRequestMode - (byte*)&layout);
-            RegisterVirtualMethod(getRequestModeOffset, GetRequestModeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetRequestMode>(getRequestModeOffset);
             int measureOffset = (int)((byte*)&layout.Measure - (byte*)&layout);
-            RegisterVirtualMethod(measureOffset, MeasureMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMeasure>(measureOffset);
             int mnemonicActivateOffset = (int)((byte*)&layout.MnemonicActivate - (byte*)&layout);
-            RegisterVirtualMethod(mnemonicActivateOffset, MnemonicActivateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMnemonicActivate>(mnemonicActivateOffset);
             int grabFocusOffset = (int)((byte*)&layout.GrabFocus - (byte*)&layout);
-            RegisterVirtualMethod(grabFocusOffset, GrabFocusMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGrabFocus>(grabFocusOffset);
             int focusOffset = (int)((byte*)&layout.Focus - (byte*)&layout);
-            RegisterVirtualMethod(focusOffset, FocusMarshal.Create);
+            RegisterVirtualMethod<UnmanagedFocus>(focusOffset);
             int setFocusChildOffset = (int)((byte*)&layout.SetFocusChild - (byte*)&layout);
-            RegisterVirtualMethod(setFocusChildOffset, SetFocusChildMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetFocusChild>(setFocusChildOffset);
             int moveFocusOffset = (int)((byte*)&layout.MoveFocus - (byte*)&layout);
-            RegisterVirtualMethod(moveFocusOffset, MoveFocusMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMoveFocus>(moveFocusOffset);
             int keynavFailedOffset = (int)((byte*)&layout.KeynavFailed - (byte*)&layout);
-            RegisterVirtualMethod(keynavFailedOffset, KeynavFailedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedKeynavFailed>(keynavFailedOffset);
             int queryTooltipOffset = (int)((byte*)&layout.QueryTooltip - (byte*)&layout);
-            RegisterVirtualMethod(queryTooltipOffset, QueryTooltipMarshal.Create);
+            RegisterVirtualMethod<UnmanagedQueryTooltip>(queryTooltipOffset);
             int systemSettingChangedOffset = (int)((byte*)&layout.SystemSettingChanged - (byte*)&layout);
-            RegisterVirtualMethod(systemSettingChangedOffset, SystemSettingChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSystemSettingChanged>(systemSettingChangedOffset);
             int snapshotOffset = (int)((byte*)&layout.Snapshot - (byte*)&layout);
-            RegisterVirtualMethod(snapshotOffset, SnapshotMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSnapshot>(snapshotOffset);
             int containsOffset = (int)((byte*)&layout.Contains - (byte*)&layout);
-            RegisterVirtualMethod(containsOffset, ContainsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedContains>(containsOffset);
         }
-
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Show']/*" />
-        public delegate void _Show();
 
         /// <summary>
         /// Unmanaged callback
@@ -187,32 +184,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Show"/> methods.
+        /// Class for marshalling <see cref="UnmanagedShow"/> methods.
         /// </summary>
         public static unsafe class ShowMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedShow Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedShow(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doShow = (_Show)methodInfo.CreateDelegate(typeof(_Show), widget);
-                        doShow();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedShow;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -238,9 +213,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Hide']/*" />
-        public delegate void _Hide();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -254,32 +226,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Hide"/> methods.
+        /// Class for marshalling <see cref="UnmanagedHide"/> methods.
         /// </summary>
         public static unsafe class HideMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedHide Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedHide(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doHide = (_Hide)methodInfo.CreateDelegate(typeof(_Hide), widget);
-                        doHide();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedHide;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -305,9 +255,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Map']/*" />
-        public delegate void _Map();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -321,32 +268,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Map"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMap"/> methods.
         /// </summary>
         public static unsafe class MapMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMap Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMap(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doMap = (_Map)methodInfo.CreateDelegate(typeof(_Map), widget);
-                        doMap();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMap;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -372,9 +297,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Unmap']/*" />
-        public delegate void _Unmap();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -388,32 +310,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Unmap"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUnmap"/> methods.
         /// </summary>
         public static unsafe class UnmapMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUnmap Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedUnmap(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doUnmap = (_Unmap)methodInfo.CreateDelegate(typeof(_Unmap), widget);
-                        doUnmap();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedUnmap;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -439,9 +339,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Realize']/*" />
-        public delegate void _Realize();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -455,32 +352,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Realize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRealize"/> methods.
         /// </summary>
         public static unsafe class RealizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRealize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRealize(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doRealize = (_Realize)methodInfo.CreateDelegate(typeof(_Realize), widget);
-                        doRealize();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRealize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -506,9 +381,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Unrealize']/*" />
-        public delegate void _Unrealize();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -522,32 +394,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Unrealize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUnrealize"/> methods.
         /// </summary>
         public static unsafe class UnrealizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUnrealize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedUnrealize(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doUnrealize = (_Unrealize)methodInfo.CreateDelegate(typeof(_Unrealize), widget);
-                        doUnrealize();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedUnrealize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -573,9 +423,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Root']/*" />
-        public delegate void _Root();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -589,32 +436,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Root"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRoot"/> methods.
         /// </summary>
         public static unsafe class RootMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRoot Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRoot(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doRoot = (_Root)methodInfo.CreateDelegate(typeof(_Root), widget);
-                        doRoot();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRoot;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -640,9 +465,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Unroot']/*" />
-        public delegate void _Unroot();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -656,32 +478,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Unroot"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUnroot"/> methods.
         /// </summary>
         public static unsafe class UnrootMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUnroot Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedUnroot(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doUnroot = (_Unroot)methodInfo.CreateDelegate(typeof(_Unroot), widget);
-                        doUnroot();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedUnroot;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -707,9 +507,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_SizeAllocate']/*" />
-        public delegate void _SizeAllocate(int width, int height, int baseline);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -732,35 +529,10 @@ int height,
 int baseline);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SizeAllocate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSizeAllocate"/> methods.
         /// </summary>
         public static unsafe class SizeAllocateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSizeAllocate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSizeAllocate(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int width_, int height_, int baseline_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var width = (int)width_;
-                        var height = (int)height_;
-                        var baseline = (int)baseline_;
-                        var doSizeAllocate = (_SizeAllocate)methodInfo.CreateDelegate(typeof(_SizeAllocate), widget);
-                        doSizeAllocate(width, height, baseline);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSizeAllocate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int width_, int height_, int baseline_)
             {
@@ -789,9 +561,6 @@ int baseline);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_StateFlagsChanged']/*" />
-        public delegate void _StateFlagsChanged(GISharp.Lib.Gtk.StateFlags previousStateFlags);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -808,33 +577,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.StateFlags previousStateFlags);
 
         /// <summary>
-        /// Class for marshalling <see cref="_StateFlagsChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedStateFlagsChanged"/> methods.
         /// </summary>
         public static unsafe class StateFlagsChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedStateFlagsChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedStateFlagsChanged(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.StateFlags previousStateFlags_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var previousStateFlags = (GISharp.Lib.Gtk.StateFlags)previousStateFlags_;
-                        var doStateFlagsChanged = (_StateFlagsChanged)methodInfo.CreateDelegate(typeof(_StateFlagsChanged), widget);
-                        doStateFlagsChanged(previousStateFlags);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedStateFlagsChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.StateFlags previousStateFlags_)
             {
@@ -861,9 +607,6 @@ GISharp.Lib.Gtk.StateFlags previousStateFlags);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_DirectionChanged']/*" />
-        public delegate void _DirectionChanged(GISharp.Lib.Gtk.TextDirection previousDirection);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -880,33 +623,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.TextDirection previousDirection);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DirectionChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDirectionChanged"/> methods.
         /// </summary>
         public static unsafe class DirectionChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDirectionChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDirectionChanged(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.TextDirection previousDirection_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var previousDirection = (GISharp.Lib.Gtk.TextDirection)previousDirection_;
-                        var doDirectionChanged = (_DirectionChanged)methodInfo.CreateDelegate(typeof(_DirectionChanged), widget);
-                        doDirectionChanged(previousDirection);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDirectionChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.TextDirection previousDirection_)
             {
@@ -933,9 +653,6 @@ GISharp.Lib.Gtk.TextDirection previousDirection);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_GetRequestMode']/*" />
-        public delegate GISharp.Lib.Gtk.SizeRequestMode _GetRequestMode();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -949,36 +666,10 @@ GISharp.Lib.Gtk.TextDirection previousDirection);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetRequestMode"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetRequestMode"/> methods.
         /// </summary>
         public static unsafe class GetRequestModeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetRequestMode Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.SizeRequestMode unmanagedGetRequestMode(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doGetRequestMode = (_GetRequestMode)methodInfo.CreateDelegate(typeof(_GetRequestMode), widget);
-                        var ret = doGetRequestMode();
-                        var ret_ = (GISharp.Lib.Gtk.SizeRequestMode)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.SizeRequestMode);
-                }
-
-                return unmanagedGetRequestMode;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.SizeRequestMode Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -1007,9 +698,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.SizeRequestMode>*)&((UnmanagedStruct*)struct_)->GetRequestMode = &Callback;
             }
         }
-
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Measure']/*" />
-        public delegate void _Measure(GISharp.Lib.Gtk.Orientation orientation, int forSize, out int minimum, out int natural, out int minimumBaseline, out int naturalBaseline);
 
         /// <summary>
         /// Unmanaged callback
@@ -1042,53 +730,10 @@ int* minimumBaseline,
 int* naturalBaseline);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Measure"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMeasure"/> methods.
         /// </summary>
         public static unsafe class MeasureMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMeasure Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMeasure(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Orientation orientation_, int forSize_, int* minimum_, int* natural_, int* minimumBaseline_, int* naturalBaseline_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var orientation = (GISharp.Lib.Gtk.Orientation)orientation_;
-                        var forSize = (int)forSize_;
-                        var doMeasure = (_Measure)methodInfo.CreateDelegate(typeof(_Measure), widget);
-                        doMeasure(orientation, forSize,out var minimum,out var natural,out var minimumBaseline,out var naturalBaseline);
-                        if (minimum_ is not null)
-                        {
-                            *minimum_ = (int)minimum;
-                        }
-
-                        if (natural_ is not null)
-                        {
-                            *natural_ = (int)natural;
-                        }
-
-                        if (minimumBaseline_ is not null)
-                        {
-                            *minimumBaseline_ = (int)minimumBaseline;
-                        }
-
-                        if (naturalBaseline_ is not null)
-                        {
-                            *naturalBaseline_ = (int)naturalBaseline;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMeasure;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Orientation orientation_, int forSize_, int* minimum_, int* natural_, int* minimumBaseline_, int* naturalBaseline_)
             {
@@ -1135,9 +780,6 @@ int* naturalBaseline);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_MnemonicActivate']/*" />
-        public delegate bool _MnemonicActivate(bool groupCycling);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1154,37 +796,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Runtime.Boolean groupCycling);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MnemonicActivate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMnemonicActivate"/> methods.
         /// </summary>
         public static unsafe class MnemonicActivateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMnemonicActivate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedMnemonicActivate(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Runtime.Boolean groupCycling_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var groupCycling = GISharp.Runtime.BooleanExtensions.IsTrue(groupCycling_);
-                        var doMnemonicActivate = (_MnemonicActivate)methodInfo.CreateDelegate(typeof(_MnemonicActivate), widget);
-                        var ret = doMnemonicActivate(groupCycling);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedMnemonicActivate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Runtime.Boolean groupCycling_)
             {
@@ -1215,9 +830,6 @@ GISharp.Runtime.Boolean groupCycling);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_GrabFocus']/*" />
-        public delegate bool _GrabFocus();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1231,36 +843,10 @@ GISharp.Runtime.Boolean groupCycling);
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GrabFocus"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGrabFocus"/> methods.
         /// </summary>
         public static unsafe class GrabFocusMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGrabFocus Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGrabFocus(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doGrabFocus = (_GrabFocus)methodInfo.CreateDelegate(typeof(_GrabFocus), widget);
-                        var ret = doGrabFocus();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGrabFocus;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
@@ -1290,9 +876,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Focus']/*" />
-        public delegate bool _Focus(GISharp.Lib.Gtk.DirectionType direction);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1309,37 +892,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.DirectionType direction);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Focus"/> methods.
+        /// Class for marshalling <see cref="UnmanagedFocus"/> methods.
         /// </summary>
         public static unsafe class FocusMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedFocus Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedFocus(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var direction = (GISharp.Lib.Gtk.DirectionType)direction_;
-                        var doFocus = (_Focus)methodInfo.CreateDelegate(typeof(_Focus), widget);
-                        var ret = doFocus(direction);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedFocus;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_)
             {
@@ -1370,9 +926,6 @@ GISharp.Lib.Gtk.DirectionType direction);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_SetFocusChild']/*" />
-        public delegate void _SetFocusChild(GISharp.Lib.Gtk.Widget? child);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1389,33 +942,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.Widget.UnmanagedStruct* child);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetFocusChild"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetFocusChild"/> methods.
         /// </summary>
         public static unsafe class SetFocusChildMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetFocusChild Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetFocusChild(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* child_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var child = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)child_, GISharp.Runtime.Transfer.None);
-                        var doSetFocusChild = (_SetFocusChild)methodInfo.CreateDelegate(typeof(_SetFocusChild), widget);
-                        doSetFocusChild(child);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetFocusChild;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* child_)
             {
@@ -1442,9 +972,6 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* child);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_MoveFocus']/*" />
-        public delegate void _MoveFocus(GISharp.Lib.Gtk.DirectionType direction);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1461,33 +988,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.DirectionType direction);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MoveFocus"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMoveFocus"/> methods.
         /// </summary>
         public static unsafe class MoveFocusMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMoveFocus Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMoveFocus(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var direction = (GISharp.Lib.Gtk.DirectionType)direction_;
-                        var doMoveFocus = (_MoveFocus)methodInfo.CreateDelegate(typeof(_MoveFocus), widget);
-                        doMoveFocus(direction);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMoveFocus;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_)
             {
@@ -1514,9 +1018,6 @@ GISharp.Lib.Gtk.DirectionType direction);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_KeynavFailed']/*" />
-        public delegate bool _KeynavFailed(GISharp.Lib.Gtk.DirectionType direction);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1533,37 +1034,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.DirectionType direction);
 
         /// <summary>
-        /// Class for marshalling <see cref="_KeynavFailed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedKeynavFailed"/> methods.
         /// </summary>
         public static unsafe class KeynavFailedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedKeynavFailed Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedKeynavFailed(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var direction = (GISharp.Lib.Gtk.DirectionType)direction_;
-                        var doKeynavFailed = (_KeynavFailed)methodInfo.CreateDelegate(typeof(_KeynavFailed), widget);
-                        var ret = doKeynavFailed(direction);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedKeynavFailed;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.DirectionType direction_)
             {
@@ -1594,9 +1068,6 @@ GISharp.Lib.Gtk.DirectionType direction);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_QueryTooltip']/*" />
-        public delegate bool _QueryTooltip(int x, int y, bool keyboardTooltip, GISharp.Lib.Gtk.Tooltip tooltip);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1622,40 +1093,10 @@ GISharp.Runtime.Boolean keyboardTooltip,
 GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip);
 
         /// <summary>
-        /// Class for marshalling <see cref="_QueryTooltip"/> methods.
+        /// Class for marshalling <see cref="UnmanagedQueryTooltip"/> methods.
         /// </summary>
         public static unsafe class QueryTooltipMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedQueryTooltip Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedQueryTooltip(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int x_, int y_, GISharp.Runtime.Boolean keyboardTooltip_, GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var x = (int)x_;
-                        var y = (int)y_;
-                        var keyboardTooltip = GISharp.Runtime.BooleanExtensions.IsTrue(keyboardTooltip_);
-                        var tooltip = GISharp.Lib.Gtk.Tooltip.GetInstance<GISharp.Lib.Gtk.Tooltip>((System.IntPtr)tooltip_, GISharp.Runtime.Transfer.None)!;
-                        var doQueryTooltip = (_QueryTooltip)methodInfo.CreateDelegate(typeof(_QueryTooltip), widget);
-                        var ret = doQueryTooltip(x, y, keyboardTooltip, tooltip);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedQueryTooltip;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int x_, int y_, GISharp.Runtime.Boolean keyboardTooltip_, GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip_)
             {
@@ -1689,9 +1130,6 @@ GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_SystemSettingChanged']/*" />
-        public delegate void _SystemSettingChanged(GISharp.Lib.Gtk.SystemSetting settings);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1708,33 +1146,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.SystemSetting settings);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SystemSettingChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSystemSettingChanged"/> methods.
         /// </summary>
         public static unsafe class SystemSettingChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSystemSettingChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSystemSettingChanged(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.SystemSetting settings_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var settings = (GISharp.Lib.Gtk.SystemSetting)settings_;
-                        var doSystemSettingChanged = (_SystemSettingChanged)methodInfo.CreateDelegate(typeof(_SystemSettingChanged), widget);
-                        doSystemSettingChanged(settings);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSystemSettingChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.SystemSetting settings_)
             {
@@ -1761,9 +1176,6 @@ GISharp.Lib.Gtk.SystemSetting settings);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Snapshot']/*" />
-        public delegate void _Snapshot(GISharp.Lib.Gtk.Snapshot snapshot);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1780,33 +1192,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
 GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Snapshot"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSnapshot"/> methods.
         /// </summary>
         public static unsafe class SnapshotMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSnapshot Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSnapshot(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
-                        var doSnapshot = (_Snapshot)methodInfo.CreateDelegate(typeof(_Snapshot), widget);
-                        doSnapshot(snapshot);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSnapshot;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
             {
@@ -1833,9 +1222,6 @@ GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
             }
         }
 
-        /// <include file="WidgetClass.xmldoc" path="declaration/member[@name='_Contains']/*" />
-        public delegate bool _Contains(double x, double y);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1855,38 +1241,10 @@ double x,
 double y);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Contains"/> methods.
+        /// Class for marshalling <see cref="UnmanagedContains"/> methods.
         /// </summary>
         public static unsafe class ContainsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedContains Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedContains(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, double x_, double y_)
-                {
-                    try
-                    {
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var x = (double)x_;
-                        var y = (double)y_;
-                        var doContains = (_Contains)methodInfo.CreateDelegate(typeof(_Contains), widget);
-                        var ret = doContains(x, y);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedContains;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, double x_, double y_)
             {

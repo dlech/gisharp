@@ -18,12 +18,6 @@ Reverts the internal state of the converter to its initial state.
 </summary>
 </member>
 
-<member name='_Convert'>
-</member>
-
-<member name='_Reset'>
-</member>
-
 <member name='ConverterIface'>
 <summary>
 Provides an interface for converting data from one type

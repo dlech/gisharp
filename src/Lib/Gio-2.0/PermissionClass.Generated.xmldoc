@@ -69,24 +69,6 @@
 <member name='UnmanagedStruct.Reserved15'>
 </member>
 
-<member name='_Acquire'>
-</member>
-
-<member name='_AcquireAsync'>
-</member>
-
-<member name='_AcquireFinish'>
-</member>
-
-<member name='_Release'>
-</member>
-
-<member name='_ReleaseAsync'>
-</member>
-
-<member name='_ReleaseFinish'>
-</member>
-
 <member name='PermissionClass'>
 </member>
 

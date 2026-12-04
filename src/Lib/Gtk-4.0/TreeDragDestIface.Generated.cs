@@ -28,13 +28,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int dragDataReceivedOffset = (int)((byte*)&layout.DragDataReceived - (byte*)&layout);
-            RegisterVirtualMethod(dragDataReceivedOffset, DragDataReceivedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDragDataReceived>(dragDataReceivedOffset);
             int rowDropPossibleOffset = (int)((byte*)&layout.RowDropPossible - (byte*)&layout);
-            RegisterVirtualMethod(rowDropPossibleOffset, RowDropPossibleMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRowDropPossible>(rowDropPossibleOffset);
         }
-
-        /// <include file="TreeDragDestIface.xmldoc" path="declaration/member[@name='_DragDataReceived']/*" />
-        public delegate bool _DragDataReceived(GISharp.Lib.Gtk.TreePath dest, in GISharp.Lib.GObject.Value value);
 
         /// <summary>
         /// Unmanaged callback
@@ -55,38 +52,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* dest,
 GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DragDataReceived"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDragDataReceived"/> methods.
         /// </summary>
         public static unsafe class DragDataReceivedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDragDataReceived Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedDragDataReceived(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* dest_, GISharp.Lib.GObject.Value* value_)
-                {
-                    try
-                    {
-                        var dragDest = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragDest>((System.IntPtr)dragDest_, GISharp.Runtime.Transfer.None)!;
-                        var dest = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)dest_, GISharp.Runtime.Transfer.None)!;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var doDragDataReceived = (_DragDataReceived)methodInfo.CreateDelegate(typeof(_DragDataReceived), dragDest);
-                        var ret = doDragDataReceived(dest, value);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedDragDataReceived;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* dest_, GISharp.Lib.GObject.Value* value_)
             {
@@ -118,9 +87,6 @@ GISharp.Lib.GObject.Value* value);
             }
         }
 
-        /// <include file="TreeDragDestIface.xmldoc" path="declaration/member[@name='_RowDropPossible']/*" />
-        public delegate bool _RowDropPossible(GISharp.Lib.Gtk.TreePath destPath, in GISharp.Lib.GObject.Value value);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -140,38 +106,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* destPath,
 GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RowDropPossible"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRowDropPossible"/> methods.
         /// </summary>
         public static unsafe class RowDropPossibleMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRowDropPossible Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedRowDropPossible(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* destPath_, GISharp.Lib.GObject.Value* value_)
-                {
-                    try
-                    {
-                        var dragDest = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragDest>((System.IntPtr)dragDest_, GISharp.Runtime.Transfer.None)!;
-                        var destPath = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)destPath_, GISharp.Runtime.Transfer.None)!;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var doRowDropPossible = (_RowDropPossible)methodInfo.CreateDelegate(typeof(_RowDropPossible), dragDest);
-                        var ret = doRowDropPossible(destPath, value);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedRowDropPossible;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* destPath_, GISharp.Lib.GObject.Value* value_)
             {

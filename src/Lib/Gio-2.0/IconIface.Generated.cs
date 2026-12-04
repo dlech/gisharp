@@ -37,17 +37,14 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int hashOffset = (int)((byte*)&layout.Hash - (byte*)&layout);
-            RegisterVirtualMethod(hashOffset, HashMarshal.Create);
+            RegisterVirtualMethod<UnmanagedHash>(hashOffset);
             int equalOffset = (int)((byte*)&layout.Equal - (byte*)&layout);
-            RegisterVirtualMethod(equalOffset, EqualMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEqual>(equalOffset);
             int toTokensOffset = (int)((byte*)&layout.ToTokens - (byte*)&layout);
-            RegisterVirtualMethod(toTokensOffset, ToTokensMarshal.Create);
+            RegisterVirtualMethod<UnmanagedToTokens>(toTokensOffset);
             int serializeOffset = (int)((byte*)&layout.Serialize - (byte*)&layout);
-            RegisterVirtualMethod(serializeOffset, SerializeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSerialize>(serializeOffset);
         }
-
-        /// <include file="IconIface.xmldoc" path="declaration/member[@name='_Hash']/*" />
-        public delegate uint _Hash();
 
         /// <summary>
         /// Unmanaged callback
@@ -62,36 +59,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Hash"/> methods.
+        /// Class for marshalling <see cref="UnmanagedHash"/> methods.
         /// </summary>
         public static unsafe class HashMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedHash Create(System.Reflection.MethodInfo methodInfo)
-            {
-                uint unmanagedHash(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
-                {
-                    try
-                    {
-                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var doHash = (_Hash)methodInfo.CreateDelegate(typeof(_Hash), icon);
-                        var ret = doHash();
-                        var ret_ = (uint)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(uint);
-                }
-
-                return unmanagedHash;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
             {
@@ -121,9 +92,6 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
             }
         }
 
-        /// <include file="IconIface.xmldoc" path="declaration/member[@name='_Equal']/*" />
-        public delegate bool _Equal(GISharp.Lib.Gio.IIcon? icon2);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -140,37 +108,10 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon1,
 GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Equal"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEqual"/> methods.
         /// </summary>
         public static unsafe class EqualMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEqual Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedEqual(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon1_, GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2_)
-                {
-                    try
-                    {
-                        var icon1 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon1_, GISharp.Runtime.Transfer.None);
-                        var icon2 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon2_, GISharp.Runtime.Transfer.None);
-                        var doEqual = (_Equal)methodInfo.CreateDelegate(typeof(_Equal), icon1);
-                        var ret = doEqual(icon2);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedEqual;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon1_, GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2_)
             {
@@ -201,9 +142,6 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2);
             }
         }
 
-        /// <include file="IconIface.xmldoc" path="declaration/member[@name='_ToTokens']/*" />
-        public delegate bool _ToTokens(GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8> tokens, out int outVersion);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -225,42 +163,10 @@ GISharp.Lib.GLib.PtrArray.UnmanagedStruct* tokens,
 int* outVersion);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ToTokens"/> methods.
+        /// Class for marshalling <see cref="UnmanagedToTokens"/> methods.
         /// </summary>
         public static unsafe class ToTokensMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedToTokens Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedToTokens(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_, GISharp.Lib.GLib.PtrArray.UnmanagedStruct* tokens_, int* outVersion_)
-                {
-                    try
-                    {
-                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var tokens = GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.WeakPtrArray<GISharp.Runtime.Utf8>>((System.IntPtr)tokens_, GISharp.Runtime.Transfer.None)!;
-                        var doToTokens = (_ToTokens)methodInfo.CreateDelegate(typeof(_ToTokens), icon);
-                        var ret = doToTokens(tokens,out var outVersion);
-                        if (outVersion_ is not null)
-                        {
-                            *outVersion_ = (int)outVersion;
-                        }
-
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedToTokens;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_, GISharp.Lib.GLib.PtrArray.UnmanagedStruct* tokens_, int* outVersion_)
             {
@@ -296,9 +202,6 @@ int* outVersion);
             }
         }
 
-        /// <include file="IconIface.xmldoc" path="declaration/member[@name='_Serialize']/*" />
-        public delegate GISharp.Lib.GLib.Variant? _Serialize();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -312,36 +215,10 @@ int* outVersion);
 GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Serialize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSerialize"/> methods.
         /// </summary>
         public static unsafe class SerializeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSerialize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.Variant.UnmanagedStruct* unmanagedSerialize(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
-                {
-                    try
-                    {
-                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var doSerialize = (_Serialize)methodInfo.CreateDelegate(typeof(_Serialize), icon);
-                        var ret = doSerialize();
-                        var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
-                }
-
-                return unmanagedSerialize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
             {

@@ -32,15 +32,12 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int lookupActionOffset = (int)((byte*)&layout.LookupAction - (byte*)&layout);
-            RegisterVirtualMethod(lookupActionOffset, LookupActionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedLookupAction>(lookupActionOffset);
             int addActionOffset = (int)((byte*)&layout.AddAction - (byte*)&layout);
-            RegisterVirtualMethod(addActionOffset, AddActionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAddAction>(addActionOffset);
             int removeActionOffset = (int)((byte*)&layout.RemoveAction - (byte*)&layout);
-            RegisterVirtualMethod(removeActionOffset, RemoveActionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRemoveAction>(removeActionOffset);
         }
-
-        /// <include file="ActionMapInterface.xmldoc" path="declaration/member[@name='_LookupAction']/*" />
-        public delegate GISharp.Lib.Gio.IAction? _LookupAction(string actionName);
 
         /// <summary>
         /// Unmanaged callback
@@ -58,37 +55,10 @@ GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap,
 byte* actionName);
 
         /// <summary>
-        /// Class for marshalling <see cref="_LookupAction"/> methods.
+        /// Class for marshalling <see cref="UnmanagedLookupAction"/> methods.
         /// </summary>
         public static unsafe class LookupActionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedLookupAction Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.Action.UnmanagedStruct* unmanagedLookupAction(GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap_, byte* actionName_)
-                {
-                    try
-                    {
-                        var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
-                        var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
-                        var doLookupAction = (_LookupAction)methodInfo.CreateDelegate(typeof(_LookupAction), actionMap);
-                        var ret = doLookupAction(actionName);
-                        var ret_ = (GISharp.Lib.Gio.Action.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.Action.UnmanagedStruct*);
-                }
-
-                return unmanagedLookupAction;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.Action.UnmanagedStruct* Callback(GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap_, byte* actionName_)
             {
@@ -119,9 +89,6 @@ byte* actionName);
             }
         }
 
-        /// <include file="ActionMapInterface.xmldoc" path="declaration/member[@name='_AddAction']/*" />
-        public delegate void _AddAction(GISharp.Lib.Gio.IAction action);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -138,33 +105,10 @@ GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap,
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AddAction"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAddAction"/> methods.
         /// </summary>
         public static unsafe class AddActionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAddAction Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAddAction(GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap_, GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doAddAction = (_AddAction)methodInfo.CreateDelegate(typeof(_AddAction), actionMap);
-                        doAddAction(action);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAddAction;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap_, GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -191,9 +135,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionMapInterface.xmldoc" path="declaration/member[@name='_RemoveAction']/*" />
-        public delegate void _RemoveAction(string actionName);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -210,33 +151,10 @@ GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap,
 byte* actionName);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RemoveAction"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRemoveAction"/> methods.
         /// </summary>
         public static unsafe class RemoveActionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRemoveAction Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRemoveAction(GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap_, byte* actionName_)
-                {
-                    try
-                    {
-                        var actionMap = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IActionMap>((System.IntPtr)actionMap_, GISharp.Runtime.Transfer.None)!;
-                        var actionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)actionName_)!;
-                        var doRemoveAction = (_RemoveAction)methodInfo.CreateDelegate(typeof(_RemoveAction), actionMap);
-                        doRemoveAction(actionName);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRemoveAction;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.ActionMap.UnmanagedStruct* actionMap_, byte* actionName_)
             {

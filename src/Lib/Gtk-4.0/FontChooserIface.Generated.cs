@@ -73,13 +73,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getFontSizeOffset = (int)((byte*)&layout.GetFontSize - (byte*)&layout);
-            RegisterVirtualMethod(getFontSizeOffset, GetFontSizeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetFontSize>(getFontSizeOffset);
             int fontActivatedOffset = (int)((byte*)&layout.FontActivated - (byte*)&layout);
-            RegisterVirtualMethod(fontActivatedOffset, FontActivatedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedFontActivated>(fontActivatedOffset);
         }
-
-        /// <include file="FontChooserIface.xmldoc" path="declaration/member[@name='_GetFontSize']/*" />
-        public delegate int _GetFontSize();
 
         /// <summary>
         /// Unmanaged callback
@@ -94,36 +91,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetFontSize"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetFontSize"/> methods.
         /// </summary>
         public static unsafe class GetFontSizeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetFontSize Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedGetFontSize(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser_)
-                {
-                    try
-                    {
-                        var fontchooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IFontChooser>((System.IntPtr)fontchooser_, GISharp.Runtime.Transfer.None)!;
-                        var doGetFontSize = (_GetFontSize)methodInfo.CreateDelegate(typeof(_GetFontSize), fontchooser);
-                        var ret = doGetFontSize();
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedGetFontSize;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser_)
             {
@@ -153,9 +124,6 @@ GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser);
             }
         }
 
-        /// <include file="FontChooserIface.xmldoc" path="declaration/member[@name='_FontActivated']/*" />
-        public delegate void _FontActivated(string fontname);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -172,33 +140,10 @@ GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* chooser,
 byte* fontname);
 
         /// <summary>
-        /// Class for marshalling <see cref="_FontActivated"/> methods.
+        /// Class for marshalling <see cref="UnmanagedFontActivated"/> methods.
         /// </summary>
         public static unsafe class FontActivatedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedFontActivated Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedFontActivated(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* chooser_, byte* fontname_)
-                {
-                    try
-                    {
-                        var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IFontChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
-                        var fontname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)fontname_)!;
-                        var doFontActivated = (_FontActivated)methodInfo.CreateDelegate(typeof(_FontActivated), chooser);
-                        doFontActivated(fontname);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedFontActivated;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* chooser_, byte* fontname_)
             {

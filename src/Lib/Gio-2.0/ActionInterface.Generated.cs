@@ -47,25 +47,22 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int getNameOffset = (int)((byte*)&layout.GetName - (byte*)&layout);
-            RegisterVirtualMethod(getNameOffset, GetNameMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetName>(getNameOffset);
             int getParameterTypeOffset = (int)((byte*)&layout.GetParameterType - (byte*)&layout);
-            RegisterVirtualMethod(getParameterTypeOffset, GetParameterTypeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetParameterType>(getParameterTypeOffset);
             int getStateTypeOffset = (int)((byte*)&layout.GetStateType - (byte*)&layout);
-            RegisterVirtualMethod(getStateTypeOffset, GetStateTypeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetStateType>(getStateTypeOffset);
             int getStateHintOffset = (int)((byte*)&layout.GetStateHint - (byte*)&layout);
-            RegisterVirtualMethod(getStateHintOffset, GetStateHintMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetStateHint>(getStateHintOffset);
             int getEnabledOffset = (int)((byte*)&layout.GetEnabled - (byte*)&layout);
-            RegisterVirtualMethod(getEnabledOffset, GetEnabledMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetEnabled>(getEnabledOffset);
             int getStateOffset = (int)((byte*)&layout.GetState - (byte*)&layout);
-            RegisterVirtualMethod(getStateOffset, GetStateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetState>(getStateOffset);
             int changeStateOffset = (int)((byte*)&layout.ChangeState - (byte*)&layout);
-            RegisterVirtualMethod(changeStateOffset, ChangeStateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChangeState>(changeStateOffset);
             int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
-            RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivate>(activateOffset);
         }
-
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_GetName']/*" />
-        public delegate GISharp.Runtime.UnownedUtf8 _GetName();
 
         /// <summary>
         /// Unmanaged callback
@@ -80,36 +77,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetName"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetName"/> methods.
         /// </summary>
         public static unsafe class GetNameMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetName Create(System.Reflection.MethodInfo methodInfo)
-            {
-                byte* unmanagedGetName(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doGetName = (_GetName)methodInfo.CreateDelegate(typeof(_GetName), action);
-                        var ret = doGetName();
-                        var ret_ = (byte*)ret.UnsafeHandle;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(byte*);
-                }
-
-                return unmanagedGetName;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -139,9 +110,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_GetParameterType']/*" />
-        public delegate GISharp.Lib.GLib.VariantType? _GetParameterType();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -155,36 +123,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetParameterType"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetParameterType"/> methods.
         /// </summary>
         public static unsafe class GetParameterTypeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetParameterType Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.VariantType.UnmanagedStruct* unmanagedGetParameterType(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doGetParameterType = (_GetParameterType)methodInfo.CreateDelegate(typeof(_GetParameterType), action);
-                        var ret = doGetParameterType();
-                        var ret_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.VariantType.UnmanagedStruct*);
-                }
-
-                return unmanagedGetParameterType;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.VariantType.UnmanagedStruct* Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -214,9 +156,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_GetStateType']/*" />
-        public delegate GISharp.Lib.GLib.VariantType? _GetStateType();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -230,36 +169,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetStateType"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetStateType"/> methods.
         /// </summary>
         public static unsafe class GetStateTypeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetStateType Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.VariantType.UnmanagedStruct* unmanagedGetStateType(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doGetStateType = (_GetStateType)methodInfo.CreateDelegate(typeof(_GetStateType), action);
-                        var ret = doGetStateType();
-                        var ret_ = (GISharp.Lib.GLib.VariantType.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.VariantType.UnmanagedStruct*);
-                }
-
-                return unmanagedGetStateType;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.VariantType.UnmanagedStruct* Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -289,9 +202,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_GetStateHint']/*" />
-        public delegate GISharp.Lib.GLib.Variant? _GetStateHint();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -305,36 +215,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetStateHint"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetStateHint"/> methods.
         /// </summary>
         public static unsafe class GetStateHintMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetStateHint Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.Variant.UnmanagedStruct* unmanagedGetStateHint(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doGetStateHint = (_GetStateHint)methodInfo.CreateDelegate(typeof(_GetStateHint), action);
-                        var ret = doGetStateHint();
-                        var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
-                }
-
-                return unmanagedGetStateHint;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -364,9 +248,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_GetEnabled']/*" />
-        public delegate bool _GetEnabled();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -380,36 +261,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetEnabled"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetEnabled"/> methods.
         /// </summary>
         public static unsafe class GetEnabledMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetEnabled Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGetEnabled(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doGetEnabled = (_GetEnabled)methodInfo.CreateDelegate(typeof(_GetEnabled), action);
-                        var ret = doGetEnabled();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGetEnabled;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -439,9 +294,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_GetState']/*" />
-        public delegate GISharp.Lib.GLib.Variant? _GetState();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -455,36 +307,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 GISharp.Lib.Gio.Action.UnmanagedStruct* action);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetState"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetState"/> methods.
         /// </summary>
         public static unsafe class GetStateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetState Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.Variant.UnmanagedStruct* unmanagedGetState(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var doGetState = (_GetState)methodInfo.CreateDelegate(typeof(_GetState), action);
-                        var ret = doGetState();
-                        var ret_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
-                }
-
-                return unmanagedGetState;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_)
             {
@@ -514,9 +340,6 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_ChangeState']/*" />
-        public delegate void _ChangeState(GISharp.Lib.GLib.Variant value);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -533,33 +356,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action,
 GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ChangeState"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChangeState"/> methods.
         /// </summary>
         public static unsafe class ChangeStateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChangeState Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedChangeState(GISharp.Lib.Gio.Action.UnmanagedStruct* action_, GISharp.Lib.GLib.Variant.UnmanagedStruct* value_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var value = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)value_, GISharp.Runtime.Transfer.None)!;
-                        var doChangeState = (_ChangeState)methodInfo.CreateDelegate(typeof(_ChangeState), action);
-                        doChangeState(value);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedChangeState;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_, GISharp.Lib.GLib.Variant.UnmanagedStruct* value_)
             {
@@ -586,9 +386,6 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* value);
             }
         }
 
-        /// <include file="ActionInterface.xmldoc" path="declaration/member[@name='_Activate']/*" />
-        public delegate void _Activate(GISharp.Lib.GLib.Variant? parameter);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -605,33 +402,10 @@ GISharp.Lib.Gio.Action.UnmanagedStruct* action,
 GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Activate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivate"/> methods.
         /// </summary>
         public static unsafe class ActivateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivate(GISharp.Lib.Gio.Action.UnmanagedStruct* action_, GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter_)
-                {
-                    try
-                    {
-                        var action = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAction>((System.IntPtr)action_, GISharp.Runtime.Transfer.None)!;
-                        var parameter = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)parameter_, GISharp.Runtime.Transfer.None);
-                        var doActivate = (_Activate)methodInfo.CreateDelegate(typeof(_Activate), action);
-                        doActivate(parameter);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Action.UnmanagedStruct* action_, GISharp.Lib.GLib.Variant.UnmanagedStruct* parameter_)
             {

@@ -45,24 +45,6 @@ function.
 </summary>
 </member>
 
-<member name='_SortColumnChanged'>
-</member>
-
-<member name='_GetSortColumnId'>
-</member>
-
-<member name='_SetSortColumnId'>
-</member>
-
-<member name='_SetSortFunc'>
-</member>
-
-<member name='_SetDefaultSortFunc'>
-</member>
-
-<member name='_HasDefaultSortFunc'>
-</member>
-
 <member name='TreeSortableIface'>
 </member>
 

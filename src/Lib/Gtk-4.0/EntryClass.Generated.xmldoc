@@ -37,9 +37,6 @@ Class handler for the `GtkEntry::activate` signal. The default
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_Activate'>
-</member>
-
 <member name='EntryClass'>
 <summary>
 Class structure for `GtkEntry`. All virtual functions have a default

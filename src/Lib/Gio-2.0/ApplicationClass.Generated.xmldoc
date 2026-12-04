@@ -139,45 +139,6 @@ invoked when another instance is taking over the name. Since: 2.60
 <member name='UnmanagedStruct.Padding6'>
 </member>
 
-<member name='_Startup'>
-</member>
-
-<member name='_Activate'>
-</member>
-
-<member name='_Open'>
-</member>
-
-<member name='_CommandLine'>
-</member>
-
-<member name='_LocalCommandLine'>
-</member>
-
-<member name='_BeforeEmit'>
-</member>
-
-<member name='_AfterEmit'>
-</member>
-
-<member name='_AddPlatformData'>
-</member>
-
-<member name='_QuitMainloop'>
-</member>
-
-<member name='_RunMainloop'>
-</member>
-
-<member name='_Shutdown'>
-</member>
-
-<member name='_HandleLocalOptions'>
-</member>
-
-<member name='_NameLost'>
-</member>
-
 <member name='ApplicationClass'>
 <summary>
 Virtual function table for <see cref="Application"/>.

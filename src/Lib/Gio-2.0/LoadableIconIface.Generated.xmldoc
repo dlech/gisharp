@@ -24,15 +24,6 @@ Finishes an asynchronous icon load.
 </summary>
 </member>
 
-<member name='_Load'>
-</member>
-
-<member name='_LoadAsync'>
-</member>
-
-<member name='_LoadFinish'>
-</member>
-
 <member name='LoadableIconIface'>
 <summary>
 Interface for icons that can be loaded as a stream.

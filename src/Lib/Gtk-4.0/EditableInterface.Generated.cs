@@ -49,27 +49,24 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int insertTextOffset = (int)((byte*)&layout.InsertText - (byte*)&layout);
-            RegisterVirtualMethod(insertTextOffset, InsertTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInsertText>(insertTextOffset);
             int deleteTextOffset = (int)((byte*)&layout.DeleteText - (byte*)&layout);
-            RegisterVirtualMethod(deleteTextOffset, DeleteTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDeleteText>(deleteTextOffset);
             int changedOffset = (int)((byte*)&layout.Changed - (byte*)&layout);
-            RegisterVirtualMethod(changedOffset, ChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChanged>(changedOffset);
             int getTextOffset = (int)((byte*)&layout.GetText - (byte*)&layout);
-            RegisterVirtualMethod(getTextOffset, GetTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetText>(getTextOffset);
             int doInsertTextOffset = (int)((byte*)&layout.DoInsertText - (byte*)&layout);
-            RegisterVirtualMethod(doInsertTextOffset, DoInsertTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDoInsertText>(doInsertTextOffset);
             int doDeleteTextOffset = (int)((byte*)&layout.DoDeleteText - (byte*)&layout);
-            RegisterVirtualMethod(doDeleteTextOffset, DoDeleteTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDoDeleteText>(doDeleteTextOffset);
             int getSelectionBoundsOffset = (int)((byte*)&layout.GetSelectionBounds - (byte*)&layout);
-            RegisterVirtualMethod(getSelectionBoundsOffset, GetSelectionBoundsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetSelectionBounds>(getSelectionBoundsOffset);
             int setSelectionBoundsOffset = (int)((byte*)&layout.SetSelectionBounds - (byte*)&layout);
-            RegisterVirtualMethod(setSelectionBoundsOffset, SetSelectionBoundsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetSelectionBounds>(setSelectionBoundsOffset);
             int getDelegateOffset = (int)((byte*)&layout.GetDelegate - (byte*)&layout);
-            RegisterVirtualMethod(getDelegateOffset, GetDelegateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetDelegate>(getDelegateOffset);
         }
-
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_InsertText']/*" />
-        public delegate void _InsertText(string text, ref int position);
 
         /// <summary>
         /// Unmanaged callback
@@ -93,37 +90,10 @@ int length,
 int* position);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InsertText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInsertText"/> methods.
         /// </summary>
         public static unsafe class InsertTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInsertText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedInsertText(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
-                        var position = position_ is null ? default(int) : (int)(*position_); var doInsertText = (_InsertText)methodInfo.CreateDelegate(typeof(_InsertText), editable);
-                        doInsertText(text, ref position);
-                        if (position_ is not null)
-                        {
-                            *position_ = (int)position;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedInsertText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_)
             {
@@ -155,9 +125,6 @@ int* position);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_DeleteText']/*" />
-        public delegate void _DeleteText(int startPos, int endPos);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -177,34 +144,10 @@ int startPos,
 int endPos);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DeleteText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDeleteText"/> methods.
         /// </summary>
         public static unsafe class DeleteTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDeleteText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDeleteText(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var startPos = (int)startPos_;
-                        var endPos = (int)endPos_;
-                        var doDeleteText = (_DeleteText)methodInfo.CreateDelegate(typeof(_DeleteText), editable);
-                        doDeleteText(startPos, endPos);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDeleteText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
             {
@@ -232,9 +175,6 @@ int endPos);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_Changed']/*" />
-        public delegate void _Changed();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -248,32 +188,10 @@ int endPos);
 GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Changed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChanged"/> methods.
         /// </summary>
         public static unsafe class ChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedChanged(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var doChanged = (_Changed)methodInfo.CreateDelegate(typeof(_Changed), editable);
-                        doChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
             {
@@ -299,9 +217,6 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_GetText']/*" />
-        public delegate GISharp.Runtime.UnownedUtf8 _GetText();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -315,36 +230,10 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
 GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetText"/> methods.
         /// </summary>
         public static unsafe class GetTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                byte* unmanagedGetText(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetText = (_GetText)methodInfo.CreateDelegate(typeof(_GetText), editable);
-                        var ret = doGetText();
-                        var ret_ = (byte*)ret.UnsafeHandle;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(byte*);
-                }
-
-                return unmanagedGetText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
             {
@@ -374,9 +263,6 @@ GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_DoInsertText']/*" />
-        public delegate void _DoInsertText(string text, ref int position);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -399,37 +285,10 @@ int length,
 int* position);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DoInsertText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDoInsertText"/> methods.
         /// </summary>
         public static unsafe class DoInsertTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDoInsertText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDoInsertText(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var text = (length_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_) : length_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)text_, checked((int)length_)))!;
-                        var position = position_ is null ? default(int) : (int)(*position_); var doDoInsertText = (_DoInsertText)methodInfo.CreateDelegate(typeof(_DoInsertText), editable);
-                        doDoInsertText(text, ref position);
-                        if (position_ is not null)
-                        {
-                            *position_ = (int)position;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDoInsertText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_)
             {
@@ -461,9 +320,6 @@ int* position);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_DoDeleteText']/*" />
-        public delegate void _DoDeleteText(int startPos, int endPos);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -483,34 +339,10 @@ int startPos,
 int endPos);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DoDeleteText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDoDeleteText"/> methods.
         /// </summary>
         public static unsafe class DoDeleteTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDoDeleteText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDoDeleteText(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var startPos = (int)startPos_;
-                        var endPos = (int)endPos_;
-                        var doDoDeleteText = (_DoDeleteText)methodInfo.CreateDelegate(typeof(_DoDeleteText), editable);
-                        doDoDeleteText(startPos, endPos);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDoDeleteText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
             {
@@ -538,9 +370,6 @@ int endPos);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_GetSelectionBounds']/*" />
-        public delegate bool _GetSelectionBounds(out int startPos, out int endPos);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -560,46 +389,10 @@ int* startPos,
 int* endPos);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetSelectionBounds"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetSelectionBounds"/> methods.
         /// </summary>
         public static unsafe class GetSelectionBoundsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetSelectionBounds Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedGetSelectionBounds(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int* startPos_, int* endPos_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetSelectionBounds = (_GetSelectionBounds)methodInfo.CreateDelegate(typeof(_GetSelectionBounds), editable);
-                        var ret = doGetSelectionBounds(out var startPos,out var endPos);
-                        if (startPos_ is not null)
-                        {
-                            *startPos_ = (int)startPos;
-                        }
-
-                        if (endPos_ is not null)
-                        {
-                            *endPos_ = (int)endPos;
-                        }
-
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedGetSelectionBounds;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int* startPos_, int* endPos_)
             {
@@ -639,9 +432,6 @@ int* endPos);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_SetSelectionBounds']/*" />
-        public delegate void _SetSelectionBounds(int startPos, int endPos);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -661,34 +451,10 @@ int startPos,
 int endPos);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetSelectionBounds"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetSelectionBounds"/> methods.
         /// </summary>
         public static unsafe class SetSelectionBoundsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetSelectionBounds Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetSelectionBounds(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var startPos = (int)startPos_;
-                        var endPos = (int)endPos_;
-                        var doSetSelectionBounds = (_SetSelectionBounds)methodInfo.CreateDelegate(typeof(_SetSelectionBounds), editable);
-                        doSetSelectionBounds(startPos, endPos);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetSelectionBounds;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_)
             {
@@ -716,9 +482,6 @@ int endPos);
             }
         }
 
-        /// <include file="EditableInterface.xmldoc" path="declaration/member[@name='_GetDelegate']/*" />
-        public delegate GISharp.Lib.Gtk.IEditable? _GetDelegate();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -732,36 +495,10 @@ int endPos);
 GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetDelegate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetDelegate"/> methods.
         /// </summary>
         public static unsafe class GetDelegateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetDelegate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.Editable.UnmanagedStruct* unmanagedGetDelegate(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
-                {
-                    try
-                    {
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetDelegate = (_GetDelegate)methodInfo.CreateDelegate(typeof(_GetDelegate), editable);
-                        var ret = doGetDelegate();
-                        var ret_ = (GISharp.Lib.Gtk.Editable.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.Editable.UnmanagedStruct*);
-                }
-
-                return unmanagedGetDelegate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.Editable.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_)
             {

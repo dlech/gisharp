@@ -101,30 +101,6 @@ the <c>constructed</c> function is called by g_object_new() as the
 <member name='UnmanagedStruct.Pdummy2'>
 </member>
 
-<member name='_Constructor'>
-</member>
-
-<member name='_SetProperty'>
-</member>
-
-<member name='_GetProperty'>
-</member>
-
-<member name='_Dispose'>
-</member>
-
-<member name='_Finalize'>
-</member>
-
-<member name='_DispatchPropertiesChanged'>
-</member>
-
-<member name='_Notify'>
-</member>
-
-<member name='_Constructed'>
-</member>
-
 <member name='ObjectClass.FindProperty(string)'>
 <summary>
 Looks up the <see cref="ParamSpec"/> for a property of a class.

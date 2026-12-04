@@ -79,23 +79,20 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getRequestModeOffset = (int)((byte*)&layout.GetRequestMode - (byte*)&layout);
-            RegisterVirtualMethod(getRequestModeOffset, GetRequestModeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetRequestMode>(getRequestModeOffset);
             int getPreferredWidthOffset = (int)((byte*)&layout.GetPreferredWidth - (byte*)&layout);
-            RegisterVirtualMethod(getPreferredWidthOffset, GetPreferredWidthMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetPreferredWidth>(getPreferredWidthOffset);
             int getPreferredHeightForWidthOffset = (int)((byte*)&layout.GetPreferredHeightForWidth - (byte*)&layout);
-            RegisterVirtualMethod(getPreferredHeightForWidthOffset, GetPreferredHeightForWidthMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetPreferredHeightForWidth>(getPreferredHeightForWidthOffset);
             int getPreferredHeightOffset = (int)((byte*)&layout.GetPreferredHeight - (byte*)&layout);
-            RegisterVirtualMethod(getPreferredHeightOffset, GetPreferredHeightMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetPreferredHeight>(getPreferredHeightOffset);
             int getPreferredWidthForHeightOffset = (int)((byte*)&layout.GetPreferredWidthForHeight - (byte*)&layout);
-            RegisterVirtualMethod(getPreferredWidthForHeightOffset, GetPreferredWidthForHeightMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetPreferredWidthForHeight>(getPreferredWidthForHeightOffset);
             int editingCanceledOffset = (int)((byte*)&layout.EditingCanceled - (byte*)&layout);
-            RegisterVirtualMethod(editingCanceledOffset, EditingCanceledMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEditingCanceled>(editingCanceledOffset);
             int editingStartedOffset = (int)((byte*)&layout.EditingStarted - (byte*)&layout);
-            RegisterVirtualMethod(editingStartedOffset, EditingStartedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEditingStarted>(editingStartedOffset);
         }
-
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetRequestMode']/*" />
-        public delegate GISharp.Lib.Gtk.SizeRequestMode _GetRequestMode();
 
         /// <summary>
         /// Unmanaged callback
@@ -110,36 +107,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetRequestMode"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetRequestMode"/> methods.
         /// </summary>
         public static unsafe class GetRequestModeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetRequestMode Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.SizeRequestMode unmanagedGetRequestMode(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var doGetRequestMode = (_GetRequestMode)methodInfo.CreateDelegate(typeof(_GetRequestMode), cell);
-                        var ret = doGetRequestMode();
-                        var ret_ = (GISharp.Lib.Gtk.SizeRequestMode)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.SizeRequestMode);
-                }
-
-                return unmanagedGetRequestMode;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.SizeRequestMode Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
             {
@@ -169,9 +140,6 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
             }
         }
 
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetPreferredWidth']/*" />
-        public delegate void _GetPreferredWidth(GISharp.Lib.Gtk.Widget widget, out int minimumSize, out int naturalSize);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -194,42 +162,10 @@ int* minimumSize,
 int* naturalSize);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetPreferredWidth"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetPreferredWidth"/> methods.
         /// </summary>
         public static unsafe class GetPreferredWidthMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetPreferredWidth Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetPreferredWidth(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int* minimumSize_, int* naturalSize_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doGetPreferredWidth = (_GetPreferredWidth)methodInfo.CreateDelegate(typeof(_GetPreferredWidth), cell);
-                        doGetPreferredWidth(widget,out var minimumSize,out var naturalSize);
-                        if (minimumSize_ is not null)
-                        {
-                            *minimumSize_ = (int)minimumSize;
-                        }
-
-                        if (naturalSize_ is not null)
-                        {
-                            *naturalSize_ = (int)naturalSize;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetPreferredWidth;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int* minimumSize_, int* naturalSize_)
             {
@@ -265,9 +201,6 @@ int* naturalSize);
             }
         }
 
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetPreferredHeightForWidth']/*" />
-        public delegate void _GetPreferredHeightForWidth(GISharp.Lib.Gtk.Widget widget, int width, out int minimumHeight, out int naturalHeight);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -293,43 +226,10 @@ int* minimumHeight,
 int* naturalHeight);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetPreferredHeightForWidth"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetPreferredHeightForWidth"/> methods.
         /// </summary>
         public static unsafe class GetPreferredHeightForWidthMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetPreferredHeightForWidth Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetPreferredHeightForWidth(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int width_, int* minimumHeight_, int* naturalHeight_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var width = (int)width_;
-                        var doGetPreferredHeightForWidth = (_GetPreferredHeightForWidth)methodInfo.CreateDelegate(typeof(_GetPreferredHeightForWidth), cell);
-                        doGetPreferredHeightForWidth(widget, width,out var minimumHeight,out var naturalHeight);
-                        if (minimumHeight_ is not null)
-                        {
-                            *minimumHeight_ = (int)minimumHeight;
-                        }
-
-                        if (naturalHeight_ is not null)
-                        {
-                            *naturalHeight_ = (int)naturalHeight;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetPreferredHeightForWidth;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int width_, int* minimumHeight_, int* naturalHeight_)
             {
@@ -366,9 +266,6 @@ int* naturalHeight);
             }
         }
 
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetPreferredHeight']/*" />
-        public delegate void _GetPreferredHeight(GISharp.Lib.Gtk.Widget widget, out int minimumSize, out int naturalSize);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -391,42 +288,10 @@ int* minimumSize,
 int* naturalSize);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetPreferredHeight"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetPreferredHeight"/> methods.
         /// </summary>
         public static unsafe class GetPreferredHeightMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetPreferredHeight Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetPreferredHeight(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int* minimumSize_, int* naturalSize_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var doGetPreferredHeight = (_GetPreferredHeight)methodInfo.CreateDelegate(typeof(_GetPreferredHeight), cell);
-                        doGetPreferredHeight(widget,out var minimumSize,out var naturalSize);
-                        if (minimumSize_ is not null)
-                        {
-                            *minimumSize_ = (int)minimumSize;
-                        }
-
-                        if (naturalSize_ is not null)
-                        {
-                            *naturalSize_ = (int)naturalSize;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetPreferredHeight;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int* minimumSize_, int* naturalSize_)
             {
@@ -462,9 +327,6 @@ int* naturalSize);
             }
         }
 
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_GetPreferredWidthForHeight']/*" />
-        public delegate void _GetPreferredWidthForHeight(GISharp.Lib.Gtk.Widget widget, int height, out int minimumWidth, out int naturalWidth);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -490,43 +352,10 @@ int* minimumWidth,
 int* naturalWidth);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetPreferredWidthForHeight"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetPreferredWidthForHeight"/> methods.
         /// </summary>
         public static unsafe class GetPreferredWidthForHeightMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetPreferredWidthForHeight Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetPreferredWidthForHeight(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int height_, int* minimumWidth_, int* naturalWidth_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
-                        var height = (int)height_;
-                        var doGetPreferredWidthForHeight = (_GetPreferredWidthForHeight)methodInfo.CreateDelegate(typeof(_GetPreferredWidthForHeight), cell);
-                        doGetPreferredWidthForHeight(widget, height,out var minimumWidth,out var naturalWidth);
-                        if (minimumWidth_ is not null)
-                        {
-                            *minimumWidth_ = (int)minimumWidth;
-                        }
-
-                        if (naturalWidth_ is not null)
-                        {
-                            *naturalWidth_ = (int)naturalWidth;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetPreferredWidthForHeight;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, int height_, int* minimumWidth_, int* naturalWidth_)
             {
@@ -563,9 +392,6 @@ int* naturalWidth);
             }
         }
 
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_EditingCanceled']/*" />
-        public delegate void _EditingCanceled();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -579,32 +405,10 @@ int* naturalWidth);
 GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
 
         /// <summary>
-        /// Class for marshalling <see cref="_EditingCanceled"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEditingCanceled"/> methods.
         /// </summary>
         public static unsafe class EditingCanceledMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEditingCanceled Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedEditingCanceled(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var doEditingCanceled = (_EditingCanceled)methodInfo.CreateDelegate(typeof(_EditingCanceled), cell);
-                        doEditingCanceled();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedEditingCanceled;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_)
             {
@@ -630,9 +434,6 @@ GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell);
             }
         }
 
-        /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='_EditingStarted']/*" />
-        public delegate void _EditingStarted(GISharp.Lib.Gtk.ICellEditable editable, string path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -652,34 +453,10 @@ GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable,
 byte* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_EditingStarted"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEditingStarted"/> methods.
         /// </summary>
         public static unsafe class EditingStartedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEditingStarted Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedEditingStarted(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable_, byte* path_)
-                {
-                    try
-                    {
-                        var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
-                        var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
-                        var path = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)path_)!;
-                        var doEditingStarted = (_EditingStarted)methodInfo.CreateDelegate(typeof(_EditingStarted), cell);
-                        doEditingStarted(editable, path);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedEditingStarted;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable_, byte* path_)
             {

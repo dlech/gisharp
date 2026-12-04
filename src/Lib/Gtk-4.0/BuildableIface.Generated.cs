@@ -52,25 +52,22 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int setIdOffset = (int)((byte*)&layout.SetId - (byte*)&layout);
-            RegisterVirtualMethod(setIdOffset, SetIdMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetId>(setIdOffset);
             int getIdOffset = (int)((byte*)&layout.GetId - (byte*)&layout);
-            RegisterVirtualMethod(getIdOffset, GetIdMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetId>(getIdOffset);
             int addChildOffset = (int)((byte*)&layout.AddChild - (byte*)&layout);
-            RegisterVirtualMethod(addChildOffset, AddChildMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAddChild>(addChildOffset);
             int setBuildablePropertyOffset = (int)((byte*)&layout.SetBuildableProperty - (byte*)&layout);
-            RegisterVirtualMethod(setBuildablePropertyOffset, SetBuildablePropertyMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetBuildableProperty>(setBuildablePropertyOffset);
             int customTagEndOffset = (int)((byte*)&layout.CustomTagEnd - (byte*)&layout);
-            RegisterVirtualMethod(customTagEndOffset, CustomTagEndMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCustomTagEnd>(customTagEndOffset);
             int customFinishedOffset = (int)((byte*)&layout.CustomFinished - (byte*)&layout);
-            RegisterVirtualMethod(customFinishedOffset, CustomFinishedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCustomFinished>(customFinishedOffset);
             int parserFinishedOffset = (int)((byte*)&layout.ParserFinished - (byte*)&layout);
-            RegisterVirtualMethod(parserFinishedOffset, ParserFinishedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedParserFinished>(parserFinishedOffset);
             int getInternalChildOffset = (int)((byte*)&layout.GetInternalChild - (byte*)&layout);
-            RegisterVirtualMethod(getInternalChildOffset, GetInternalChildMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetInternalChild>(getInternalChildOffset);
         }
-
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_SetId']/*" />
-        public delegate void _SetId(string id);
 
         /// <summary>
         /// Unmanaged callback
@@ -88,33 +85,10 @@ GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable,
 byte* id);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetId"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetId"/> methods.
         /// </summary>
         public static unsafe class SetIdMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetId Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetId(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, byte* id_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var id = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)id_)!;
-                        var doSetId = (_SetId)methodInfo.CreateDelegate(typeof(_SetId), buildable);
-                        doSetId(id);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetId;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, byte* id_)
             {
@@ -141,9 +115,6 @@ byte* id);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_GetId']/*" />
-        public delegate GISharp.Runtime.UnownedUtf8 _GetId();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -157,36 +128,10 @@ byte* id);
 GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetId"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetId"/> methods.
         /// </summary>
         public static unsafe class GetIdMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetId Create(System.Reflection.MethodInfo methodInfo)
-            {
-                byte* unmanagedGetId(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetId = (_GetId)methodInfo.CreateDelegate(typeof(_GetId), buildable);
-                        var ret = doGetId();
-                        var ret_ = (byte*)ret.UnsafeHandle;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(byte*);
-                }
-
-                return unmanagedGetId;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_)
             {
@@ -216,9 +161,6 @@ GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_AddChild']/*" />
-        public delegate void _AddChild(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object child, string? type);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -241,35 +183,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* child,
 byte* type);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AddChild"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAddChild"/> methods.
         /// </summary>
         public static unsafe class AddChildMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAddChild Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAddChild(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* type_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var child = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)child_, GISharp.Runtime.Transfer.None)!;
-                        var type = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)type_);
-                        var doAddChild = (_AddChild)methodInfo.CreateDelegate(typeof(_AddChild), buildable);
-                        doAddChild(builder, child, type);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAddChild;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* type_)
             {
@@ -298,9 +215,6 @@ byte* type);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_SetBuildableProperty']/*" />
-        public delegate void _SetBuildableProperty(GISharp.Lib.Gtk.Builder builder, string name, in GISharp.Lib.GObject.Value value);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -323,35 +237,10 @@ byte* name,
 GISharp.Lib.GObject.Value* value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetBuildableProperty"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetBuildableProperty"/> methods.
         /// </summary>
         public static unsafe class SetBuildablePropertyMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetBuildableProperty Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetBuildableProperty(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* name_, GISharp.Lib.GObject.Value* value_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var name = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)name_)!;
-                        ref var value = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.GObject.Value>(value_);
-                        var doSetBuildableProperty = (_SetBuildableProperty)methodInfo.CreateDelegate(typeof(_SetBuildableProperty), buildable);
-                        doSetBuildableProperty(builder, name, value);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetBuildableProperty;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* name_, GISharp.Lib.GObject.Value* value_)
             {
@@ -380,9 +269,6 @@ GISharp.Lib.GObject.Value* value);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_CustomTagEnd']/*" />
-        public delegate void _CustomTagEnd(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object? child, string tagname, System.IntPtr data);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -408,36 +294,10 @@ byte* tagname,
 System.IntPtr data);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CustomTagEnd"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCustomTagEnd"/> methods.
         /// </summary>
         public static unsafe class CustomTagEndMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCustomTagEnd Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCustomTagEnd(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* tagname_, System.IntPtr data_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var child = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)child_, GISharp.Runtime.Transfer.None);
-                        var tagname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)tagname_)!;
-                        var data = (System.IntPtr)data_;
-                        var doCustomTagEnd = (_CustomTagEnd)methodInfo.CreateDelegate(typeof(_CustomTagEnd), buildable);
-                        doCustomTagEnd(builder, child, tagname, data);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCustomTagEnd;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* tagname_, System.IntPtr data_)
             {
@@ -467,9 +327,6 @@ System.IntPtr data);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_CustomFinished']/*" />
-        public delegate void _CustomFinished(GISharp.Lib.Gtk.Builder builder, GISharp.Lib.GObject.Object? child, string tagname, System.IntPtr data);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -495,36 +352,10 @@ byte* tagname,
 System.IntPtr data);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CustomFinished"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCustomFinished"/> methods.
         /// </summary>
         public static unsafe class CustomFinishedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCustomFinished Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCustomFinished(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* tagname_, System.IntPtr data_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var child = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)child_, GISharp.Runtime.Transfer.None);
-                        var tagname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)tagname_)!;
-                        var data = (System.IntPtr)data_;
-                        var doCustomFinished = (_CustomFinished)methodInfo.CreateDelegate(typeof(_CustomFinished), buildable);
-                        doCustomFinished(builder, child, tagname, data);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCustomFinished;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, GISharp.Lib.GObject.Object.UnmanagedStruct* child_, byte* tagname_, System.IntPtr data_)
             {
@@ -554,9 +385,6 @@ System.IntPtr data);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_ParserFinished']/*" />
-        public delegate void _ParserFinished(GISharp.Lib.Gtk.Builder builder);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -573,33 +401,10 @@ GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable,
 GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ParserFinished"/> methods.
+        /// Class for marshalling <see cref="UnmanagedParserFinished"/> methods.
         /// </summary>
         public static unsafe class ParserFinishedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedParserFinished Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedParserFinished(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var doParserFinished = (_ParserFinished)methodInfo.CreateDelegate(typeof(_ParserFinished), buildable);
-                        doParserFinished(builder);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedParserFinished;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_)
             {
@@ -626,9 +431,6 @@ GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder);
             }
         }
 
-        /// <include file="BuildableIface.xmldoc" path="declaration/member[@name='_GetInternalChild']/*" />
-        public delegate GISharp.Lib.GObject.Object? _GetInternalChild(GISharp.Lib.Gtk.Builder builder, string childname);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -648,38 +450,10 @@ GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder,
 byte* childname);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetInternalChild"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetInternalChild"/> methods.
         /// </summary>
         public static unsafe class GetInternalChildMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetInternalChild Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GObject.Object.UnmanagedStruct* unmanagedGetInternalChild(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* childname_)
-                {
-                    try
-                    {
-                        var buildable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuildable>((System.IntPtr)buildable_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var childname = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)childname_)!;
-                        var doGetInternalChild = (_GetInternalChild)methodInfo.CreateDelegate(typeof(_GetInternalChild), buildable);
-                        var ret = doGetInternalChild(builder, childname);
-                        var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.UnsafeHandle ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
-                }
-
-                return unmanagedGetInternalChild;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Buildable.UnmanagedStruct* buildable_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* childname_)
             {

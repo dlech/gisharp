@@ -49,11 +49,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int valueChangedOffset = (int)((byte*)&layout.ValueChanged - (byte*)&layout);
-            RegisterVirtualMethod(valueChangedOffset, ValueChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValueChanged>(valueChangedOffset);
         }
-
-        /// <include file="ScaleButtonClass.xmldoc" path="declaration/member[@name='_ValueChanged']/*" />
-        public delegate void _ValueChanged(double value);
 
         /// <summary>
         /// Unmanaged callback
@@ -71,33 +68,10 @@ GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* button,
 double value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValueChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValueChanged"/> methods.
         /// </summary>
         public static unsafe class ValueChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValueChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedValueChanged(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* button_, double value_)
-                {
-                    try
-                    {
-                        var button = GISharp.Lib.Gtk.ScaleButton.GetInstance<GISharp.Lib.Gtk.ScaleButton>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
-                        var value = (double)value_;
-                        var doValueChanged = (_ValueChanged)methodInfo.CreateDelegate(typeof(_ValueChanged), button);
-                        doValueChanged(value);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedValueChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* button_, double value_)
             {

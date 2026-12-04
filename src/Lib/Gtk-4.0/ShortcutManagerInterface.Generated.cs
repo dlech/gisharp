@@ -28,13 +28,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int addControllerOffset = (int)((byte*)&layout.AddController - (byte*)&layout);
-            RegisterVirtualMethod(addControllerOffset, AddControllerMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAddController>(addControllerOffset);
             int removeControllerOffset = (int)((byte*)&layout.RemoveController - (byte*)&layout);
-            RegisterVirtualMethod(removeControllerOffset, RemoveControllerMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRemoveController>(removeControllerOffset);
         }
-
-        /// <include file="ShortcutManagerInterface.xmldoc" path="declaration/member[@name='_AddController']/*" />
-        public delegate void _AddController(GISharp.Lib.Gtk.ShortcutController controller);
 
         /// <summary>
         /// Unmanaged callback
@@ -52,33 +49,10 @@ GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self,
 GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AddController"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAddController"/> methods.
         /// </summary>
         public static unsafe class AddControllerMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAddController Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAddController(GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self_, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IShortcutManager>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var controller = GISharp.Lib.Gtk.ShortcutController.GetInstance<GISharp.Lib.Gtk.ShortcutController>((System.IntPtr)controller_, GISharp.Runtime.Transfer.None)!;
-                        var doAddController = (_AddController)methodInfo.CreateDelegate(typeof(_AddController), self);
-                        doAddController(controller);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAddController;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self_, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller_)
             {
@@ -105,9 +79,6 @@ GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller);
             }
         }
 
-        /// <include file="ShortcutManagerInterface.xmldoc" path="declaration/member[@name='_RemoveController']/*" />
-        public delegate void _RemoveController(GISharp.Lib.Gtk.ShortcutController controller);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -124,33 +95,10 @@ GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self,
 GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RemoveController"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRemoveController"/> methods.
         /// </summary>
         public static unsafe class RemoveControllerMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRemoveController Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRemoveController(GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self_, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IShortcutManager>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var controller = GISharp.Lib.Gtk.ShortcutController.GetInstance<GISharp.Lib.Gtk.ShortcutController>((System.IntPtr)controller_, GISharp.Runtime.Transfer.None)!;
-                        var doRemoveController = (_RemoveController)methodInfo.CreateDelegate(typeof(_RemoveController), self);
-                        doRemoveController(controller);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRemoveController;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ShortcutManager.UnmanagedStruct* self_, GISharp.Lib.Gtk.ShortcutController.UnmanagedStruct* controller_)
             {

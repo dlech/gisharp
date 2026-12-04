@@ -53,17 +53,14 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getContentsOffset = (int)((byte*)&layout.GetContents - (byte*)&layout);
-            RegisterVirtualMethod(getContentsOffset, GetContentsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetContents>(getContentsOffset);
             int getCaretPositionOffset = (int)((byte*)&layout.GetCaretPosition - (byte*)&layout);
-            RegisterVirtualMethod(getCaretPositionOffset, GetCaretPositionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetCaretPosition>(getCaretPositionOffset);
             int getDefaultAttributesOffset = (int)((byte*)&layout.GetDefaultAttributes - (byte*)&layout);
-            RegisterVirtualMethod(getDefaultAttributesOffset, GetDefaultAttributesMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetDefaultAttributes>(getDefaultAttributesOffset);
             int setCaretPositionOffset = (int)((byte*)&layout.SetCaretPosition - (byte*)&layout);
-            RegisterVirtualMethod(setCaretPositionOffset, SetCaretPositionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetCaretPosition>(setCaretPositionOffset);
         }
-
-        /// <include file="AccessibleTextInterface.xmldoc" path="declaration/member[@name='_GetContents']/*" />
-        public delegate GISharp.Lib.GLib.Bytes _GetContents(uint start, uint end);
 
         /// <summary>
         /// Unmanaged callback
@@ -84,38 +81,10 @@ uint start,
 uint end);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetContents"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetContents"/> methods.
         /// </summary>
         public static unsafe class GetContentsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetContents Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GLib.Bytes.UnmanagedStruct* unmanagedGetContents(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, uint start_, uint end_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var start = (uint)start_;
-                        var end = (uint)end_;
-                        var doGetContents = (_GetContents)methodInfo.CreateDelegate(typeof(_GetContents), self);
-                        var ret = doGetContents(start, end);
-                        var ret_ = (GISharp.Lib.GLib.Bytes.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GLib.Bytes.UnmanagedStruct*);
-                }
-
-                return unmanagedGetContents;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Bytes.UnmanagedStruct* Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, uint start_, uint end_)
             {
@@ -147,9 +116,6 @@ uint end);
             }
         }
 
-        /// <include file="AccessibleTextInterface.xmldoc" path="declaration/member[@name='_GetCaretPosition']/*" />
-        public delegate uint _GetCaretPosition();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -163,36 +129,10 @@ uint end);
 GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetCaretPosition"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetCaretPosition"/> methods.
         /// </summary>
         public static unsafe class GetCaretPositionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetCaretPosition Create(System.Reflection.MethodInfo methodInfo)
-            {
-                uint unmanagedGetCaretPosition(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetCaretPosition = (_GetCaretPosition)methodInfo.CreateDelegate(typeof(_GetCaretPosition), self);
-                        var ret = doGetCaretPosition();
-                        var ret_ = (uint)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(uint);
-                }
-
-                return unmanagedGetCaretPosition;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_)
             {
@@ -222,9 +162,6 @@ GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="AccessibleTextInterface.xmldoc" path="declaration/member[@name='_GetDefaultAttributes']/*" />
-        public delegate void _GetDefaultAttributes(out GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> attributeNames, out GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> attributeValues);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -248,41 +185,10 @@ byte*** attributeNames,
 byte*** attributeValues);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetDefaultAttributes"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetDefaultAttributes"/> methods.
         /// </summary>
         public static unsafe class GetDefaultAttributesMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetDefaultAttributes Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetDefaultAttributes(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, byte*** attributeNames_, byte*** attributeValues_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetDefaultAttributes = (_GetDefaultAttributes)methodInfo.CreateDelegate(typeof(_GetDefaultAttributes), self);
-                        doGetDefaultAttributes(out var attributeNames,out var attributeValues);
-                        if (attributeNames_ is not null)
-                        {
-                            *attributeNames_ = (byte**)attributeNames.Take();
-                        }
-
-                        if (attributeValues_ is not null)
-                        {
-                            *attributeValues_ = (byte**)attributeValues.Take();
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetDefaultAttributes;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, byte*** attributeNames_, byte*** attributeValues_)
             {
@@ -317,9 +223,6 @@ byte*** attributeValues);
             }
         }
 
-        /// <include file="AccessibleTextInterface.xmldoc" path="declaration/member[@name='_SetCaretPosition']/*" />
-        public delegate bool _SetCaretPosition(uint offset);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -336,37 +239,10 @@ GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self,
 uint offset);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetCaretPosition"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetCaretPosition"/> methods.
         /// </summary>
         public static unsafe class SetCaretPositionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetCaretPosition Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedSetCaretPosition(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, uint offset_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleText>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var offset = (uint)offset_;
-                        var doSetCaretPosition = (_SetCaretPosition)methodInfo.CreateDelegate(typeof(_SetCaretPosition), self);
-                        var ret = doSetCaretPosition(offset);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedSetCaretPosition;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.AccessibleText.UnmanagedStruct* self_, uint offset_)
             {

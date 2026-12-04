@@ -25,11 +25,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int setCurrentValueOffset = (int)((byte*)&layout.SetCurrentValue - (byte*)&layout);
-            RegisterVirtualMethod(setCurrentValueOffset, SetCurrentValueMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetCurrentValue>(setCurrentValueOffset);
         }
-
-        /// <include file="AccessibleRangeInterface.xmldoc" path="declaration/member[@name='_SetCurrentValue']/*" />
-        public delegate bool _SetCurrentValue(double value);
 
         /// <summary>
         /// Unmanaged callback
@@ -47,37 +44,10 @@ GISharp.Lib.Gtk.AccessibleRange.UnmanagedStruct* self,
 double value);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetCurrentValue"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetCurrentValue"/> methods.
         /// </summary>
         public static unsafe class SetCurrentValueMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetCurrentValue Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedSetCurrentValue(GISharp.Lib.Gtk.AccessibleRange.UnmanagedStruct* self_, double value_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleRange>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var value = (double)value_;
-                        var doSetCurrentValue = (_SetCurrentValue)methodInfo.CreateDelegate(typeof(_SetCurrentValue), self);
-                        var ret = doSetCurrentValue(value);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedSetCurrentValue;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.AccessibleRange.UnmanagedStruct* self_, double value_)
             {

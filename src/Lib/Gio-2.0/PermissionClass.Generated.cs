@@ -88,21 +88,18 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int acquireOffset = (int)((byte*)&layout.Acquire - (byte*)&layout);
-            RegisterVirtualMethod(acquireOffset, AcquireMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAcquire>(acquireOffset);
             int acquireAsyncOffset = (int)((byte*)&layout.AcquireAsync - (byte*)&layout);
-            RegisterVirtualMethod(acquireAsyncOffset, AcquireAsyncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAcquireAsync>(acquireAsyncOffset);
             int acquireFinishOffset = (int)((byte*)&layout.AcquireFinish - (byte*)&layout);
-            RegisterVirtualMethod(acquireFinishOffset, AcquireFinishMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAcquireFinish>(acquireFinishOffset);
             int releaseOffset = (int)((byte*)&layout.Release - (byte*)&layout);
-            RegisterVirtualMethod(releaseOffset, ReleaseMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRelease>(releaseOffset);
             int releaseAsyncOffset = (int)((byte*)&layout.ReleaseAsync - (byte*)&layout);
-            RegisterVirtualMethod(releaseAsyncOffset, ReleaseAsyncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedReleaseAsync>(releaseAsyncOffset);
             int releaseFinishOffset = (int)((byte*)&layout.ReleaseFinish - (byte*)&layout);
-            RegisterVirtualMethod(releaseFinishOffset, ReleaseFinishMarshal.Create);
+            RegisterVirtualMethod<UnmanagedReleaseFinish>(releaseFinishOffset);
         }
-
-        /// <include file="PermissionClass.xmldoc" path="declaration/member[@name='_Acquire']/*" />
-        public delegate void _Acquire(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <summary>
         /// Unmanaged callback
@@ -123,40 +120,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Acquire"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAcquire"/> methods.
         /// </summary>
         public static unsafe class AcquireMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAcquire Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedAcquire(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var permission = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)permission_, GISharp.Runtime.Transfer.None)!;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doAcquire = (_Acquire)methodInfo.CreateDelegate(typeof(_Acquire), permission);
-                        doAcquire(cancellable);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedAcquire;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -190,9 +157,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="PermissionClass.xmldoc" path="declaration/member[@name='_AcquireAsync']/*" />
-        public delegate void _AcquireAsync(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -215,34 +179,10 @@ delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.
 System.IntPtr userData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AcquireAsync"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAcquireAsync"/> methods.
         /// </summary>
         public static unsafe class AcquireAsyncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAcquireAsync Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAcquireAsync(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
-                {
-                    try
-                    {
-                        var permission = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)permission_, GISharp.Runtime.Transfer.None)!;
-                        var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doAcquireAsync = (_AcquireAsync)methodInfo.CreateDelegate(typeof(_AcquireAsync), permission);
-                        doAcquireAsync(callback, cancellable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAcquireAsync;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
@@ -270,9 +210,6 @@ System.IntPtr userData);
             }
         }
 
-        /// <include file="PermissionClass.xmldoc" path="declaration/member[@name='_AcquireFinish']/*" />
-        public delegate void _AcquireFinish(GISharp.Lib.Gio.IAsyncResult result);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -292,40 +229,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AcquireFinish"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAcquireFinish"/> methods.
         /// </summary>
         public static unsafe class AcquireFinishMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAcquireFinish Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedAcquireFinish(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var permission = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)permission_, GISharp.Runtime.Transfer.None)!;
-                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
-                        var doAcquireFinish = (_AcquireFinish)methodInfo.CreateDelegate(typeof(_AcquireFinish), permission);
-                        doAcquireFinish(result);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedAcquireFinish;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -359,9 +266,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="PermissionClass.xmldoc" path="declaration/member[@name='_Release']/*" />
-        public delegate void _Release(GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -381,40 +285,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Release"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRelease"/> methods.
         /// </summary>
         public static unsafe class ReleaseMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRelease Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedRelease(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var permission = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)permission_, GISharp.Runtime.Transfer.None)!;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doRelease = (_Release)methodInfo.CreateDelegate(typeof(_Release), permission);
-                        doRelease(cancellable);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedRelease;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -448,9 +322,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="PermissionClass.xmldoc" path="declaration/member[@name='_ReleaseAsync']/*" />
-        public delegate void _ReleaseAsync(GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -473,34 +344,10 @@ delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.
 System.IntPtr userData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ReleaseAsync"/> methods.
+        /// Class for marshalling <see cref="UnmanagedReleaseAsync"/> methods.
         /// </summary>
         public static unsafe class ReleaseAsyncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedReleaseAsync Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedReleaseAsync(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
-                {
-                    try
-                    {
-                        var permission = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)permission_, GISharp.Runtime.Transfer.None)!;
-                        var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doReleaseAsync = (_ReleaseAsync)methodInfo.CreateDelegate(typeof(_ReleaseAsync), permission);
-                        doReleaseAsync(callback, cancellable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedReleaseAsync;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
@@ -528,9 +375,6 @@ System.IntPtr userData);
             }
         }
 
-        /// <include file="PermissionClass.xmldoc" path="declaration/member[@name='_ReleaseFinish']/*" />
-        public delegate void _ReleaseFinish(GISharp.Lib.Gio.IAsyncResult result);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -550,40 +394,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ReleaseFinish"/> methods.
+        /// Class for marshalling <see cref="UnmanagedReleaseFinish"/> methods.
         /// </summary>
         public static unsafe class ReleaseFinishMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedReleaseFinish Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedReleaseFinish(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var permission = GISharp.Lib.Gio.Permission.GetInstance<GISharp.Lib.Gio.Permission>((System.IntPtr)permission_, GISharp.Runtime.Transfer.None)!;
-                        var result = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)result_, GISharp.Runtime.Transfer.None)!;
-                        var doReleaseFinish = (_ReleaseFinish)methodInfo.CreateDelegate(typeof(_ReleaseFinish), permission);
-                        doReleaseFinish(result);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedReleaseFinish;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Permission.UnmanagedStruct* permission_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

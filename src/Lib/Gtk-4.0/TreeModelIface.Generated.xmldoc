@@ -129,51 +129,6 @@ Lets the tree unref the node.
 </summary>
 </member>
 
-<member name='_RowChanged'>
-</member>
-
-<member name='_RowInserted'>
-</member>
-
-<member name='_RowHasChildToggled'>
-</member>
-
-<member name='_RowDeleted'>
-</member>
-
-<member name='_RowsReordered'>
-</member>
-
-<member name='_GetFlags'>
-</member>
-
-<member name='_GetNColumns'>
-</member>
-
-<member name='_GetColumnType'>
-</member>
-
-<member name='_GetPath'>
-</member>
-
-<member name='_IterNext'>
-</member>
-
-<member name='_IterPrevious'>
-</member>
-
-<member name='_IterHasChild'>
-</member>
-
-<member name='_IterNChildren'>
-</member>
-
-<member name='_RefNode'>
-</member>
-
-<member name='_UnrefNode'>
-</member>
-
 <member name='TreeModelIface'>
 </member>
 

@@ -24,15 +24,6 @@ the virtual function pointer for g_list_model_get_item()
 </summary>
 </member>
 
-<member name='_GetItemType'>
-</member>
-
-<member name='_GetNItems'>
-</member>
-
-<member name='_GetItem'>
-</member>
-
 <member name='ListModelInterface'>
 <summary>
 The virtual function table for <see cref="IListModel"/>.

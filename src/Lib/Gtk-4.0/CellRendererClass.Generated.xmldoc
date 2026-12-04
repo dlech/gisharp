@@ -94,27 +94,6 @@ Signal gets emitted when a cell starts to be edited.
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_GetRequestMode'>
-</member>
-
-<member name='_GetPreferredWidth'>
-</member>
-
-<member name='_GetPreferredHeightForWidth'>
-</member>
-
-<member name='_GetPreferredHeight'>
-</member>
-
-<member name='_GetPreferredWidthForHeight'>
-</member>
-
-<member name='_EditingCanceled'>
-</member>
-
-<member name='_EditingStarted'>
-</member>
-
 <member name='CellRendererClass'>
 </member>
 

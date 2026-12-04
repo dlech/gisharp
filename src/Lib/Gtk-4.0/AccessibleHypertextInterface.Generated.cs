@@ -32,13 +32,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getNLinksOffset = (int)((byte*)&layout.GetNLinks - (byte*)&layout);
-            RegisterVirtualMethod(getNLinksOffset, GetNLinksMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetNLinks>(getNLinksOffset);
             int getLinkAtOffset = (int)((byte*)&layout.GetLinkAt - (byte*)&layout);
-            RegisterVirtualMethod(getLinkAtOffset, GetLinkAtMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetLinkAt>(getLinkAtOffset);
         }
-
-        /// <include file="AccessibleHypertextInterface.xmldoc" path="declaration/member[@name='_GetNLinks']/*" />
-        public delegate uint _GetNLinks();
 
         /// <summary>
         /// Unmanaged callback
@@ -53,36 +50,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetNLinks"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetNLinks"/> methods.
         /// </summary>
         public static unsafe class GetNLinksMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetNLinks Create(System.Reflection.MethodInfo methodInfo)
-            {
-                uint unmanagedGetNLinks(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleHypertext>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetNLinks = (_GetNLinks)methodInfo.CreateDelegate(typeof(_GetNLinks), self);
-                        var ret = doGetNLinks();
-                        var ret_ = (uint)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(uint);
-                }
-
-                return unmanagedGetNLinks;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_)
             {
@@ -112,9 +83,6 @@ GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="AccessibleHypertextInterface.xmldoc" path="declaration/member[@name='_GetLinkAt']/*" />
-        public delegate uint _GetLinkAt(uint offset);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -131,37 +99,10 @@ GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self,
 uint offset);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetLinkAt"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetLinkAt"/> methods.
         /// </summary>
         public static unsafe class GetLinkAtMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetLinkAt Create(System.Reflection.MethodInfo methodInfo)
-            {
-                uint unmanagedGetLinkAt(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_, uint offset_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleHypertext>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var offset = (uint)offset_;
-                        var doGetLinkAt = (_GetLinkAt)methodInfo.CreateDelegate(typeof(_GetLinkAt), self);
-                        var ret = doGetLinkAt(offset);
-                        var ret_ = (uint)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(uint);
-                }
-
-                return unmanagedGetLinkAt;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_, uint offset_)
             {

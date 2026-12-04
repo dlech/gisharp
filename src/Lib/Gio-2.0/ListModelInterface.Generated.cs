@@ -32,15 +32,12 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int getItemTypeOffset = (int)((byte*)&layout.GetItemType - (byte*)&layout);
-            RegisterVirtualMethod(getItemTypeOffset, GetItemTypeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetItemType>(getItemTypeOffset);
             int getNItemsOffset = (int)((byte*)&layout.GetNItems - (byte*)&layout);
-            RegisterVirtualMethod(getNItemsOffset, GetNItemsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetNItems>(getNItemsOffset);
             int getItemOffset = (int)((byte*)&layout.GetItem - (byte*)&layout);
-            RegisterVirtualMethod(getItemOffset, GetItemMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetItem>(getItemOffset);
         }
-
-        /// <include file="ListModelInterface.xmldoc" path="declaration/member[@name='_GetItemType']/*" />
-        public delegate GISharp.Runtime.GType _GetItemType();
 
         /// <summary>
         /// Unmanaged callback
@@ -55,36 +52,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetItemType"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetItemType"/> methods.
         /// </summary>
         public static unsafe class GetItemTypeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetItemType Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.GType unmanagedGetItemType(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
-                {
-                    try
-                    {
-                        var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
-                        var doGetItemType = (_GetItemType)methodInfo.CreateDelegate(typeof(_GetItemType), list);
-                        var ret = doGetItemType();
-                        var ret_ = (GISharp.Runtime.GType)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.GType);
-                }
-
-                return unmanagedGetItemType;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.GType Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
             {
@@ -114,9 +85,6 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
             }
         }
 
-        /// <include file="ListModelInterface.xmldoc" path="declaration/member[@name='_GetNItems']/*" />
-        public delegate uint _GetNItems();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -130,36 +98,10 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
 GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetNItems"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetNItems"/> methods.
         /// </summary>
         public static unsafe class GetNItemsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetNItems Create(System.Reflection.MethodInfo methodInfo)
-            {
-                uint unmanagedGetNItems(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
-                {
-                    try
-                    {
-                        var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
-                        var doGetNItems = (_GetNItems)methodInfo.CreateDelegate(typeof(_GetNItems), list);
-                        var ret = doGetNItems();
-                        var ret_ = (uint)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(uint);
-                }
-
-                return unmanagedGetNItems;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
             {
@@ -189,9 +131,6 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
             }
         }
 
-        /// <include file="ListModelInterface.xmldoc" path="declaration/member[@name='_GetItem']/*" />
-        public delegate GISharp.Lib.GObject.Object? _GetItem(uint position);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -208,37 +147,10 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list,
 uint position);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetItem"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetItem"/> methods.
         /// </summary>
         public static unsafe class GetItemMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetItem Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GObject.Object.UnmanagedStruct* unmanagedGetItem(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_, uint position_)
-                {
-                    try
-                    {
-                        var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
-                        var position = (uint)position_;
-                        var doGetItem = (_GetItem)methodInfo.CreateDelegate(typeof(_GetItem), list);
-                        var ret = doGetItem(position);
-                        var ret_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);
-                }
-
-                return unmanagedGetItem;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_, uint position_)
             {

@@ -27,18 +27,6 @@ virtual function for <see cref="Actionable.extension(GISharp.Lib.Gtk.IActionable
 </summary>
 </member>
 
-<member name='_GetActionName'>
-</member>
-
-<member name='_SetActionName'>
-</member>
-
-<member name='_GetActionTargetValue'>
-</member>
-
-<member name='_SetActionTargetValue'>
-</member>
-
 <member name='ActionableInterface'>
 <summary>
 The interface vtable for `GtkActionable`.

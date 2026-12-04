@@ -57,18 +57,6 @@ Returns the aligned width for the given
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_Allocate'>
-</member>
-
-<member name='_Reset'>
-</member>
-
-<member name='_GetPreferredHeightForWidth'>
-</member>
-
-<member name='_GetPreferredWidthForHeight'>
-</member>
-
 <member name='CellAreaContextClass'>
 </member>
 

@@ -61,19 +61,16 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int activateFocusOffset = (int)((byte*)&layout.ActivateFocus - (byte*)&layout);
-            RegisterVirtualMethod(activateFocusOffset, ActivateFocusMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivateFocus>(activateFocusOffset);
             int activateDefaultOffset = (int)((byte*)&layout.ActivateDefault - (byte*)&layout);
-            RegisterVirtualMethod(activateDefaultOffset, ActivateDefaultMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivateDefault>(activateDefaultOffset);
             int keysChangedOffset = (int)((byte*)&layout.KeysChanged - (byte*)&layout);
-            RegisterVirtualMethod(keysChangedOffset, KeysChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedKeysChanged>(keysChangedOffset);
             int enableDebuggingOffset = (int)((byte*)&layout.EnableDebugging - (byte*)&layout);
-            RegisterVirtualMethod(enableDebuggingOffset, EnableDebuggingMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEnableDebugging>(enableDebuggingOffset);
             int closeRequestOffset = (int)((byte*)&layout.CloseRequest - (byte*)&layout);
-            RegisterVirtualMethod(closeRequestOffset, CloseRequestMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCloseRequest>(closeRequestOffset);
         }
-
-        /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_ActivateFocus']/*" />
-        public delegate void _ActivateFocus();
 
         /// <summary>
         /// Unmanaged callback
@@ -88,32 +85,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ActivateFocus"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivateFocus"/> methods.
         /// </summary>
         public static unsafe class ActivateFocusMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivateFocus Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivateFocus(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
-                {
-                    try
-                    {
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var doActivateFocus = (_ActivateFocus)methodInfo.CreateDelegate(typeof(_ActivateFocus), window);
-                        doActivateFocus();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivateFocus;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {
@@ -139,9 +114,6 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
             }
         }
 
-        /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_ActivateDefault']/*" />
-        public delegate void _ActivateDefault();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -155,32 +127,10 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ActivateDefault"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivateDefault"/> methods.
         /// </summary>
         public static unsafe class ActivateDefaultMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivateDefault Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivateDefault(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
-                {
-                    try
-                    {
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var doActivateDefault = (_ActivateDefault)methodInfo.CreateDelegate(typeof(_ActivateDefault), window);
-                        doActivateDefault();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivateDefault;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {
@@ -206,9 +156,6 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
             }
         }
 
-        /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_KeysChanged']/*" />
-        public delegate void _KeysChanged();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -222,32 +169,10 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
         /// <summary>
-        /// Class for marshalling <see cref="_KeysChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedKeysChanged"/> methods.
         /// </summary>
         public static unsafe class KeysChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedKeysChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedKeysChanged(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
-                {
-                    try
-                    {
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var doKeysChanged = (_KeysChanged)methodInfo.CreateDelegate(typeof(_KeysChanged), window);
-                        doKeysChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedKeysChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {
@@ -273,9 +198,6 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
             }
         }
 
-        /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_EnableDebugging']/*" />
-        public delegate bool _EnableDebugging(bool toggle);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -292,37 +214,10 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window,
 GISharp.Runtime.Boolean toggle);
 
         /// <summary>
-        /// Class for marshalling <see cref="_EnableDebugging"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEnableDebugging"/> methods.
         /// </summary>
         public static unsafe class EnableDebuggingMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEnableDebugging Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedEnableDebugging(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_, GISharp.Runtime.Boolean toggle_)
-                {
-                    try
-                    {
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var toggle = GISharp.Runtime.BooleanExtensions.IsTrue(toggle_);
-                        var doEnableDebugging = (_EnableDebugging)methodInfo.CreateDelegate(typeof(_EnableDebugging), window);
-                        var ret = doEnableDebugging(toggle);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedEnableDebugging;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_, GISharp.Runtime.Boolean toggle_)
             {
@@ -353,9 +248,6 @@ GISharp.Runtime.Boolean toggle);
             }
         }
 
-        /// <include file="WindowClass.xmldoc" path="declaration/member[@name='_CloseRequest']/*" />
-        public delegate bool _CloseRequest();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -369,36 +261,10 @@ GISharp.Runtime.Boolean toggle);
 GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CloseRequest"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCloseRequest"/> methods.
         /// </summary>
         public static unsafe class CloseRequestMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCloseRequest Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedCloseRequest(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
-                {
-                    try
-                    {
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var doCloseRequest = (_CloseRequest)methodInfo.CreateDelegate(typeof(_CloseRequest), window);
-                        var ret = doCloseRequest();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedCloseRequest;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {

@@ -29,13 +29,10 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int initAsyncOffset = (int)((byte*)&layout.InitAsync - (byte*)&layout);
-            RegisterVirtualMethod(initAsyncOffset, InitAsyncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInitAsync>(initAsyncOffset);
             int initFinishOffset = (int)((byte*)&layout.InitFinish - (byte*)&layout);
-            RegisterVirtualMethod(initFinishOffset, InitFinishMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInitFinish>(initFinishOffset);
         }
-
-        /// <include file="AsyncInitableIface.xmldoc" path="declaration/member[@name='_InitAsync']/*" />
-        public delegate void _InitAsync(int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <summary>
         /// Unmanaged callback
@@ -62,35 +59,10 @@ delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.
 System.IntPtr userData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InitAsync"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInitAsync"/> methods.
         /// </summary>
         public static unsafe class InitAsyncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInitAsync Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedInitAsync(GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct* initable_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
-                {
-                    try
-                    {
-                        var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
-                        var ioPriority = (int)ioPriority_;
-                        var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doInitAsync = (_InitAsync)methodInfo.CreateDelegate(typeof(_InitAsync), initable);
-                        doInitAsync(ioPriority, callback, cancellable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedInitAsync;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct* initable_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
@@ -119,9 +91,6 @@ System.IntPtr userData);
             }
         }
 
-        /// <include file="AsyncInitableIface.xmldoc" path="declaration/member[@name='_InitFinish']/*" />
-        public delegate void _InitFinish(GISharp.Lib.Gio.IAsyncResult res);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -141,40 +110,10 @@ GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InitFinish"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInitFinish"/> methods.
         /// </summary>
         public static unsafe class InitFinishMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInitFinish Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedInitFinish(GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct* initable_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
-                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
-                        var doInitFinish = (_InitFinish)methodInfo.CreateDelegate(typeof(_InitFinish), initable);
-                        doInitFinish(res);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedInitFinish;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.AsyncInitable.UnmanagedStruct* initable_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

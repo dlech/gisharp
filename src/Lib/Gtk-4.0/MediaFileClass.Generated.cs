@@ -40,13 +40,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int openOffset = (int)((byte*)&layout.Open - (byte*)&layout);
-            RegisterVirtualMethod(openOffset, OpenMarshal.Create);
+            RegisterVirtualMethod<UnmanagedOpen>(openOffset);
             int closeOffset = (int)((byte*)&layout.Close - (byte*)&layout);
-            RegisterVirtualMethod(closeOffset, CloseMarshal.Create);
+            RegisterVirtualMethod<UnmanagedClose>(closeOffset);
         }
-
-        /// <include file="MediaFileClass.xmldoc" path="declaration/member[@name='_Open']/*" />
-        public delegate void _Open();
 
         /// <summary>
         /// Unmanaged callback
@@ -61,32 +58,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Open"/> methods.
+        /// Class for marshalling <see cref="UnmanagedOpen"/> methods.
         /// </summary>
         public static unsafe class OpenMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedOpen Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedOpen(GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaFile.GetInstance<GISharp.Lib.Gtk.MediaFile>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doOpen = (_Open)methodInfo.CreateDelegate(typeof(_Open), self);
-                        doOpen();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedOpen;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self_)
             {
@@ -112,9 +87,6 @@ GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self);
             }
         }
 
-        /// <include file="MediaFileClass.xmldoc" path="declaration/member[@name='_Close']/*" />
-        public delegate void _Close();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -128,32 +100,10 @@ GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self);
 GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Close"/> methods.
+        /// Class for marshalling <see cref="UnmanagedClose"/> methods.
         /// </summary>
         public static unsafe class CloseMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedClose Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedClose(GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.MediaFile.GetInstance<GISharp.Lib.Gtk.MediaFile>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doClose = (_Close)methodInfo.CreateDelegate(typeof(_Close), self);
-                        doClose();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedClose;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaFile.UnmanagedStruct* self_)
             {

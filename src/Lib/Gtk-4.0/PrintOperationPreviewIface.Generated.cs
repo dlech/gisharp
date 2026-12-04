@@ -61,17 +61,14 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int readyOffset = (int)((byte*)&layout.Ready - (byte*)&layout);
-            RegisterVirtualMethod(readyOffset, ReadyMarshal.Create);
+            RegisterVirtualMethod<UnmanagedReady>(readyOffset);
             int renderPageOffset = (int)((byte*)&layout.RenderPage - (byte*)&layout);
-            RegisterVirtualMethod(renderPageOffset, RenderPageMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRenderPage>(renderPageOffset);
             int isSelectedOffset = (int)((byte*)&layout.IsSelected - (byte*)&layout);
-            RegisterVirtualMethod(isSelectedOffset, IsSelectedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedIsSelected>(isSelectedOffset);
             int endPreviewOffset = (int)((byte*)&layout.EndPreview - (byte*)&layout);
-            RegisterVirtualMethod(endPreviewOffset, EndPreviewMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEndPreview>(endPreviewOffset);
         }
-
-        /// <include file="PrintOperationPreviewIface.xmldoc" path="declaration/member[@name='_Ready']/*" />
-        public delegate void _Ready(GISharp.Lib.Gtk.PrintContext context);
 
         /// <summary>
         /// Unmanaged callback
@@ -89,33 +86,10 @@ GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview,
 GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Ready"/> methods.
+        /// Class for marshalling <see cref="UnmanagedReady"/> methods.
         /// </summary>
         public static unsafe class ReadyMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedReady Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedReady(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_)
-                {
-                    try
-                    {
-                        var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
-                        var context = GISharp.Lib.Gtk.PrintContext.GetInstance<GISharp.Lib.Gtk.PrintContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
-                        var doReady = (_Ready)methodInfo.CreateDelegate(typeof(_Ready), preview);
-                        doReady(context);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedReady;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_)
             {
@@ -142,9 +116,6 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
             }
         }
 
-        /// <include file="PrintOperationPreviewIface.xmldoc" path="declaration/member[@name='_RenderPage']/*" />
-        public delegate void _RenderPage(int pageNr);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -161,33 +132,10 @@ GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview,
 int pageNr);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RenderPage"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRenderPage"/> methods.
         /// </summary>
         public static unsafe class RenderPageMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRenderPage Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRenderPage(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, int pageNr_)
-                {
-                    try
-                    {
-                        var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
-                        var pageNr = (int)pageNr_;
-                        var doRenderPage = (_RenderPage)methodInfo.CreateDelegate(typeof(_RenderPage), preview);
-                        doRenderPage(pageNr);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRenderPage;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, int pageNr_)
             {
@@ -214,9 +162,6 @@ int pageNr);
             }
         }
 
-        /// <include file="PrintOperationPreviewIface.xmldoc" path="declaration/member[@name='_IsSelected']/*" />
-        public delegate bool _IsSelected(int pageNr);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -233,37 +178,10 @@ GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview,
 int pageNr);
 
         /// <summary>
-        /// Class for marshalling <see cref="_IsSelected"/> methods.
+        /// Class for marshalling <see cref="UnmanagedIsSelected"/> methods.
         /// </summary>
         public static unsafe class IsSelectedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedIsSelected Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedIsSelected(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, int pageNr_)
-                {
-                    try
-                    {
-                        var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
-                        var pageNr = (int)pageNr_;
-                        var doIsSelected = (_IsSelected)methodInfo.CreateDelegate(typeof(_IsSelected), preview);
-                        var ret = doIsSelected(pageNr);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedIsSelected;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, int pageNr_)
             {
@@ -294,9 +212,6 @@ int pageNr);
             }
         }
 
-        /// <include file="PrintOperationPreviewIface.xmldoc" path="declaration/member[@name='_EndPreview']/*" />
-        public delegate void _EndPreview();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -310,32 +225,10 @@ int pageNr);
 GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview);
 
         /// <summary>
-        /// Class for marshalling <see cref="_EndPreview"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEndPreview"/> methods.
         /// </summary>
         public static unsafe class EndPreviewMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEndPreview Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedEndPreview(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_)
-                {
-                    try
-                    {
-                        var preview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)preview_, GISharp.Runtime.Transfer.None)!;
-                        var doEndPreview = (_EndPreview)methodInfo.CreateDelegate(typeof(_EndPreview), preview);
-                        doEndPreview();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedEndPreview;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_)
             {

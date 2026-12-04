@@ -45,18 +45,6 @@
 <member name='UnmanagedStruct.Padding9'>
 </member>
 
-<member name='_PrintLiteral'>
-</member>
-
-<member name='_PrinterrLiteral'>
-</member>
-
-<member name='_GetStdin'>
-</member>
-
-<member name='_Done'>
-</member>
-
 <member name='ApplicationCommandLineClass'>
 <summary>
 The <see cref="ApplicationCommandLineClass"/>-struct

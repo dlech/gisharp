@@ -24,15 +24,6 @@ Asks the `GtkTreeDragSource` to delete the row at
 </summary>
 </member>
 
-<member name='_RowDraggable'>
-</member>
-
-<member name='_DragDataGet'>
-</member>
-
-<member name='_DragDataDelete'>
-</member>
-
 <member name='TreeDragSourceIface'>
 </member>
 

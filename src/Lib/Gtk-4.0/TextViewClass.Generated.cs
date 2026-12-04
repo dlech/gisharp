@@ -85,33 +85,30 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int moveCursorOffset = (int)((byte*)&layout.MoveCursor - (byte*)&layout);
-            RegisterVirtualMethod(moveCursorOffset, MoveCursorMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMoveCursor>(moveCursorOffset);
             int setAnchorOffset = (int)((byte*)&layout.SetAnchor - (byte*)&layout);
-            RegisterVirtualMethod(setAnchorOffset, SetAnchorMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetAnchor>(setAnchorOffset);
             int insertAtCursorOffset = (int)((byte*)&layout.InsertAtCursor - (byte*)&layout);
-            RegisterVirtualMethod(insertAtCursorOffset, InsertAtCursorMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInsertAtCursor>(insertAtCursorOffset);
             int deleteFromCursorOffset = (int)((byte*)&layout.DeleteFromCursor - (byte*)&layout);
-            RegisterVirtualMethod(deleteFromCursorOffset, DeleteFromCursorMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDeleteFromCursor>(deleteFromCursorOffset);
             int backspaceOffset = (int)((byte*)&layout.Backspace - (byte*)&layout);
-            RegisterVirtualMethod(backspaceOffset, BackspaceMarshal.Create);
+            RegisterVirtualMethod<UnmanagedBackspace>(backspaceOffset);
             int cutClipboardOffset = (int)((byte*)&layout.CutClipboard - (byte*)&layout);
-            RegisterVirtualMethod(cutClipboardOffset, CutClipboardMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCutClipboard>(cutClipboardOffset);
             int copyClipboardOffset = (int)((byte*)&layout.CopyClipboard - (byte*)&layout);
-            RegisterVirtualMethod(copyClipboardOffset, CopyClipboardMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCopyClipboard>(copyClipboardOffset);
             int pasteClipboardOffset = (int)((byte*)&layout.PasteClipboard - (byte*)&layout);
-            RegisterVirtualMethod(pasteClipboardOffset, PasteClipboardMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPasteClipboard>(pasteClipboardOffset);
             int toggleOverwriteOffset = (int)((byte*)&layout.ToggleOverwrite - (byte*)&layout);
-            RegisterVirtualMethod(toggleOverwriteOffset, ToggleOverwriteMarshal.Create);
+            RegisterVirtualMethod<UnmanagedToggleOverwrite>(toggleOverwriteOffset);
             int snapshotLayerOffset = (int)((byte*)&layout.SnapshotLayer - (byte*)&layout);
-            RegisterVirtualMethod(snapshotLayerOffset, SnapshotLayerMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSnapshotLayer>(snapshotLayerOffset);
             int extendSelectionOffset = (int)((byte*)&layout.ExtendSelection - (byte*)&layout);
-            RegisterVirtualMethod(extendSelectionOffset, ExtendSelectionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedExtendSelection>(extendSelectionOffset);
             int insertEmojiOffset = (int)((byte*)&layout.InsertEmoji - (byte*)&layout);
-            RegisterVirtualMethod(insertEmojiOffset, InsertEmojiMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInsertEmoji>(insertEmojiOffset);
         }
-
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_MoveCursor']/*" />
-        public delegate void _MoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extendSelection);
 
         /// <summary>
         /// Unmanaged callback
@@ -135,35 +132,10 @@ int count,
 GISharp.Runtime.Boolean extendSelection);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MoveCursor"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMoveCursor"/> methods.
         /// </summary>
         public static unsafe class MoveCursorMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMoveCursor Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMoveCursor(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extendSelection_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var step = (GISharp.Lib.Gtk.MovementStep)step_;
-                        var count = (int)count_;
-                        var extendSelection = GISharp.Runtime.BooleanExtensions.IsTrue(extendSelection_);
-                        var doMoveCursor = (_MoveCursor)methodInfo.CreateDelegate(typeof(_MoveCursor), textView);
-                        doMoveCursor(step, count, extendSelection);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMoveCursor;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extendSelection_)
             {
@@ -192,9 +164,6 @@ GISharp.Runtime.Boolean extendSelection);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_SetAnchor']/*" />
-        public delegate void _SetAnchor();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -208,32 +177,10 @@ GISharp.Runtime.Boolean extendSelection);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetAnchor"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetAnchor"/> methods.
         /// </summary>
         public static unsafe class SetAnchorMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetAnchor Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetAnchor(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doSetAnchor = (_SetAnchor)methodInfo.CreateDelegate(typeof(_SetAnchor), textView);
-                        doSetAnchor();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetAnchor;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
@@ -259,9 +206,6 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_InsertAtCursor']/*" />
-        public delegate void _InsertAtCursor(string str);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -278,33 +222,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
 byte* str);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InsertAtCursor"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInsertAtCursor"/> methods.
         /// </summary>
         public static unsafe class InsertAtCursorMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInsertAtCursor Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedInsertAtCursor(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, byte* str_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var str = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)str_)!;
-                        var doInsertAtCursor = (_InsertAtCursor)methodInfo.CreateDelegate(typeof(_InsertAtCursor), textView);
-                        doInsertAtCursor(str);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedInsertAtCursor;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, byte* str_)
             {
@@ -331,9 +252,6 @@ byte* str);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_DeleteFromCursor']/*" />
-        public delegate void _DeleteFromCursor(GISharp.Lib.Gtk.DeleteType type, int count);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -353,34 +271,10 @@ GISharp.Lib.Gtk.DeleteType type,
 int count);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DeleteFromCursor"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDeleteFromCursor"/> methods.
         /// </summary>
         public static unsafe class DeleteFromCursorMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDeleteFromCursor Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDeleteFromCursor(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.DeleteType type_, int count_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var type = (GISharp.Lib.Gtk.DeleteType)type_;
-                        var count = (int)count_;
-                        var doDeleteFromCursor = (_DeleteFromCursor)methodInfo.CreateDelegate(typeof(_DeleteFromCursor), textView);
-                        doDeleteFromCursor(type, count);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDeleteFromCursor;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.DeleteType type_, int count_)
             {
@@ -408,9 +302,6 @@ int count);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_Backspace']/*" />
-        public delegate void _Backspace();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -424,32 +315,10 @@ int count);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Backspace"/> methods.
+        /// Class for marshalling <see cref="UnmanagedBackspace"/> methods.
         /// </summary>
         public static unsafe class BackspaceMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedBackspace Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedBackspace(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doBackspace = (_Backspace)methodInfo.CreateDelegate(typeof(_Backspace), textView);
-                        doBackspace();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedBackspace;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
@@ -475,9 +344,6 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_CutClipboard']/*" />
-        public delegate void _CutClipboard();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -491,32 +357,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CutClipboard"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCutClipboard"/> methods.
         /// </summary>
         public static unsafe class CutClipboardMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCutClipboard Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCutClipboard(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doCutClipboard = (_CutClipboard)methodInfo.CreateDelegate(typeof(_CutClipboard), textView);
-                        doCutClipboard();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCutClipboard;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
@@ -542,9 +386,6 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_CopyClipboard']/*" />
-        public delegate void _CopyClipboard();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -558,32 +399,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CopyClipboard"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCopyClipboard"/> methods.
         /// </summary>
         public static unsafe class CopyClipboardMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCopyClipboard Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCopyClipboard(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doCopyClipboard = (_CopyClipboard)methodInfo.CreateDelegate(typeof(_CopyClipboard), textView);
-                        doCopyClipboard();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCopyClipboard;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
@@ -609,9 +428,6 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_PasteClipboard']/*" />
-        public delegate void _PasteClipboard();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -625,32 +441,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_PasteClipboard"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPasteClipboard"/> methods.
         /// </summary>
         public static unsafe class PasteClipboardMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPasteClipboard Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPasteClipboard(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doPasteClipboard = (_PasteClipboard)methodInfo.CreateDelegate(typeof(_PasteClipboard), textView);
-                        doPasteClipboard();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPasteClipboard;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
@@ -676,9 +470,6 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_ToggleOverwrite']/*" />
-        public delegate void _ToggleOverwrite();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -692,32 +483,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ToggleOverwrite"/> methods.
+        /// Class for marshalling <see cref="UnmanagedToggleOverwrite"/> methods.
         /// </summary>
         public static unsafe class ToggleOverwriteMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedToggleOverwrite Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedToggleOverwrite(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doToggleOverwrite = (_ToggleOverwrite)methodInfo.CreateDelegate(typeof(_ToggleOverwrite), textView);
-                        doToggleOverwrite();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedToggleOverwrite;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
@@ -743,9 +512,6 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_SnapshotLayer']/*" />
-        public delegate void _SnapshotLayer(GISharp.Lib.Gtk.TextViewLayer layer, GISharp.Lib.Gtk.Snapshot snapshot);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -765,34 +531,10 @@ GISharp.Lib.Gtk.TextViewLayer layer,
 GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SnapshotLayer"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSnapshotLayer"/> methods.
         /// </summary>
         public static unsafe class SnapshotLayerMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSnapshotLayer Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSnapshotLayer(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextViewLayer layer_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var layer = (GISharp.Lib.Gtk.TextViewLayer)layer_;
-                        var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
-                        var doSnapshotLayer = (_SnapshotLayer)methodInfo.CreateDelegate(typeof(_SnapshotLayer), textView);
-                        doSnapshotLayer(layer, snapshot);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSnapshotLayer;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextViewLayer layer_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
             {
@@ -820,9 +562,6 @@ GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_ExtendSelection']/*" />
-        public delegate bool _ExtendSelection(GISharp.Lib.Gtk.TextExtendSelection granularity, in GISharp.Lib.Gtk.TextIter location, ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -848,40 +587,10 @@ GISharp.Lib.Gtk.TextIter* start,
 GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ExtendSelection"/> methods.
+        /// Class for marshalling <see cref="UnmanagedExtendSelection"/> methods.
         /// </summary>
         public static unsafe class ExtendSelectionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedExtendSelection Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedExtendSelection(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextExtendSelection granularity_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var granularity = (GISharp.Lib.Gtk.TextExtendSelection)granularity_;
-                        ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
-                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
-                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
-                        var doExtendSelection = (_ExtendSelection)methodInfo.CreateDelegate(typeof(_ExtendSelection), textView);
-                        var ret = doExtendSelection(granularity, location, ref start, ref end);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedExtendSelection;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextExtendSelection granularity_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
             {
@@ -915,9 +624,6 @@ GISharp.Lib.Gtk.TextIter* end);
             }
         }
 
-        /// <include file="TextViewClass.xmldoc" path="declaration/member[@name='_InsertEmoji']/*" />
-        public delegate void _InsertEmoji();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -931,32 +637,10 @@ GISharp.Lib.Gtk.TextIter* end);
 GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InsertEmoji"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInsertEmoji"/> methods.
         /// </summary>
         public static unsafe class InsertEmojiMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInsertEmoji Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedInsertEmoji(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
-                {
-                    try
-                    {
-                        var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
-                        var doInsertEmoji = (_InsertEmoji)methodInfo.CreateDelegate(typeof(_InsertEmoji), textView);
-                        doInsertEmoji();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedInsertEmoji;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {

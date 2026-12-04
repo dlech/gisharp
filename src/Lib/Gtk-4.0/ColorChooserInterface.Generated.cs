@@ -70,13 +70,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int setRgbaOffset = (int)((byte*)&layout.SetRgba - (byte*)&layout);
-            RegisterVirtualMethod(setRgbaOffset, SetRgbaMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSetRgba>(setRgbaOffset);
             int colorActivatedOffset = (int)((byte*)&layout.ColorActivated - (byte*)&layout);
-            RegisterVirtualMethod(colorActivatedOffset, ColorActivatedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedColorActivated>(colorActivatedOffset);
         }
-
-        /// <include file="ColorChooserInterface.xmldoc" path="declaration/member[@name='_SetRgba']/*" />
-        public delegate void _SetRgba(GISharp.Lib.Gdk.Rgba color);
 
         /// <summary>
         /// Unmanaged callback
@@ -94,33 +91,10 @@ GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser,
 GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
 
         /// <summary>
-        /// Class for marshalling <see cref="_SetRgba"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSetRgba"/> methods.
         /// </summary>
         public static unsafe class SetRgbaMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSetRgba Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSetRgba(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
-                {
-                    try
-                    {
-                        var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IColorChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
-                        var color = GISharp.Lib.Gdk.Rgba.GetInstance<GISharp.Lib.Gdk.Rgba>((System.IntPtr)color_, GISharp.Runtime.Transfer.None)!;
-                        var doSetRgba = (_SetRgba)methodInfo.CreateDelegate(typeof(_SetRgba), chooser);
-                        doSetRgba(color);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSetRgba;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
             {
@@ -147,9 +121,6 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
             }
         }
 
-        /// <include file="ColorChooserInterface.xmldoc" path="declaration/member[@name='_ColorActivated']/*" />
-        public delegate void _ColorActivated(GISharp.Lib.Gdk.Rgba color);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -166,33 +137,10 @@ GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser,
 GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ColorActivated"/> methods.
+        /// Class for marshalling <see cref="UnmanagedColorActivated"/> methods.
         /// </summary>
         public static unsafe class ColorActivatedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedColorActivated Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedColorActivated(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
-                {
-                    try
-                    {
-                        var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IColorChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
-                        var color = GISharp.Lib.Gdk.Rgba.GetInstance<GISharp.Lib.Gdk.Rgba>((System.IntPtr)color_, GISharp.Runtime.Transfer.None)!;
-                        var doColorActivated = (_ColorActivated)methodInfo.CreateDelegate(typeof(_ColorActivated), chooser);
-                        doColorActivated(color);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedColorActivated;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
             {

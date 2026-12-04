@@ -52,13 +52,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int matchOffset = (int)((byte*)&layout.Match - (byte*)&layout);
-            RegisterVirtualMethod(matchOffset, MatchMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMatch>(matchOffset);
             int getStrictnessOffset = (int)((byte*)&layout.GetStrictness - (byte*)&layout);
-            RegisterVirtualMethod(getStrictnessOffset, GetStrictnessMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetStrictness>(getStrictnessOffset);
         }
-
-        /// <include file="FilterClass.xmldoc" path="declaration/member[@name='_Match']/*" />
-        public delegate bool _Match(GISharp.Lib.GObject.Object? item);
 
         /// <summary>
         /// Unmanaged callback
@@ -76,37 +73,10 @@ GISharp.Lib.Gtk.Filter.UnmanagedStruct* self,
 GISharp.Lib.GObject.Object.UnmanagedStruct* item);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Match"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMatch"/> methods.
         /// </summary>
         public static unsafe class MatchMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMatch Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedMatch(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_, GISharp.Lib.GObject.Object.UnmanagedStruct* item_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.Filter.GetInstance<GISharp.Lib.Gtk.Filter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var item = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)item_, GISharp.Runtime.Transfer.None);
-                        var doMatch = (_Match)methodInfo.CreateDelegate(typeof(_Match), self);
-                        var ret = doMatch(item);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedMatch;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_, GISharp.Lib.GObject.Object.UnmanagedStruct* item_)
             {
@@ -137,9 +107,6 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item);
             }
         }
 
-        /// <include file="FilterClass.xmldoc" path="declaration/member[@name='_GetStrictness']/*" />
-        public delegate GISharp.Lib.Gtk.FilterMatch _GetStrictness();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -153,36 +120,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item);
 GISharp.Lib.Gtk.Filter.UnmanagedStruct* self);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetStrictness"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetStrictness"/> methods.
         /// </summary>
         public static unsafe class GetStrictnessMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetStrictness Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gtk.FilterMatch unmanagedGetStrictness(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_)
-                {
-                    try
-                    {
-                        var self = GISharp.Lib.Gtk.Filter.GetInstance<GISharp.Lib.Gtk.Filter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var doGetStrictness = (_GetStrictness)methodInfo.CreateDelegate(typeof(_GetStrictness), self);
-                        var ret = doGetStrictness();
-                        var ret_ = (GISharp.Lib.Gtk.FilterMatch)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gtk.FilterMatch);
-                }
-
-                return unmanagedGetStrictness;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.FilterMatch Callback(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_)
             {

@@ -64,33 +64,6 @@ Get the underlying `GtkCellArea` which might be
 </summary>
 </member>
 
-<member name='_PackStart'>
-</member>
-
-<member name='_PackEnd'>
-</member>
-
-<member name='_Clear'>
-</member>
-
-<member name='_AddAttribute'>
-</member>
-
-<member name='_SetCellDataFunc'>
-</member>
-
-<member name='_ClearAttributes'>
-</member>
-
-<member name='_Reorder'>
-</member>
-
-<member name='_GetCells'>
-</member>
-
-<member name='_GetArea'>
-</member>
-
 <member name='CellLayoutIface'>
 </member>
 

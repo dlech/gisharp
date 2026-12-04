@@ -31,15 +31,12 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getTypeFromNameOffset = (int)((byte*)&layout.GetTypeFromName - (byte*)&layout);
-            RegisterVirtualMethod(getTypeFromNameOffset, GetTypeFromNameMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetTypeFromName>(getTypeFromNameOffset);
             int getTypeFromFunctionOffset = (int)((byte*)&layout.GetTypeFromFunction - (byte*)&layout);
-            RegisterVirtualMethod(getTypeFromFunctionOffset, GetTypeFromFunctionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetTypeFromFunction>(getTypeFromFunctionOffset);
             int createClosureOffset = (int)((byte*)&layout.CreateClosure - (byte*)&layout);
-            RegisterVirtualMethod(createClosureOffset, CreateClosureMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCreateClosure>(createClosureOffset);
         }
-
-        /// <include file="BuilderScopeInterface.xmldoc" path="declaration/member[@name='_GetTypeFromName']/*" />
-        public delegate GISharp.Runtime.GType _GetTypeFromName(GISharp.Lib.Gtk.Builder builder, string typeName);
 
         /// <summary>
         /// Unmanaged callback
@@ -60,38 +57,10 @@ GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder,
 byte* typeName);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetTypeFromName"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetTypeFromName"/> methods.
         /// </summary>
         public static unsafe class GetTypeFromNameMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetTypeFromName Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.GType unmanagedGetTypeFromName(GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* self_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* typeName_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuilderScope>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var typeName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)typeName_)!;
-                        var doGetTypeFromName = (_GetTypeFromName)methodInfo.CreateDelegate(typeof(_GetTypeFromName), self);
-                        var ret = doGetTypeFromName(builder, typeName);
-                        var ret_ = (GISharp.Runtime.GType)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.GType);
-                }
-
-                return unmanagedGetTypeFromName;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.GType Callback(GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* self_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* typeName_)
             {
@@ -123,9 +92,6 @@ byte* typeName);
             }
         }
 
-        /// <include file="BuilderScopeInterface.xmldoc" path="declaration/member[@name='_GetTypeFromFunction']/*" />
-        public delegate GISharp.Runtime.GType _GetTypeFromFunction(GISharp.Lib.Gtk.Builder builder, string functionName);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -145,38 +111,10 @@ GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder,
 byte* functionName);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetTypeFromFunction"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetTypeFromFunction"/> methods.
         /// </summary>
         public static unsafe class GetTypeFromFunctionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetTypeFromFunction Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.GType unmanagedGetTypeFromFunction(GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* self_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* functionName_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuilderScope>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var functionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)functionName_)!;
-                        var doGetTypeFromFunction = (_GetTypeFromFunction)methodInfo.CreateDelegate(typeof(_GetTypeFromFunction), self);
-                        var ret = doGetTypeFromFunction(builder, functionName);
-                        var ret_ = (GISharp.Runtime.GType)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.GType);
-                }
-
-                return unmanagedGetTypeFromFunction;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.GType Callback(GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* self_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* functionName_)
             {
@@ -208,9 +146,6 @@ byte* functionName);
             }
         }
 
-        /// <include file="BuilderScopeInterface.xmldoc" path="declaration/member[@name='_CreateClosure']/*" />
-        public delegate GISharp.Lib.GObject.Closure _CreateClosure(GISharp.Lib.Gtk.Builder builder, string functionName, GISharp.Lib.Gtk.BuilderClosureFlags flags, GISharp.Lib.GObject.Object? @object);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -239,44 +174,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CreateClosure"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCreateClosure"/> methods.
         /// </summary>
         public static unsafe class CreateClosureMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCreateClosure Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.GObject.Closure.UnmanagedStruct* unmanagedCreateClosure(GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* self_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* functionName_, GISharp.Lib.Gtk.BuilderClosureFlags flags_, GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IBuilderScope>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
-                        var builder = GISharp.Lib.Gtk.Builder.GetInstance<GISharp.Lib.Gtk.Builder>((System.IntPtr)builder_, GISharp.Runtime.Transfer.None)!;
-                        var functionName = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)functionName_)!;
-                        var flags = (GISharp.Lib.Gtk.BuilderClosureFlags)flags_;
-                        var @object = GISharp.Lib.GObject.Object.GetInstance<GISharp.Lib.GObject.Object>((System.IntPtr)@object_, GISharp.Runtime.Transfer.None);
-                        var doCreateClosure = (_CreateClosure)methodInfo.CreateDelegate(typeof(_CreateClosure), self);
-                        var ret = doCreateClosure(builder, functionName, flags, @object);
-                        var ret_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.GObject.Closure.UnmanagedStruct*);
-                }
-
-                return unmanagedCreateClosure;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GObject.Closure.UnmanagedStruct* Callback(GISharp.Lib.Gtk.BuilderScope.UnmanagedStruct* self_, GISharp.Lib.Gtk.Builder.UnmanagedStruct* builder_, byte* functionName_, GISharp.Lib.Gtk.BuilderClosureFlags flags_, GISharp.Lib.GObject.Object.UnmanagedStruct* @object_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

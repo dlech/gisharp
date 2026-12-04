@@ -18,12 +18,6 @@ Finishes initialization of the object.
 </summary>
 </member>
 
-<member name='_InitAsync'>
-</member>
-
-<member name='_InitFinish'>
-</member>
-
 <member name='AsyncInitableIface'>
 <summary>
 Provides an interface for asynchronous initializing object such that

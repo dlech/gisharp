@@ -61,17 +61,14 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int valueChangedOffset = (int)((byte*)&layout.ValueChanged - (byte*)&layout);
-            RegisterVirtualMethod(valueChangedOffset, ValueChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValueChanged>(valueChangedOffset);
             int adjustBoundsOffset = (int)((byte*)&layout.AdjustBounds - (byte*)&layout);
-            RegisterVirtualMethod(adjustBoundsOffset, AdjustBoundsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedAdjustBounds>(adjustBoundsOffset);
             int moveSliderOffset = (int)((byte*)&layout.MoveSlider - (byte*)&layout);
-            RegisterVirtualMethod(moveSliderOffset, MoveSliderMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMoveSlider>(moveSliderOffset);
             int changeValueOffset = (int)((byte*)&layout.ChangeValue - (byte*)&layout);
-            RegisterVirtualMethod(changeValueOffset, ChangeValueMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChangeValue>(changeValueOffset);
         }
-
-        /// <include file="RangeClass.xmldoc" path="declaration/member[@name='_ValueChanged']/*" />
-        public delegate void _ValueChanged();
 
         /// <summary>
         /// Unmanaged callback
@@ -86,32 +83,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Range.UnmanagedStruct* range);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValueChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValueChanged"/> methods.
         /// </summary>
         public static unsafe class ValueChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValueChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedValueChanged(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_)
-                {
-                    try
-                    {
-                        var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
-                        var doValueChanged = (_ValueChanged)methodInfo.CreateDelegate(typeof(_ValueChanged), range);
-                        doValueChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedValueChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_)
             {
@@ -137,9 +112,6 @@ GISharp.Lib.Gtk.Range.UnmanagedStruct* range);
             }
         }
 
-        /// <include file="RangeClass.xmldoc" path="declaration/member[@name='_AdjustBounds']/*" />
-        public delegate void _AdjustBounds(double newValue);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -156,33 +128,10 @@ GISharp.Lib.Gtk.Range.UnmanagedStruct* range,
 double newValue);
 
         /// <summary>
-        /// Class for marshalling <see cref="_AdjustBounds"/> methods.
+        /// Class for marshalling <see cref="UnmanagedAdjustBounds"/> methods.
         /// </summary>
         public static unsafe class AdjustBoundsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedAdjustBounds Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedAdjustBounds(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, double newValue_)
-                {
-                    try
-                    {
-                        var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
-                        var newValue = (double)newValue_;
-                        var doAdjustBounds = (_AdjustBounds)methodInfo.CreateDelegate(typeof(_AdjustBounds), range);
-                        doAdjustBounds(newValue);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedAdjustBounds;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, double newValue_)
             {
@@ -209,9 +158,6 @@ double newValue);
             }
         }
 
-        /// <include file="RangeClass.xmldoc" path="declaration/member[@name='_MoveSlider']/*" />
-        public delegate void _MoveSlider(GISharp.Lib.Gtk.ScrollType scroll);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -228,33 +174,10 @@ GISharp.Lib.Gtk.Range.UnmanagedStruct* range,
 GISharp.Lib.Gtk.ScrollType scroll);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MoveSlider"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMoveSlider"/> methods.
         /// </summary>
         public static unsafe class MoveSliderMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMoveSlider Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMoveSlider(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_)
-                {
-                    try
-                    {
-                        var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
-                        var scroll = (GISharp.Lib.Gtk.ScrollType)scroll_;
-                        var doMoveSlider = (_MoveSlider)methodInfo.CreateDelegate(typeof(_MoveSlider), range);
-                        doMoveSlider(scroll);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMoveSlider;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_)
             {
@@ -281,9 +204,6 @@ GISharp.Lib.Gtk.ScrollType scroll);
             }
         }
 
-        /// <include file="RangeClass.xmldoc" path="declaration/member[@name='_ChangeValue']/*" />
-        public delegate bool _ChangeValue(GISharp.Lib.Gtk.ScrollType scroll, double newValue);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -303,38 +223,10 @@ GISharp.Lib.Gtk.ScrollType scroll,
 double newValue);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ChangeValue"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChangeValue"/> methods.
         /// </summary>
         public static unsafe class ChangeValueMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChangeValue Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedChangeValue(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_, double newValue_)
-                {
-                    try
-                    {
-                        var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
-                        var scroll = (GISharp.Lib.Gtk.ScrollType)scroll_;
-                        var newValue = (double)newValue_;
-                        var doChangeValue = (_ChangeValue)methodInfo.CreateDelegate(typeof(_ChangeValue), range);
-                        var ret = doChangeValue(scroll, newValue);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedChangeValue;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_, double newValue_)
             {

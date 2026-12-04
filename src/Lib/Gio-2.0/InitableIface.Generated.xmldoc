@@ -12,9 +12,6 @@ Initializes the object.
 </summary>
 </member>
 
-<member name='_Init'>
-</member>
-
 <member name='InitableIface'>
 <summary>
 Provides an interface for initializing object such that initialization

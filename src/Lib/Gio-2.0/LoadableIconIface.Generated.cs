@@ -31,15 +31,12 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int loadOffset = (int)((byte*)&layout.Load - (byte*)&layout);
-            RegisterVirtualMethod(loadOffset, LoadMarshal.Create);
+            RegisterVirtualMethod<UnmanagedLoad>(loadOffset);
             int loadAsyncOffset = (int)((byte*)&layout.LoadAsync - (byte*)&layout);
-            RegisterVirtualMethod(loadAsyncOffset, LoadAsyncMarshal.Create);
+            RegisterVirtualMethod<UnmanagedLoadAsync>(loadAsyncOffset);
             int loadFinishOffset = (int)((byte*)&layout.LoadFinish - (byte*)&layout);
-            RegisterVirtualMethod(loadFinishOffset, LoadFinishMarshal.Create);
+            RegisterVirtualMethod<UnmanagedLoadFinish>(loadFinishOffset);
         }
-
-        /// <include file="LoadableIconIface.xmldoc" path="declaration/member[@name='_Load']/*" />
-        public delegate GISharp.Lib.Gio.InputStream _Load(int size, out string type, GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <summary>
         /// Unmanaged callback
@@ -66,47 +63,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Load"/> methods.
+        /// Class for marshalling <see cref="UnmanagedLoad"/> methods.
         /// </summary>
         public static unsafe class LoadMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedLoad Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.InputStream.UnmanagedStruct* unmanagedLoad(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, int size_, byte** type_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var size = (int)size_;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doLoad = (_Load)methodInfo.CreateDelegate(typeof(_Load), icon);
-                        var ret = doLoad(size,out var type, cancellable);
-                        if (type_ is not null)
-                        {
-                            *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
-                        }
-
-                        var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
-                }
-
-                return unmanagedLoad;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, int size_, byte** type_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -147,9 +107,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="LoadableIconIface.xmldoc" path="declaration/member[@name='_LoadAsync']/*" />
-        public delegate void _LoadAsync(int size, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -175,35 +132,10 @@ delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.
 System.IntPtr userData);
 
         /// <summary>
-        /// Class for marshalling <see cref="_LoadAsync"/> methods.
+        /// Class for marshalling <see cref="UnmanagedLoadAsync"/> methods.
         /// </summary>
         public static unsafe class LoadAsyncMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedLoadAsync Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedLoadAsync(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, int size_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
-                {
-                    try
-                    {
-                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var size = (int)size_;
-                        var callback = callback_ is null ? default(GISharp.Lib.Gio.AsyncReadyCallback) : GISharp.Lib.Gio.AsyncReadyCallbackMarshal.FromPointer(callback_, userData_);
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doLoadAsync = (_LoadAsync)methodInfo.CreateDelegate(typeof(_LoadAsync), icon);
-                        doLoadAsync(size, callback, cancellable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedLoadAsync;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, int size_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
@@ -232,9 +164,6 @@ System.IntPtr userData);
             }
         }
 
-        /// <include file="LoadableIconIface.xmldoc" path="declaration/member[@name='_LoadFinish']/*" />
-        public delegate GISharp.Lib.Gio.InputStream _LoadFinish(GISharp.Lib.Gio.IAsyncResult res, out string type);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -257,46 +186,10 @@ byte** type,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_LoadFinish"/> methods.
+        /// Class for marshalling <see cref="UnmanagedLoadFinish"/> methods.
         /// </summary>
         public static unsafe class LoadFinishMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedLoadFinish Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.InputStream.UnmanagedStruct* unmanagedLoadFinish(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, byte** type_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ILoadableIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
-                        var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
-                        var doLoadFinish = (_LoadFinish)methodInfo.CreateDelegate(typeof(_LoadFinish), icon);
-                        var ret = doLoadFinish(res,out var type);
-                        if (type_ is not null)
-                        {
-                            *type_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(type);
-                        }
-
-                        var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
-                }
-
-                return unmanagedLoadFinish;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.LoadableIcon.UnmanagedStruct* icon_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, byte** type_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

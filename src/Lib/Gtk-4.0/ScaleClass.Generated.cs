@@ -49,11 +49,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int getLayoutOffsetsOffset = (int)((byte*)&layout.GetLayoutOffsets - (byte*)&layout);
-            RegisterVirtualMethod(getLayoutOffsetsOffset, GetLayoutOffsetsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetLayoutOffsets>(getLayoutOffsetsOffset);
         }
-
-        /// <include file="ScaleClass.xmldoc" path="declaration/member[@name='_GetLayoutOffsets']/*" />
-        public delegate void _GetLayoutOffsets(out int x, out int y);
 
         /// <summary>
         /// Unmanaged callback
@@ -74,41 +71,10 @@ int* x,
 int* y);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetLayoutOffsets"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetLayoutOffsets"/> methods.
         /// </summary>
         public static unsafe class GetLayoutOffsetsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetLayoutOffsets Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedGetLayoutOffsets(GISharp.Lib.Gtk.Scale.UnmanagedStruct* scale_, int* x_, int* y_)
-                {
-                    try
-                    {
-                        var scale = GISharp.Lib.Gtk.Scale.GetInstance<GISharp.Lib.Gtk.Scale>((System.IntPtr)scale_, GISharp.Runtime.Transfer.None)!;
-                        var doGetLayoutOffsets = (_GetLayoutOffsets)methodInfo.CreateDelegate(typeof(_GetLayoutOffsets), scale);
-                        doGetLayoutOffsets(out var x,out var y);
-                        if (x_ is not null)
-                        {
-                            *x_ = (int)x;
-                        }
-
-                        if (y_ is not null)
-                        {
-                            *y_ = (int)y;
-                        }
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedGetLayoutOffsets;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Scale.UnmanagedStruct* scale_, int* x_, int* y_)
             {

@@ -54,12 +54,6 @@
 <member name='UnmanagedStruct.Padding9'>
 </member>
 
-<member name='_GetFontSize'>
-</member>
-
-<member name='_FontActivated'>
-</member>
-
 <member name='FontChooserIface'>
 </member>
 

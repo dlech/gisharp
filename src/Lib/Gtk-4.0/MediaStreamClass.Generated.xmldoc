@@ -45,24 +45,6 @@
 <member name='UnmanagedStruct.GtkReserved8'>
 </member>
 
-<member name='_Play'>
-</member>
-
-<member name='_Pause'>
-</member>
-
-<member name='_Seek'>
-</member>
-
-<member name='_UpdateAudio'>
-</member>
-
-<member name='_Realize'>
-</member>
-
-<member name='_Unrealize'>
-</member>
-
 <member name='MediaStreamClass'>
 </member>
 

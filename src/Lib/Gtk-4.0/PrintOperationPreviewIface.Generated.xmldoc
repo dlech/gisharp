@@ -42,18 +42,6 @@
 <member name='UnmanagedStruct.GtkReserved8'>
 </member>
 
-<member name='_Ready'>
-</member>
-
-<member name='_RenderPage'>
-</member>
-
-<member name='_IsSelected'>
-</member>
-
-<member name='_EndPreview'>
-</member>
-
 <member name='PrintOperationPreviewIface'>
 </member>
 

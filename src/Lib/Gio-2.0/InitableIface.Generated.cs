@@ -26,11 +26,8 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int initOffset = (int)((byte*)&layout.Init - (byte*)&layout);
-            RegisterVirtualMethod(initOffset, InitMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInit>(initOffset);
         }
-
-        /// <include file="InitableIface.xmldoc" path="declaration/member[@name='_Init']/*" />
-        public delegate void _Init(GISharp.Lib.Gio.Cancellable? cancellable = null);
 
         /// <summary>
         /// Unmanaged callback
@@ -51,40 +48,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Init"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInit"/> methods.
         /// </summary>
         public static unsafe class InitMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInit Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedInit(GISharp.Lib.Gio.Initable.UnmanagedStruct* initable_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var initable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IInitable>((System.IntPtr)initable_, GISharp.Runtime.Transfer.None)!;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doInit = (_Init)methodInfo.CreateDelegate(typeof(_Init), initable);
-                        doInit(cancellable);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedInit;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Initable.UnmanagedStruct* initable_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

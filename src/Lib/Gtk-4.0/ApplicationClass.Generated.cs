@@ -52,13 +52,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int windowAddedOffset = (int)((byte*)&layout.WindowAdded - (byte*)&layout);
-            RegisterVirtualMethod(windowAddedOffset, WindowAddedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedWindowAdded>(windowAddedOffset);
             int windowRemovedOffset = (int)((byte*)&layout.WindowRemoved - (byte*)&layout);
-            RegisterVirtualMethod(windowRemovedOffset, WindowRemovedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedWindowRemoved>(windowRemovedOffset);
         }
-
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_WindowAdded']/*" />
-        public delegate void _WindowAdded(GISharp.Lib.Gtk.Window window);
 
         /// <summary>
         /// Unmanaged callback
@@ -76,33 +73,10 @@ GISharp.Lib.Gtk.Application.UnmanagedStruct* application,
 GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
         /// <summary>
-        /// Class for marshalling <see cref="_WindowAdded"/> methods.
+        /// Class for marshalling <see cref="UnmanagedWindowAdded"/> methods.
         /// </summary>
         public static unsafe class WindowAddedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedWindowAdded Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedWindowAdded(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gtk.Application.GetInstance<GISharp.Lib.Gtk.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var doWindowAdded = (_WindowAdded)methodInfo.CreateDelegate(typeof(_WindowAdded), application);
-                        doWindowAdded(window);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedWindowAdded;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {
@@ -129,9 +103,6 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
             }
         }
 
-        /// <include file="ApplicationClass.xmldoc" path="declaration/member[@name='_WindowRemoved']/*" />
-        public delegate void _WindowRemoved(GISharp.Lib.Gtk.Window window);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -148,33 +119,10 @@ GISharp.Lib.Gtk.Application.UnmanagedStruct* application,
 GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
 
         /// <summary>
-        /// Class for marshalling <see cref="_WindowRemoved"/> methods.
+        /// Class for marshalling <see cref="UnmanagedWindowRemoved"/> methods.
         /// </summary>
         public static unsafe class WindowRemovedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedWindowRemoved Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedWindowRemoved(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
-                {
-                    try
-                    {
-                        var application = GISharp.Lib.Gtk.Application.GetInstance<GISharp.Lib.Gtk.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
-                        var window = GISharp.Lib.Gtk.Window.GetInstance<GISharp.Lib.Gtk.Window>((System.IntPtr)window_, GISharp.Runtime.Transfer.None)!;
-                        var doWindowRemoved = (_WindowRemoved)methodInfo.CreateDelegate(typeof(_WindowRemoved), application);
-                        doWindowRemoved(window);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedWindowRemoved;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {

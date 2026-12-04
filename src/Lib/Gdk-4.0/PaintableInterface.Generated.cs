@@ -40,21 +40,18 @@ namespace GISharp.Lib.Gdk
         {
             var layout = default(UnmanagedStruct);
             int snapshotOffset = (int)((byte*)&layout.Snapshot - (byte*)&layout);
-            RegisterVirtualMethod(snapshotOffset, SnapshotMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSnapshot>(snapshotOffset);
             int getCurrentImageOffset = (int)((byte*)&layout.GetCurrentImage - (byte*)&layout);
-            RegisterVirtualMethod(getCurrentImageOffset, GetCurrentImageMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetCurrentImage>(getCurrentImageOffset);
             int getFlagsOffset = (int)((byte*)&layout.GetFlags - (byte*)&layout);
-            RegisterVirtualMethod(getFlagsOffset, GetFlagsMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetFlags>(getFlagsOffset);
             int getIntrinsicWidthOffset = (int)((byte*)&layout.GetIntrinsicWidth - (byte*)&layout);
-            RegisterVirtualMethod(getIntrinsicWidthOffset, GetIntrinsicWidthMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetIntrinsicWidth>(getIntrinsicWidthOffset);
             int getIntrinsicHeightOffset = (int)((byte*)&layout.GetIntrinsicHeight - (byte*)&layout);
-            RegisterVirtualMethod(getIntrinsicHeightOffset, GetIntrinsicHeightMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetIntrinsicHeight>(getIntrinsicHeightOffset);
             int getIntrinsicAspectRatioOffset = (int)((byte*)&layout.GetIntrinsicAspectRatio - (byte*)&layout);
-            RegisterVirtualMethod(getIntrinsicAspectRatioOffset, GetIntrinsicAspectRatioMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetIntrinsicAspectRatio>(getIntrinsicAspectRatioOffset);
         }
-
-        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_Snapshot']/*" />
-        public delegate void _Snapshot(GISharp.Lib.Gdk.Snapshot snapshot, double width, double height);
 
         /// <summary>
         /// Unmanaged callback
@@ -78,35 +75,10 @@ double width,
 double height);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Snapshot"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSnapshot"/> methods.
         /// </summary>
         public static unsafe class SnapshotMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSnapshot Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedSnapshot(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot_, double width_, double height_)
-                {
-                    try
-                    {
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var snapshot = GISharp.Lib.Gdk.Snapshot.GetInstance<GISharp.Lib.Gdk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
-                        var width = (double)width_;
-                        var height = (double)height_;
-                        var doSnapshot = (_Snapshot)methodInfo.CreateDelegate(typeof(_Snapshot), paintable);
-                        doSnapshot(snapshot, width, height);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedSnapshot;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot_, double width_, double height_)
             {
@@ -135,9 +107,6 @@ double height);
             }
         }
 
-        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetCurrentImage']/*" />
-        public delegate GISharp.Lib.Gdk.IPaintable _GetCurrentImage();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -151,36 +120,10 @@ double height);
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetCurrentImage"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetCurrentImage"/> methods.
         /// </summary>
         public static unsafe class GetCurrentImageMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetCurrentImage Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gdk.Paintable.UnmanagedStruct* unmanagedGetCurrentImage(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
-                {
-                    try
-                    {
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetCurrentImage = (_GetCurrentImage)methodInfo.CreateDelegate(typeof(_GetCurrentImage), paintable);
-                        var ret = doGetCurrentImage();
-                        var ret_ = (GISharp.Lib.Gdk.Paintable.UnmanagedStruct*)ret.Take();
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gdk.Paintable.UnmanagedStruct*);
-                }
-
-                return unmanagedGetCurrentImage;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.Paintable.UnmanagedStruct* Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
@@ -210,9 +153,6 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             }
         }
 
-        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetFlags']/*" />
-        public delegate GISharp.Lib.Gdk.PaintableFlags _GetFlags();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -226,36 +166,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetFlags"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetFlags"/> methods.
         /// </summary>
         public static unsafe class GetFlagsMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetFlags Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gdk.PaintableFlags unmanagedGetFlags(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
-                {
-                    try
-                    {
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetFlags = (_GetFlags)methodInfo.CreateDelegate(typeof(_GetFlags), paintable);
-                        var ret = doGetFlags();
-                        var ret_ = (GISharp.Lib.Gdk.PaintableFlags)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gdk.PaintableFlags);
-                }
-
-                return unmanagedGetFlags;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.PaintableFlags Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
@@ -285,9 +199,6 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             }
         }
 
-        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetIntrinsicWidth']/*" />
-        public delegate int _GetIntrinsicWidth();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -301,36 +212,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetIntrinsicWidth"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetIntrinsicWidth"/> methods.
         /// </summary>
         public static unsafe class GetIntrinsicWidthMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetIntrinsicWidth Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedGetIntrinsicWidth(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
-                {
-                    try
-                    {
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetIntrinsicWidth = (_GetIntrinsicWidth)methodInfo.CreateDelegate(typeof(_GetIntrinsicWidth), paintable);
-                        var ret = doGetIntrinsicWidth();
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedGetIntrinsicWidth;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
@@ -360,9 +245,6 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             }
         }
 
-        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetIntrinsicHeight']/*" />
-        public delegate int _GetIntrinsicHeight();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -376,36 +258,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetIntrinsicHeight"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetIntrinsicHeight"/> methods.
         /// </summary>
         public static unsafe class GetIntrinsicHeightMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetIntrinsicHeight Create(System.Reflection.MethodInfo methodInfo)
-            {
-                int unmanagedGetIntrinsicHeight(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
-                {
-                    try
-                    {
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetIntrinsicHeight = (_GetIntrinsicHeight)methodInfo.CreateDelegate(typeof(_GetIntrinsicHeight), paintable);
-                        var ret = doGetIntrinsicHeight();
-                        var ret_ = (int)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(int);
-                }
-
-                return unmanagedGetIntrinsicHeight;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
@@ -435,9 +291,6 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             }
         }
 
-        /// <include file="PaintableInterface.xmldoc" path="declaration/member[@name='_GetIntrinsicAspectRatio']/*" />
-        public delegate double _GetIntrinsicAspectRatio();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -451,36 +304,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetIntrinsicAspectRatio"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetIntrinsicAspectRatio"/> methods.
         /// </summary>
         public static unsafe class GetIntrinsicAspectRatioMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetIntrinsicAspectRatio Create(System.Reflection.MethodInfo methodInfo)
-            {
-                double unmanagedGetIntrinsicAspectRatio(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
-                {
-                    try
-                    {
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var doGetIntrinsicAspectRatio = (_GetIntrinsicAspectRatio)methodInfo.CreateDelegate(typeof(_GetIntrinsicAspectRatio), paintable);
-                        var ret = doGetIntrinsicAspectRatio();
-                        var ret_ = (double)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(double);
-                }
-
-                return unmanagedGetIntrinsicAspectRatio;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static double Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {

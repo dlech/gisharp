@@ -40,13 +40,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int changedOffset = (int)((byte*)&layout.Changed - (byte*)&layout);
-            RegisterVirtualMethod(changedOffset, ChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChanged>(changedOffset);
             int valueChangedOffset = (int)((byte*)&layout.ValueChanged - (byte*)&layout);
-            RegisterVirtualMethod(valueChangedOffset, ValueChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedValueChanged>(valueChangedOffset);
         }
-
-        /// <include file="AdjustmentClass.xmldoc" path="declaration/member[@name='_Changed']/*" />
-        public delegate void _Changed();
 
         /// <summary>
         /// Unmanaged callback
@@ -61,32 +58,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Changed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChanged"/> methods.
         /// </summary>
         public static unsafe class ChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedChanged(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
-                {
-                    try
-                    {
-                        var adjustment = GISharp.Lib.Gtk.Adjustment.GetInstance<GISharp.Lib.Gtk.Adjustment>((System.IntPtr)adjustment_, GISharp.Runtime.Transfer.None)!;
-                        var doChanged = (_Changed)methodInfo.CreateDelegate(typeof(_Changed), adjustment);
-                        doChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
             {
@@ -112,9 +87,6 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
             }
         }
 
-        /// <include file="AdjustmentClass.xmldoc" path="declaration/member[@name='_ValueChanged']/*" />
-        public delegate void _ValueChanged();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -128,32 +100,10 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
 GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ValueChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedValueChanged"/> methods.
         /// </summary>
         public static unsafe class ValueChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedValueChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedValueChanged(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
-                {
-                    try
-                    {
-                        var adjustment = GISharp.Lib.Gtk.Adjustment.GetInstance<GISharp.Lib.Gtk.Adjustment>((System.IntPtr)adjustment_, GISharp.Runtime.Transfer.None)!;
-                        var doValueChanged = (_ValueChanged)methodInfo.CreateDelegate(typeof(_ValueChanged), adjustment);
-                        doValueChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedValueChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
             {

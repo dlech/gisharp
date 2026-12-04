@@ -45,33 +45,6 @@
 <member name='UnmanagedStruct.GReserved5'>
 </member>
 
-<member name='_ReadFn'>
-</member>
-
-<member name='_Skip'>
-</member>
-
-<member name='_CloseFn'>
-</member>
-
-<member name='_ReadAsync'>
-</member>
-
-<member name='_ReadFinish'>
-</member>
-
-<member name='_SkipAsync'>
-</member>
-
-<member name='_SkipFinish'>
-</member>
-
-<member name='_CloseAsync'>
-</member>
-
-<member name='_CloseFinish'>
-</member>
-
 <member name='InputStreamClass'>
 </member>
 

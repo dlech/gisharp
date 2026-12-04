@@ -49,11 +49,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int toggledOffset = (int)((byte*)&layout.Toggled - (byte*)&layout);
-            RegisterVirtualMethod(toggledOffset, ToggledMarshal.Create);
+            RegisterVirtualMethod<UnmanagedToggled>(toggledOffset);
         }
-
-        /// <include file="ToggleButtonClass.xmldoc" path="declaration/member[@name='_Toggled']/*" />
-        public delegate void _Toggled();
 
         /// <summary>
         /// Unmanaged callback
@@ -68,32 +65,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Toggled"/> methods.
+        /// Class for marshalling <see cref="UnmanagedToggled"/> methods.
         /// </summary>
         public static unsafe class ToggledMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedToggled Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedToggled(GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton_)
-                {
-                    try
-                    {
-                        var toggleButton = GISharp.Lib.Gtk.ToggleButton.GetInstance<GISharp.Lib.Gtk.ToggleButton>((System.IntPtr)toggleButton_, GISharp.Runtime.Transfer.None)!;
-                        var doToggled = (_Toggled)methodInfo.CreateDelegate(typeof(_Toggled), toggleButton);
-                        doToggled();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedToggled;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton_)
             {

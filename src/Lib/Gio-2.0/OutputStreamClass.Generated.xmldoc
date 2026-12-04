@@ -63,51 +63,6 @@
 <member name='UnmanagedStruct.GReserved8'>
 </member>
 
-<member name='_WriteFn'>
-</member>
-
-<member name='_Splice'>
-</member>
-
-<member name='_Flush'>
-</member>
-
-<member name='_CloseFn'>
-</member>
-
-<member name='_WriteAsync'>
-</member>
-
-<member name='_WriteFinish'>
-</member>
-
-<member name='_SpliceAsync'>
-</member>
-
-<member name='_SpliceFinish'>
-</member>
-
-<member name='_FlushAsync'>
-</member>
-
-<member name='_FlushFinish'>
-</member>
-
-<member name='_CloseAsync'>
-</member>
-
-<member name='_CloseFinish'>
-</member>
-
-<member name='_WritevFn'>
-</member>
-
-<member name='_WritevAsync'>
-</member>
-
-<member name='_WritevFinish'>
-</member>
-
 <member name='OutputStreamClass'>
 </member>
 

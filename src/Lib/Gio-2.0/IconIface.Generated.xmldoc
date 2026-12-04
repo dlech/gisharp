@@ -40,18 +40,6 @@ Serializes a <see cref="IIcon"/> into a #GVariant. Since: 2.38
 </summary>
 </member>
 
-<member name='_Hash'>
-</member>
-
-<member name='_Equal'>
-</member>
-
-<member name='_ToTokens'>
-</member>
-
-<member name='_Serialize'>
-</member>
-
 <member name='IconIface'>
 <summary>
 GIconIface is used to implement GIcon types for various

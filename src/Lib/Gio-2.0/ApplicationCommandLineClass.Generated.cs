@@ -65,17 +65,14 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int printLiteralOffset = (int)((byte*)&layout.PrintLiteral - (byte*)&layout);
-            RegisterVirtualMethod(printLiteralOffset, PrintLiteralMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPrintLiteral>(printLiteralOffset);
             int printerrLiteralOffset = (int)((byte*)&layout.PrinterrLiteral - (byte*)&layout);
-            RegisterVirtualMethod(printerrLiteralOffset, PrinterrLiteralMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPrinterrLiteral>(printerrLiteralOffset);
             int getStdinOffset = (int)((byte*)&layout.GetStdin - (byte*)&layout);
-            RegisterVirtualMethod(getStdinOffset, GetStdinMarshal.Create);
+            RegisterVirtualMethod<UnmanagedGetStdin>(getStdinOffset);
             int doneOffset = (int)((byte*)&layout.Done - (byte*)&layout);
-            RegisterVirtualMethod(doneOffset, DoneMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDone>(doneOffset);
         }
-
-        /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_PrintLiteral']/*" />
-        public delegate void _PrintLiteral(string message);
 
         /// <summary>
         /// Unmanaged callback
@@ -93,33 +90,10 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline,
 byte* message);
 
         /// <summary>
-        /// Class for marshalling <see cref="_PrintLiteral"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPrintLiteral"/> methods.
         /// </summary>
         public static unsafe class PrintLiteralMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPrintLiteral Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPrintLiteral(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_, byte* message_)
-                {
-                    try
-                    {
-                        var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
-                        var message = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)message_)!;
-                        var doPrintLiteral = (_PrintLiteral)methodInfo.CreateDelegate(typeof(_PrintLiteral), cmdline);
-                        doPrintLiteral(message);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPrintLiteral;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_, byte* message_)
             {
@@ -146,9 +120,6 @@ byte* message);
             }
         }
 
-        /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_PrinterrLiteral']/*" />
-        public delegate void _PrinterrLiteral(string message);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -165,33 +136,10 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline,
 byte* message);
 
         /// <summary>
-        /// Class for marshalling <see cref="_PrinterrLiteral"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPrinterrLiteral"/> methods.
         /// </summary>
         public static unsafe class PrinterrLiteralMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPrinterrLiteral Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPrinterrLiteral(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_, byte* message_)
-                {
-                    try
-                    {
-                        var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
-                        var message = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)message_)!;
-                        var doPrinterrLiteral = (_PrinterrLiteral)methodInfo.CreateDelegate(typeof(_PrinterrLiteral), cmdline);
-                        doPrinterrLiteral(message);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPrinterrLiteral;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_, byte* message_)
             {
@@ -218,9 +166,6 @@ byte* message);
             }
         }
 
-        /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_GetStdin']/*" />
-        public delegate GISharp.Lib.Gio.InputStream? _GetStdin();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -234,36 +179,10 @@ byte* message);
 GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
 
         /// <summary>
-        /// Class for marshalling <see cref="_GetStdin"/> methods.
+        /// Class for marshalling <see cref="UnmanagedGetStdin"/> methods.
         /// </summary>
         public static unsafe class GetStdinMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedGetStdin Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gio.InputStream.UnmanagedStruct* unmanagedGetStdin(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
-                {
-                    try
-                    {
-                        var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
-                        var doGetStdin = (_GetStdin)methodInfo.CreateDelegate(typeof(_GetStdin), cmdline);
-                        var ret = doGetStdin();
-                        var ret_ = (GISharp.Lib.Gio.InputStream.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gio.InputStream.UnmanagedStruct*);
-                }
-
-                return unmanagedGetStdin;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.InputStream.UnmanagedStruct* Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
             {
@@ -293,9 +212,6 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
             }
         }
 
-        /// <include file="ApplicationCommandLineClass.xmldoc" path="declaration/member[@name='_Done']/*" />
-        public delegate void _Done();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -309,32 +225,10 @@ GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
 GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Done"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDone"/> methods.
         /// </summary>
         public static unsafe class DoneMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDone Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDone(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
-                {
-                    try
-                    {
-                        var cmdline = GISharp.Lib.Gio.ApplicationCommandLine.GetInstance<GISharp.Lib.Gio.ApplicationCommandLine>((System.IntPtr)cmdline_, GISharp.Runtime.Transfer.None)!;
-                        var doDone = (_Done)methodInfo.CreateDelegate(typeof(_Done), cmdline);
-                        doDone();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDone;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct* cmdline_)
             {

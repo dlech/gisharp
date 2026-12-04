@@ -31,15 +31,12 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int rowDraggableOffset = (int)((byte*)&layout.RowDraggable - (byte*)&layout);
-            RegisterVirtualMethod(rowDraggableOffset, RowDraggableMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRowDraggable>(rowDraggableOffset);
             int dragDataGetOffset = (int)((byte*)&layout.DragDataGet - (byte*)&layout);
-            RegisterVirtualMethod(dragDataGetOffset, DragDataGetMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDragDataGet>(dragDataGetOffset);
             int dragDataDeleteOffset = (int)((byte*)&layout.DragDataDelete - (byte*)&layout);
-            RegisterVirtualMethod(dragDataDeleteOffset, DragDataDeleteMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDragDataDelete>(dragDataDeleteOffset);
         }
-
-        /// <include file="TreeDragSourceIface.xmldoc" path="declaration/member[@name='_RowDraggable']/*" />
-        public delegate bool _RowDraggable(GISharp.Lib.Gtk.TreePath path);
 
         /// <summary>
         /// Unmanaged callback
@@ -57,37 +54,10 @@ GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RowDraggable"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRowDraggable"/> methods.
         /// </summary>
         public static unsafe class RowDraggableMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRowDraggable Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedRowDraggable(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doRowDraggable = (_RowDraggable)methodInfo.CreateDelegate(typeof(_RowDraggable), dragSource);
-                        var ret = doRowDraggable(path);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedRowDraggable;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
@@ -118,9 +88,6 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             }
         }
 
-        /// <include file="TreeDragSourceIface.xmldoc" path="declaration/member[@name='_DragDataGet']/*" />
-        public delegate GISharp.Lib.Gdk.ContentProvider? _DragDataGet(GISharp.Lib.Gtk.TreePath path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -137,37 +104,10 @@ GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DragDataGet"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDragDataGet"/> methods.
         /// </summary>
         public static unsafe class DragDataGetMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDragDataGet Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* unmanagedDragDataGet(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doDragDataGet = (_DragDataGet)methodInfo.CreateDelegate(typeof(_DragDataGet), dragSource);
-                        var ret = doDragDataGet(path);
-                        var ret_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)(ret?.Take() ?? System.IntPtr.Zero);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*);
-                }
-
-                return unmanagedDragDataGet;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
@@ -198,9 +138,6 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             }
         }
 
-        /// <include file="TreeDragSourceIface.xmldoc" path="declaration/member[@name='_DragDataDelete']/*" />
-        public delegate bool _DragDataDelete(GISharp.Lib.Gtk.TreePath path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -217,37 +154,10 @@ GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource,
 GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DragDataDelete"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDragDataDelete"/> methods.
         /// </summary>
         public static unsafe class DragDataDeleteMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDragDataDelete Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedDragDataDelete(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
-                {
-                    try
-                    {
-                        var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
-                        var path = GISharp.Lib.Gtk.TreePath.GetInstance<GISharp.Lib.Gtk.TreePath>((System.IntPtr)path_, GISharp.Runtime.Transfer.None)!;
-                        var doDragDataDelete = (_DragDataDelete)methodInfo.CreateDelegate(typeof(_DragDataDelete), dragSource);
-                        var ret = doDragDataDelete(path);
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedDragDataDelete;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {

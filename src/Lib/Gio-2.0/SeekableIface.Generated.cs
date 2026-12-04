@@ -37,19 +37,16 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int tellOffset = (int)((byte*)&layout.Tell - (byte*)&layout);
-            RegisterVirtualMethod(tellOffset, TellMarshal.Create);
+            RegisterVirtualMethod<UnmanagedTell>(tellOffset);
             int canSeekOffset = (int)((byte*)&layout.CanSeek - (byte*)&layout);
-            RegisterVirtualMethod(canSeekOffset, CanSeekMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCanSeek>(canSeekOffset);
             int seekOffset = (int)((byte*)&layout.Seek - (byte*)&layout);
-            RegisterVirtualMethod(seekOffset, SeekMarshal.Create);
+            RegisterVirtualMethod<UnmanagedSeek>(seekOffset);
             int canTruncateOffset = (int)((byte*)&layout.CanTruncate - (byte*)&layout);
-            RegisterVirtualMethod(canTruncateOffset, CanTruncateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCanTruncate>(canTruncateOffset);
             int truncateFnOffset = (int)((byte*)&layout.TruncateFn - (byte*)&layout);
-            RegisterVirtualMethod(truncateFnOffset, TruncateFnMarshal.Create);
+            RegisterVirtualMethod<UnmanagedTruncateFn>(truncateFnOffset);
         }
-
-        /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_Tell']/*" />
-        public delegate long _Tell();
 
         /// <summary>
         /// Unmanaged callback
@@ -64,36 +61,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Tell"/> methods.
+        /// Class for marshalling <see cref="UnmanagedTell"/> methods.
         /// </summary>
         public static unsafe class TellMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedTell Create(System.Reflection.MethodInfo methodInfo)
-            {
-                long unmanagedTell(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
-                {
-                    try
-                    {
-                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
-                        var doTell = (_Tell)methodInfo.CreateDelegate(typeof(_Tell), seekable);
-                        var ret = doTell();
-                        var ret_ = (long)ret;
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(long);
-                }
-
-                return unmanagedTell;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static long Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
             {
@@ -123,9 +94,6 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
             }
         }
 
-        /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_CanSeek']/*" />
-        public delegate bool _CanSeek();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -139,36 +107,10 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
 GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CanSeek"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCanSeek"/> methods.
         /// </summary>
         public static unsafe class CanSeekMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCanSeek Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedCanSeek(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
-                {
-                    try
-                    {
-                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
-                        var doCanSeek = (_CanSeek)methodInfo.CreateDelegate(typeof(_CanSeek), seekable);
-                        var ret = doCanSeek();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedCanSeek;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
             {
@@ -198,9 +140,6 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
             }
         }
 
-        /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_Seek']/*" />
-        public delegate void _Seek(long offset, GISharp.Lib.GLib.SeekType type, GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -226,42 +165,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Seek"/> methods.
+        /// Class for marshalling <see cref="UnmanagedSeek"/> methods.
         /// </summary>
         public static unsafe class SeekMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedSeek Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedSeek(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_, long offset_, GISharp.Lib.GLib.SeekType type_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
-                        var offset = (long)offset_;
-                        var type = (GISharp.Lib.GLib.SeekType)type_;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doSeek = (_Seek)methodInfo.CreateDelegate(typeof(_Seek), seekable);
-                        doSeek(offset, type, cancellable);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedSeek;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_, long offset_, GISharp.Lib.GLib.SeekType type_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
@@ -297,9 +204,6 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             }
         }
 
-        /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_CanTruncate']/*" />
-        public delegate bool _CanTruncate();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -313,36 +217,10 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_CanTruncate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCanTruncate"/> methods.
         /// </summary>
         public static unsafe class CanTruncateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCanTruncate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedCanTruncate(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
-                {
-                    try
-                    {
-                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
-                        var doCanTruncate = (_CanTruncate)methodInfo.CreateDelegate(typeof(_CanTruncate), seekable);
-                        var ret = doCanTruncate();
-                        var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedCanTruncate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_)
             {
@@ -372,9 +250,6 @@ GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable);
             }
         }
 
-        /// <include file="SeekableIface.xmldoc" path="declaration/member[@name='_TruncateFn']/*" />
-        public delegate void _TruncateFn(long offset, GISharp.Lib.Gio.Cancellable? cancellable = null);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -397,41 +272,10 @@ GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
 GISharp.Lib.GLib.Error.UnmanagedStruct** error);
 
         /// <summary>
-        /// Class for marshalling <see cref="_TruncateFn"/> methods.
+        /// Class for marshalling <see cref="UnmanagedTruncateFn"/> methods.
         /// </summary>
         public static unsafe class TruncateFnMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedTruncateFn Create(System.Reflection.MethodInfo methodInfo)
-            {
-                GISharp.Runtime.Boolean unmanagedTruncateFn(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_, long offset_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
-                {
-                    try
-                    {
-                        var seekable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.ISeekable>((System.IntPtr)seekable_, GISharp.Runtime.Transfer.None)!;
-                        var offset = (long)offset_;
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doTruncateFn = (_TruncateFn)methodInfo.CreateDelegate(typeof(_TruncateFn), seekable);
-                        doTruncateFn(offset, cancellable);
-                        return GISharp.Runtime.Boolean.True;
-                    }
-                    catch (GISharp.Lib.GLib.Error.Exception ex)
-                    {
-                        GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(GISharp.Runtime.Boolean);
-                }
-
-                return unmanagedTruncateFn;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Seekable.UnmanagedStruct* seekable_, long offset_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {

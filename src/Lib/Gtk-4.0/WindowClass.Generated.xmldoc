@@ -59,21 +59,6 @@ Class handler for the `GtkWindow::enable-debugging`
 <member name='UnmanagedStruct.Padding7'>
 </member>
 
-<member name='_ActivateFocus'>
-</member>
-
-<member name='_ActivateDefault'>
-</member>
-
-<member name='_KeysChanged'>
-</member>
-
-<member name='_EnableDebugging'>
-</member>
-
-<member name='_CloseRequest'>
-</member>
-
 <member name='WindowClass'>
 </member>
 

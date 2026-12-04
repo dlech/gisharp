@@ -31,13 +31,10 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int editingDoneOffset = (int)((byte*)&layout.EditingDone - (byte*)&layout);
-            RegisterVirtualMethod(editingDoneOffset, EditingDoneMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEditingDone>(editingDoneOffset);
             int removeWidgetOffset = (int)((byte*)&layout.RemoveWidget - (byte*)&layout);
-            RegisterVirtualMethod(removeWidgetOffset, RemoveWidgetMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRemoveWidget>(removeWidgetOffset);
         }
-
-        /// <include file="CellEditableIface.xmldoc" path="declaration/member[@name='_EditingDone']/*" />
-        public delegate void _EditingDone();
 
         /// <summary>
         /// Unmanaged callback
@@ -52,32 +49,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_EditingDone"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEditingDone"/> methods.
         /// </summary>
         public static unsafe class EditingDoneMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEditingDone Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedEditingDone(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_)
-                {
-                    try
-                    {
-                        var cellEditable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)cellEditable_, GISharp.Runtime.Transfer.None)!;
-                        var doEditingDone = (_EditingDone)methodInfo.CreateDelegate(typeof(_EditingDone), cellEditable);
-                        doEditingDone();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedEditingDone;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_)
             {
@@ -103,9 +78,6 @@ GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable);
             }
         }
 
-        /// <include file="CellEditableIface.xmldoc" path="declaration/member[@name='_RemoveWidget']/*" />
-        public delegate void _RemoveWidget();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -119,32 +91,10 @@ GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable);
 GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RemoveWidget"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRemoveWidget"/> methods.
         /// </summary>
         public static unsafe class RemoveWidgetMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRemoveWidget Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRemoveWidget(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_)
-                {
-                    try
-                    {
-                        var cellEditable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)cellEditable_, GISharp.Runtime.Transfer.None)!;
-                        var doRemoveWidget = (_RemoveWidget)methodInfo.CreateDelegate(typeof(_RemoveWidget), cellEditable);
-                        doRemoveWidget();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRemoveWidget;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_)
             {

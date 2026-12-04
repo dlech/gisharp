@@ -40,11 +40,8 @@ namespace GISharp.Lib.Gio
         {
             var layout = default(UnmanagedStruct);
             int cancelledOffset = (int)((byte*)&layout.Cancelled - (byte*)&layout);
-            RegisterVirtualMethod(cancelledOffset, CancelledMarshal.Create);
+            RegisterVirtualMethod<UnmanagedCancelled>(cancelledOffset);
         }
-
-        /// <include file="CancellableClass.xmldoc" path="declaration/member[@name='_Cancelled']/*" />
-        public delegate void _Cancelled();
 
         /// <summary>
         /// Unmanaged callback
@@ -59,32 +56,10 @@ namespace GISharp.Lib.Gio
 GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Cancelled"/> methods.
+        /// Class for marshalling <see cref="UnmanagedCancelled"/> methods.
         /// </summary>
         public static unsafe class CancelledMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedCancelled Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedCancelled(GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_)
-                {
-                    try
-                    {
-                        var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
-                        var doCancelled = (_Cancelled)methodInfo.CreateDelegate(typeof(_Cancelled), cancellable);
-                        doCancelled();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedCancelled;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_)
             {

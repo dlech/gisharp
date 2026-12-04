@@ -37,11 +37,8 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int changedOffset = (int)((byte*)&layout.Changed - (byte*)&layout);
-            RegisterVirtualMethod(changedOffset, ChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChanged>(changedOffset);
         }
-
-        /// <include file="StyleContextClass.xmldoc" path="declaration/member[@name='_Changed']/*" />
-        public delegate void _Changed();
 
         /// <summary>
         /// Unmanaged callback
@@ -56,32 +53,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Changed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChanged"/> methods.
         /// </summary>
         public static unsafe class ChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedChanged(GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context_)
-                {
-                    try
-                    {
-                        var context = GISharp.Lib.Gtk.StyleContext.GetInstance<GISharp.Lib.Gtk.StyleContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
-                        var doChanged = (_Changed)methodInfo.CreateDelegate(typeof(_Changed), context);
-                        doChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context_)
             {

@@ -43,15 +43,6 @@ Signal which allows you to change how the text
 <member name='UnmanagedStruct.Padding6'>
 </member>
 
-<member name='_Changed'>
-</member>
-
-<member name='_FormatEntryText'>
-</member>
-
-<member name='_Activate'>
-</member>
-
 <member name='ComboBoxClass'>
 </member>
 

@@ -24,15 +24,6 @@ the virtual function pointer for
 </summary>
 </member>
 
-<member name='_LookupAction'>
-</member>
-
-<member name='_AddAction'>
-</member>
-
-<member name='_RemoveAction'>
-</member>
-
 <member name='ActionMapInterface'>
 <summary>
 The virtual function table for <see cref="IActionMap"/>.

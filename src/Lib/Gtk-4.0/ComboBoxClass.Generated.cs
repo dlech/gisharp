@@ -52,15 +52,12 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int changedOffset = (int)((byte*)&layout.Changed - (byte*)&layout);
-            RegisterVirtualMethod(changedOffset, ChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChanged>(changedOffset);
             int formatEntryTextOffset = (int)((byte*)&layout.FormatEntryText - (byte*)&layout);
-            RegisterVirtualMethod(formatEntryTextOffset, FormatEntryTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedFormatEntryText>(formatEntryTextOffset);
             int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
-            RegisterVirtualMethod(activateOffset, ActivateMarshal.Create);
+            RegisterVirtualMethod<UnmanagedActivate>(activateOffset);
         }
-
-        /// <include file="ComboBoxClass.xmldoc" path="declaration/member[@name='_Changed']/*" />
-        public delegate void _Changed();
 
         /// <summary>
         /// Unmanaged callback
@@ -75,32 +72,10 @@ namespace GISharp.Lib.Gtk
 GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Changed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChanged"/> methods.
         /// </summary>
         public static unsafe class ChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedChanged(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_)
-                {
-                    try
-                    {
-                        var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
-                        var doChanged = (_Changed)methodInfo.CreateDelegate(typeof(_Changed), comboBox);
-                        doChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_)
             {
@@ -126,9 +101,6 @@ GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox);
             }
         }
 
-        /// <include file="ComboBoxClass.xmldoc" path="declaration/member[@name='_FormatEntryText']/*" />
-        public delegate string _FormatEntryText(string path);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -145,37 +117,10 @@ GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox,
 byte* path);
 
         /// <summary>
-        /// Class for marshalling <see cref="_FormatEntryText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedFormatEntryText"/> methods.
         /// </summary>
         public static unsafe class FormatEntryTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedFormatEntryText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                byte* unmanagedFormatEntryText(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, byte* path_)
-                {
-                    try
-                    {
-                        var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
-                        var path = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)path_)!;
-                        var doFormatEntryText = (_FormatEntryText)methodInfo.CreateDelegate(typeof(_FormatEntryText), comboBox);
-                        var ret = doFormatEntryText(path);
-                        var ret_ = (byte*)GISharp.Runtime.GMarshal.StringToUtf8Ptr(ret);
-                        return ret_;
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-
-                    return default(byte*);
-                }
-
-                return unmanagedFormatEntryText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, byte* path_)
             {
@@ -206,9 +151,6 @@ byte* path);
             }
         }
 
-        /// <include file="ComboBoxClass.xmldoc" path="declaration/member[@name='_Activate']/*" />
-        public delegate void _Activate();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -222,32 +164,10 @@ byte* path);
 GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Activate"/> methods.
+        /// Class for marshalling <see cref="UnmanagedActivate"/> methods.
         /// </summary>
         public static unsafe class ActivateMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedActivate Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedActivate(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_)
-                {
-                    try
-                    {
-                        var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
-                        var doActivate = (_Activate)methodInfo.CreateDelegate(typeof(_Activate), comboBox);
-                        doActivate();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedActivate;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_)
             {

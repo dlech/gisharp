@@ -79,37 +79,34 @@ namespace GISharp.Lib.Gtk
         {
             var layout = default(UnmanagedStruct);
             int insertTextOffset = (int)((byte*)&layout.InsertText - (byte*)&layout);
-            RegisterVirtualMethod(insertTextOffset, InsertTextMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInsertText>(insertTextOffset);
             int insertPaintableOffset = (int)((byte*)&layout.InsertPaintable - (byte*)&layout);
-            RegisterVirtualMethod(insertPaintableOffset, InsertPaintableMarshal.Create);
+            RegisterVirtualMethod<UnmanagedInsertPaintable>(insertPaintableOffset);
             int deleteRangeOffset = (int)((byte*)&layout.DeleteRange - (byte*)&layout);
-            RegisterVirtualMethod(deleteRangeOffset, DeleteRangeMarshal.Create);
+            RegisterVirtualMethod<UnmanagedDeleteRange>(deleteRangeOffset);
             int changedOffset = (int)((byte*)&layout.Changed - (byte*)&layout);
-            RegisterVirtualMethod(changedOffset, ChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedChanged>(changedOffset);
             int modifiedChangedOffset = (int)((byte*)&layout.ModifiedChanged - (byte*)&layout);
-            RegisterVirtualMethod(modifiedChangedOffset, ModifiedChangedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedModifiedChanged>(modifiedChangedOffset);
             int markSetOffset = (int)((byte*)&layout.MarkSet - (byte*)&layout);
-            RegisterVirtualMethod(markSetOffset, MarkSetMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMarkSet>(markSetOffset);
             int markDeletedOffset = (int)((byte*)&layout.MarkDeleted - (byte*)&layout);
-            RegisterVirtualMethod(markDeletedOffset, MarkDeletedMarshal.Create);
+            RegisterVirtualMethod<UnmanagedMarkDeleted>(markDeletedOffset);
             int applyTagOffset = (int)((byte*)&layout.ApplyTag - (byte*)&layout);
-            RegisterVirtualMethod(applyTagOffset, ApplyTagMarshal.Create);
+            RegisterVirtualMethod<UnmanagedApplyTag>(applyTagOffset);
             int removeTagOffset = (int)((byte*)&layout.RemoveTag - (byte*)&layout);
-            RegisterVirtualMethod(removeTagOffset, RemoveTagMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRemoveTag>(removeTagOffset);
             int beginUserActionOffset = (int)((byte*)&layout.BeginUserAction - (byte*)&layout);
-            RegisterVirtualMethod(beginUserActionOffset, BeginUserActionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedBeginUserAction>(beginUserActionOffset);
             int endUserActionOffset = (int)((byte*)&layout.EndUserAction - (byte*)&layout);
-            RegisterVirtualMethod(endUserActionOffset, EndUserActionMarshal.Create);
+            RegisterVirtualMethod<UnmanagedEndUserAction>(endUserActionOffset);
             int pasteDoneOffset = (int)((byte*)&layout.PasteDone - (byte*)&layout);
-            RegisterVirtualMethod(pasteDoneOffset, PasteDoneMarshal.Create);
+            RegisterVirtualMethod<UnmanagedPasteDone>(pasteDoneOffset);
             int undoOffset = (int)((byte*)&layout.Undo - (byte*)&layout);
-            RegisterVirtualMethod(undoOffset, UndoMarshal.Create);
+            RegisterVirtualMethod<UnmanagedUndo>(undoOffset);
             int redoOffset = (int)((byte*)&layout.Redo - (byte*)&layout);
-            RegisterVirtualMethod(redoOffset, RedoMarshal.Create);
+            RegisterVirtualMethod<UnmanagedRedo>(redoOffset);
         }
-
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_InsertText']/*" />
-        public delegate void _InsertText(ref GISharp.Lib.Gtk.TextIter pos, string newText);
 
         /// <summary>
         /// Unmanaged callback
@@ -133,34 +130,10 @@ byte* newText,
 int newTextLength);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InsertText"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInsertText"/> methods.
         /// </summary>
         public static unsafe class InsertTextMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInsertText Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedInsertText(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* pos_, byte* newText_, int newTextLength_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        ref var pos = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(pos_);
-                        var newText = (newTextLength_ < 0 ? System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_) : newTextLength_ == 0 ? "" : System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)newText_, checked((int)newTextLength_)))!;
-                        var doInsertText = (_InsertText)methodInfo.CreateDelegate(typeof(_InsertText), buffer);
-                        doInsertText(ref pos, newText);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedInsertText;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* pos_, byte* newText_, int newTextLength_)
             {
@@ -188,9 +161,6 @@ int newTextLength);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_InsertPaintable']/*" />
-        public delegate void _InsertPaintable(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gdk.IPaintable paintable);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -210,34 +180,10 @@ GISharp.Lib.Gtk.TextIter* iter,
 GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
 
         /// <summary>
-        /// Class for marshalling <see cref="_InsertPaintable"/> methods.
+        /// Class for marshalling <see cref="UnmanagedInsertPaintable"/> methods.
         /// </summary>
         public static unsafe class InsertPaintableMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedInsertPaintable Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedInsertPaintable(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* iter_, GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(iter_);
-                        var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
-                        var doInsertPaintable = (_InsertPaintable)methodInfo.CreateDelegate(typeof(_InsertPaintable), buffer);
-                        doInsertPaintable(ref iter, paintable);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedInsertPaintable;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* iter_, GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
@@ -265,9 +211,6 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_DeleteRange']/*" />
-        public delegate void _DeleteRange(ref GISharp.Lib.Gtk.TextIter start, ref GISharp.Lib.Gtk.TextIter end);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -287,34 +230,10 @@ GISharp.Lib.Gtk.TextIter* start,
 GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
-        /// Class for marshalling <see cref="_DeleteRange"/> methods.
+        /// Class for marshalling <see cref="UnmanagedDeleteRange"/> methods.
         /// </summary>
         public static unsafe class DeleteRangeMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedDeleteRange Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedDeleteRange(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
-                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
-                        var doDeleteRange = (_DeleteRange)methodInfo.CreateDelegate(typeof(_DeleteRange), buffer);
-                        doDeleteRange(ref start, ref end);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedDeleteRange;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
             {
@@ -342,9 +261,6 @@ GISharp.Lib.Gtk.TextIter* end);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_Changed']/*" />
-        public delegate void _Changed();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -358,32 +274,10 @@ GISharp.Lib.Gtk.TextIter* end);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Changed"/> methods.
+        /// Class for marshalling <see cref="UnmanagedChanged"/> methods.
         /// </summary>
         public static unsafe class ChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedChanged(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var doChanged = (_Changed)methodInfo.CreateDelegate(typeof(_Changed), buffer);
-                        doChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
             {
@@ -409,9 +303,6 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_ModifiedChanged']/*" />
-        public delegate void _ModifiedChanged();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -425,32 +316,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ModifiedChanged"/> methods.
+        /// Class for marshalling <see cref="UnmanagedModifiedChanged"/> methods.
         /// </summary>
         public static unsafe class ModifiedChangedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedModifiedChanged Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedModifiedChanged(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var doModifiedChanged = (_ModifiedChanged)methodInfo.CreateDelegate(typeof(_ModifiedChanged), buffer);
-                        doModifiedChanged();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedModifiedChanged;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
             {
@@ -476,9 +345,6 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_MarkSet']/*" />
-        public delegate void _MarkSet(in GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextMark mark);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -498,34 +364,10 @@ GISharp.Lib.Gtk.TextIter* location,
 GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MarkSet"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMarkSet"/> methods.
         /// </summary>
         public static unsafe class MarkSetMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMarkSet Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMarkSet(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
-                        var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
-                        var doMarkSet = (_MarkSet)methodInfo.CreateDelegate(typeof(_MarkSet), buffer);
-                        doMarkSet(location, mark);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMarkSet;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
             {
@@ -553,9 +395,6 @@ GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_MarkDeleted']/*" />
-        public delegate void _MarkDeleted(GISharp.Lib.Gtk.TextMark mark);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -572,33 +411,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
 
         /// <summary>
-        /// Class for marshalling <see cref="_MarkDeleted"/> methods.
+        /// Class for marshalling <see cref="UnmanagedMarkDeleted"/> methods.
         /// </summary>
         public static unsafe class MarkDeletedMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedMarkDeleted Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedMarkDeleted(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var mark = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)mark_, GISharp.Runtime.Transfer.None)!;
-                        var doMarkDeleted = (_MarkDeleted)methodInfo.CreateDelegate(typeof(_MarkDeleted), buffer);
-                        doMarkDeleted(mark);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedMarkDeleted;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark_)
             {
@@ -625,9 +441,6 @@ GISharp.Lib.Gtk.TextMark.UnmanagedStruct* mark);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_ApplyTag']/*" />
-        public delegate void _ApplyTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -650,35 +463,10 @@ GISharp.Lib.Gtk.TextIter* start,
 GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
-        /// Class for marshalling <see cref="_ApplyTag"/> methods.
+        /// Class for marshalling <see cref="UnmanagedApplyTag"/> methods.
         /// </summary>
         public static unsafe class ApplyTagMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedApplyTag Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedApplyTag(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var tag = GISharp.Lib.Gtk.TextTag.GetInstance<GISharp.Lib.Gtk.TextTag>((System.IntPtr)tag_, GISharp.Runtime.Transfer.None)!;
-                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
-                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
-                        var doApplyTag = (_ApplyTag)methodInfo.CreateDelegate(typeof(_ApplyTag), buffer);
-                        doApplyTag(tag, start, end);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedApplyTag;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
             {
@@ -707,9 +495,6 @@ GISharp.Lib.Gtk.TextIter* end);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_RemoveTag']/*" />
-        public delegate void _RemoveTag(GISharp.Lib.Gtk.TextTag tag, in GISharp.Lib.Gtk.TextIter start, in GISharp.Lib.Gtk.TextIter end);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -732,35 +517,10 @@ GISharp.Lib.Gtk.TextIter* start,
 GISharp.Lib.Gtk.TextIter* end);
 
         /// <summary>
-        /// Class for marshalling <see cref="_RemoveTag"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRemoveTag"/> methods.
         /// </summary>
         public static unsafe class RemoveTagMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRemoveTag Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRemoveTag(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var tag = GISharp.Lib.Gtk.TextTag.GetInstance<GISharp.Lib.Gtk.TextTag>((System.IntPtr)tag_, GISharp.Runtime.Transfer.None)!;
-                        ref var start = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(start_);
-                        ref var end = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(end_);
-                        var doRemoveTag = (_RemoveTag)methodInfo.CreateDelegate(typeof(_RemoveTag), buffer);
-                        doRemoveTag(tag, start, end);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRemoveTag;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
             {
@@ -789,9 +549,6 @@ GISharp.Lib.Gtk.TextIter* end);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_BeginUserAction']/*" />
-        public delegate void _BeginUserAction();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -805,32 +562,10 @@ GISharp.Lib.Gtk.TextIter* end);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
         /// <summary>
-        /// Class for marshalling <see cref="_BeginUserAction"/> methods.
+        /// Class for marshalling <see cref="UnmanagedBeginUserAction"/> methods.
         /// </summary>
         public static unsafe class BeginUserActionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedBeginUserAction Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedBeginUserAction(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var doBeginUserAction = (_BeginUserAction)methodInfo.CreateDelegate(typeof(_BeginUserAction), buffer);
-                        doBeginUserAction();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedBeginUserAction;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
             {
@@ -856,9 +591,6 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_EndUserAction']/*" />
-        public delegate void _EndUserAction();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -872,32 +604,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
         /// <summary>
-        /// Class for marshalling <see cref="_EndUserAction"/> methods.
+        /// Class for marshalling <see cref="UnmanagedEndUserAction"/> methods.
         /// </summary>
         public static unsafe class EndUserActionMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedEndUserAction Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedEndUserAction(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var doEndUserAction = (_EndUserAction)methodInfo.CreateDelegate(typeof(_EndUserAction), buffer);
-                        doEndUserAction();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedEndUserAction;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
             {
@@ -923,9 +633,6 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_PasteDone']/*" />
-        public delegate void _PasteDone(GISharp.Lib.Gdk.Clipboard clipboard);
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -942,33 +649,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
 GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 
         /// <summary>
-        /// Class for marshalling <see cref="_PasteDone"/> methods.
+        /// Class for marshalling <see cref="UnmanagedPasteDone"/> methods.
         /// </summary>
         public static unsafe class PasteDoneMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedPasteDone Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedPasteDone(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
-                        var doPasteDone = (_PasteDone)methodInfo.CreateDelegate(typeof(_PasteDone), buffer);
-                        doPasteDone(clipboard);
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedPasteDone;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
             {
@@ -995,9 +679,6 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_Undo']/*" />
-        public delegate void _Undo();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1011,32 +692,10 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Undo"/> methods.
+        /// Class for marshalling <see cref="UnmanagedUndo"/> methods.
         /// </summary>
         public static unsafe class UndoMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedUndo Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedUndo(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var doUndo = (_Undo)methodInfo.CreateDelegate(typeof(_Undo), buffer);
-                        doUndo();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedUndo;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
             {
@@ -1062,9 +721,6 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
             }
         }
 
-        /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='_Redo']/*" />
-        public delegate void _Redo();
-
         /// <summary>
         /// Unmanaged callback
         /// </summary>
@@ -1078,32 +734,10 @@ GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer);
 
         /// <summary>
-        /// Class for marshalling <see cref="_Redo"/> methods.
+        /// Class for marshalling <see cref="UnmanagedRedo"/> methods.
         /// </summary>
         public static unsafe class RedoMarshal
         {
-            /// <summary>
-            /// Creates an unmanaged delegate from a managed delegate.
-            /// </summary>
-            public static UnmanagedRedo Create(System.Reflection.MethodInfo methodInfo)
-            {
-                void unmanagedRedo(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
-                {
-                    try
-                    {
-                        var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
-                        var doRedo = (_Redo)methodInfo.CreateDelegate(typeof(_Redo), buffer);
-                        doRedo();
-                    }
-                    catch (System.Exception ex)
-                    {
-                        GISharp.Runtime.GMarshal.PushUnhandledException(ex);
-                    }
-                }
-
-                return unmanagedRedo;
-            }
-
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_)
             {

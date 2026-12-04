@@ -36,21 +36,6 @@ Truncates a stream.
 </summary>
 </member>
 
-<member name='_Tell'>
-</member>
-
-<member name='_CanSeek'>
-</member>
-
-<member name='_Seek'>
-</member>
-
-<member name='_CanTruncate'>
-</member>
-
-<member name='_TruncateFn'>
-</member>
-
 <member name='SeekableIface'>
 <summary>
 Provides an interface for implementing seekable functionality on I/O Streams.
