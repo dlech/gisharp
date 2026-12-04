@@ -6037,12 +6037,12 @@ namespace GISharp.Test.Analyzers
                     """
             );
             Assert.That(
-                diagnostics.Where(x => x.StartsWith("GI1110")),
+                diagnostics.Where(x => x.StartsWith("GI1110", StringComparison.Ordinal)),
                 Is.EquivalentTo(
                     new[]
                     {
                         "GI1110: 'C' overrides 'B.DoWithout', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of 'B' needs to be generated again",
-                        "GI1110: 'C' overrides 'IFoo.DoFoo', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of 'IFoo' needs to be generated again",
+                        "GI1110: 'C' implements 'IFoo.DoFoo', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of 'IFoo' needs to be generated again",
                     }
                 ),
                 string.Join("\n", diagnostics)

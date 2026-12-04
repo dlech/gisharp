@@ -1131,8 +1131,8 @@ namespace GISharp.Analyzers
             };
         }
 
-        // the registration of a signal: its class closure calls the event's delegate, with the parameters
-        // read as declared
+        // the registration of a signal: its class closure calls the event's
+        // delegate, with the parameters read as declared
         static string SignalOf(GSignalModel signal, IMethodSymbol invoke, string typeName)
         {
             var attribute = signal.Attribute;

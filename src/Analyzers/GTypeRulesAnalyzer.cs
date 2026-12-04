@@ -248,8 +248,8 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor NoMarshal = new(
             "GI1110",
-            "A virtual method of a binding that a class defined in C# overrides must have a marshal class",
-            "'{0}' overrides '{1}', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of '{2}' needs to be generated again",
+            "A virtual method of a binding that a class defined in C# overrides or implements must have a marshal class",
+            "'{0}' {3} '{1}', whose [GVirtualMethod] has no Marshal, so the class init doesn't install it and GLib never calls it: the binding of '{2}' needs to be generated again",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -969,7 +969,7 @@ namespace GISharp.Analyzers
                 {
                     root = overridden;
                 }
-                Report(method, root);
+                Report(method, root, "overrides");
             }
             foreach (var iface in type.AllInterfaces)
             {
@@ -980,12 +980,12 @@ namespace GISharp.Analyzers
                         && SymbolEqualityComparer.Default.Equals(method.ContainingType, type)
                     )
                     {
-                        Report(method, member);
+                        Report(method, member, "implements");
                     }
                 }
             }
 
-            void Report(IMethodSymbol method, IMethodSymbol virtualMethod)
+            void Report(IMethodSymbol method, IMethodSymbol virtualMethod, string how)
             {
                 if (
                     GTypeModel.AttributeOf(virtualMethod, "GISharp.Runtime.GVirtualMethodAttribute")
@@ -1002,7 +1002,8 @@ namespace GISharp.Analyzers
                             method.Locations[0],
                             type.Name,
                             $"{virtualMethod.ContainingType.Name}.{virtualMethod.Name}",
-                            virtualMethod.ContainingType.ToDisplayString()
+                            virtualMethod.ContainingType.ToDisplayString(),
+                            how
                         )
                     );
                 }
