@@ -143,6 +143,247 @@ namespace GISharp.Lib.GObject
             return ret;
         }
 
+        // the functions that register the classes defined in C# with GLib, by
+        // their generated code
+        static readonly ConcurrentDictionary<Type, System.Func<GType>> managedClasses = new();
+
+        /// <summary>
+        /// For generated code only: adds a class defined in C# to
+        /// <see cref="GTypeRegistry"/>, when its assembly is loaded.
+        /// <paramref name="register"/> registers it with GLib, which
+        /// <see cref="TypeExtensions.ToGType(Type)"/> calls once, when the
+        /// runtime first needs its GType.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddManagedClass(
+            string name,
+            Type type,
+            System.Func<GType> register,
+            Func<IntPtr, Transfer, IOpaque>? factory
+        )
+        {
+            managedClasses.TryAdd(type, register);
+            // (the registry's GetGType gets the GType, registering it if
+            // needed, as of a binding)
+            GTypeRegistry.Register(name, type, () => type.ToGType(), factory);
+        }
+
+        // the function that registers a class defined in C# with GLib, by its
+        // generated code
+        internal static bool TryGetManagedClass(
+            Type type,
+            [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out System.Func<GType>? register
+        ) => managedClasses.TryGetValue(type, out register);
+
+        /// <summary>
+        /// For generated code only: registers a class defined in C#. Its
+        /// class init sets its constructor, set_property and get_property to
+        /// the runtime's, which create the C# object and set and get its
+        /// properties, and then calls <paramref name="classInit"/> with the
+        /// class struct, which installs the class's properties, signals and
+        /// virtual methods.
+        /// </summary>
+        /// <remarks>
+        /// (A delegate, not a function pointer, so that the generated code
+        /// needs no unsafe code.)
+        /// </remarks>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GType RegisterManaged(string name, GType parent, Action<IntPtr> classInit)
+        {
+            parent.Query(out var parentTypeQuery);
+            var info = new TypeInfo(
+                (ushort)parentTypeQuery.ClassSize,
+                classInit: &ManagedClassInit,
+                // (never freed: GLib keeps a static type's class data)
+                classData: (IntPtr)GCHandle.Alloc(classInit),
+                instanceSize: (ushort)parentTypeQuery.InstanceSize
+            );
+            var gtype = TypeExtensions.RegisterStatic(parent, name, info, default);
+            if (gtype == GType.Invalid)
+            {
+                throw new GTypeException($"GLib didn't register the class '{name}'");
+            }
+            return gtype;
+        }
+
+        /// <summary>
+        /// For generated code only: adds a GType interface to a class defined
+        /// in C# (<paramref name="type"/>, of GType <paramref name="gtype"/>),
+        /// whose interface init calls <paramref name="interfaceInit"/> with
+        /// the interface struct, which installs its virtual methods.
+        /// </summary>
+        /// <exception cref="ArgumentException">
+        /// The class lacks a prerequisite of the interface.
+        /// </exception>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddManagedInterface(
+            Type type,
+            GType gtype,
+            GType interfaceGType,
+            Action<IntPtr> interfaceInit
+        )
+        {
+            using (var prerequisites = TypeInterface.Prerequisites(interfaceGType))
+            {
+                foreach (var p in prerequisites)
+                {
+                    if (!gtype.IsA(p) && !p.ToType().IsAssignableFrom(type))
+                    {
+                        throw new ArgumentException(
+                            $"Type {type.FullName} is missing prerequisite {p} of {interfaceGType}",
+                            nameof(type)
+                        );
+                    }
+                }
+            }
+            TypeExtensions.AddInterfaceStatic(
+                gtype,
+                interfaceGType,
+                new InterfaceInfo(
+                    &ManagedInterfaceInit,
+                    null,
+                    // (never freed, as the class data)
+                    (IntPtr)GCHandle.Alloc(interfaceInit)
+                )
+            );
+        }
+
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void ManagedInterfaceInit(TypeInterface.UnmanagedStruct* iface, IntPtr data)
+        {
+            try
+            {
+                var init = (Action<IntPtr>)GCHandle.FromIntPtr(data).Target!;
+                init((IntPtr)iface);
+            }
+            catch (Exception ex)
+            {
+                GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void ManagedClassInit(TypeClass.UnmanagedStruct* class_, IntPtr data)
+        {
+            try
+            {
+                SetManagedVirtualMethods((UnmanagedStruct*)class_);
+                var init = (Action<IntPtr>)GCHandle.FromIntPtr(data).Target!;
+                init((IntPtr)class_);
+            }
+            catch (Exception ex)
+            {
+                GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        // (the constructor, set_property and get_property of a class defined
+        // in C#)
+        static void SetManagedVirtualMethods(UnmanagedStruct* gClass)
+        {
+            Unsafe.Write(&gClass->Constructor, (IntPtr)managedClassConstructor);
+            Unsafe.Write(
+                &gClass->SetProperty,
+                (IntPtr)
+                    (delegate* unmanaged[Cdecl]<
+                        Object.UnmanagedStruct*,
+                        uint,
+                        Value*,
+                        ParamSpec.UnmanagedStruct*,
+                        void>)
+                        &ManagedClassSetProperty
+            );
+            Unsafe.Write(
+                &gClass->GetProperty,
+                (IntPtr)
+                    (delegate* unmanaged[Cdecl]<
+                        Object.UnmanagedStruct*,
+                        uint,
+                        Value*,
+                        ParamSpec.UnmanagedStruct*,
+                        void>)
+                        &ManagedClassGetProperty
+            );
+        }
+
+        /// <summary>
+        /// For generated code only: installs a property of a class defined in
+        /// C#, in its class init.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void InstallManagedProperty(
+            IntPtr classStruct,
+            uint propertyId,
+            ParamSpec pspec
+        )
+        {
+            g_object_class_install_property(
+                (UnmanagedStruct*)classStruct,
+                propertyId,
+                (ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle
+            );
+            GMarshal.PopUnhandledException();
+            GC.KeepAlive(pspec);
+        }
+
+        /// <summary>
+        /// For generated code only: overrides a property of a parent or an
+        /// interface by its name, in the class init of a class defined in C#.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void OverrideManagedProperty(IntPtr classStruct, uint propertyId, string name)
+        {
+            var name_ = (byte*)Marshal.StringToCoTaskMemUTF8(name);
+            try
+            {
+                g_object_class_override_property((UnmanagedStruct*)classStruct, propertyId, name_);
+                GMarshal.PopUnhandledException();
+            }
+            finally
+            {
+                Marshal.FreeCoTaskMem((IntPtr)name_);
+            }
+        }
+
+        /// <summary>
+        /// For generated code only: registers a signal of a class defined in
+        /// C#, in its class init, whose class closure calls
+        /// <paramref name="callback"/> with the instance and the parameters,
+        /// read as <paramref name="parameterTypes"/>.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void NewManagedSignal(
+            IntPtr classStruct,
+            string name,
+            SignalFlags flags,
+            Func<object?[], object?> callback,
+            Type?[] parameterTypes,
+            GType returnType,
+            GType[] parameterGTypes
+        )
+        {
+            Signal.ValidateName(name);
+            Signal.Newv(
+                name,
+                ((TypeClass.UnmanagedStruct*)classStruct)->GType,
+                flags,
+                new Closure(callback, parameterTypes),
+                null,
+                null,
+                returnType,
+                parameterGTypes
+            );
+        }
+
+        /// <summary>
+        /// For generated code only: what the callback of
+        /// <see cref="NewManagedSignal"/> returns when the event has no
+        /// handler, which leaves the return value alone (as a C class closure
+        /// without a class handler).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static object ManagedSignalNoReturnValue => Closure.NoReturnValue;
+
         internal static WeakCPtrArray<ParamSpec> ListProperties(UnmanagedStruct* oclass_)
         {
             uint nProperties_;

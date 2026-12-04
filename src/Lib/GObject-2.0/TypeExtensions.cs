@@ -103,7 +103,7 @@ namespace GISharp.Lib.GObject
         /// <param name="typeName">The name of the new type.</param>
         /// <param name="info"><see cref="TypeInfo"/> structure for this type.</param>
         /// <param name="flags">Bitwise combination of <see cref="TypeFlags"/> values.</param>
-        static GType RegisterStatic(
+        internal static GType RegisterStatic(
             GType parentType,
             string typeName,
             TypeInfo info,
@@ -724,7 +724,11 @@ namespace GISharp.Lib.GObject
         /// #GInterfaceInfo structure for this
         ///        (@instance_type, @interface_type) combination
         /// </param>
-        static void AddInterfaceStatic(GType instanceType, GType interfaceType, InterfaceInfo info)
+        internal static void AddInterfaceStatic(
+            GType instanceType,
+            GType interfaceType,
+            InterfaceInfo info
+        )
         {
             // making a copy of info in unmanged memory that will never be freed
             var info_ = (InterfaceInfo*)Marshal.AllocCoTaskMem(sizeof(InterfaceInfo));
