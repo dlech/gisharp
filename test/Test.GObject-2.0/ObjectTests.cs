@@ -446,13 +446,6 @@ namespace GISharp.Test.GObject
             using var got = obj.GetProperty<PtrArray<Utf8>>("array");
             Assert.That(got[0].ToString(), Is.EqualTo("x"));
 
-            // (by reflection, of a class without the generated code)
-            using var reflected = Object.CreateInstance<TestReflectionPropertyObject>();
-            reflected.SetProperty("array", array);
-            Assert.That(reflected.Array, Has.Count.EqualTo(1));
-            using var gotReflected = reflected.GetProperty<PtrArray<Utf8>>("array");
-            Assert.That(gotReflected, Has.Count.EqualTo(1));
-
             PtrArray<Utf8>? arg = null;
             obj.ArrayHappened += x => arg = x;
             obj.Emit(Signal.Lookup<TestPtrArrayObject>(nameof(obj.ArrayHappened)), default, array);
@@ -488,13 +481,6 @@ namespace GISharp.Test.GObject
             Assert.That(obj.GetProperty("strv"), Is.EqualTo(new[] { "c" }));
             obj.SetProperty("strv", null);
             Assert.That(obj.Strv, Is.Null);
-
-            // (by reflection, of a class without the generated code)
-            using var reflected = Object.CreateInstance<TestReflectionPropertyObject>();
-            reflected.SetProperty("strv", strv);
-            Assert.That(reflected.Strv?.Select(x => x.ToString()), Is.EqualTo(new[] { "a", "b" }));
-            using var gotReflected = reflected.GetProperty<Strv<Utf8>>("strv");
-            Assert.That(gotReflected.Select(x => x.ToString()), Is.EqualTo(new[] { "a", "b" }));
 
             // (and as a parameter of a signal)
             string[]? arg = null;
@@ -544,42 +530,6 @@ namespace GISharp.Test.GObject
 
             [GSignal]
             public event Action<Strv<Filename>>? FilenamesHappened;
-        }
-
-        [Test]
-        public void TestUtf8AndFilenamePropertiesByReflection()
-        {
-            // (as above, of a class without the generated code)
-            using var obj = Object.CreateInstance<TestReflectionPropertyObject>();
-            obj.SetProperty("utf8", "test");
-            Assert.That(obj.Utf8?.ToString(), Is.EqualTo("test"));
-            Assert.That(obj.GetProperty("utf8"), Is.TypeOf<string>().And.EqualTo("test"));
-            obj.SetProperty("filename", "/tmp/test");
-            Assert.That(obj.Filename?.ToString(), Is.EqualTo("/tmp/test"));
-            obj.Filename = new Filename("/tmp/test2");
-            Assert.That(obj.GetProperty("filename"), Is.EqualTo("/tmp/test2"));
-        }
-
-        // (not partial: by reflection)
-        [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-        sealed class TestReflectionPropertyObject : Object
-#pragma warning restore GI1001
-        {
-            [GProperty("utf8")]
-            public Utf8? Utf8 { get; set; }
-
-            [GProperty("filename")]
-            public Filename? Filename { get; set; }
-
-            [GProperty("array")]
-            public PtrArray<Utf8>? Array { get; set; }
-
-            [GProperty("strv")]
-            public Strv<Utf8>? Strv { get; set; }
-
-            public TestReflectionPropertyObject(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
@@ -743,6 +693,43 @@ namespace GISharp.Test.GObject
             obj.Emit(Signal.Lookup<TestNoHandlerSignalObject>("asked"));
             Assert.That(asked, Is.EqualTo(1));
         }
+
+        [Test]
+        public void TestNotRegisteredWithoutGeneratedCode()
+        {
+            // (a class defined in C# is registered by its generated code
+            // only: not one that isn't partial, nor one with only a parent's
+            // [GType])
+            Assert.That(
+                () => typeof(TestNotPartialObject).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("no registration generated")
+            );
+            Assert.That(
+                () => typeof(TestInheritedGTypeObject).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("no registration generated")
+            );
+        }
+
+        // (which the analyzer reports: GI1001, GI1101)
+#pragma warning disable GI1001
+        [GType]
+        sealed class TestNotPartialObject : Object
+        {
+            public TestNotPartialObject(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+#pragma warning restore GI1001
+
+        [GType]
+        partial class TestGTypeParentObject : Object { }
+
+#pragma warning disable GI1101
+        sealed class TestInheritedGTypeObject : TestGTypeParentObject
+        {
+            public TestInheritedGTypeObject(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+#pragma warning restore GI1101
 
         [Test]
         public void TestPropertyOfOwnType()

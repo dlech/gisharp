@@ -55,18 +55,6 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
-        public void TestClassDefinedInCSharpByReflection()
-        {
-            // (as above, of a class without the generated code)
-            using var obj = new TestObjectWithPropertiesByReflection(5);
-            Assert.That(
-                string.Join(", ", obj.Events),
-                Is.EqualTo("field, set label x, constructed, body 5")
-            );
-            Assert.That(obj.GetProperty("label"), Is.EqualTo("x"));
-        }
-
-        [Test]
         public void TestClassDefinedInCSharpMadeByGLib()
         {
             // (by g_object_new(), as by GtkBuilder: the constructor for a handle,
@@ -263,28 +251,22 @@ namespace GISharp.Test.GObject
         [Test]
         public void TestPropertyDispatch()
         {
-            // (as by the code of the source generator: GLib's set_property
-            // and get_property of the class call it, a property that it
-            // doesn't have is set by reflection)
+            // (by the code of the source generator: GLib's set_property and
+            // get_property of the class call it; a property that it can't
+            // use, obsolete as an error, is set by reflection)
             using var obj = new TestDispatch();
             obj.SetProperty("count", 3);
             Assert.That(obj.Count, Is.EqualTo(3));
             Assert.That(obj.GetProperty("count"), Is.EqualTo(3));
             obj.SetProperty("other", "x");
-            Assert.That(obj.Other, Is.EqualTo("x"));
             Assert.That(obj.GetProperty("other"), Is.EqualTo("x"));
-            Assert.That(
-                string.Join(", ", obj.Events),
-                Is.EqualTo("set count, get count, set other, get other")
-            );
         }
 
         [Test]
         public void TestPropertyDispatchOfHidden()
         {
-            // (a subclass without the code of the generator whose property
-            // hides one of its parent, which has it: the subclass's, by
-            // reflection, not the parent's, by its code)
+            // (a subclass whose property hides one of its parent: the
+            // subclass's, not the parent's)
             using var obj = new TestHideB();
             obj.SetProperty("count", 3);
             Assert.That(obj.Count, Is.EqualTo(3));
@@ -293,98 +275,28 @@ namespace GISharp.Test.GObject
         }
 
         [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-        class TestHideA : Object
-#pragma warning restore GI1001
+        partial class TestHideA : Object
         {
             [GProperty("count")]
             public int Count { get; set; }
-
-            public TestHideA()
-                : base(PropertyValues.Empty) { }
-
-            public TestHideA(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
-
-            protected override bool TrySetGProperty(string name, ref Value value)
-            {
-                switch (name)
-                {
-                    case "count":
-                        Count = value.Get<int>();
-                        return true;
-                }
-                return base.TrySetGProperty(name, ref value);
-            }
-
-            protected override bool TryGetGProperty(string name, ref Value value)
-            {
-                switch (name)
-                {
-                    case "count":
-                        value.Set(Count);
-                        return true;
-                }
-                return base.TryGetGProperty(name, ref value);
-            }
         }
 
         [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-        sealed class TestHideB : TestHideA
-#pragma warning restore GI1001
+        sealed partial class TestHideB : TestHideA
         {
             [GProperty("count")]
             public new int Count { get; set; }
-
-            public TestHideB() { }
-
-            public TestHideB(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
         }
 
         [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-        sealed class TestDispatch : Object
-#pragma warning restore GI1001
+        sealed partial class TestDispatch : Object
         {
-            public List<string> Events { get; } = [];
-
             [GProperty("count")]
             public int Count { get; set; }
 
             [GProperty("other")]
+            [Obsolete("by reflection", true)]
             public string? Other { get; set; }
-
-            public TestDispatch()
-                : base(PropertyValues.Empty) { }
-
-            public TestDispatch(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
-
-            protected override bool TrySetGProperty(string name, ref Value value)
-            {
-                Events.Add($"set {name}");
-                switch (name)
-                {
-                    case "count":
-                        Count = value.Get<int>();
-                        return true;
-                }
-                return base.TrySetGProperty(name, ref value);
-            }
-
-            protected override bool TryGetGProperty(string name, ref Value value)
-            {
-                Events.Add($"get {name}");
-                switch (name)
-                {
-                    case "count":
-                        value.Set(Count);
-                        return true;
-                }
-                return base.TryGetGProperty(name, ref value);
-            }
         }
 
         [GType]
@@ -437,70 +349,11 @@ namespace GISharp.Test.GObject
             Assert.That(other.MyProp, Is.EqualTo(5));
         }
 
-        [Test]
-        public void TestUnderscoreNameByReflection()
-        {
-            using var obj = Object.CreateInstance<TestUnderscoreByReflection>("my_prop", 3);
-            Assert.That(obj.MyProp, Is.EqualTo(3));
-            obj.SetProperty("my-prop", 4);
-            Assert.That(obj.GetProperty("my_prop"), Is.EqualTo(4));
-        }
-
         [GType]
         sealed partial class TestUnderscore : Object
         {
             [GProperty("my_prop")]
             public int MyProp { get; set; }
-        }
-
-        // (not partial: by reflection)
-        [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-        sealed class TestUnderscoreByReflection : Object
-#pragma warning restore GI1001
-        {
-            [GProperty("my_prop")]
-            public int MyProp { get; set; }
-
-            public TestUnderscoreByReflection(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
-        }
-
-        // (not partial: by reflection)
-        [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-        sealed class TestObjectWithPropertiesByReflection : Object
-#pragma warning restore GI1001
-        {
-            public List<string> Events { get; } = ["field"];
-
-            string? label;
-
-            [GProperty("label", Construct = GPropertyConstruct.Only)]
-            public string? Label
-            {
-                get => label;
-                set
-                {
-                    label = value;
-                    Events.Add($"set label {value}");
-                }
-            }
-
-            public TestObjectWithPropertiesByReflection(int number)
-                : base(PropertyValues.With(null, "label", "x"))
-            {
-                Events.Add($"body {number}");
-            }
-
-            public TestObjectWithPropertiesByReflection(IntPtr handle, Transfer ownership)
-                : base(handle, ownership) { }
-
-            protected override void DoConstructed()
-            {
-                base.DoConstructed();
-                Events.Add("constructed");
-            }
         }
 
         [GType]

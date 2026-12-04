@@ -314,15 +314,6 @@ namespace GISharp.Test.Gio
             // strings are System.String
             Assert.That(action.GetProperty("name"), Is.EqualTo("explicit"));
         }
-
-        [Test]
-        public void TestExplicitPropertiesByReflection()
-        {
-            // (as above, of a class without the generated code)
-            using var action = Object.CreateInstance<TestExplicitActionByReflection>();
-            Assert.That((bool)action.GetProperty("enabled")!, Is.True);
-            Assert.That(action.GetProperty("name"), Is.EqualTo("explicit"));
-        }
     }
 
     // compiles because IAction has default implementations, but GLib needs
@@ -341,44 +332,6 @@ namespace GISharp.Test.Gio
     {
         public static new TestExplicitActionSubclass New() =>
             CreateInstance<TestExplicitActionSubclass>();
-    }
-
-    // (not partial: by reflection)
-    [GType]
-#pragma warning disable GI1001 // (not partial: the runtime's reflection path)
-    sealed class TestExplicitActionByReflection : Object, IActionImplementation
-#pragma warning restore GI1001
-    {
-        readonly Utf8 name = new("explicit");
-
-        public TestExplicitActionByReflection(IntPtr handle, Transfer ownership)
-            : base(handle, ownership) { }
-
-        bool IAction.Enabled => true;
-
-        string? IAction.Name => name;
-
-        VariantType? IAction.ParameterType => null;
-
-        Variant? IAction.State => null;
-
-        VariantType? IAction.StateType => null;
-
-        void IActionImplementation.DoActivate(Variant? parameter) { }
-
-        void IActionImplementation.DoChangeState(Variant value) { }
-
-        bool IActionImplementation.DoGetEnabled() => true;
-
-        UnownedUtf8 IActionImplementation.DoGetName() => name;
-
-        VariantType? IActionImplementation.DoGetParameterType() => null;
-
-        Variant IActionImplementation.DoGetState() => null!;
-
-        Variant? IActionImplementation.DoGetStateHint() => null;
-
-        VariantType? IActionImplementation.DoGetStateType() => null;
     }
 
     // implements the properties explicitly

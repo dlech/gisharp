@@ -144,33 +144,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Checks if a class gets an interface only from its parent class, as
-        /// opposed to implementing it again itself.
-        /// </summary>
-        static bool IsInherited(Type type, Type ifaceType)
-        {
-            if (type.BaseType is not Type baseType || !ifaceType.IsAssignableFrom(baseType))
-            {
-                return false;
-            }
-            // the virtual methods are in the implementation interface
-            var implementationType = ifaceType
-                .GetCustomAttribute<GInterfaceImplementationAttribute>()
-                ?.ImplementationInterface;
-            return !ImplementsItself(ifaceType)
-                && !(
-                    implementationType is not null
-                    && implementationType.IsAssignableFrom(type)
-                    && ImplementsItself(implementationType)
-                );
-
-            // (re-abstracted properties have no target method)
-            bool ImplementsItself(Type iface) =>
-                type.GetInterfaceMap(iface)
-                    .TargetMethods.Any(m => m is not null && m.DeclaringType == type);
-        }
-
-        /// <summary>
         /// Register the specified type with the GObject type system.
         /// </summary>
         /// <param name="type">Type.</param>
@@ -296,72 +269,12 @@ namespace GISharp.Lib.GObject
                         MapPropertyInfo(generatedGType, type);
                         return generatedGType;
                     }
-                    CheckImplementationInterfaces(type);
-
-                    var parentGType = type.BaseType?.ToGType()
-                        ?? throw new ArgumentException("class without base type", nameof(type));
-                    var parentTypeclass = TypeClass.Get(parentGType);
-                    var parentTypeInfo = ObjectClass.GetTypeInfo(type);
-
-                    TypeFlags flags = default;
-                    // TODO: do we need to set any flags?
-
-                    var gtype = RegisterStatic(parentGType, gtypeName, parentTypeInfo, flags);
-                    if (gtype == GType.Invalid)
-                    {
-                        throw new InvalidOperationException(
-                            "Something bad happend while registering object."
-                        );
-                    }
-
-                    // Install interfaces
-
-                    // The order matters here. When we have multiple GType interfaces
-                    // we need to make sure the prerequisites of an interface get
-                    // installed before that interface itself gets installed.
-                    // Sorting by number of inherited interfaces works because
-                    // if interface B inherits interface A, B.GetInterfaces ().Length
-                    // will be greater than A.GetInterfaces ().Length because it
-                    // includes A in addition to all of A's interfaces.
-                    var ifaces = type.GetInterfaces().OrderBy(i => i.GetInterfaces().Length);
-                    foreach (var ifaceType in ifaces)
-                    {
-                        if (IsInherited(type, ifaceType))
-                        {
-                            // Implemented by the parent class: GLib copies its
-                            // vtable. Adding the interface again would replace
-                            // the parent's implementation (e.g. GApplication's
-                            // of GActionMap) with whatever the managed parent
-                            // class declares, if anything.
-                            continue;
-                        }
-                        var gtypeAttr = ifaceType.GetCustomAttribute<GTypeAttribute>();
-                        if (gtypeAttr is null)
-                        {
-                            // only care about interfaces registered with the
-                            // GObject type system
-                            continue;
-                        }
-                        var ifaceGType = ifaceType.ToGType();
-                        using var prereqs = TypeInterface.Prerequisites(ifaceGType);
-                        foreach (var p in prereqs)
-                        {
-                            if (!p.ToType().IsAssignableFrom(type))
-                            {
-                                var message =
-                                    $"Type {type.FullName} is missing prerequisite {ifaceType.FullName} ({p})";
-                                throw new ArgumentException(message, nameof(type));
-                            }
-                        }
-
-                        var interfaceInfo = TypeInterface.CreateInterfaceInfo(ifaceType, type);
-                        AddInterfaceStatic(gtype, ifaceGType, interfaceInfo);
-                    }
-
-                    MapPropertyInfo(gtype, type);
-                    Add(gtype, type);
-
-                    return gtype;
+                    // (a class defined in C# is registered by its generated
+                    // code only)
+                    throw new ArgumentException(
+                        $"The class '{type}' has no registration generated by GISharp.Analyzers: a class defined in C# needs [GType] of its own (not only a parent's), and must be partial and not generic (GI1001, GI1005, GI1101)",
+                        nameof(type)
+                    );
                 }
                 if (type.IsEnum)
                 {
@@ -446,35 +359,6 @@ namespace GISharp.Lib.GObject
                 }
             }
             throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Checks that a class implementing a generated GType interface (e.g.
-        /// IFile) also implements its implementation interface (e.g.
-        /// IFileImplementation). The GType interface has default
-        /// implementations for everything, so the compiler doesn't catch this,
-        /// but GLib needs the properties and virtual methods.
-        /// </summary>
-        static void CheckImplementationInterfaces(Type type)
-        {
-            foreach (var ifaceType in type.GetInterfaces())
-            {
-                if (IsInherited(type, ifaceType))
-                {
-                    // implemented by the parent class, which isn't added again
-                    continue;
-                }
-                var implementationType = ifaceType
-                    .GetCustomAttribute<GInterfaceImplementationAttribute>()
-                    ?.ImplementationInterface;
-                if (implementationType is null || implementationType.IsAssignableFrom(type))
-                {
-                    continue;
-                }
-                var message =
-                    $"Type {type.FullName} implements {ifaceType.FullName} but not {implementationType.FullName}";
-                throw new ArgumentException(message, nameof(type));
-            }
         }
 
         internal static GType FromType(Type type)

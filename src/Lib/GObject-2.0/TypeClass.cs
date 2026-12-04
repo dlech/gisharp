@@ -118,29 +118,6 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
-        /// Registers a managed method as an overload of an unmanaged virtual
-        /// method.
-        /// </summary>
-        /// <param name="class_">Pointer to the unmanaged class instance</param>
-        /// <param name="type">The unmanaged delegate type</param>
-        /// <param name="methodInfo">The method to install as the overload</param>
-        internal static void InstallVirtualMethodOverload(
-            IntPtr class_,
-            Type type,
-            MethodInfo methodInfo
-        )
-        {
-            // Ensure that the virtual methods have been registered
-            RuntimeHelpers.RunClassConstructor(type.DeclaringType!.TypeHandle);
-
-            var info = virtualMethods[type];
-            var callback = info.Create(methodInfo);
-            info.Overloads.Add(class_, callback);
-            var ptr = Marshal.GetFunctionPointerForDelegate(callback);
-            Marshal.WriteIntPtr(class_, info.Offset, ptr);
-        }
-
-        /// <summary>
         /// Gets a delegate for the unmanaged virtual function pointer.
         /// </summary>
         public static T? GetUnmanagedVirtualMethod<T>(GType type)
