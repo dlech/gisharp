@@ -732,6 +732,66 @@ namespace GISharp.Test.GObject
 #pragma warning restore GI1101
 
         [Test]
+        public void TestDuplicateGTypeName()
+        {
+            // (the class registered first keeps the name; the other fails,
+            // by its name and the first's)
+            var failed = 0;
+            foreach (var type in new[] { typeof(TestSameNameA), typeof(TestSameNameB) })
+            {
+                try
+                {
+                    Assert.That(type.ToGType().Name, Is.EqualTo("TestSameGTypeName"));
+                }
+                catch (GTypeException e)
+                {
+                    failed++;
+                    Assert.That(e.Message, Does.Contain("TestSameGTypeName"));
+                    Assert.That(e.Message, Does.Contain(nameof(TestSameNameA)));
+                    Assert.That(e.Message, Does.Contain(nameof(TestSameNameB)));
+                }
+            }
+            Assert.That(failed, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestRegistrationWaitsForItsName()
+        {
+            // (the register function of a class is got under the lock under
+            // which AddManagedClass() decides whether the class keeps its
+            // name, so it is never one of a name that a binding took in
+            // between: the race itself isn't reproducible, this is its lock)
+            var managedClasses = typeof(ObjectClass)
+                .GetField(
+                    "managedClasses",
+                    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic
+                )!
+                .GetValue(null)!;
+            System.Threading.Tasks.Task<GType> registration;
+            lock (managedClasses)
+            {
+                registration = System.Threading.Tasks.Task.Run(() =>
+                    typeof(TestRegisteredLater).ToGType()
+                );
+                Assert.That(registration.Wait(500), Is.False);
+            }
+            Assert.That(registration.Wait(10000), Is.True);
+            Assert.That(registration.Result, Is.Not.EqualTo(GType.Invalid));
+        }
+
+        [GType]
+        sealed partial class TestRegisteredLater : Object { }
+
+        // (which the analyzer reports: GI1104)
+#pragma warning disable GI1104
+        [GType("TestSameGTypeName")]
+        sealed partial class TestSameNameA : Object { }
+
+        [GType("TestSameGTypeName")]
+        sealed partial class TestSameNameB : Object { }
+#pragma warning restore GI1104
+
+        [Test]
         public void TestPropertyOfOwnType()
         {
             // (its class init, which installs the property, gets the GType of

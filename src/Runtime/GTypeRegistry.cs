@@ -50,13 +50,53 @@ namespace GISharp.Runtime
             Func<IntPtr, Transfer, IOpaque>? factory
         )
         {
-            var entry = new Entry(name, type, getGType, factory);
-            var added = byName.TryAdd(name, entry);
-            added &= byType.TryAdd(type, entry);
+            var added = TryRegister(name, type, getGType, factory, out _);
             Debug.Assert(added, $"GType '{name}' or type {type} is registered more than once");
+        }
+
+        /// <summary>
+        /// For generated code only: registers the type, unless its GType name
+        /// or the type is registered already.
+        /// </summary>
+        /// <param name="name">The GType name.</param>
+        /// <param name="type">The managed type.</param>
+        /// <param name="getGType">Gets the GType (registering it with the
+        /// type system if needed), or <c>null</c> if unknown.</param>
+        /// <param name="factory">Creates a proxy for an unmanaged instance, or
+        /// <c>null</c> if the type can't be instantiated.</param>
+        /// <param name="existing">The entry of the name, or of the type,
+        /// that is registered already.</param>
+        /// <returns><c>false</c> if the name or the type is registered
+        /// already (and nothing is registered).</returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static bool TryRegister(
+            string name,
+            Type type,
+            Func<GType>? getGType,
+            Func<IntPtr, Transfer, IOpaque>? factory,
+            [NotNullWhen(false)] out Entry? existing
+        )
+        {
+            // (one at a time: a name or a type registered is registered with
+            // both, and is never removed)
+            lock (registerLock)
+            {
+                if (
+                    byName.TryGetValue(name, out existing) || byType.TryGetValue(type, out existing)
+                )
+                {
+                    return false;
+                }
+                var entry = new Entry(name, type, getGType, factory);
+                byName[name] = entry;
+                byType[type] = entry;
+            }
             // after both, so a lookup that sees the new version finds the entry
             Interlocked.Increment(ref version);
+            return true;
         }
+
+        static readonly object registerLock = new();
 
         static int version;
 

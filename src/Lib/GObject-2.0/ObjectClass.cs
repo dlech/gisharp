@@ -142,10 +142,31 @@ namespace GISharp.Lib.GObject
             Func<IntPtr, Transfer, IOpaque>? factory
         )
         {
-            managedClasses.TryAdd(type, register);
-            // (the registry's GetGType gets the GType, registering it if
-            // needed, as of a binding)
-            GTypeRegistry.Register(name, type, () => type.ToGType(), factory);
+            // (under the lock that TryGetManagedClass() takes: the registry's
+            // GetGType, or another thread's ToGType(), gets the function once
+            // the name is decided, never the register function of a name
+            // that a binding took in between)
+            lock (managedClasses)
+            {
+                // (GI1104, of a type of another assembly, or suppressed: the
+                // type registered first keeps the name)
+                managedClasses[type] = GTypeRegistry.TryRegister(
+                    name,
+                    type,
+                    () => type.ToGType(),
+                    factory,
+                    out var other
+                )
+                    ? register
+                    : DuplicateName(other);
+            }
+
+            System.Func<GType> DuplicateName(GTypeRegistry.Entry other)
+            {
+                var message =
+                    $"The GType name '{name}' of '{type}' is also the name of '{other.Type}': GLib registers a name only once (GI1104)";
+                return () => throw new GTypeException(message);
+            }
         }
 
         // the function that registers a class defined in C# with GLib, by its
@@ -153,7 +174,13 @@ namespace GISharp.Lib.GObject
         internal static bool TryGetManagedClass(
             Type type,
             [System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out System.Func<GType>? register
-        ) => managedClasses.TryGetValue(type, out register);
+        )
+        {
+            lock (managedClasses)
+            {
+                return managedClasses.TryGetValue(type, out register);
+            }
+        }
 
         /// <summary>
         /// For generated code only: registers a class defined in C#. Its
