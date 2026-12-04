@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2020 David Lechner <david@lechnology.com>
 
 using System;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
@@ -39,6 +40,106 @@ namespace GISharp.Test.GObject
                 var result = await obj.CanReachAsync(IntPtr.Zero);
                 Assert.That(result, Is.True);
             });
+        }
+
+        [Test]
+        public void TestAsyncVirtualMethodReleasesTask()
+        {
+            // (the GTask of each call, which refs the monitor, is released)
+            RunAsyncTest(async () =>
+            {
+                using var obj = TestNetworkMonitor.New();
+                var before = RefCount(obj);
+                for (var i = 0; i < 3; i++)
+                {
+                    await obj.CanReachAsync(IntPtr.Zero);
+                }
+                // (the last one, after its callback has run: the continuation
+                // that returns its result releases it on another thread)
+                for (var i = 0; i < 500 && RefCount(obj) != before; i++)
+                {
+                    await Task.Delay(10);
+                }
+                Assert.That(RefCount(obj), Is.EqualTo(before));
+            });
+        }
+
+        [Test]
+        public void TestAsyncVirtualMethodFaulted()
+        {
+            // (a task that faults, or is cancelled, or a method that throws,
+            // completes the call with a GError: a copy of that of an
+            // Error.Exception, else G_IO_ERROR_FAILED, or
+            // G_IO_ERROR_CANCELLED; and releases the GTask)
+            RunAsyncTest(async () =>
+            {
+                using var obj = TestNetworkMonitor.New();
+                var ioError = Quark.FromString("g-io-error-quark");
+                var before = RefCount(obj);
+
+                obj.CanReachAsyncResult = Task.FromException<bool>(
+                    new InvalidOperationException("no route")
+                );
+                Assert.That(await Error(obj), Is.EqualTo((ioError, 0, "no route")));
+
+                obj.CanReachAsyncResult = Task.FromCanceled<bool>(
+                    new System.Threading.CancellationToken(true)
+                );
+                var (domain, code, _) = await Error(obj);
+                Assert.That((domain, code), Is.EqualTo((ioError, 19)));
+
+                var probe = Quark.FromString("gisharp-test-probe");
+                obj.CanReachAsyncResult = Task.FromException<bool>(
+                    new Error.Exception(new Error(probe, 42, "probe message"))
+                );
+                Assert.That(await Error(obj), Is.EqualTo((probe, 42, "probe message")));
+
+                obj.CanReachAsyncResult = null;
+                obj.CanReachAsyncThrows = new InvalidOperationException("thrown");
+                Assert.That(await Error(obj), Is.EqualTo((ioError, 0, "thrown")));
+
+                for (var i = 0; i < 500 && RefCount(obj) != before; i++)
+                {
+                    await Task.Delay(10);
+                }
+                Assert.That(RefCount(obj), Is.EqualTo(before));
+            });
+        }
+
+        // (GObject's ref_count, after its GTypeInstance)
+        static int RefCount(Object obj) =>
+            System.Runtime.InteropServices.Marshal.ReadInt32(obj.UnsafeHandle, IntPtr.Size);
+
+        // (the GError of the call, which awaits it on the main context, as
+        // its callback runs)
+        static async Task<(Quark, int, string)> Error(TestNetworkMonitor obj)
+        {
+            try
+            {
+                await obj.CanReachAsync(IntPtr.Zero);
+            }
+            catch (Error.Exception e)
+            {
+                return (e.Error.Domain, e.Error.Code, e.Error.Message);
+            }
+            Assert.Fail("no GError");
+            return default;
+        }
+
+        [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern int g_async_result_is_tagged(IntPtr res, IntPtr sourceTag);
+
+        [Test]
+        public void TestIsTaggedReturnsGboolean()
+        {
+            // (a gboolean, of the whole pointer: true of a tag whose low 32
+            // bits are 0)
+            using var res = TestAsyncResult.New();
+            Assert.That(
+                g_async_result_is_tagged(res.UnsafeHandle, TestAsyncResult.Tag),
+                Is.Not.Zero
+            );
+            Assert.That(g_async_result_is_tagged(res.UnsafeHandle, new IntPtr(1)), Is.Zero);
         }
 
         [Test]
@@ -179,9 +280,17 @@ namespace GISharp.Test.GObject
             return false;
         }
 
+        public Task<bool>? CanReachAsyncResult { get; set; }
+
+        public Exception? CanReachAsyncThrows { get; set; }
+
         Task<bool> INetworkMonitor.DoCanReachAsync(IntPtr connectable, IntPtr cancellable)
         {
-            return Task.FromResult(true);
+            if (CanReachAsyncThrows is Exception e)
+            {
+                throw e;
+            }
+            return CanReachAsyncResult ?? Task.FromResult(true);
         }
 
         void INetworkMonitor.DoNetworkChanged(bool available)
@@ -207,5 +316,19 @@ namespace GISharp.Test.GObject
         {
             return CreateInstance<TestNetworkMonitor>();
         }
+    }
+
+    [GType]
+    sealed partial class TestAsyncResult : Object, IAsyncResult
+    {
+        public static readonly IntPtr Tag = new(0x100000000);
+
+        IntPtr IAsyncResult.GetUserData() => IntPtr.Zero;
+
+        Object IAsyncResult.GetSourceObject() => this;
+
+        bool IAsyncResult.IsTagged(IntPtr sourceTag) => sourceTag == Tag;
+
+        public static TestAsyncResult New() => CreateInstance<TestAsyncResult>();
     }
 }

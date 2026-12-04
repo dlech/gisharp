@@ -28,7 +28,10 @@ namespace GISharp.Test
 
         private static readonly GType _GType = g_initable_get_type();
 
-        [GVirtualMethod(typeof(InitableIface.UnmanagedInit))]
+        [GVirtualMethod(
+            typeof(InitableIface.UnmanagedInit),
+            Marshal = typeof(InitableIface.InitMarshal)
+        )]
         void DoInit(IntPtr cancellable);
     }
 
@@ -85,6 +88,41 @@ namespace GISharp.Test
 
                 return init;
             }
+        }
+
+        // (as the generated bindings' marshal classes: the callback, which
+        // calls the method of the instance, and Override(), which the
+        // generated class init calls)
+        public static class InitMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static Boolean Callback(
+                IntPtr initable_,
+                IntPtr cancellable_,
+                Error.UnmanagedStruct** error_
+            )
+            {
+                try
+                {
+                    var initable = (IInitable)Object.GetInstance(initable_, Transfer.None)!;
+                    initable.DoInit(cancellable_);
+                    return Boolean.True;
+                }
+                catch (Error.Exception ex)
+                {
+                    Error.Propagate(error_, ex.Error);
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
+                return Boolean.False;
+            }
+
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->Init = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, Error.UnmanagedStruct**, Boolean>)
+                        &Callback;
         }
 
         [EditorBrowsable(EditorBrowsableState.Never)]
@@ -161,13 +199,22 @@ namespace GISharp.Test
         [Since("2.32")]
         event Action<bool> NetworkChanged;
 
-        [GVirtualMethod(typeof(NetworkMonitorInterface.UnmanagedCanReach))]
+        [GVirtualMethod(
+            typeof(NetworkMonitorInterface.UnmanagedCanReach),
+            Marshal = typeof(NetworkMonitorInterface.CanReachMarshal)
+        )]
         bool DoCanReach(IntPtr connectable, IntPtr cancellable);
 
-        [GVirtualMethod(typeof(NetworkMonitorInterface.UnmanagedCanReachAsync))]
+        [GVirtualMethod(
+            typeof(NetworkMonitorInterface.UnmanagedCanReachAsync),
+            Marshal = typeof(NetworkMonitorInterface.CanReachAsyncMarshal)
+        )]
         Task<bool> DoCanReachAsync(IntPtr connectable, IntPtr cancellable);
 
-        [GVirtualMethod(typeof(NetworkMonitorInterface.UnmanagedNetworkChanged))]
+        [GVirtualMethod(
+            typeof(NetworkMonitorInterface.UnmanagedNetworkChanged),
+            Marshal = typeof(NetworkMonitorInterface.NetworkChangedMarshal)
+        )]
         void DoNetworkChanged(bool available);
     }
 
@@ -373,6 +420,131 @@ namespace GISharp.Test
             }
         }
 
+        public static class NetworkChangedMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static void Callback(IntPtr monitor_, Boolean available_)
+            {
+                try
+                {
+                    var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
+                    monitor.DoNetworkChanged(available_.IsTrue());
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->NetworkChanged = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<IntPtr, Boolean, void>)&Callback;
+        }
+
+        public static class CanReachMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static Boolean Callback(
+                IntPtr monitor_,
+                IntPtr connectable_,
+                IntPtr cancellable_,
+                Error.UnmanagedStruct** error_
+            )
+            {
+                try
+                {
+                    var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
+                    return monitor.DoCanReach(connectable_, cancellable_).ToBoolean();
+                }
+                catch (Error.Exception ex)
+                {
+                    Error.Propagate(error_, ex.Error);
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
+                return Boolean.False;
+            }
+
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->CanReach = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<
+                        IntPtr,
+                        IntPtr,
+                        IntPtr,
+                        Error.UnmanagedStruct**,
+                        Boolean>)
+                        &Callback;
+        }
+
+        // (GLib's default can_reach_finish propagates the GTask's result)
+        public static class CanReachAsyncMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static void Callback(
+                IntPtr monitor_,
+                IntPtr connectable_,
+                IntPtr cancellable_,
+                IntPtr callback_,
+                IntPtr userData_
+            )
+            {
+                // (the GTask, until the continuation takes it)
+                var task_ = IntPtr.Zero;
+                try
+                {
+                    task_ = GTask.g_task_new(monitor_, cancellable_, callback_, userData_);
+                    var monitor = (INetworkMonitor)Object.GetInstance(monitor_, Transfer.None)!;
+                    var task = monitor.DoCanReachAsync(connectable_, cancellable_);
+                    var gtask_ = task_;
+                    task.ContinueWith(
+                        x =>
+                        {
+                            // (the GTask's result, or a GError, which completes
+                            // the call; then the reference of g_task_new())
+                            try
+                            {
+                                if (x.IsCompletedSuccessfully)
+                                {
+                                    GTask.g_task_return_boolean(gtask_, x.Result.ToBoolean());
+                                }
+                                else
+                                {
+                                    GTask.ReturnError(gtask_, x.Exception?.InnerException);
+                                }
+                            }
+                            finally
+                            {
+                                GTask.g_object_unref(gtask_);
+                            }
+                        },
+                        TaskScheduler.Default
+                    );
+                    task_ = IntPtr.Zero;
+                }
+                catch (Exception ex)
+                {
+                    if (task_ == IntPtr.Zero)
+                    {
+                        GMarshal.PushUnhandledException(ex);
+                    }
+                    else
+                    {
+                        // (the call completes with its GError, as a task that
+                        // faults)
+                        GTask.ReturnError(task_, ex);
+                        GTask.g_object_unref(task_);
+                    }
+                }
+            }
+
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->CanReachAsync = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, IntPtr, IntPtr, IntPtr, void>)
+                        &Callback;
+        }
+
         [EditorBrowsable(EditorBrowsableState.Never)]
         public NetworkMonitorInterface(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
@@ -510,14 +682,23 @@ namespace GISharp.Test
 
         private static readonly GType _GType = g_async_result_get_type();
 
-        [GVirtualMethod(typeof(AsyncResultIface.UnmanagedGetUserData))]
+        [GVirtualMethod(
+            typeof(AsyncResultIface.UnmanagedGetUserData),
+            Marshal = typeof(AsyncResultIface.GetUserDataMarshal)
+        )]
         IntPtr GetUserData();
 
-        [GVirtualMethod(typeof(AsyncResultIface.UnmanagedGetSourceObject))]
+        [GVirtualMethod(
+            typeof(AsyncResultIface.UnmanagedGetSourceObject),
+            Marshal = typeof(AsyncResultIface.GetSourceObjectMarshal)
+        )]
         Object GetSourceObject();
 
-        [GVirtualMethod(typeof(AsyncResultIface.UnmanagedIsTagged))]
-        IntPtr IsTagged(IntPtr sourceTag);
+        [GVirtualMethod(
+            typeof(AsyncResultIface.UnmanagedIsTagged),
+            Marshal = typeof(AsyncResultIface.IsTaggedMarshal)
+        )]
+        bool IsTagged(IntPtr sourceTag);
     }
 
     delegate void AsyncReadyCallback(Object sourceObject, IAsyncResult res);
@@ -583,6 +764,73 @@ namespace GISharp.Test
         [EditorBrowsable(EditorBrowsableState.Never)]
         public AsyncResultIface(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
+
+        public static class GetUserDataMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static IntPtr Callback(IntPtr res_)
+            {
+                try
+                {
+                    var res = (IAsyncResult)Object.GetInstance(res_, Transfer.None)!;
+                    return res.GetUserData();
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
+                return default;
+            }
+
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->GetUserData = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)&Callback;
+        }
+
+        public static class GetSourceObjectMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static IntPtr Callback(IntPtr res_)
+            {
+                try
+                {
+                    var res = (IAsyncResult)Object.GetInstance(res_, Transfer.None)!;
+                    return res.GetSourceObject()?.Take() ?? IntPtr.Zero;
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
+                return default;
+            }
+
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->GetSourceObject = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)&Callback;
+        }
+
+        public static class IsTaggedMarshal
+        {
+            [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+            static Boolean Callback(IntPtr res_, IntPtr sourceTag_)
+            {
+                try
+                {
+                    var res = (IAsyncResult)Object.GetInstance(res_, Transfer.None)!;
+                    return res.IsTagged(sourceTag_).ToBoolean();
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
+                return Boolean.False;
+            }
+
+            // (is_tagged returns a gboolean)
+            public static void Override(IntPtr iface) =>
+                ((UnmanagedStruct*)iface)->IsTagged = (IntPtr)
+                    (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, Boolean>)&Callback;
+        }
 
         public delegate IntPtr GetUserData();
 
@@ -689,12 +937,74 @@ namespace GISharp.Test
             IntPtr callbackData
         );
 
+        [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern IntPtr g_task_new(
+            IntPtr sourceObject,
+            IntPtr cancellable,
+            IntPtr callback,
+            IntPtr callbackData
+        );
+
         [EditorBrowsable(EditorBrowsableState.Never)]
         public GTask(IntPtr handle, Transfer ownership)
             : base(handle, ownership) { }
 
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         internal static extern void g_task_return_boolean(IntPtr task, Boolean result);
+
+        [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_task_return_error(IntPtr task, Error.UnmanagedStruct* error);
+
+        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern Error.UnmanagedStruct* g_error_copy(Error.UnmanagedStruct* error);
+
+        [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern Error.UnmanagedStruct* g_error_new_literal(
+            uint domain,
+            int code,
+            IntPtr message
+        );
+
+        [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern uint g_io_error_quark();
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        internal static extern void g_object_unref(IntPtr @object);
+
+        // (G_IO_ERROR_FAILED, G_IO_ERROR_CANCELLED)
+        const int IOErrorFailed = 0;
+        const int IOErrorCancelled = 19;
+
+        // returns the GError of an exception (a copy of that of an
+        // Error.Exception; a G_IO_ERROR of another, or of cancellation)
+        internal static void ReturnError(IntPtr task, Exception? exception)
+        {
+            Error.UnmanagedStruct* error_;
+            if (exception is Error.Exception { Error: var error })
+            {
+                error_ = g_error_copy((Error.UnmanagedStruct*)error.UnsafeHandle);
+            }
+            else
+            {
+                var message_ = Marshal.StringToCoTaskMemUTF8(exception?.Message ?? "cancelled");
+                try
+                {
+                    error_ = g_error_new_literal(
+                        g_io_error_quark(),
+                        exception is null or OperationCanceledException
+                            ? IOErrorCancelled
+                            : IOErrorFailed,
+                        message_
+                    );
+                }
+                finally
+                {
+                    Marshal.FreeCoTaskMem(message_);
+                }
+            }
+            // (takes the GError)
+            g_task_return_error(task, error_);
+        }
 
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern Boolean g_task_propagate_boolean(IntPtr task, Error.UnmanagedStruct** error);
