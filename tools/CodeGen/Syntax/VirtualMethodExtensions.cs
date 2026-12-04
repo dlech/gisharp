@@ -32,7 +32,11 @@ namespace GISharp.CodeGen.Syntax
 
             var syntax = MethodDeclaration(returnType, method.ManagedName)
                 .WithAttributeLists(method.GetAttributeLists())
-                .AddModifiers(Token(ProtectedKeyword), Token(VirtualKeyword))
+                .AddModifiers(
+                    Token(ProtectedKeyword),
+                    Token(InternalKeyword),
+                    Token(VirtualKeyword)
+                )
                 .WithParameterList(method.ManagedParameters.GetParameterList())
                 .WithBody(method.GetInvokeBlock(invoker, checkArgs: false))
                 .WithLeadingTrivia(
@@ -93,11 +97,19 @@ namespace GISharp.CodeGen.Syntax
                 $"{gtypeStruct.ManagedName}.Unmanaged{field.Callback.ManagedName}"
             );
             var typeArg = AttributeArgument(TypeOfExpression(type));
+            var marshalArg = AttributeArgument(
+                    TypeOfExpression(
+                        ParseTypeName(
+                            $"{gtypeStruct.ManagedName}.{field.Callback.ManagedName}Marshal"
+                        )
+                    )
+                )
+                .WithNameEquals(NameEquals("Marshal"));
 
             // TODO: there is an unused GIR attribute must-chain-up="1" that
             // could be turned into a parameter to GVirtualMethodAttribute
 
-            var attr = Attribute(ParseName(attrName)).AddArgumentListArguments(typeArg);
+            var attr = Attribute(ParseName(attrName)).AddArgumentListArguments(typeArg, marshalArg);
             var list = method.GetCommonAttributeLists().Add(AttributeList().AddAttributes(attr));
 
             return list;

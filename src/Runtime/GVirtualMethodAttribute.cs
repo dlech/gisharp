@@ -17,6 +17,14 @@ namespace GISharp.Runtime
         public Type DelegateType { get; }
 
         /// <summary>
+        /// The class of the generated code of the virtual method: its static
+        /// <c>Override(IntPtr)</c> sets the virtual method of a class (or
+        /// interface) struct to a function that calls the managed method,
+        /// for class or interface init.
+        /// </summary>
+        public Type? Marshal { get; set; }
+
+        /// <summary>
         /// Creates a new instance
         /// </summary>
         /// <param name="delegateType">

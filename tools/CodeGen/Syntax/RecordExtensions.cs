@@ -179,12 +179,28 @@ namespace GISharp.CodeGen.Syntax
             {
                 try
                 {
+                    // the managed method of the virtual method, which the
+                    // instance type declares (the implementation interface,
+                    // of an interface)
+                    var instanceType = record.IsGTypeStructForType;
+                    var method = instanceType
+                        ?.VirtualMethods.FirstOrDefault(x => x.GirName == f.GirName)
+                        ?.ManagedName;
+                    var implementationType =
+                        instanceType is Interface
+                            ? instanceType.GetManagedType() + "Implementation"
+                            : null;
                     delegates = delegates
                         .Add(f.Callback.GetManagedDeclaration($"_{f.Callback.ManagedName}"))
                         .Add(f.Callback.GetUnmanagedDeclaration())
                         .Add(
                             f.Callback.GetDelegateMarshalDeclaration()
-                                .WithMembers(f.Callback.GetVirtualMethodDelegateMarshalMembers())
+                                .WithMembers(
+                                    f.Callback.GetVirtualMethodDelegateMarshalMembers(
+                                        method,
+                                        implementationType
+                                    )
+                                )
                         );
                 }
                 catch (Exception ex)

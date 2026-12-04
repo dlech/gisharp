@@ -123,7 +123,12 @@ namespace GISharp.CodeGen.Syntax
                 );
         }
 
-        static IEnumerable<StatementSyntax> GetVirtualMethodStatements(this Callback callback)
+        // (of a call of the method by a delegate from methodInfo, or, with
+        // target, of a call of target, e.g. "provider.DoContentChanged")
+        static IEnumerable<StatementSyntax> GetVirtualMethodStatements(
+            this Callback callback,
+            string target = null
+        )
         {
             // e.g. the GValue of GdkContentProviderClass.get_value(), which the
             // caller has initialized and the virtual method fills in
@@ -151,15 +156,18 @@ namespace GISharp.CodeGen.Syntax
                 tryStatement = tryStatement.AddBlockStatements(marshalStatements.ToArray());
             }
 
-            var invokeMethod = $"do{callback.ManagedName}";
-            var getDelegate = string.Format(
-                "var {0} = (_{1})methodInfo.CreateDelegate(typeof(_{1}), {2})",
-                invokeMethod,
-                callback.ManagedName,
-                callback.ManagedParameters.First().ManagedName
-            );
-            var getDelegateStatement = ExpressionStatement(ParseExpression(getDelegate));
-            tryStatement = tryStatement.AddBlockStatements(getDelegateStatement);
+            var invokeMethod = target ?? $"do{callback.ManagedName}";
+            if (target is null)
+            {
+                var getDelegate = string.Format(
+                    "var {0} = (_{1})methodInfo.CreateDelegate(typeof(_{1}), {2})",
+                    invokeMethod,
+                    callback.ManagedName,
+                    callback.ManagedParameters.First().ManagedName
+                );
+                var getDelegateStatement = ExpressionStatement(ParseExpression(getDelegate));
+                tryStatement = tryStatement.AddBlockStatements(getDelegateStatement);
+            }
 
             var returnsValue =
                 !callback.ReturnValue.IsSkip && callback.ReturnValue.Type.GirName != "none";
@@ -558,12 +566,94 @@ namespace GISharp.CodeGen.Syntax
         /// Gets the C# delegate factory class members for a GIR callback of a
         /// virtual method
         /// </summary>
+        /// <param name="callback">The callback of the field</param>
+        /// <param name="method">
+        /// The managed method that the virtual method calls, e.g.
+        /// "DoContentChanged", or null if there is none
+        /// </param>
+        /// <param name="implementationType">
+        /// For an interface, its implementation interface, which declares the
+        /// method, e.g. "GISharp.Lib.Gdk.IPaintableImplementation"; null for a
+        /// class
+        /// </param>
         public static SyntaxList<MemberDeclarationSyntax> GetVirtualMethodDelegateMarshalMembers(
-            this Callback callback
+            this Callback callback,
+            string method = null,
+            string implementationType = null
         )
         {
-            return List<MemberDeclarationSyntax>()
+            var list = List<MemberDeclarationSyntax>()
                 .Add(callback.GetVirtualMethodDelegateMarshalToPointerMethod());
+            if (method is null)
+            {
+                return list;
+            }
+            var instance = callback.ManagedParameters.First().ManagedName;
+            // (the instance of a call of a virtual method is never null,
+            // though GIR may annotate the parameter as nullable)
+            var target = implementationType is null
+                ? $"{instance}!.{method}"
+                : $"(({implementationType}){instance}!).{method}";
+            var returnType = ParseTypeName(callback.ReturnValue.Type.GetUnmanagedType());
+            var callbackMethod = MethodDeclaration(returnType, "Callback")
+                .AddModifiers(Token(StaticKeyword))
+                .AddAttributeLists(
+                    AttributeList()
+                        .AddAttributes(
+                            Attribute(
+                                    ParseName("System.Runtime.InteropServices.UnmanagedCallersOnly")
+                                )
+                                .AddArgumentListArguments(
+                                    AttributeArgument(
+                                            ParseExpression(
+                                                "new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) }"
+                                            )
+                                        )
+                                        .WithNameEquals(NameEquals("CallConvs"))
+                                )
+                        )
+                )
+                .WithParameterList(callback.Parameters.GetParameterList())
+                .WithBody(Block(callback.GetVirtualMethodStatements(target)));
+            var field = (Field)callback.ParentNode;
+            var overrideMethod = MethodDeclaration(ParseTypeName("void"), "Override")
+                .AddModifiers(Token(PublicKeyword), Token(StaticKeyword))
+                .AddAttributeLists(
+                    AttributeList()
+                        .AddAttributes(
+                            Attribute(ParseName(typeof(EditorBrowsableAttribute).ToString()))
+                                .AddArgumentListArguments(
+                                    AttributeArgument(
+                                        ParseExpression(
+                                            $"{typeof(EditorBrowsableState)}.{nameof(EditorBrowsableState.Never)}"
+                                        )
+                                    )
+                                )
+                        )
+                )
+                .AddParameterListParameters(
+                    Parameter(ParseToken("struct_")).WithType(ParseTypeName("System.IntPtr"))
+                )
+                .WithBody(
+                    Block(
+                        // (through a pointer of the field's type: the field is
+                        // readonly, and a function pointer can't be a type
+                        // argument of Unsafe.AsRef())
+                        ParseStatement(
+                            $"*({callback.GetUnmanagedType()}*)&((UnmanagedStruct*)struct_)->{field.ManagedName} = &Callback;"
+                        )
+                    )
+                )
+                .WithLeadingTrivia(
+                    ParseLeadingTrivia(
+                        $@"/// <summary>
+                /// Sets the virtual method of a class (or interface) struct
+                /// to call <c>{method}</c>, for class (or interface) init.
+                /// </summary>
+                "
+                    )
+                );
+            return list.Add(callbackMethod).Add(overrideMethod);
         }
 
         static MethodDeclarationSyntax GetVirtualMethodDelegateMarshalToPointerMethod(
