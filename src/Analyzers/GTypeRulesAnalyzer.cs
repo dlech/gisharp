@@ -228,6 +228,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor PropertyDispatchOverride = new(
+            "GI1111",
+            "A class registered in C# must not override DoSetProperty or DoGetProperty",
+            "'{0}' overrides {1}(), which replaces the runtime's {2} of the class, which GLib calls only for the [GProperty] properties that '{3}' installs or overrides, and which calls their {4}: remove the override, and put any code of it that they need in their {4}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NotObject = new(
             "GI1108",
             "A type with [GType] must be a subclass of Object or an enum",
@@ -504,6 +513,7 @@ namespace GISharp.Analyzers
             NoImplementationInterface,
             NoChainUp,
             NoChainUpAbstract,
+            PropertyDispatchOverride,
             NotObject,
             ParentNoGType,
             NoMarshal,
@@ -632,6 +642,7 @@ namespace GISharp.Analyzers
                     OperationKind.PropertyInitializer
                 );
                 start.RegisterOperationBlockAction(ctx => AnalyzeChainUp(ctx, c));
+                start.RegisterSymbolAction(AnalyzePropertyDispatch, SymbolKind.Method);
                 start.RegisterCompilationEndAction(ctx => ReportDuplicateNames(ctx, c));
             });
         }
@@ -1864,6 +1875,53 @@ namespace GISharp.Analyzers
                 GTypeModel.IsRegisteredInCSharp(constructor.ContainingType)
                 && !GTypeClassGenerator.IsHandleConstructor(constructor)
             );
+
+        // An override of Object's DoSetProperty() or DoGetProperty() in a
+        // class that the generated class init registers replaces the
+        // set_property or get_property of its class (the class init
+        // installs it), by which GLib sets and gets the properties that the
+        // class installs or overrides (of which the class is the owner):
+        // the runtime's, which call the properties' accessors: of any
+        // class, whatever its properties (an override is useful only for
+        // them; of none, GLib never calls it), so no other diagnostic's fix
+        // changes this one.
+        static void AnalyzePropertyDispatch(SymbolAnalysisContext ctx)
+        {
+            if (
+                ctx.Symbol is not IMethodSymbol { IsOverride: true } method
+                || method.Name is not ("DoSetProperty" or "DoGetProperty")
+                // (registered by its generated class init: not of GI1101,
+                // GI1001, GI1005 or GI1007, which has none)
+                || GTypeModel.Of(method.ContainingType) is not { IsInherited: false }
+                || !GTypeClassGenerator.IsPartial(method.ContainingType)
+                || GTypeClassGenerator.IsGeneric(method.ContainingType)
+                || GTypeClassGenerator.ReportsLanguageVersion(method.ContainingType)
+            )
+            {
+                return;
+            }
+            var root = method.OverriddenMethod;
+            while (root?.OverriddenMethod is not null)
+            {
+                root = root.OverriddenMethod;
+            }
+            var set = method.Name == "DoSetProperty";
+            if (!GTypeModel.IsObjectType(root?.ContainingType))
+            {
+                return;
+            }
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    PropertyDispatchOverride,
+                    method.Locations[0],
+                    $"{method.ContainingType.Name}.{method.Name}",
+                    $"Object.{method.Name}",
+                    set ? "set_property" : "get_property",
+                    method.ContainingType.Name,
+                    set ? "setters" : "getters"
+                )
+            );
+        }
 
         static void AnalyzeChainUp(OperationBlockAnalysisContext ctx, Context c)
         {

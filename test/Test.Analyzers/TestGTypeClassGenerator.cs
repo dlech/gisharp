@@ -2060,6 +2060,7 @@ namespace GISharp.Test.Analyzers
         // | Cls() : base() (Object())                  | GI1007 |
         // | generic                                    | GI1005 GI1102, as of C# 9 (GI1102 next to GI1005 is a duplicate of its own) |
         // | not partial                                | GI1007 (GI1001 as of C# 9) |
+        // | a [GProperty], overrides DoSetProperty     | GI1007 (GI1111 as of C# 9) |
         [TestCase("partial class Cls : Object { }", "GI1007")]
         [TestCase(
             "partial class Cls : Object { [GProperty] public int P { get; set; } }",
@@ -2072,6 +2073,10 @@ namespace GISharp.Test.Analyzers
         [TestCase("partial class Cls : Object { public Cls() : base() { } }", "GI1007")]
         [TestCase("partial class Cls<T> : Object { }", "GI1005 GI1102")]
         [TestCase("class Cls : Object { }", "GI1007")]
+        [TestCase(
+            "partial class Cls : Object { [GProperty] public int P { get; set; } protected override void DoSetProperty(uint propertyId, in GISharp.Lib.GObject.Value value, GISharp.Lib.GObject.ParamSpec pspec) { } }",
+            "GI1007"
+        )]
         public void TestOldLanguageVersionWithRules(string declaration, string expected)
         {
             var (_, diagnostics) = Run(

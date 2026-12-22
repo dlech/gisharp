@@ -2713,6 +2713,166 @@ namespace GISharp.Test.Analyzers
             Assert.That(actual, Is.EquivalentTo(expected), row);
         }
 
+        // GI1111 of an override of Object's DoSetProperty() or
+        // DoGetProperty() in a class that a generated class init registers:
+        // it replaces the class's set_property or get_property (the
+        // runtime's), by which GLib sets and gets the properties that the
+        // class installs or overrides, whatever they are (of none, GLib never
+        // calls it), so no other diagnostic's fix changes it.
+        //
+        // | class                                                    | GI1111 | why |
+        // |----------------------------------------------------------|--------|-----|
+        // | [GProperty] P, overrides DoSetProperty / DoGetProperty   | A      | P can't be set / got |
+        // | [GProperty] P, DoSetProperty calls base                  | A      | the base is GObject's, which knows no P |
+        // | no [GProperty], or only rejected or static ones          | A      | any override (independent of GI1201, GI1202, GI1205, GI1212) |
+        // | only a get-only P, overrides DoSetProperty (and the reverse) | A  | the same |
+        // | M has [GProperty] P; L : M overrides DoSetProperty only  | L      | the same |
+        // | overrides, of an override or of an interface's property  | the class | the same |
+        // | generic class (GI1005), not partial (GI1001), C# 8 (GI1007) | none | no class init: nothing is replaced |
+        // | a proxy class (not registered)                           | none   | GLib calls its class's own |
+        // | M new virtual DoSetProperty; L overrides it              | none   | not Object's |
+        static readonly object[][] propertyDispatchCases =
+        [
+            [
+                "Set",
+                "[GType] sealed partial class A : Object { [GProperty] public int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "A.DoSetProperty",
+            ],
+            [
+                "Get",
+                "[GType] sealed partial class A : Object { [GProperty] public int P { get; set; } protected override void DoGetProperty(uint propertyId, ref Value value, ParamSpec pspec) { } }",
+                "A.DoGetProperty",
+            ],
+            [
+                "BaseCall",
+                "[GType] sealed partial class A : Object { [GProperty] public int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) => base.DoSetProperty(propertyId, value, pspec); }",
+                "A.DoSetProperty",
+            ],
+            [
+                "NoProperty",
+                "[GType] sealed partial class A : Object { protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "A.DoSetProperty",
+            ],
+            [
+                "RejectedProperty",
+                "[GType] sealed partial class A : Object { [GProperty] public int? P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "A.DoSetProperty",
+            ],
+            [
+                "StaticProperty",
+                "[GType] sealed partial class A : Object { [GProperty] public static int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "A.DoSetProperty",
+            ],
+            [
+                "GetOnly",
+                "[GType] sealed partial class A : Object { [GProperty] public int P => 7; protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "A.DoSetProperty",
+            ],
+            [
+                "GetOnlyGet",
+                "[GType] sealed partial class A : Object { [GProperty] public int P => 7; protected override void DoGetProperty(uint propertyId, ref Value value, ParamSpec pspec) { } }",
+                "A.DoGetProperty",
+            ],
+            [
+                "SetOnly",
+                "[GType] sealed partial class A : Object { int p; [GProperty] public int P { set => p = value; } protected override void DoGetProperty(uint propertyId, ref Value value, ParamSpec pspec) { } }",
+                "A.DoGetProperty",
+            ],
+            [
+                "Generic",
+                "[GType] sealed partial class A<T> : Object { [GProperty] public int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "",
+            ],
+            [
+                "NotPartial",
+                "[GType] sealed class A : Object { [GProperty] public int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "",
+            ],
+            [
+                "RootWritable",
+                "[GType] partial class AAA : Object { [GProperty] public virtual int P { get; set; } } [GType] partial class BBB : AAA { public override int P { get => base.P; } } [GType] sealed partial class C : BBB { public override int P { get => 1; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "C.DoSetProperty",
+            ],
+            [
+                "OverrideNotGProperty",
+                "[GType] partial class M : Object { public virtual int P { get; set; } } [GType] sealed partial class L : M { [GProperty] public override int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "L.DoSetProperty",
+            ],
+            [
+                "BelowRejectedOverride",
+                "[GType] partial class M : Object { public virtual int P { get; set; } } [GType] partial class L : M { [GProperty] public override int P { get; set; } } [GType] sealed partial class K : L { public override int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "K.DoSetProperty",
+            ],
+            [
+                "DuplicateName",
+                "[GType] sealed partial class A : Object { [GProperty(\"p\")] public int X => 1; [GProperty(\"p\")] public int Y { set { } } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "A.DoSetProperty",
+            ],
+            [
+                "ParentProperty",
+                "[GType] partial class M : Object { [GProperty] public int P { get; set; } } [GType] sealed partial class L : M { protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "L.DoSetProperty",
+            ],
+            [
+                "OverriddenProperty",
+                "[GType] partial class M : Object { [GProperty] public virtual int P { get; set; } } [GType] sealed partial class L : M { public override int P { get; set; } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "L.DoSetProperty",
+            ],
+            [
+                "InterfaceProperty",
+                "[GType] interface IA : GISharp.Lib.GObject.GInterface<Object> { [GProperty] int P { get; } } [GType] sealed partial class A : Object, IA { public int P => 0; protected override void DoGetProperty(uint propertyId, ref Value value, ParamSpec pspec) { } }",
+                "A.DoGetProperty",
+            ],
+            [
+                "Proxy",
+                "class A : Object { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "",
+            ],
+            [
+                "NewVirtual",
+                "[GType] partial class M : Object { [GProperty] public int P { get; set; } protected new virtual void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } } [GType] sealed partial class L : M { protected override void DoSetProperty(uint propertyId, in Value value, ParamSpec pspec) { } }",
+                "",
+            ],
+        ];
+
+        [TestCaseSource(nameof(propertyDispatchCases))]
+        public void TestPropertyDispatchOverride(string row, string source, string expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        {{source}}
+                        """
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Where(x => x.Id.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row
+            );
+            var actual = diagnostics.Where(x => x.Id == "GI1111").ToArray();
+            if (expected == "")
+            {
+                Assert.That(actual, Is.Empty, row);
+                return;
+            }
+            var (type, method) = (expected.Split('.')[0], expected.Split('.')[1]);
+            var set = method == "DoSetProperty";
+            Assert.That(
+                actual.Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EqualTo(
+                    new[]
+                    {
+                        $"'{type}.{method}' overrides Object.{method}(), which replaces the runtime's {(set ? "set_property" : "get_property")} of the class, which GLib calls only for the [GProperty] properties that '{type}' installs or overrides, and which calls their {(set ? "setters" : "getters")}: remove the override, and put any code of it that they need in their {(set ? "setters" : "getters")}",
+                    }
+                ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         // the attributes of GISharp.Runtime found by the attribute class's
         // name (as GTypeClassGenerator finds them, by GTypeModel): also those
         // of a second assembly with classes of the same names, which only

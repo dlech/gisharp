@@ -2145,7 +2145,7 @@ namespace GISharp.Analyzers
         }
 
         // the class and every class that it is nested in (declared in source)
-        static bool IsPartial(INamedTypeSymbol type)
+        internal static bool IsPartial(INamedTypeSymbol type)
         {
             for (var t = type; t is not null; t = t.ContainingType)
             {
