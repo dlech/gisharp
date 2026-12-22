@@ -303,7 +303,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor SignalEvent = new(
             "GI1206",
             "An event with [GSignal] must be a public field-like instance event",
-            "The event '{0}' has [GSignal], but it is not a public field-like instance event (with no add and remove accessors), which GLib's signal calls",
+            "The event '{0}' has [GSignal], but it is not a public field-like instance event, which GLib's signal calls: declare it 'public event' with no add and remove accessors, and not static, abstract, extern or partial",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -864,6 +864,8 @@ namespace GISharp.Analyzers
             return signal.IsRegistered
                 && !@event.IsStatic
                 && !@event.IsAbstract
+                // (C# reads an extern event only by += and -=: it has no field)
+                && !@event.IsExtern
                 && @event.DeclaringSyntaxReferences.Any(x =>
                     x.GetSyntax(cancellationToken)
                         is VariableDeclaratorSyntax

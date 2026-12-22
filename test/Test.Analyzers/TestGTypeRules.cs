@@ -2770,7 +2770,7 @@ namespace GISharp.Test.Analyzers
                 new string[]
                 {
                     "GI1201: 'S' has [GProperty], but it is static: a GObject property is a public instance property, not an indexer, or an explicit implementation of an interface's property (the runtime doesn't register a property that is not public, and can't get or set a static one or an indexer)",
-                    "GI1206: The event 'E' has [GSignal], but it is not a public field-like instance event (with no add and remove accessors), which GLib's signal calls",
+                    "GI1206: The event 'E' has [GSignal], but it is not a public field-like instance event, which GLib's signal calls: declare it 'public event' with no add and remove accessors, and not static, abstract, extern or partial",
                 },
             ],
             [
@@ -3988,7 +3988,8 @@ namespace GISharp.Test.Analyzers
             "public partial event Action? Signal { add { } remove { } } public partial event Action? Signal;",
             "GI1206"
         )]
-        [TestCase("public extern event D? Signal;", "CS0626 GI1208")]
+        [TestCase("public extern event D? Signal;", "CS0626 GI1206 GI1208")]
+        [TestCase("public extern event Action? Signal;", "CS0626 GI1206")]
         [TestCase("public event Action? Signal { add { } remove { } }", "GI1206")]
         [TestCase("public static event Action? Signal; int _;", "CS0169 GI1206")]
         public void TestSignalShapeHasNoCode(string declaration, string ids)
@@ -4156,6 +4157,7 @@ namespace GISharp.Test.Analyzers
         // | [GSignal] event Action? E; (private)           | GI1206 |
         // | [GSignal] public static event Action? E;       | GI1206 |
         // | [GSignal] public event Action? E { add; remove; } | GI1206 |
+        // | [GSignal] public extern event Action? E;       | GI1206 |
         // | override of A's [GProperty] P (registered by A's [GType]) | none |
         // | override of Plain's [GProperty] P (Plain without [GType]) | GI1101 of Plain only |
         // | a public [GProperty] and a private one         | GI1101, GI1201 of the private one |
@@ -4185,6 +4187,7 @@ namespace GISharp.Test.Analyzers
                 "[GSignal] public event Action? E { add { } remove { } }",
                 "GI1206 E",
             ],
+            ["ExternSignal", "Object", "", "[GSignal] public extern event Action? E;", "GI1206 E"],
             ["Override", "A", "", "public override int P { get; set; }", "GI1101 Cls"],
             ["OverrideOfPlain", "Plain", "", "public override int P { get; set; }", "GI1101 Plain"],
             [
