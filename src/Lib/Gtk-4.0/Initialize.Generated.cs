@@ -105,12 +105,11 @@ namespace GISharp.Lib.Gtk
         /* <type name="gboolean" type="gboolean" /> */
         /* transfer-ownership:none direction:in */
         private static extern GISharp.Runtime.Boolean gtk_init_check();
-        static partial void CheckTryInitArgs();
+        static partial void CheckTryInitCoreArgs();
 
-        /// <include file="Initialize.xmldoc" path="declaration/member[@name='Initialize.TryInit()']/*" />
-        public static bool TryInit()
+        private static bool TryInitCore()
         {
-            CheckTryInitArgs();
+            CheckTryInitCoreArgs();
             var ret_ = gtk_init_check();
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);

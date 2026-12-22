@@ -13,7 +13,7 @@ See <see cref="Initialize.Init()"/>.
 
 <member name='Initialize.DisableSetlocale()'>
 <summary>
-Prevents <see cref="Initialize.Init()"/> and <see cref="Initialize.TryInit()"/> from calling `setlocale()`.
+Prevents <see cref="Initialize.Init()"/> and <see cref="Initialize.TryInitCore()"/> from calling `setlocale()`.
 </summary>
 <remarks>
 <para>
@@ -49,7 +49,7 @@ such as `local_command_line`, you may need to initialize GTK explicitly.
 <para>
 This function will terminate your program if it was unable to initialize
 the windowing system for some reason. If you want your program to fall back
-to a textual interface, call <see cref="Initialize.TryInit()"/> instead.
+to a textual interface, call <see cref="Initialize.TryInitCore()"/> instead.
 </para>
 <para>
 GTK calls `signal (SIGPIPE, SIG_IGN)` during initialization, to ignore
@@ -59,28 +59,6 @@ the handler after <see cref="Initialize.Init()"/>, but notice that other librari
 libdbus or gvfs) might do similar things.
 </para>
 </remarks>
-</member>
-
-<member name='Initialize.TryInit()'>
-<summary>
-Initializes GTK.
-</summary>
-<remarks>
-<para>
-This function does the same work as <see cref="Initialize.Init()"/> with only a
-single change: It does not terminate the program if the windowing
-system can’t be initialized. Instead it returns false on failure.
-</para>
-<para>
-This way the application can fall back to some other means of
-communication with the user - for example a curses or command line
-interface.
-</para>
-</remarks>
-<returns>
-true if the windowing system has been successfully
-  initialized, false otherwise
-</returns>
 </member>
 
 <member name='Initialize'>

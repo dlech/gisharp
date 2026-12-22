@@ -116648,7 +116648,7 @@ libdbus or gvfs) might do similar things.</doc>
         <parameters />
         <gs:managed-parameters />
       </function>
-      <function name="try_init" c:identifier="gtk_init_check" gs:dll-name="gtk-4" gs:managed-name="TryInit">
+      <function name="try_init_core" c:identifier="gtk_init_check" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="TryInitCore">
         <doc xml:space="preserve" filename="gtk/gtkmain.c" line="660">Initializes GTK.
 
 This function does the same work as [func@Gtk.init] with only a
