@@ -719,15 +719,37 @@ namespace GISharp.Analyzers
                     $"{GObject}ObjectClass.InstallManagedProperty(class_, {id}, {ParamSpecOf(p)});"
                 );
             }
+            // (field-like events, of which C# reports CS0067 if nothing uses
+            // them)
+            var uninstalled = new List<IEventSymbol>();
             foreach (var signal in model.Signals)
             {
                 var @event = signal.Symbol;
                 if (
                     !GTypeRulesAnalyzer.IsSignalShape(signal, default)
                     || @event.Type is not INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
+                    || signal.InvalidTypes.Length > 0
                 )
                 {
-                    // (GI1206)
+                    // (GI1206, GI1208)
+                    // (a field-like event: not abstract, nor extern, nor
+                    // partial, whose other part has accessors, which C#
+                    // reads only by += and -=, CS0079)
+                    if (
+                        !@event.IsAbstract
+                        && !@event.IsExtern
+                        && @event.DeclaringSyntaxReferences.All(x =>
+                            x.GetSyntax()
+                                is VariableDeclaratorSyntax
+                                {
+                                    Parent.Parent: EventFieldDeclarationSyntax declaration,
+                                }
+                            && !declaration.Modifiers.Any(m => m.ValueText == "partial")
+                        )
+                    )
+                    {
+                        uninstalled.Add(@event);
+                    }
                     continue;
                 }
                 AddIds(@event.Type, ids);
@@ -750,6 +772,22 @@ namespace GISharp.Analyzers
                 }
             }
             sb.AppendLine("}");
+
+            if (uninstalled.Count > 0)
+            {
+                // (the events of the signals that GI1206 or GI1208 rejects,
+                // which the class init doesn't install: used here, so that
+                // their errors are their only diagnostics, without CS0067)
+                sb.AppendLine();
+                sb.AppendLine("void __UseUninstalledSignals()");
+                sb.AppendLine("{");
+                foreach (var @event in uninstalled)
+                {
+                    // (not "_ =", which is a member of the class named _, if any)
+                    sb.AppendLine($"global::System.GC.KeepAlive(@{@event.Name});");
+                }
+                sb.AppendLine("}");
+            }
 
             for (var i = 0; i < interfaces.Count; i++)
             {

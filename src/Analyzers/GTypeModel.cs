@@ -221,6 +221,65 @@ namespace GISharp.Analyzers
         internal static bool IsRegisteredInCSharp(ITypeSymbol type) =>
             IsDefinedInCSharp(type) || InheritedGType(type) is not null;
 
+        // the types other than GISharp's own and enums that the runtime maps
+        // to a GType, by their names
+        static readonly ImmutableHashSet<string> signalTypes = ImmutableHashSet.Create(
+            "System.Runtime.InteropServices.CLong",
+            "System.Runtime.InteropServices.CULong",
+            "GISharp.Runtime.ByteString",
+            "GISharp.Runtime.Utf8",
+            "GISharp.Runtime.Filename",
+            "GISharp.Runtime.GType",
+            "GISharp.Lib.GObject.ParamSpec",
+            "GISharp.Lib.GObject.Object",
+            "GISharp.Lib.GLib.Variant"
+        );
+
+        /// <summary>
+        /// The runtime maps the type of a signal's parameter or return value
+        /// (by value) to a GType.
+        /// </summary>
+        internal static bool IsSignalType(ITypeSymbol type)
+        {
+            switch (type.SpecialType)
+            {
+                case SpecialType.System_Void:
+                case SpecialType.System_Boolean:
+                case SpecialType.System_SByte:
+                case SpecialType.System_Byte:
+                case SpecialType.System_Int32:
+                case SpecialType.System_UInt32:
+                case SpecialType.System_Int64:
+                case SpecialType.System_UInt64:
+                case SpecialType.System_Single:
+                case SpecialType.System_Double:
+                case SpecialType.System_String:
+                case SpecialType.System_IntPtr:
+                    return true;
+            }
+            if (type is not INamedTypeSymbol named)
+            {
+                // (arrays, pointers, type parameters)
+                return false;
+            }
+            if (
+                named.OriginalDefinition.SpecialType
+                    is SpecialType.System_Nullable_T
+                        or SpecialType.System_Enum
+                || named.OriginalDefinition.ToDisplayString() == BoxedType
+            )
+            {
+                // (Boxed has [GType] of the abstract GBoxed)
+                return false;
+            }
+            // (a subclass of Object without [GType] of its own has its
+            // parent's, which is inherited)
+            return signalTypes.Contains(named.OriginalDefinition.ToDisplayString())
+                || AttributeOf(named.OriginalDefinition, GTypeAttribute) is not null
+                || InheritedGType(named.OriginalDefinition) is not null
+                || GenericProxyBase(named.OriginalDefinition) is not null;
+        }
+
         /// <summary>
         /// The ParamSpec that the generated class init makes for a property
         /// of the type (by the type's GType), or
@@ -774,6 +833,28 @@ namespace GISharp.Analyzers
         /// Its canonical name, as GLib has it: GLib looks a signal up by it.
         /// </summary>
         public string Name { get; }
+
+        /// <summary>
+        /// The types of its delegate's return value and parameters that the
+        /// runtime maps to no GType, or that are by reference (GI1208): the
+        /// runtime registers no signal of them, and its generated class init
+        /// installs none.
+        /// </summary>
+        public ImmutableArray<ITypeSymbol> InvalidTypes =>
+            invalidTypes.IsDefault
+                ? invalidTypes = [
+                    .. Symbol.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
+                        ? new[] { (invoke.RefKind, invoke.ReturnType) }
+                            .Concat(invoke.Parameters.Select(x => (x.RefKind, x.Type)))
+                            .Where(x =>
+                                x.Item1 != RefKind.None || !GTypeModel.IsSignalType(x.Item2)
+                            )
+                            .Select(x => x.Item2)
+                        : [],
+                ]
+                : invalidTypes;
+
+        ImmutableArray<ITypeSymbol> invalidTypes;
 
         /// <summary>The runtime registers it: public (as GetEvents()).</summary>
         public bool IsRegistered => Symbol.DeclaredAccessibility == Accessibility.Public;

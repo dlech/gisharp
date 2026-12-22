@@ -3917,6 +3917,116 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // a signal of a type that GI1208 rejects has no code in the class
+        // init, whose dispatcher couldn't pass its arguments (e.g. CS1620
+        // of a ref parameter): GI1208 is its only diagnostic (C# doesn't
+        // also report the event as unused, CS0067, as it isn't raised)
+        [TestCase("void D(ref int x)", "int")]
+        [TestCase("void D(out int x)", "int")]
+        [TestCase("void D(in int x)", "int")]
+        [TestCase("ref int D()", "int")]
+        [TestCase("void D(Span<int> x)", "System.Span<int>")]
+        [TestCase("Span<int> D()", "System.Span<int>")]
+        [TestCase("void D(ReadOnlySpan<byte> x)", "System.ReadOnlySpan<byte>")]
+        [TestCase("void D(int[] x)", "int[]")]
+        [TestCase("void D(object x)", "object")]
+        [TestCase("void D(int? x)", "int?")]
+        public void TestSignalTypeHasNoCode(string signature, string type)
+        {
+            var (source, diagnostics) = TestGTypeClassGenerator.RunWithRules(
+                Usings
+                    + $$"""
+                    delegate {{signature}};
+
+                    namespace Signals
+                    {
+                        [GType]
+                        sealed partial class Sender : GISharp.Lib.GObject.Object
+                        {
+                            [GSignal]
+                            public event D? Signal;
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Select(x => $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}"),
+                Is.EqualTo(
+                    new[]
+                    {
+                        $"GI1208: The type '{type}' of the signal 'Signal' has no GType (or is by reference): it must be a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, IntPtr, GType, Object, ParamSpec and Variant",
+                    }
+                )
+            );
+            Assert.That(source, Does.Not.Contain("NewManagedSignal"));
+        }
+
+        // (of an event of another shape, GI1206, which isn't installed
+        // either: the generated code reads a field-like one, so neither is
+        // CS0067, and no other, which C# reads only by += and -=, CS0079;
+        // and C#'s own errors of the event)
+        [TestCase("public static event Action? Signal;", "GI1206")]
+        [TestCase("event Action? Signal;", "GI1206")]
+        [TestCase("public static event Action? Signal, @event;", "GI1206 GI1206")]
+        [TestCase(
+            "public partial event Action? Signal; public partial event Action? Signal { add { } remove { } }",
+            "GI1206"
+        )]
+        [TestCase(
+            "public partial event Action? Signal { add { } remove { } } public partial event Action? Signal;",
+            "GI1206"
+        )]
+        [TestCase("public extern event D? Signal;", "CS0626 GI1208")]
+        [TestCase("public event Action? Signal { add { } remove { } }", "GI1206")]
+        [TestCase("public static event Action? Signal; int _;", "CS0169 GI1206")]
+        public void TestSignalShapeHasNoCode(string declaration, string ids)
+        {
+            var (source, diagnostics) = TestGTypeClassGenerator.RunWithRules(
+                Usings
+                    + $$"""
+                    delegate void D(ref int x);
+
+                    namespace Signals
+                    {
+                        [GType]
+                        abstract partial class Sender : GISharp.Lib.GObject.Object
+                        {
+                            [GSignal]
+                            {{declaration}}
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Select(x => x.Id).Order(),
+                Is.EqualTo(ids.Split(' ')),
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+            Assert.That(source, Does.Not.Contain("NewManagedSignal"));
+        }
+
+        // (an abstract event has no field to read)
+        [Test]
+        public void TestAbstractSignalHasNoCode()
+        {
+            var (source, diagnostics) = TestGTypeClassGenerator.RunWithRules(
+                Usings
+                    + """
+                    namespace Signals
+                    {
+                        [GType]
+                        abstract partial class Sender : GISharp.Lib.GObject.Object
+                        {
+                            [GSignal]
+                            public abstract event Action? Signal;
+                        }
+                    }
+                    """
+            );
+            Assert.That(diagnostics.Select(x => x.Id), Is.EqualTo(new[] { "GI1206" }));
+            Assert.That(source, Does.Not.Contain("__UseUninstalledSignals"));
+        }
+
         // the diagnostics with the ID, as "name of the member: ID"
         static string[] Of(string[] diagnostics, params string[] ids) =>
             diagnostics

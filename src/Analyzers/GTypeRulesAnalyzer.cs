@@ -540,21 +540,6 @@ namespace GISharp.Analyzers
         // as GLib's g_param_spec_is_valid_name()
         static readonly Regex propertyName = new("^[A-Za-z][A-Za-z0-9_-]*\\z");
 
-        // the types that TypeExtensions maps to a GType that a signal can
-        // have, other than the special types and the ones with [GType] (not
-        // the abstract Boxed or Enum, of an abstract value type)
-        static readonly ImmutableHashSet<string> mappedTypes = ImmutableHashSet.Create(
-            "System.Runtime.InteropServices.CLong",
-            "System.Runtime.InteropServices.CULong",
-            "GISharp.Runtime.ByteString",
-            "GISharp.Runtime.Utf8",
-            "GISharp.Runtime.Filename",
-            "GISharp.Runtime.GType",
-            "GISharp.Lib.GObject.ParamSpec",
-            "GISharp.Lib.GObject.Object",
-            "GISharp.Lib.GLib.Variant"
-        );
-
         // (GISharp's [GType], [GProperty], [GSignal] and Object are found by
         // their names, as GTypeModel finds them for GTypeClassGenerator too;
         // the other types here by their symbols, and the symbols of GType
@@ -581,9 +566,6 @@ namespace GISharp.Analyzers
 
             readonly ConcurrentDictionary<SyntaxTree, SemanticModel> models = new();
 
-            public readonly INamedTypeSymbol? Boxed = compilation.GetTypeByMetadataName(
-                "GISharp.Runtime.Boxed"
-            );
             public readonly INamedTypeSymbol? Object = compilation.GetTypeByMetadataName(
                 "GISharp.Lib.GObject.Object"
             );
@@ -2710,21 +2692,7 @@ namespace GISharp.Analyzers
                     names.Add(name, @event);
                 }
 
-                if (@event.Type is not INamedTypeSymbol { DelegateInvokeMethod: { } invoke })
-                {
-                    continue;
-                }
-                var types = new List<ITypeSymbol>();
-                if (invoke.RefKind != RefKind.None || !MapsToGType(invoke.ReturnType, c))
-                {
-                    types.Add(invoke.ReturnType);
-                }
-                types.AddRange(
-                    invoke
-                        .Parameters.Where(p => p.RefKind != RefKind.None || !MapsToGType(p.Type, c))
-                        .Select(p => p.Type)
-                );
-                foreach (var t in types)
+                foreach (var t in signal.InvalidTypes)
                 {
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(
@@ -2736,50 +2704,6 @@ namespace GISharp.Analyzers
                     );
                 }
             }
-        }
-
-        // as TypeExtensions.ToGType(), which registers a type with [GType],
-        // and g_signal_newv() (not of an abstract value type)
-        static bool MapsToGType(ITypeSymbol type, Context c)
-        {
-            switch (type.SpecialType)
-            {
-                case SpecialType.System_Void:
-                case SpecialType.System_Boolean:
-                case SpecialType.System_SByte:
-                case SpecialType.System_Byte:
-                case SpecialType.System_Int32:
-                case SpecialType.System_UInt32:
-                case SpecialType.System_Int64:
-                case SpecialType.System_UInt64:
-                case SpecialType.System_Single:
-                case SpecialType.System_Double:
-                case SpecialType.System_String:
-                case SpecialType.System_IntPtr:
-                    return true;
-            }
-            if (type is not INamedTypeSymbol named)
-            {
-                // (arrays, pointers, type parameters)
-                return false;
-            }
-            if (
-                named.OriginalDefinition.SpecialType
-                    is SpecialType.System_Nullable_T
-                        or SpecialType.System_Enum
-                || SymbolEqualityComparer.Default.Equals(named.OriginalDefinition, c.Boxed)
-            )
-            {
-                // (Boxed has [GType] of the abstract GBoxed)
-                return false;
-            }
-            // (a subclass of Object without [GType] of its own has its
-            // parent's, which is inherited)
-            return mappedTypes.Contains(named.OriginalDefinition.ToDisplayString())
-                || GTypeModel.AttributeOf(named.OriginalDefinition, GTypeModel.GTypeAttribute)
-                    is not null
-                || GTypeModel.InheritedGType(named.OriginalDefinition) is not null
-                || GTypeModel.GenericProxyBase(named.OriginalDefinition) is not null;
         }
 
         // the GType names of the proxies and of the types that the runtime
