@@ -2047,6 +2047,56 @@ namespace GISharp.Test.Analyzers
             Assert.That(source, Does.Contain("ParamSpecLong"));
         }
 
+        // GI1007 of a class with [GType] of C# 8 or earlier, of which no code
+        // is generated, with the analyzers: the only diagnostic, as its fix
+        // (C# 9) decides the constructors (which GI1102 checks), but of a
+        // generic class, of which no version generates code (GI1005).
+        //
+        // | class (C# 8)                               | diagnostics |
+        // |--------------------------------------------|-------------|
+        // | empty                                      | GI1007 |
+        // | with a [GProperty]                         | GI1007 |
+        // | Cls() : base(PropertyValues.Empty)         | GI1007 (C# 9 generates Cls(): CS0111) |
+        // | Cls() : base() (Object())                  | GI1007 |
+        // | generic                                    | GI1005 GI1102, as of C# 9 (GI1102 next to GI1005 is a duplicate of its own) |
+        // | not partial                                | GI1007 (GI1001 as of C# 9) |
+        [TestCase("partial class Cls : Object { }", "GI1007")]
+        [TestCase(
+            "partial class Cls : Object { [GProperty] public int P { get; set; } }",
+            "GI1007"
+        )]
+        [TestCase(
+            "partial class Cls : Object { public Cls() : base(PropertyValues.Empty) { } }",
+            "GI1007"
+        )]
+        [TestCase("partial class Cls : Object { public Cls() : base() { } }", "GI1007")]
+        [TestCase("partial class Cls<T> : Object { }", "GI1005 GI1102")]
+        [TestCase("class Cls : Object { }", "GI1007")]
+        public void TestOldLanguageVersionWithRules(string declaration, string expected)
+        {
+            var (_, diagnostics) = Run(
+                $$"""
+                using GISharp.Runtime;
+                using Object = GISharp.Lib.GObject.Object;
+
+                namespace N
+                {
+                    [GType]
+                    public {{declaration}}
+                }
+                """,
+                false,
+                LanguageVersion.CSharp8,
+                [],
+                rules: true
+            );
+            Assert.That(
+                diagnostics.Select(x => x.Id).Order(),
+                Is.EqualTo(expected.Split(' ')),
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+        }
+
         [Test]
         public void TestOldLanguageVersion()
         {
@@ -2066,6 +2116,15 @@ namespace GISharp.Test.Analyzers
                 []
             );
             Assert.That(diagnostics.Select(x => x.Id), Is.EquivalentTo(new[] { "GI1007" }));
+            // (an error: the class builds, but can't be registered, e.g. new
+            // A() throws ArgumentException)
+            Assert.That(diagnostics[0].Severity, Is.EqualTo(DiagnosticSeverity.Error));
+            Assert.That(
+                diagnostics[0].GetMessage(System.Globalization.CultureInfo.InvariantCulture),
+                Is.EqualTo(
+                    "The members of 'A' are not generated, so the runtime can't register it as a GType: they need C# 9 or later (init accessors): set <LangVersion> in the project to 9 or later"
+                )
+            );
             Assert.That(source, Is.Empty);
         }
 

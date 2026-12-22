@@ -88,9 +88,9 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor LanguageVersionTooLow = new(
             "GI1007",
             "A class defined in C# with [GType] needs C# 9 or later",
-            "The members of '{0}' are not generated: they need C# 9 or later (init accessors)",
+            "The members of '{0}' are not generated, so the runtime can't register it as a GType: they need C# 9 or later (init accessors): set <LangVersion> in the project to 9 or later",
             "Usage",
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -290,10 +290,16 @@ namespace GISharp.Analyzers
             }
             var result = new Result { HintName = HintName(type) };
 
-            if (
-                type.DeclaringSyntaxReferences.FirstOrDefault()?.SyntaxTree.Options
-                is CSharpParseOptions { LanguageVersion: < LanguageVersion.CSharp9 }
-            )
+            // (first: no language version generates code for it)
+            if (IsGeneric(type))
+            {
+                diagnostics?.Add(
+                    Diagnostic.Create(Generic, type.Locations.FirstOrDefault(), type.Name)
+                );
+                return null;
+            }
+
+            if (IsBelowCSharp9(type))
             {
                 diagnostics?.Add(
                     Diagnostic.Create(
@@ -301,14 +307,6 @@ namespace GISharp.Analyzers
                         type.Locations.FirstOrDefault(),
                         type.Name
                     )
-                );
-                return null;
-            }
-
-            if (IsGeneric(type))
-            {
-                diagnostics?.Add(
-                    Diagnostic.Create(Generic, type.Locations.FirstOrDefault(), type.Name)
                 );
                 return null;
             }
@@ -1875,6 +1873,22 @@ namespace GISharp.Analyzers
             && IsPartial(type)
             && !HasPrimaryConstructor(type);
 
+        // (of C# 8 or earlier: no code is generated for it, GI1007)
+        static bool IsBelowCSharp9(INamedTypeSymbol type) =>
+            type.DeclaringSyntaxReferences.FirstOrDefault()?.SyntaxTree.Options
+                is CSharpParseOptions { LanguageVersion: < LanguageVersion.CSharp9 };
+
+        /// <summary>
+        /// GI1007 is reported of the class (a class with [GType] of its own,
+        /// not generic, of C# 8 or earlier): no code is generated for it
+        /// until its language version is changed, which decides its
+        /// constructors, so the analyzer checks none (GI1102) until then.
+        /// </summary>
+        internal static bool ReportsLanguageVersion(INamedTypeSymbol type) =>
+            GTypeModel.Of(type) is { IsInherited: false }
+            && !IsGeneric(type)
+            && IsBelowCSharp9(type);
+
         /// <summary>
         /// The generator writes the constructors of the class: the one for a
         /// handle, the one without parameters, the one with
@@ -1886,8 +1900,7 @@ namespace GISharp.Analyzers
         internal static bool GeneratesConstructors(INamedTypeSymbol type) =>
             GTypeModel.Of(type) is { IsInherited: false }
             && IsGeneratedFor(type)
-            && type.DeclaringSyntaxReferences.FirstOrDefault()?.SyntaxTree.Options
-                is not CSharpParseOptions { LanguageVersion: < LanguageVersion.CSharp9 }
+            && !IsBelowCSharp9(type)
             && HasConstructor(type.BaseType, type, handle: true)
             && HasConstructor(type.BaseType, type, handle: false);
 

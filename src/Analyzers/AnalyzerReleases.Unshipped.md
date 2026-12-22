@@ -7,7 +7,7 @@ GI1001  | Usage | Error    | GTypeClassAnalyzer
 GI1004  | Usage | Error    | GTypeClassAnalyzer
 GI1005  | Usage | Error    | GTypeClassAnalyzer
 GI1006  | Usage | Warning  | GTypeClassAnalyzer
-GI1007  | Usage | Warning  | GTypeClassAnalyzer
+GI1007  | Usage | Error    | GTypeClassAnalyzer
 GI1101  | Usage | Error    | GTypeRulesAnalyzer
 GI1102  | Usage | Error    | GTypeRulesAnalyzer
 GI1103  | Usage | Error    | GTypeRulesAnalyzer

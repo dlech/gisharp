@@ -1262,7 +1262,10 @@ namespace GISharp.Analyzers
             // (also of a class that isn't partial, with GI1001: making it
             // partial doesn't fix it if no constructors are generated for it,
             // e.g. for a primary constructor, or for a generic class)
-            if (GTypeClassGenerator.GeneratesConstructors(type))
+            if (
+                GTypeClassGenerator.GeneratesConstructors(type)
+                || GTypeClassGenerator.ReportsLanguageVersion(type)
+            )
             {
                 return;
             }
@@ -1415,6 +1418,11 @@ namespace GISharp.Analyzers
                 // (GI1101 of the class)
                 || GTypeModel.CSharpGTypeParent(type) is not null
             )
+            {
+                return;
+            }
+            // (GI1007 first: its fix decides the constructors)
+            if (GTypeClassGenerator.ReportsLanguageVersion(type))
             {
                 return;
             }
