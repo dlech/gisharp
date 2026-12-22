@@ -842,6 +842,11 @@ namespace GISharp.Lib.GObject
             {
                 throw new ArgumentException("Must be instantiatable", nameof(objectType));
             }
+            // (GLib's g_error() of it aborts the process)
+            if (objectType.IsAbstract)
+            {
+                throw new ArgumentException("Must not be abstract", nameof(objectType));
+            }
         }
 
         private static UnmanagedStruct* New<T>(params object[] parameters)

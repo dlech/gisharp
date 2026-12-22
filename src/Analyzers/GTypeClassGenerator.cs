@@ -670,7 +670,7 @@ namespace GISharp.Analyzers
                 global::GISharp.Runtime.GType gtype = {{GObject}}ObjectClass.RegisterManaged(
                     {{Literal(model.Name!)}},
                     {{ToGType}}(typeof({{type.BaseType!.ToDisplayString(typeofFormat)}})),
-                    __ClassInit
+                    __ClassInit{{(type.IsAbstract ? $", {GObject}TypeFlags.Abstract" : "")}}
                 );
                 """
             );

@@ -194,7 +194,22 @@ namespace GISharp.Lib.GObject
         /// needs no unsafe code.)
         /// </remarks>
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public static GType RegisterManaged(string name, GType parent, Action<IntPtr> classInit)
+        public static GType RegisterManaged(string name, GType parent, Action<IntPtr> classInit) =>
+            RegisterManaged(name, parent, classInit, default);
+
+        /// <summary>
+        /// For generated code only: as
+        /// <see cref="RegisterManaged(string, GType, Action{IntPtr})"/>, with
+        /// the flags of the type, e.g. <see cref="TypeFlags.Abstract"/> of
+        /// an abstract class, of which GLib then creates no object.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GType RegisterManaged(
+            string name,
+            GType parent,
+            Action<IntPtr> classInit,
+            TypeFlags flags
+        )
         {
             parent.Query(out var parentTypeQuery);
             var info = new TypeInfo(
@@ -204,7 +219,7 @@ namespace GISharp.Lib.GObject
                 classData: (IntPtr)GCHandle.Alloc(classInit),
                 instanceSize: (ushort)parentTypeQuery.InstanceSize
             );
-            var gtype = TypeExtensions.RegisterStatic(parent, name, info, default);
+            var gtype = TypeExtensions.RegisterStatic(parent, name, info, flags);
             if (gtype == GType.Invalid)
             {
                 throw new GTypeException($"GLib didn't register the class '{name}'");
