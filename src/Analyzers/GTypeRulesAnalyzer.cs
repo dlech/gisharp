@@ -478,6 +478,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor DefaultValueNaN = new(
+            "GI1214",
+            "The default value of a property with [GProperty] must be one that GLib takes",
+            "The [DefaultValue] of the property '{0}' is NaN, which is in no range, so GLib makes no property of it: give a number, or remove [DefaultValue] (the default is 0)",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } =
         [
             NoGType,
@@ -522,6 +531,7 @@ namespace GISharp.Analyzers
             DefaultValueConverted,
             DefaultValueEnum,
             DefaultValueFlags,
+            DefaultValueNaN,
         ];
 
         // the virtual methods of Object whose overrides must chain up
@@ -2322,6 +2332,15 @@ namespace GISharp.Analyzers
                         return;
                     }
                     value = argument.Value;
+                    // (g_param_spec_float() and g_param_spec_double() take
+                    // a default value in [minimum, maximum] only)
+                    if (value is float.NaN or double.NaN)
+                    {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(DefaultValueNaN, location, property.Name)
+                        );
+                        return;
+                    }
                 }
             }
             if (kind is not (ParamKind.Enum or ParamKind.Flags))

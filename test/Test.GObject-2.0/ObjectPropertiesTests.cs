@@ -295,6 +295,18 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestDefaultValueNaN()
+        {
+            var e = Assert.Catch(() => new WithDefaultValueNaN());
+            Assert.That(
+                Messages(e),
+                Does.Contain(
+                    "The [DefaultValue] of the property GISharp.Test.GObject.ObjectPropertiesTests+WithDefaultValueNaN.Value is NaN"
+                )
+            );
+        }
+
+        [Test]
         public void TestClassDefinedInCSharpInitiallyUnowned()
         {
             // (its floating reference is taken, as of a class from C)
@@ -517,6 +529,31 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestInfiniteValues()
+        {
+            // (a ParamSpec of any value of the C# property, infinite ones and
+            // NaN too, as default values (not NaN) and through GObject:
+            // without a critical)
+            var oclass = (ObjectClass)TypeClass.Get(typeof(TestInfiniteProperties).ToGType());
+            var d = (ParamSpecDouble)oclass.FindProperty("Double");
+            Assert.That(d.DefaultValue, Is.EqualTo(double.PositiveInfinity));
+            Assert.That(d.Minimum, Is.EqualTo(double.NegativeInfinity));
+            var f = (ParamSpecFloat)oclass.FindProperty("Float");
+            Assert.That(f.DefaultValue, Is.EqualTo(float.NegativeInfinity));
+            Assert.That(f.Maximum, Is.EqualTo(float.PositiveInfinity));
+            using var obj = new TestInfiniteProperties();
+            obj.SetProperty("Double", double.NegativeInfinity);
+            obj.SetProperty("Float", float.PositiveInfinity);
+            Assert.That(obj.Double, Is.EqualTo(double.NegativeInfinity));
+            Assert.That(obj.Float, Is.EqualTo(float.PositiveInfinity));
+            obj.SetProperty("Double", double.NaN);
+            obj.SetProperty("Float", float.NaN);
+            Assert.That(obj.Double, Is.NaN);
+            Assert.That(obj.Float, Is.NaN);
+            Assert.That(obj.GetProperty("Double"), Is.NaN);
+        }
+
+        [Test]
         public void TestParentConstructor()
         {
             // (a constructor of its own, with parameters, which chains to a
@@ -549,6 +586,16 @@ namespace GISharp.Test.GObject
 
         [GType]
         sealed partial class TestParentConstructorChild : TestParentConstructorParent { }
+
+        [GType]
+        sealed partial class TestInfiniteProperties : Object
+        {
+            [GProperty, DefaultValue(double.PositiveInfinity)]
+            public double Double { get; set; } = double.PositiveInfinity;
+
+            [GProperty, DefaultValue(float.NegativeInfinity)]
+            public float Float { get; set; } = float.NegativeInfinity;
+        }
 
         [GType]
         sealed partial class TestGTypeProperty : Object
@@ -622,6 +669,13 @@ namespace GISharp.Test.GObject
         {
             [GProperty, DefaultValue((TestFlagsOfOne)2)]
             public TestFlagsOfOne Value { get; set; }
+        }
+
+        [GType]
+        sealed partial class WithDefaultValueNaN : Object
+        {
+            [GProperty, DefaultValue(double.NaN)]
+            public double Value { get; set; }
         }
 
         [GType]

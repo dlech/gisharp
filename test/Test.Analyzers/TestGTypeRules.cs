@@ -3461,6 +3461,8 @@ namespace GISharp.Test.Analyzers
         // |                            | a constant of the type           | no               |
         // |                            | a constant of another type       | yes, its type    |
         // |                            | (Type, string)                   | yes, converted   |
+        // | of a float or double       | NaN (as any constant expression) | yes, NaN         |
+        // |                            | an infinity, -0.0                | no               |
         // | of CLong, CULong, Variant  | none, or null                    | no               |
         // |                            | any constant (of no such type)   | yes, its type    |
         // | of an enum                 | a value of the enum              | no               |
@@ -3493,6 +3495,14 @@ namespace GISharp.Test.Analyzers
             ["FloatOfFloat", "float", "DefaultValue(1f)", null!],
             ["FloatOfDouble", "float", "DefaultValue(1.0)", "type double float"],
             ["DoubleOfDouble", "double", "DefaultValue(1.0)", null!],
+            ["DoubleOfNaN", "double", "DefaultValue(double.NaN)", "nan"],
+            ["DoubleOfInfinity", "double", "DefaultValue(double.PositiveInfinity)", null!],
+            ["FloatOfNaN", "float", "DefaultValue(float.NaN)", "nan"],
+            ["FloatOfInfinity", "float", "DefaultValue(float.NegativeInfinity)", null!],
+            ["DoubleOfZeroByZero", "double", "DefaultValue(0.0 / 0.0)", "nan"],
+            ["DoubleOfMinusNaN", "double", "DefaultValue(-double.NaN)", "nan"],
+            ["FloatOfDoubleNaN", "float", "DefaultValue((float)double.NaN)", "nan"],
+            ["DoubleOfMinusZero", "double", "DefaultValue(-0.0)", null!],
             ["DoubleOfInt", "double", "DefaultValue(1)", "type int double"],
             ["BoolOfBool", "bool", "DefaultValue(true)", null!],
             ["StringOfString", "string?", "DefaultValue(\"x\")", null!],
@@ -3590,6 +3600,8 @@ namespace GISharp.Test.Analyzers
                     "GI1214: The default value of the property 'P', {0}, is not a value of the enum '{1}': GLib makes no property of it; give the property [DefaultValue] of a value of '{1}'",
                 ["flags"] =
                     "GI1214: The default value of the property 'P', {0}, has bits that no value of the flags '{1}' has: GLib makes no property of it",
+                ["nan"] =
+                    "GI1214: The [DefaultValue] of the property 'P' is NaN, which is in no range, so GLib makes no property of it: give a number, or remove [DefaultValue] (the default is 0)",
             };
             var words = expected?.Split(' ');
             Assert.That(

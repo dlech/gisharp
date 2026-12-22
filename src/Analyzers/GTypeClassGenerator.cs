@@ -980,6 +980,10 @@ namespace GISharp.Analyzers
                     return $"The [DefaultValue] of the property {property} is a {actual}, not a {expected}: the default value of a property must be of its type";
                 }
             }
+            if (value is float.NaN or double.NaN)
+            {
+                return $"The [DefaultValue] of the property {property} is NaN, which is in no range: GLib makes no property of it";
+            }
             if (p.Symbol.Type is not INamedTypeSymbol { TypeKind: TypeKind.Enum } enumType)
             {
                 return null;
@@ -1044,6 +1048,12 @@ namespace GISharp.Analyzers
             // (GLib doesn't notify of a property that C# sets: the C# code
             // does, as of one that C sets)
             flags.Add("ExplicitNotify");
+            // (of infinite bounds, GLib's validation refuses NaN only, which
+            // it clamps to NaN, unequal to itself: GObject sets it too)
+            if (p.Kind is ParamKind.Float or ParamKind.Double)
+            {
+                flags.Add("LaxValidation");
+            }
             if (
                 property
                     .GetAttributes()
@@ -1071,8 +1081,18 @@ namespace GISharp.Analyzers
                 ParamKind.Boxed => $"new {spec}Boxed({head}, {gtype}, {flagsExpression})",
                 ParamKind.Char => Number("Char", "sbyte.MinValue", "sbyte.MaxValue"),
                 ParamKind.UChar => Number("UChar", "byte.MinValue", "byte.MaxValue"),
-                ParamKind.Double => Number("Double", "double.MinValue", "double.MaxValue"),
-                ParamKind.Float => Number("Float", "float.MinValue", "float.MaxValue"),
+                // (of any value of the C# property: GLib takes infinite bounds,
+                // and NaN by LaxValidation)
+                ParamKind.Double => Number(
+                    "Double",
+                    "double.NegativeInfinity",
+                    "double.PositiveInfinity"
+                ),
+                ParamKind.Float => Number(
+                    "Float",
+                    "float.NegativeInfinity",
+                    "float.PositiveInfinity"
+                ),
                 ParamKind.Int => Number("Int", "int.MinValue", "int.MaxValue"),
                 ParamKind.UInt => Number("UInt", "uint.MinValue", "uint.MaxValue"),
                 ParamKind.Int64 => Number("Int64", "long.MinValue", "long.MaxValue"),
