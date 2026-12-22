@@ -3827,7 +3827,7 @@ namespace GISharp.Lib.Gtk
                     GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
                     var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
                     var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)tag.UnsafeHandle;
-                    GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedApplyTag>(_GType)!(buffer_, tag_, start_, end_);
+                    GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedApplyTag>(UnsafeHandle)(buffer_, tag_, start_, end_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
                     System.GC.KeepAlive(tag);
@@ -3839,8 +3839,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedBeginUserAction), Marshal = typeof(TextBufferClass.BeginUserActionMarshal))]
         protected internal virtual void DoBeginUserAction()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedBeginUserAction>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedBeginUserAction>(_GType)!(buffer_);
+            __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3849,8 +3853,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedChanged), Marshal = typeof(TextBufferClass.ChangedMarshal))]
         protected internal virtual void DoChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedChanged>(_GType)!(buffer_);
+            __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3866,7 +3874,7 @@ namespace GISharp.Lib.Gtk
                     GISharp.Lib.Gtk.TextIter.CheckValid(in start, nameof(start));
                     GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
                     var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-                    GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedDeleteRange>(_GType)!(buffer_, start_, end_);
+                    GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedDeleteRange>(UnsafeHandle)(buffer_, start_, end_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
                 }
@@ -3877,8 +3885,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedEndUserAction), Marshal = typeof(TextBufferClass.EndUserActionMarshal))]
         protected internal virtual void DoEndUserAction()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedEndUserAction>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedEndUserAction>(_GType)!(buffer_);
+            __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3892,7 +3904,7 @@ namespace GISharp.Lib.Gtk
                 GISharp.Lib.Gtk.TextIter.CheckValid(in iter, nameof(iter));
                 var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
                 var paintable_ = (GISharp.Lib.Gdk.Paintable.UnmanagedStruct*)paintable.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedInsertPaintable>(_GType)!(buffer_, iter_, paintable_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedInsertPaintable>(UnsafeHandle)(buffer_, iter_, paintable_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(paintable);
@@ -3914,7 +3926,7 @@ namespace GISharp.Lib.Gtk
                 var newTextLength_ = checked((int)System.Text.Encoding.UTF8.GetByteCount(newText));
                 try
                 {
-                    GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedInsertText>(_GType)!(buffer_, pos_, newText_, newTextLength_);
+                    GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedInsertText>(UnsafeHandle)(buffer_, pos_, newText_, newTextLength_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
                 }
@@ -3929,9 +3941,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedMarkDeleted), Marshal = typeof(TextBufferClass.MarkDeletedMarshal))]
         protected internal virtual void DoMarkDeleted(GISharp.Lib.Gtk.TextMark mark)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedMarkDeleted>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedMarkDeleted>(_GType)!(buffer_, mark_);
+            __inherited(buffer_, mark_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(mark);
@@ -3946,7 +3962,7 @@ namespace GISharp.Lib.Gtk
                 GISharp.Lib.Gtk.TextIter.CheckValid(in location, nameof(location));
                 var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
                 var mark_ = (GISharp.Lib.Gtk.TextMark.UnmanagedStruct*)mark.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedMarkSet>(_GType)!(buffer_, location_, mark_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedMarkSet>(UnsafeHandle)(buffer_, location_, mark_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(mark);
@@ -3957,8 +3973,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedModifiedChanged), Marshal = typeof(TextBufferClass.ModifiedChangedMarshal))]
         protected internal virtual void DoModifiedChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedModifiedChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedModifiedChanged>(_GType)!(buffer_);
+            __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3967,9 +3987,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedPasteDone), Marshal = typeof(TextBufferClass.PasteDoneMarshal))]
         protected internal virtual void DoPasteDone(GISharp.Lib.Gdk.Clipboard clipboard)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedPasteDone>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)clipboard.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedPasteDone>(_GType)!(buffer_, clipboard_);
+            __inherited(buffer_, clipboard_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(clipboard);
@@ -3979,8 +4003,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedRedo), Marshal = typeof(TextBufferClass.RedoMarshal))]
         protected internal virtual void DoRedo()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedRedo>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedRedo>(_GType)!(buffer_);
+            __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3997,7 +4025,7 @@ namespace GISharp.Lib.Gtk
                     GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
                     var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
                     var tag_ = (GISharp.Lib.Gtk.TextTag.UnmanagedStruct*)tag.UnsafeHandle;
-                    GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedRemoveTag>(_GType)!(buffer_, tag_, start_, end_);
+                    GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedRemoveTag>(UnsafeHandle)(buffer_, tag_, start_, end_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
                     System.GC.KeepAlive(tag);
@@ -4009,8 +4037,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedUndo), Marshal = typeof(TextBufferClass.UndoMarshal))]
         protected internal virtual void DoUndo()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextBufferClass.UnmanagedUndo>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextBufferClass.UnmanagedUndo>(_GType)!(buffer_);
+            __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

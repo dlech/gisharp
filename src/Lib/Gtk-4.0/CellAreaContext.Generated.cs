@@ -659,10 +659,14 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedAllocate), Marshal = typeof(CellAreaContextClass.AllocateMarshal))]
         protected internal virtual void DoAllocate(int width, int height)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellAreaContextClass.UnmanagedAllocate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)UnsafeHandle;
             var width_ = (int)width;
             var height_ = (int)height;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaContextClass.UnmanagedAllocate>(_GType)!(context_, width_, height_);
+            __inherited(context_, width_, height_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -677,7 +681,7 @@ namespace GISharp.Lib.Gtk
             var width_ = (int)width;
             int minimumHeight_;
             int naturalHeight_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaContextClass.UnmanagedGetPreferredHeightForWidth>(_GType)!(context_, width_, &minimumHeight_, &naturalHeight_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaContextClass.UnmanagedGetPreferredHeightForWidth>(UnsafeHandle)(context_, width_, &minimumHeight_, &naturalHeight_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumHeight = (int)minimumHeight_;
             naturalHeight = (int)naturalHeight_;
@@ -694,7 +698,7 @@ namespace GISharp.Lib.Gtk
             var height_ = (int)height;
             int minimumWidth_;
             int naturalWidth_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaContextClass.UnmanagedGetPreferredWidthForHeight>(_GType)!(context_, height_, &minimumWidth_, &naturalWidth_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaContextClass.UnmanagedGetPreferredWidthForHeight>(UnsafeHandle)(context_, height_, &minimumWidth_, &naturalWidth_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumWidth = (int)minimumWidth_;
             naturalWidth = (int)naturalWidth_;
@@ -707,8 +711,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaContextClass.UnmanagedReset), Marshal = typeof(CellAreaContextClass.ResetMarshal))]
         protected internal virtual void DoReset()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellAreaContextClass.UnmanagedReset>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaContextClass.UnmanagedReset>(_GType)!(context_);
+            __inherited(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

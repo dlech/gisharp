@@ -485,7 +485,7 @@ namespace GISharp.Lib.Gio
             var attribute_ = (byte*)attributeMarshaller_.ToUnmanaged();
             try
             {
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedGetItemAttributeValue>(_GType)!(model_,itemIndex_,attribute_,expectedType_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedGetItemAttributeValue>(UnsafeHandle)(model_,itemIndex_,attribute_,expectedType_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
                 System.GC.KeepAlive(this);
@@ -505,7 +505,7 @@ namespace GISharp.Lib.Gio
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
             GISharp.Lib.GLib.HashTable.UnmanagedStruct* attributes_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedGetItemAttributes>(_GType)!(model_, itemIndex_, &attributes_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedGetItemAttributes>(UnsafeHandle)(model_, itemIndex_, &attributes_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             attributes = GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant>.GetInstance<GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant>>((System.IntPtr)attributes_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -524,7 +524,7 @@ namespace GISharp.Lib.Gio
             var link_ = (byte*)linkMarshaller_.ToUnmanaged();
             try
             {
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedGetItemLink>(_GType)!(model_,itemIndex_,link_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedGetItemLink>(UnsafeHandle)(model_,itemIndex_,link_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
                 System.GC.KeepAlive(this);
@@ -543,7 +543,7 @@ namespace GISharp.Lib.Gio
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
             GISharp.Lib.GLib.HashTable.UnmanagedStruct* links_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedGetItemLinks>(_GType)!(model_, itemIndex_, &links_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedGetItemLinks>(UnsafeHandle)(model_, itemIndex_, &links_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             links = GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel>.GetInstance<GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel>>((System.IntPtr)links_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -555,7 +555,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual int DoGetNItems()
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedGetNItems>(_GType)!(model_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedGetNItems>(UnsafeHandle)(model_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
             System.GC.KeepAlive(this);
@@ -568,7 +568,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual bool DoIsMutable()
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedIsMutable>(_GType)!(model_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedIsMutable>(UnsafeHandle)(model_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -582,7 +582,7 @@ namespace GISharp.Lib.Gio
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedIterateItemAttributes>(_GType)!(model_,itemIndex_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedIterateItemAttributes>(UnsafeHandle)(model_,itemIndex_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.MenuAttributeIter.GetInstance<GISharp.Lib.Gio.MenuAttributeIter>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -596,7 +596,7 @@ namespace GISharp.Lib.Gio
         {
             var model_ = (GISharp.Lib.Gio.MenuModel.UnmanagedStruct*)UnsafeHandle;
             var itemIndex_ = (int)itemIndex;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuModelClass.UnmanagedIterateItemLinks>(_GType)!(model_,itemIndex_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuModelClass.UnmanagedIterateItemLinks>(UnsafeHandle)(model_,itemIndex_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.MenuLinkIter.GetInstance<GISharp.Lib.Gio.MenuLinkIter>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);

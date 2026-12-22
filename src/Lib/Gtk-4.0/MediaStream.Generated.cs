@@ -1250,8 +1250,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedPause), Marshal = typeof(MediaStreamClass.PauseMarshal))]
         protected internal virtual void DoPause()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<MediaStreamClass.UnmanagedPause>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedPause>(_GType)!(self_);
+            __inherited(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1261,7 +1265,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoPlay()
         {
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedPlay>(_GType)!(self_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MediaStreamClass.UnmanagedPlay>(UnsafeHandle)(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -1272,9 +1276,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedRealize), Marshal = typeof(MediaStreamClass.RealizeMarshal))]
         protected internal virtual void DoRealize(GISharp.Lib.Gdk.Surface surface)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<MediaStreamClass.UnmanagedRealize>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var surface_ = (GISharp.Lib.Gdk.Surface.UnmanagedStruct*)surface.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedRealize>(_GType)!(self_, surface_);
+            __inherited(self_, surface_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(surface);
@@ -1284,9 +1292,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedSeek), Marshal = typeof(MediaStreamClass.SeekMarshal))]
         protected internal virtual void DoSeek(long timestamp)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<MediaStreamClass.UnmanagedSeek>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var timestamp_ = (long)timestamp;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedSeek>(_GType)!(self_, timestamp_);
+            __inherited(self_, timestamp_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1295,9 +1307,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedUnrealize), Marshal = typeof(MediaStreamClass.UnrealizeMarshal))]
         protected internal virtual void DoUnrealize(GISharp.Lib.Gdk.Surface surface)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<MediaStreamClass.UnmanagedUnrealize>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var surface_ = (GISharp.Lib.Gdk.Surface.UnmanagedStruct*)surface.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedUnrealize>(_GType)!(self_, surface_);
+            __inherited(self_, surface_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(surface);
@@ -1307,10 +1323,14 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(MediaStreamClass.UnmanagedUpdateAudio), Marshal = typeof(MediaStreamClass.UpdateAudioMarshal))]
         protected internal virtual void DoUpdateAudio(bool muted, double volume)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<MediaStreamClass.UnmanagedUpdateAudio>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var self_ = (GISharp.Lib.Gtk.MediaStream.UnmanagedStruct*)UnsafeHandle;
             var muted_ = GISharp.Runtime.BooleanExtensions.ToBoolean(muted);
             var volume_ = (double)volume;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MediaStreamClass.UnmanagedUpdateAudio>(_GType)!(self_, muted_, volume_);
+            __inherited(self_, muted_, volume_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

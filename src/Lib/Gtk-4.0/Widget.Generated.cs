@@ -7098,7 +7098,7 @@ namespace GISharp.Lib.Gtk
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var x_ = (double)x;
             var y_ = (double)y;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedContains>(_GType)!(widget_,x_,y_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedContains>(UnsafeHandle)(widget_,x_,y_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -7109,9 +7109,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedDirectionChanged), Marshal = typeof(WidgetClass.DirectionChangedMarshal))]
         protected internal virtual void DoDirectionChanged(GISharp.Lib.Gtk.TextDirection previousDirection)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedDirectionChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var previousDirection_ = (GISharp.Lib.Gtk.TextDirection)previousDirection;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedDirectionChanged>(_GType)!(widget_, previousDirection_);
+            __inherited(widget_, previousDirection_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7122,7 +7126,7 @@ namespace GISharp.Lib.Gtk
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedFocus>(_GType)!(widget_,direction_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedFocus>(UnsafeHandle)(widget_,direction_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -7134,7 +7138,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedGetRequestMode>(_GType)!(widget_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedGetRequestMode>(UnsafeHandle)(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gtk.SizeRequestMode)ret_;
             System.GC.KeepAlive(this);
@@ -7146,7 +7150,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoGrabFocus()
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedGrabFocus>(_GType)!(widget_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedGrabFocus>(UnsafeHandle)(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -7159,8 +7163,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedHide), Marshal = typeof(WidgetClass.HideMarshal))]
         protected internal virtual void DoHide()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedHide>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedHide>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7171,7 +7179,7 @@ namespace GISharp.Lib.Gtk
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedKeynavFailed>(_GType)!(widget_,direction_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedKeynavFailed>(UnsafeHandle)(widget_,direction_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -7182,8 +7190,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMap), Marshal = typeof(WidgetClass.MapMarshal))]
         protected internal virtual void DoMap()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedMap>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedMap>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7199,7 +7211,7 @@ namespace GISharp.Lib.Gtk
             int natural_;
             int minimumBaseline_;
             int naturalBaseline_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedMeasure>(_GType)!(widget_, orientation_, forSize_, &minimum_, &natural_, &minimumBaseline_, &naturalBaseline_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedMeasure>(UnsafeHandle)(widget_, orientation_, forSize_, &minimum_, &natural_, &minimumBaseline_, &naturalBaseline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimum = (int)minimum_;
             natural = (int)natural_;
@@ -7214,7 +7226,7 @@ namespace GISharp.Lib.Gtk
         {
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var groupCycling_ = GISharp.Runtime.BooleanExtensions.ToBoolean(groupCycling);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedMnemonicActivate>(_GType)!(widget_,groupCycling_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedMnemonicActivate>(UnsafeHandle)(widget_,groupCycling_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -7225,9 +7237,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedMoveFocus), Marshal = typeof(WidgetClass.MoveFocusMarshal))]
         protected internal virtual void DoMoveFocus(GISharp.Lib.Gtk.DirectionType direction)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedMoveFocus>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedMoveFocus>(_GType)!(widget_, direction_);
+            __inherited(widget_, direction_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7241,7 +7257,7 @@ namespace GISharp.Lib.Gtk
             var y_ = (int)y;
             var keyboardTooltip_ = GISharp.Runtime.BooleanExtensions.ToBoolean(keyboardTooltip);
             var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)tooltip.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedQueryTooltip>(_GType)!(widget_,x_,y_,keyboardTooltip_,tooltip_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WidgetClass.UnmanagedQueryTooltip>(UnsafeHandle)(widget_,x_,y_,keyboardTooltip_,tooltip_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -7253,8 +7269,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedRealize), Marshal = typeof(WidgetClass.RealizeMarshal))]
         protected internal virtual void DoRealize()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedRealize>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedRealize>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7263,8 +7283,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedRoot), Marshal = typeof(WidgetClass.RootMarshal))]
         protected internal virtual void DoRoot()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedRoot>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedRoot>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7273,9 +7297,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSetFocusChild), Marshal = typeof(WidgetClass.SetFocusChildMarshal))]
         protected internal virtual void DoSetFocusChild(GISharp.Lib.Gtk.Widget? child)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedSetFocusChild>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var child_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)(child?.UnsafeHandle ?? System.IntPtr.Zero);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedSetFocusChild>(_GType)!(widget_, child_);
+            __inherited(widget_, child_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(child);
@@ -7287,8 +7315,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedShow), Marshal = typeof(WidgetClass.ShowMarshal))]
         protected internal virtual void DoShow()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedShow>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedShow>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7297,11 +7329,15 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSizeAllocate), Marshal = typeof(WidgetClass.SizeAllocateMarshal))]
         protected internal virtual void DoSizeAllocate(int width, int height, int baseline)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedSizeAllocate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var width_ = (int)width;
             var height_ = (int)height;
             var baseline_ = (int)baseline;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedSizeAllocate>(_GType)!(widget_, width_, height_, baseline_);
+            __inherited(widget_, width_, height_, baseline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7310,9 +7346,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSnapshot), Marshal = typeof(WidgetClass.SnapshotMarshal))]
         protected internal virtual void DoSnapshot(GISharp.Lib.Gtk.Snapshot snapshot)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedSnapshot>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedSnapshot>(_GType)!(widget_, snapshot_);
+            __inherited(widget_, snapshot_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(snapshot);
@@ -7322,9 +7362,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedStateFlagsChanged), Marshal = typeof(WidgetClass.StateFlagsChangedMarshal))]
         protected internal virtual void DoStateFlagsChanged(GISharp.Lib.Gtk.StateFlags previousStateFlags)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedStateFlagsChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var previousStateFlags_ = (GISharp.Lib.Gtk.StateFlags)previousStateFlags;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedStateFlagsChanged>(_GType)!(widget_, previousStateFlags_);
+            __inherited(widget_, previousStateFlags_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7333,9 +7377,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedSystemSettingChanged), Marshal = typeof(WidgetClass.SystemSettingChangedMarshal))]
         protected internal virtual void DoSystemSettingChanged(GISharp.Lib.Gtk.SystemSetting settings)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedSystemSettingChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var settings_ = (GISharp.Lib.Gtk.SystemSetting)settings;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedSystemSettingChanged>(_GType)!(widget_, settings_);
+            __inherited(widget_, settings_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7344,8 +7392,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnmap), Marshal = typeof(WidgetClass.UnmapMarshal))]
         protected internal virtual void DoUnmap()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedUnmap>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedUnmap>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7354,8 +7406,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnrealize), Marshal = typeof(WidgetClass.UnrealizeMarshal))]
         protected internal virtual void DoUnrealize()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedUnrealize>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedUnrealize>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -7364,8 +7420,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WidgetClass.UnmanagedUnroot), Marshal = typeof(WidgetClass.UnrootMarshal))]
         protected internal virtual void DoUnroot()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WidgetClass.UnmanagedUnroot>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WidgetClass.UnmanagedUnroot>(_GType)!(widget_);
+            __inherited(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

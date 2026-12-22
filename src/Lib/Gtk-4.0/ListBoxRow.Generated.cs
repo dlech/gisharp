@@ -895,8 +895,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ListBoxRowClass.UnmanagedActivate), Marshal = typeof(ListBoxRowClass.ActivateMarshal))]
         protected internal virtual void DoActivate()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ListBoxRowClass.UnmanagedActivate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var row_ = (GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ListBoxRowClass.UnmanagedActivate>(_GType)!(row_);
+            __inherited(row_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

@@ -1036,9 +1036,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedWindowAdded), Marshal = typeof(ApplicationClass.WindowAddedMarshal))]
         protected internal virtual void DoWindowAdded(GISharp.Lib.Gtk.Window window)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedWindowAdded>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)window.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedWindowAdded>(_GType)!(application_, window_);
+            __inherited(application_, window_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(window);
@@ -1048,9 +1052,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedWindowRemoved), Marshal = typeof(ApplicationClass.WindowRemovedMarshal))]
         protected internal virtual void DoWindowRemoved(GISharp.Lib.Gtk.Window window)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedWindowRemoved>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gtk.Application.UnmanagedStruct*)UnsafeHandle;
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)window.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedWindowRemoved>(_GType)!(application_, window_);
+            __inherited(application_, window_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(window);

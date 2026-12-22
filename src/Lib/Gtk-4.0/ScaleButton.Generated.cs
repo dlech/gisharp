@@ -1009,9 +1009,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ScaleButtonClass.UnmanagedValueChanged), Marshal = typeof(ScaleButtonClass.ValueChangedMarshal))]
         protected internal virtual void DoValueChanged(double value)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ScaleButtonClass.UnmanagedValueChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var button_ = (GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct*)UnsafeHandle;
             var value_ = (double)value;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ScaleButtonClass.UnmanagedValueChanged>(_GType)!(button_, value_);
+            __inherited(button_, value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

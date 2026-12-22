@@ -1636,9 +1636,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedBeginPrint), Marshal = typeof(PrintOperationClass.BeginPrintMarshal))]
         protected internal virtual void DoBeginPrint(GISharp.Lib.Gtk.PrintContext context)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PrintOperationClass.UnmanagedBeginPrint>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedBeginPrint>(_GType)!(operation_, context_);
+            __inherited(operation_, context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(context);
@@ -1648,9 +1652,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedCustomWidgetApply), Marshal = typeof(PrintOperationClass.CustomWidgetApplyMarshal))]
         protected internal virtual void DoCustomWidgetApply(GISharp.Lib.Gtk.Widget widget)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PrintOperationClass.UnmanagedCustomWidgetApply>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedCustomWidgetApply>(_GType)!(operation_, widget_);
+            __inherited(operation_, widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(widget);
@@ -1660,9 +1668,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedDone), Marshal = typeof(PrintOperationClass.DoneMarshal))]
         protected internal virtual void DoDone(GISharp.Lib.Gtk.PrintOperationResult result)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PrintOperationClass.UnmanagedDone>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gtk.PrintOperationResult)result;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedDone>(_GType)!(operation_, result_);
+            __inherited(operation_, result_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1671,10 +1683,14 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedDrawPage), Marshal = typeof(PrintOperationClass.DrawPageMarshal))]
         protected internal virtual void DoDrawPage(GISharp.Lib.Gtk.PrintContext context, int pageNr)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PrintOperationClass.UnmanagedDrawPage>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
             var pageNr_ = (int)pageNr;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedDrawPage>(_GType)!(operation_, context_, pageNr_);
+            __inherited(operation_, context_, pageNr_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(context);
@@ -1684,9 +1700,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedEndPrint), Marshal = typeof(PrintOperationClass.EndPrintMarshal))]
         protected internal virtual void DoEndPrint(GISharp.Lib.Gtk.PrintContext context)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PrintOperationClass.UnmanagedEndPrint>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedEndPrint>(_GType)!(operation_, context_);
+            __inherited(operation_, context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(context);
@@ -1698,7 +1718,7 @@ namespace GISharp.Lib.Gtk
         {
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedPaginate>(_GType)!(operation_,context_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PrintOperationClass.UnmanagedPaginate>(UnsafeHandle)(operation_,context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -1714,7 +1734,7 @@ namespace GISharp.Lib.Gtk
             var preview_ = (GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*)preview.UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)context.UnsafeHandle;
             var parent_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)parent.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedPreview>(_GType)!(operation_,preview_,context_,parent_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PrintOperationClass.UnmanagedPreview>(UnsafeHandle)(operation_,preview_,context_,parent_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -1728,8 +1748,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PrintOperationClass.UnmanagedStatusChanged), Marshal = typeof(PrintOperationClass.StatusChangedMarshal))]
         protected internal virtual void DoStatusChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PrintOperationClass.UnmanagedStatusChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var operation_ = (GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PrintOperationClass.UnmanagedStatusChanged>(_GType)!(operation_);
+            __inherited(operation_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

@@ -3804,8 +3804,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedBackspace), Marshal = typeof(TextViewClass.BackspaceMarshal))]
         protected internal virtual void DoBackspace()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedBackspace>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedBackspace>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3814,8 +3818,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedCopyClipboard), Marshal = typeof(TextViewClass.CopyClipboardMarshal))]
         protected internal virtual void DoCopyClipboard()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedCopyClipboard>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedCopyClipboard>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3824,8 +3832,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedCutClipboard), Marshal = typeof(TextViewClass.CutClipboardMarshal))]
         protected internal virtual void DoCutClipboard()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedCutClipboard>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedCutClipboard>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3834,10 +3846,14 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedDeleteFromCursor), Marshal = typeof(TextViewClass.DeleteFromCursorMarshal))]
         protected internal virtual void DoDeleteFromCursor(GISharp.Lib.Gtk.DeleteType type, int count)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedDeleteFromCursor>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             var type_ = (GISharp.Lib.Gtk.DeleteType)type;
             var count_ = (int)count;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedDeleteFromCursor>(_GType)!(textView_, type_, count_);
+            __inherited(textView_, type_, count_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3857,7 +3873,7 @@ namespace GISharp.Lib.Gtk
                         GISharp.Lib.Gtk.TextIter.CheckValid(in end, nameof(end));
                         var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
                         var granularity_ = (GISharp.Lib.Gtk.TextExtendSelection)granularity;
-                        var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedExtendSelection>(_GType)!(textView_,granularity_,location_,start_,end_);
+                        var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextViewClass.UnmanagedExtendSelection>(UnsafeHandle)(textView_,granularity_,location_,start_,end_);
                         GISharp.Runtime.GMarshal.PopUnhandledException();
                         var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                         System.GC.KeepAlive(this);
@@ -3871,6 +3887,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedInsertAtCursor), Marshal = typeof(TextViewClass.InsertAtCursorMarshal))]
         protected internal virtual void DoInsertAtCursor(string str)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedInsertAtCursor>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             System.ArgumentNullException.ThrowIfNull(str, nameof(str));
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn strMarshaller_ = new();
@@ -3878,7 +3898,7 @@ namespace GISharp.Lib.Gtk
             var str_ = (byte*)strMarshaller_.ToUnmanaged();
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedInsertAtCursor>(_GType)!(textView_, str_);
+                __inherited(textView_, str_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
             }
@@ -3892,8 +3912,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedInsertEmoji), Marshal = typeof(TextViewClass.InsertEmojiMarshal))]
         protected internal virtual void DoInsertEmoji()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedInsertEmoji>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedInsertEmoji>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3902,11 +3926,15 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedMoveCursor), Marshal = typeof(TextViewClass.MoveCursorMarshal))]
         protected internal virtual void DoMoveCursor(GISharp.Lib.Gtk.MovementStep step, int count, bool extendSelection)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedMoveCursor>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             var step_ = (GISharp.Lib.Gtk.MovementStep)step;
             var count_ = (int)count;
             var extendSelection_ = GISharp.Runtime.BooleanExtensions.ToBoolean(extendSelection);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedMoveCursor>(_GType)!(textView_, step_, count_, extendSelection_);
+            __inherited(textView_, step_, count_, extendSelection_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3915,8 +3943,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedPasteClipboard), Marshal = typeof(TextViewClass.PasteClipboardMarshal))]
         protected internal virtual void DoPasteClipboard()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedPasteClipboard>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedPasteClipboard>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3925,8 +3957,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSetAnchor), Marshal = typeof(TextViewClass.SetAnchorMarshal))]
         protected internal virtual void DoSetAnchor()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedSetAnchor>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedSetAnchor>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3935,10 +3971,14 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedSnapshotLayer), Marshal = typeof(TextViewClass.SnapshotLayerMarshal))]
         protected internal virtual void DoSnapshotLayer(GISharp.Lib.Gtk.TextViewLayer layer, GISharp.Lib.Gtk.Snapshot snapshot)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedSnapshotLayer>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
             var layer_ = (GISharp.Lib.Gtk.TextViewLayer)layer;
             var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedSnapshotLayer>(_GType)!(textView_, layer_, snapshot_);
+            __inherited(textView_, layer_, snapshot_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(snapshot);
@@ -3948,8 +3988,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextViewClass.UnmanagedToggleOverwrite), Marshal = typeof(TextViewClass.ToggleOverwriteMarshal))]
         protected internal virtual void DoToggleOverwrite()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TextViewClass.UnmanagedToggleOverwrite>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TextViewClass.UnmanagedToggleOverwrite>(_GType)!(textView_);
+            __inherited(textView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

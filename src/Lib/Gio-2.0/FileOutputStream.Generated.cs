@@ -347,7 +347,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual bool DoCanSeek()
         {
             var stream_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedCanSeek>(_GType)!(stream_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedCanSeek>(UnsafeHandle)(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -359,7 +359,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual bool DoCanTruncate()
         {
             var stream_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedCanTruncate>(_GType)!(stream_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedCanTruncate>(UnsafeHandle)(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -371,7 +371,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual string? DoGetEtag()
         {
             var stream_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedGetEtag>(_GType)!(stream_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedGetEtag>(UnsafeHandle)(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
             System.GC.KeepAlive(this);
@@ -391,7 +391,7 @@ namespace GISharp.Lib.Gio
             try
             {
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedQueryInfo>(_GType)!(stream_,attributes_,cancellable_,&error_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedQueryInfo>(UnsafeHandle)(stream_,attributes_,cancellable_,&error_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 if (error_ is not null)
                 {
@@ -426,7 +426,7 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)callbackHandle;
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedQueryInfoAsync>(_GType)!(stream_, attributes_, ioPriority_, cancellable_, callback_, userData_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedQueryInfoAsync>(UnsafeHandle)(stream_, attributes_, ioPriority_, cancellable_, callback_, userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(cancellable);
@@ -444,7 +444,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedQueryInfoFinish>(_GType)!(stream_,result_,&error_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedQueryInfoFinish>(UnsafeHandle)(stream_,result_,&error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -467,7 +467,7 @@ namespace GISharp.Lib.Gio
             var type_ = (GISharp.Lib.GLib.SeekType)type;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedSeek>(_GType)!(stream_, offset_, type_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedSeek>(UnsafeHandle)(stream_, offset_, type_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -484,7 +484,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual long DoTell()
         {
             var stream_ = (GISharp.Lib.Gio.FileOutputStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedTell>(_GType)!(stream_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedTell>(UnsafeHandle)(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
             System.GC.KeepAlive(this);
@@ -499,7 +499,7 @@ namespace GISharp.Lib.Gio
             var size_ = (long)size;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileOutputStreamClass.UnmanagedTruncateFn>(_GType)!(stream_, size_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileOutputStreamClass.UnmanagedTruncateFn>(UnsafeHandle)(stream_, size_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {

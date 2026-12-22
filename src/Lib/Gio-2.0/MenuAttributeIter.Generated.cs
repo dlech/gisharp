@@ -269,7 +269,7 @@ namespace GISharp.Lib.Gio
             var iter_ = (GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*)UnsafeHandle;
             byte* outName_;
             GISharp.Lib.GLib.Variant.UnmanagedStruct* value_;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<MenuAttributeIterClass.UnmanagedGetNext>(_GType)!(iter_,&outName_,&value_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<MenuAttributeIterClass.UnmanagedGetNext>(UnsafeHandle)(iter_,&outName_,&value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             outName = new GISharp.Runtime.UnownedUtf8(outName_);
             value = GISharp.Lib.GLib.Variant.GetInstance<GISharp.Lib.GLib.Variant>((System.IntPtr)value_, GISharp.Runtime.Transfer.Full)!;

@@ -630,7 +630,7 @@ namespace GISharp.Lib.Gio
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PermissionClass.UnmanagedAcquire>(_GType)!(permission_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PermissionClass.UnmanagedAcquire>(UnsafeHandle)(permission_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -652,7 +652,7 @@ namespace GISharp.Lib.Gio
             var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
             var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
             var userData_ = (System.IntPtr)callbackHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PermissionClass.UnmanagedAcquireAsync>(_GType)!(permission_, cancellable_, callback_, userData_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PermissionClass.UnmanagedAcquireAsync>(UnsafeHandle)(permission_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
@@ -666,7 +666,7 @@ namespace GISharp.Lib.Gio
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PermissionClass.UnmanagedAcquireFinish>(_GType)!(permission_, result_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PermissionClass.UnmanagedAcquireFinish>(UnsafeHandle)(permission_, result_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -686,7 +686,7 @@ namespace GISharp.Lib.Gio
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PermissionClass.UnmanagedRelease>(_GType)!(permission_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PermissionClass.UnmanagedRelease>(UnsafeHandle)(permission_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -708,7 +708,7 @@ namespace GISharp.Lib.Gio
             var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
             var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
             var userData_ = (System.IntPtr)callbackHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PermissionClass.UnmanagedReleaseAsync>(_GType)!(permission_, cancellable_, callback_, userData_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PermissionClass.UnmanagedReleaseAsync>(UnsafeHandle)(permission_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
@@ -722,7 +722,7 @@ namespace GISharp.Lib.Gio
             var permission_ = (GISharp.Lib.Gio.Permission.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PermissionClass.UnmanagedReleaseFinish>(_GType)!(permission_, result_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<PermissionClass.UnmanagedReleaseFinish>(UnsafeHandle)(permission_, result_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {

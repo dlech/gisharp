@@ -571,9 +571,13 @@ namespace GISharp.Lib.Gdk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedAttachClipboard), Marshal = typeof(ContentProviderClass.AttachClipboardMarshal))]
         protected internal virtual void DoAttachClipboard(GISharp.Lib.Gdk.Clipboard clipboard)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ContentProviderClass.UnmanagedAttachClipboard>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)clipboard.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedAttachClipboard>(_GType)!(provider_, clipboard_);
+            __inherited(provider_, clipboard_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(clipboard);
@@ -583,8 +587,12 @@ namespace GISharp.Lib.Gdk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedContentChanged), Marshal = typeof(ContentProviderClass.ContentChangedMarshal))]
         protected internal virtual void DoContentChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ContentProviderClass.UnmanagedContentChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedContentChanged>(_GType)!(provider_);
+            __inherited(provider_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -593,9 +601,13 @@ namespace GISharp.Lib.Gdk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ContentProviderClass.UnmanagedDetachClipboard), Marshal = typeof(ContentProviderClass.DetachClipboardMarshal))]
         protected internal virtual void DoDetachClipboard(GISharp.Lib.Gdk.Clipboard clipboard)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ContentProviderClass.UnmanagedDetachClipboard>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var clipboard_ = (GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*)clipboard.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedDetachClipboard>(_GType)!(provider_, clipboard_);
+            __inherited(provider_, clipboard_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(clipboard);
@@ -606,7 +618,7 @@ namespace GISharp.Lib.Gdk
         protected internal virtual GISharp.Lib.Gdk.ContentFormats DoRefFormats()
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedRefFormats>(_GType)!(provider_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ContentProviderClass.UnmanagedRefFormats>(UnsafeHandle)(provider_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gdk.ContentFormats.GetInstance<GISharp.Lib.Gdk.ContentFormats>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -618,7 +630,7 @@ namespace GISharp.Lib.Gdk
         protected internal virtual GISharp.Lib.Gdk.ContentFormats DoRefStorableFormats()
         {
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedRefStorableFormats>(_GType)!(provider_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ContentProviderClass.UnmanagedRefStorableFormats>(UnsafeHandle)(provider_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gdk.ContentFormats.GetInstance<GISharp.Lib.Gdk.ContentFormats>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -642,7 +654,7 @@ namespace GISharp.Lib.Gdk
             var userData_ = (System.IntPtr)callbackHandle;
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedWriteMimeTypeAsync>(_GType)!(provider_, mimeType_, stream_, ioPriority_, cancellable_, callback_, userData_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ContentProviderClass.UnmanagedWriteMimeTypeAsync>(UnsafeHandle)(provider_, mimeType_, stream_, ioPriority_, cancellable_, callback_, userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(stream);
@@ -661,7 +673,7 @@ namespace GISharp.Lib.Gdk
             var provider_ = (GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ContentProviderClass.UnmanagedWriteMimeTypeFinish>(_GType)!(provider_, result_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ContentProviderClass.UnmanagedWriteMimeTypeFinish>(UnsafeHandle)(provider_, result_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {

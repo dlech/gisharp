@@ -803,8 +803,12 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedDone), Marshal = typeof(ApplicationCommandLineClass.DoneMarshal))]
         protected internal virtual void DoDone()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationCommandLineClass.UnmanagedDone>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedDone>(_GType)!(cmdline_);
+            __inherited(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -815,7 +819,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual GISharp.Lib.Gio.InputStream? DoGetStdin()
         {
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedGetStdin>(_GType)!(cmdline_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ApplicationCommandLineClass.UnmanagedGetStdin>(UnsafeHandle)(cmdline_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gio.InputStream.GetInstance<GISharp.Lib.Gio.InputStream>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(this);
@@ -827,6 +831,10 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrintLiteral), Marshal = typeof(ApplicationCommandLineClass.PrintLiteralMarshal))]
         protected internal virtual void DoPrintLiteral(string message)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrintLiteral>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
             scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
@@ -834,7 +842,7 @@ namespace GISharp.Lib.Gio
             var message_ = (byte*)messageMarshaller_.ToUnmanaged();
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrintLiteral>(_GType)!(cmdline_, message_);
+                __inherited(cmdline_, message_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
             }
@@ -849,6 +857,10 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationCommandLineClass.UnmanagedPrinterrLiteral), Marshal = typeof(ApplicationCommandLineClass.PrinterrLiteralMarshal))]
         protected internal virtual void DoPrinterrLiteral(string message)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrinterrLiteral>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             System.ArgumentNullException.ThrowIfNull(message, nameof(message));
             var cmdline_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)UnsafeHandle;
             scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn messageMarshaller_ = new();
@@ -856,7 +868,7 @@ namespace GISharp.Lib.Gio
             var message_ = (byte*)messageMarshaller_.ToUnmanaged();
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationCommandLineClass.UnmanagedPrinterrLiteral>(_GType)!(cmdline_, message_);
+                __inherited(cmdline_, message_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
             }

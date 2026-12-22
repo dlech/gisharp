@@ -3197,8 +3197,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(EntryClass.UnmanagedActivate), Marshal = typeof(EntryClass.ActivateMarshal))]
         protected internal virtual void DoActivate()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<EntryClass.UnmanagedActivate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var entry_ = (GISharp.Lib.Gtk.Entry.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<EntryClass.UnmanagedActivate>(_GType)!(entry_);
+            __inherited(entry_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

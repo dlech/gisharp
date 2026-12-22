@@ -3147,8 +3147,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedActivateDefault), Marshal = typeof(WindowClass.ActivateDefaultMarshal))]
         protected internal virtual void DoActivateDefault()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WindowClass.UnmanagedActivateDefault>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedActivateDefault>(_GType)!(window_);
+            __inherited(window_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3157,8 +3161,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedActivateFocus), Marshal = typeof(WindowClass.ActivateFocusMarshal))]
         protected internal virtual void DoActivateFocus()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WindowClass.UnmanagedActivateFocus>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedActivateFocus>(_GType)!(window_);
+            __inherited(window_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -3168,7 +3176,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoCloseRequest()
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedCloseRequest>(_GType)!(window_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WindowClass.UnmanagedCloseRequest>(UnsafeHandle)(window_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -3181,7 +3189,7 @@ namespace GISharp.Lib.Gtk
         {
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
             var toggle_ = GISharp.Runtime.BooleanExtensions.ToBoolean(toggle);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedEnableDebugging>(_GType)!(window_,toggle_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<WindowClass.UnmanagedEnableDebugging>(UnsafeHandle)(window_,toggle_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -3192,8 +3200,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(WindowClass.UnmanagedKeysChanged), Marshal = typeof(WindowClass.KeysChangedMarshal))]
         protected internal virtual void DoKeysChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<WindowClass.UnmanagedKeysChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var window_ = (GISharp.Lib.Gtk.Window.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<WindowClass.UnmanagedKeysChanged>(_GType)!(window_);
+            __inherited(window_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

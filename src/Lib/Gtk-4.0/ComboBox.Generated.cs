@@ -1792,8 +1792,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedActivate), Marshal = typeof(ComboBoxClass.ActivateMarshal))]
         protected internal virtual void DoActivate()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ComboBoxClass.UnmanagedActivate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ComboBoxClass.UnmanagedActivate>(_GType)!(comboBox_);
+            __inherited(comboBox_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1802,8 +1806,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ComboBoxClass.UnmanagedChanged), Marshal = typeof(ComboBoxClass.ChangedMarshal))]
         protected internal virtual void DoChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ComboBoxClass.UnmanagedChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var comboBox_ = (GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ComboBoxClass.UnmanagedChanged>(_GType)!(comboBox_);
+            __inherited(comboBox_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1819,7 +1827,7 @@ namespace GISharp.Lib.Gtk
             var path_ = (byte*)pathMarshaller_.ToUnmanaged();
             try
             {
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ComboBoxClass.UnmanagedFormatEntryText>(_GType)!(comboBox_,path_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ComboBoxClass.UnmanagedFormatEntryText>(UnsafeHandle)(comboBox_,path_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
                 System.GC.KeepAlive(this);

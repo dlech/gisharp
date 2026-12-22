@@ -1200,8 +1200,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PopoverClass.UnmanagedActivateDefault), Marshal = typeof(PopoverClass.ActivateDefaultMarshal))]
         protected internal virtual void DoActivateDefault()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PopoverClass.UnmanagedActivateDefault>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var popover_ = (GISharp.Lib.Gtk.Popover.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PopoverClass.UnmanagedActivateDefault>(_GType)!(popover_);
+            __inherited(popover_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1210,8 +1214,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(PopoverClass.UnmanagedClosed), Marshal = typeof(PopoverClass.ClosedMarshal))]
         protected internal virtual void DoClosed()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<PopoverClass.UnmanagedClosed>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var popover_ = (GISharp.Lib.Gtk.Popover.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<PopoverClass.UnmanagedClosed>(_GType)!(popover_);
+            __inherited(popover_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

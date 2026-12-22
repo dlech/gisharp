@@ -1788,9 +1788,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedAdd), Marshal = typeof(CellAreaClass.AddMarshal))]
         protected internal virtual void DoAdd(GISharp.Lib.Gtk.CellRenderer renderer)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellAreaClass.UnmanagedAdd>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedAdd>(_GType)!(area_, renderer_);
+            __inherited(area_, renderer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(renderer);
@@ -1808,7 +1812,7 @@ namespace GISharp.Lib.Gtk
                 var treeModel_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)treeModel.UnsafeHandle;
                 var isExpander_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isExpander);
                 var isExpanded_ = GISharp.Runtime.BooleanExtensions.ToBoolean(isExpanded);
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedApplyAttributes>(_GType)!(area_, treeModel_, iter_, isExpander_, isExpanded_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedApplyAttributes>(UnsafeHandle)(area_, treeModel_, iter_, isExpander_, isExpanded_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(treeModel);
@@ -1823,7 +1827,7 @@ namespace GISharp.Lib.Gtk
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedCopyContext>(_GType)!(area_,context_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedCopyContext>(UnsafeHandle)(area_,context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gtk.CellAreaContext.GetInstance<GISharp.Lib.Gtk.CellAreaContext>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -1838,7 +1842,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual GISharp.Lib.Gtk.CellAreaContext DoCreateContext()
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedCreateContext>(_GType)!(area_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedCreateContext>(UnsafeHandle)(area_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gtk.CellAreaContext.GetInstance<GISharp.Lib.Gtk.CellAreaContext>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
@@ -1853,7 +1857,7 @@ namespace GISharp.Lib.Gtk
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var direction_ = (GISharp.Lib.Gtk.DirectionType)direction;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedFocus>(_GType)!(area_,direction_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedFocus>(UnsafeHandle)(area_,direction_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -1866,11 +1870,15 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedForeach), Marshal = typeof(CellAreaClass.ForeachMarshal))]
         protected internal virtual void DoForeach(GISharp.Lib.Gtk.CellCallback callback)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellAreaClass.UnmanagedForeach>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.CellCallbackMarshal.Callback;
             var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Call));
             var callbackData_ = (System.IntPtr)callbackHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedForeach>(_GType)!(area_, callback_, callbackData_);
+            __inherited(area_, callback_, callbackData_);
             callbackHandle.Free();
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
@@ -1886,7 +1894,7 @@ namespace GISharp.Lib.Gtk
                 var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
                 var propertyId_ = (uint)propertyId;
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetCellProperty>(_GType)!(area_, renderer_, propertyId_, value_, pspec_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedGetCellProperty>(UnsafeHandle)(area_, renderer_, propertyId_, value_, pspec_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(renderer);
@@ -1905,7 +1913,7 @@ namespace GISharp.Lib.Gtk
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
             int minimumHeight_;
             int naturalHeight_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetPreferredHeight>(_GType)!(area_, context_, widget_, &minimumHeight_, &naturalHeight_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedGetPreferredHeight>(UnsafeHandle)(area_, context_, widget_, &minimumHeight_, &naturalHeight_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumHeight = (int)minimumHeight_;
             naturalHeight = (int)naturalHeight_;
@@ -1926,7 +1934,7 @@ namespace GISharp.Lib.Gtk
             var width_ = (int)width;
             int minimumHeight_;
             int naturalHeight_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetPreferredHeightForWidth>(_GType)!(area_, context_, widget_, width_, &minimumHeight_, &naturalHeight_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedGetPreferredHeightForWidth>(UnsafeHandle)(area_, context_, widget_, width_, &minimumHeight_, &naturalHeight_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumHeight = (int)minimumHeight_;
             naturalHeight = (int)naturalHeight_;
@@ -1946,7 +1954,7 @@ namespace GISharp.Lib.Gtk
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
             int minimumWidth_;
             int naturalWidth_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetPreferredWidth>(_GType)!(area_, context_, widget_, &minimumWidth_, &naturalWidth_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedGetPreferredWidth>(UnsafeHandle)(area_, context_, widget_, &minimumWidth_, &naturalWidth_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumWidth = (int)minimumWidth_;
             naturalWidth = (int)naturalWidth_;
@@ -1967,7 +1975,7 @@ namespace GISharp.Lib.Gtk
             var height_ = (int)height;
             int minimumWidth_;
             int naturalWidth_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetPreferredWidthForHeight>(_GType)!(area_, context_, widget_, height_, &minimumWidth_, &naturalWidth_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedGetPreferredWidthForHeight>(UnsafeHandle)(area_, context_, widget_, height_, &minimumWidth_, &naturalWidth_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumWidth = (int)minimumWidth_;
             naturalWidth = (int)naturalWidth_;
@@ -1981,7 +1989,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedGetRequestMode>(_GType)!(area_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedGetRequestMode>(UnsafeHandle)(area_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gtk.SizeRequestMode)ret_;
             System.GC.KeepAlive(this);
@@ -1995,7 +2003,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoIsActivatable()
         {
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedIsActivatable>(_GType)!(area_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedIsActivatable>(UnsafeHandle)(area_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -2008,9 +2016,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellAreaClass.UnmanagedRemove), Marshal = typeof(CellAreaClass.RemoveMarshal))]
         protected internal virtual void DoRemove(GISharp.Lib.Gtk.CellRenderer renderer)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellAreaClass.UnmanagedRemove>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedRemove>(_GType)!(area_, renderer_);
+            __inherited(area_, renderer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(renderer);
@@ -2026,7 +2038,7 @@ namespace GISharp.Lib.Gtk
                 var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
                 var propertyId_ = (uint)propertyId;
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellAreaClass.UnmanagedSetCellProperty>(_GType)!(area_, renderer_, propertyId_, value_, pspec_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedSetCellProperty>(UnsafeHandle)(area_, renderer_, propertyId_, value_, pspec_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(renderer);

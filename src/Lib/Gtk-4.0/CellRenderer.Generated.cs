@@ -1211,8 +1211,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedEditingCanceled), Marshal = typeof(CellRendererClass.EditingCanceledMarshal))]
         protected internal virtual void DoEditingCanceled()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellRendererClass.UnmanagedEditingCanceled>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedEditingCanceled>(_GType)!(cell_);
+            __inherited(cell_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1221,6 +1225,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedEditingStarted), Marshal = typeof(CellRendererClass.EditingStartedMarshal))]
         protected internal virtual void DoEditingStarted(GISharp.Lib.Gtk.ICellEditable editable, string path)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellRendererClass.UnmanagedEditingStarted>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             System.ArgumentNullException.ThrowIfNull(path, nameof(path));
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
             var editable_ = (GISharp.Lib.Gtk.CellEditable.UnmanagedStruct*)editable.UnsafeHandle;
@@ -1229,7 +1237,7 @@ namespace GISharp.Lib.Gtk
             var path_ = (byte*)pathMarshaller_.ToUnmanaged();
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedEditingStarted>(_GType)!(cell_, editable_, path_);
+                __inherited(cell_, editable_, path_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(editable);
@@ -1250,7 +1258,7 @@ namespace GISharp.Lib.Gtk
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
             int minimumSize_;
             int naturalSize_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedGetPreferredHeight>(_GType)!(cell_, widget_, &minimumSize_, &naturalSize_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellRendererClass.UnmanagedGetPreferredHeight>(UnsafeHandle)(cell_, widget_, &minimumSize_, &naturalSize_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumSize = (int)minimumSize_;
             naturalSize = (int)naturalSize_;
@@ -1269,7 +1277,7 @@ namespace GISharp.Lib.Gtk
             var width_ = (int)width;
             int minimumHeight_;
             int naturalHeight_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedGetPreferredHeightForWidth>(_GType)!(cell_, widget_, width_, &minimumHeight_, &naturalHeight_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellRendererClass.UnmanagedGetPreferredHeightForWidth>(UnsafeHandle)(cell_, widget_, width_, &minimumHeight_, &naturalHeight_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumHeight = (int)minimumHeight_;
             naturalHeight = (int)naturalHeight_;
@@ -1287,7 +1295,7 @@ namespace GISharp.Lib.Gtk
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
             int minimumSize_;
             int naturalSize_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedGetPreferredWidth>(_GType)!(cell_, widget_, &minimumSize_, &naturalSize_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellRendererClass.UnmanagedGetPreferredWidth>(UnsafeHandle)(cell_, widget_, &minimumSize_, &naturalSize_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumSize = (int)minimumSize_;
             naturalSize = (int)naturalSize_;
@@ -1306,7 +1314,7 @@ namespace GISharp.Lib.Gtk
             var height_ = (int)height;
             int minimumWidth_;
             int naturalWidth_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedGetPreferredWidthForHeight>(_GType)!(cell_, widget_, height_, &minimumWidth_, &naturalWidth_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellRendererClass.UnmanagedGetPreferredWidthForHeight>(UnsafeHandle)(cell_, widget_, height_, &minimumWidth_, &naturalWidth_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             minimumWidth = (int)minimumWidth_;
             naturalWidth = (int)naturalWidth_;
@@ -1321,7 +1329,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual GISharp.Lib.Gtk.SizeRequestMode DoGetRequestMode()
         {
             var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererClass.UnmanagedGetRequestMode>(_GType)!(cell_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellRendererClass.UnmanagedGetRequestMode>(UnsafeHandle)(cell_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gtk.SizeRequestMode)ret_;
             System.GC.KeepAlive(this);

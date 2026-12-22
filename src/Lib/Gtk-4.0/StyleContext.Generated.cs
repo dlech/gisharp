@@ -908,8 +908,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(StyleContextClass.UnmanagedChanged), Marshal = typeof(StyleContextClass.ChangedMarshal))]
         protected internal virtual void DoChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<StyleContextClass.UnmanagedChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var context_ = (GISharp.Lib.Gtk.StyleContext.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<StyleContextClass.UnmanagedChanged>(_GType)!(context_);
+            __inherited(context_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

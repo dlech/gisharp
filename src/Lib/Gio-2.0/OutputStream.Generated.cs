@@ -2183,7 +2183,7 @@ namespace GISharp.Lib.Gio
             var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
             var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
             var userData_ = (System.IntPtr)callbackHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedCloseAsync>(_GType)!(stream_, ioPriority_, cancellable_, callback_, userData_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedCloseAsync>(UnsafeHandle)(stream_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
@@ -2196,7 +2196,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedCloseFinish>(_GType)!(stream_, result_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedCloseFinish>(UnsafeHandle)(stream_, result_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2215,7 +2215,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedCloseFn>(_GType)!(stream_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedCloseFn>(UnsafeHandle)(stream_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2234,7 +2234,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)UnsafeHandle;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedFlush>(_GType)!(stream_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedFlush>(UnsafeHandle)(stream_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2256,7 +2256,7 @@ namespace GISharp.Lib.Gio
             var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
             var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
             var userData_ = (System.IntPtr)callbackHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedFlushAsync>(_GType)!(stream_, ioPriority_, cancellable_, callback_, userData_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedFlushAsync>(UnsafeHandle)(stream_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(cancellable);
@@ -2269,7 +2269,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedFlushFinish>(_GType)!(stream_, result_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedFlushFinish>(UnsafeHandle)(stream_, result_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2290,7 +2290,7 @@ namespace GISharp.Lib.Gio
             var flags_ = (GISharp.Lib.Gio.OutputStreamSpliceFlags)flags;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedSplice>(_GType)!(stream_,source_,flags_,cancellable_,&error_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedSplice>(UnsafeHandle)(stream_,source_,flags_,cancellable_,&error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2317,7 +2317,7 @@ namespace GISharp.Lib.Gio
             var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
             var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
             var userData_ = (System.IntPtr)callbackHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedSpliceAsync>(_GType)!(stream_, source_, flags_, ioPriority_, cancellable_, callback_, userData_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedSpliceAsync>(UnsafeHandle)(stream_, source_, flags_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(source);
@@ -2331,7 +2331,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedSpliceFinish>(_GType)!(stream_,result_,&error_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedSpliceFinish>(UnsafeHandle)(stream_,result_,&error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2359,7 +2359,7 @@ namespace GISharp.Lib.Gio
                 var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
                 var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
                 var userData_ = (System.IntPtr)callbackHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedWriteAsync>(_GType)!(stream_, buffer_, count_, ioPriority_, cancellable_, callback_, userData_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedWriteAsync>(UnsafeHandle)(stream_, buffer_, count_, ioPriority_, cancellable_, callback_, userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(cancellable);
@@ -2373,7 +2373,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.OutputStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedWriteFinish>(_GType)!(stream_,result_,&error_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedWriteFinish>(UnsafeHandle)(stream_,result_,&error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2398,7 +2398,7 @@ namespace GISharp.Lib.Gio
                 var count_ = (nuint)buffer.Length;
                 var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedWriteFn>(_GType)!(stream_,buffer_,count_,cancellable_,&error_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedWriteFn>(UnsafeHandle)(stream_,buffer_,count_,cancellable_,&error_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 if (error_ is not null)
                 {
@@ -2428,7 +2428,7 @@ namespace GISharp.Lib.Gio
                 var callback_ = callback is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gio.AsyncReadyCallbackMarshal.Callback;
                 var callbackHandle = callback is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Async));
                 var userData_ = (System.IntPtr)callbackHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedWritevAsync>(_GType)!(stream_, vectors_, nVectors_, ioPriority_, cancellable_, callback_, userData_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedWritevAsync>(UnsafeHandle)(stream_, vectors_, nVectors_, ioPriority_, cancellable_, callback_, userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(cancellable);
@@ -2444,7 +2444,7 @@ namespace GISharp.Lib.Gio
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             nuint bytesWritten_;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedWritevFinish>(_GType)!(stream_, result_, &bytesWritten_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedWritevFinish>(UnsafeHandle)(stream_, result_, &bytesWritten_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -2470,7 +2470,7 @@ namespace GISharp.Lib.Gio
                 var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
                 nuint bytesWritten_;
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<OutputStreamClass.UnmanagedWritevFn>(_GType)!(stream_, vectors_, nVectors_, &bytesWritten_, cancellable_, &error_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<OutputStreamClass.UnmanagedWritevFn>(UnsafeHandle)(stream_, vectors_, nVectors_, &bytesWritten_, cancellable_, &error_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 if (error_ is not null)
                 {

@@ -302,7 +302,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual bool DoCanSeek()
         {
             var stream_ = (GISharp.Lib.Gio.FileInputStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileInputStreamClass.UnmanagedCanSeek>(_GType)!(stream_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileInputStreamClass.UnmanagedCanSeek>(UnsafeHandle)(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -322,7 +322,7 @@ namespace GISharp.Lib.Gio
             try
             {
                 var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileInputStreamClass.UnmanagedQueryInfo>(_GType)!(stream_,attributes_,cancellable_,&error_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileInputStreamClass.UnmanagedQueryInfo>(UnsafeHandle)(stream_,attributes_,cancellable_,&error_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 if (error_ is not null)
                 {
@@ -357,7 +357,7 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)callbackHandle;
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileInputStreamClass.UnmanagedQueryInfoAsync>(_GType)!(stream_, attributes_, ioPriority_, cancellable_, callback_, userData_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileInputStreamClass.UnmanagedQueryInfoAsync>(UnsafeHandle)(stream_, attributes_, ioPriority_, cancellable_, callback_, userData_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(cancellable);
@@ -375,7 +375,7 @@ namespace GISharp.Lib.Gio
             var stream_ = (GISharp.Lib.Gio.FileInputStream.UnmanagedStruct*)UnsafeHandle;
             var result_ = (GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*)result.UnsafeHandle;
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileInputStreamClass.UnmanagedQueryInfoFinish>(_GType)!(stream_,result_,&error_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileInputStreamClass.UnmanagedQueryInfoFinish>(UnsafeHandle)(stream_,result_,&error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -398,7 +398,7 @@ namespace GISharp.Lib.Gio
             var type_ = (GISharp.Lib.GLib.SeekType)type;
             var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
             var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileInputStreamClass.UnmanagedSeek>(_GType)!(stream_, offset_, type_, cancellable_, &error_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileInputStreamClass.UnmanagedSeek>(UnsafeHandle)(stream_, offset_, type_, cancellable_, &error_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             if (error_ is not null)
             {
@@ -415,7 +415,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual long DoTell()
         {
             var stream_ = (GISharp.Lib.Gio.FileInputStream.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FileInputStreamClass.UnmanagedTell>(_GType)!(stream_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FileInputStreamClass.UnmanagedTell>(UnsafeHandle)(stream_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (long)ret_;
             System.GC.KeepAlive(this);

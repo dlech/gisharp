@@ -5024,8 +5024,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedColumnsChanged), Marshal = typeof(TreeViewClass.ColumnsChangedMarshal))]
         protected internal virtual void DoColumnsChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TreeViewClass.UnmanagedColumnsChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedColumnsChanged>(_GType)!(treeView_);
+            __inherited(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -5034,8 +5038,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedCursorChanged), Marshal = typeof(TreeViewClass.CursorChangedMarshal))]
         protected internal virtual void DoCursorChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TreeViewClass.UnmanagedCursorChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedCursorChanged>(_GType)!(treeView_);
+            __inherited(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -5048,7 +5056,7 @@ namespace GISharp.Lib.Gtk
             var logical_ = GISharp.Runtime.BooleanExtensions.ToBoolean(logical);
             var expand_ = GISharp.Runtime.BooleanExtensions.ToBoolean(expand);
             var openAll_ = GISharp.Runtime.BooleanExtensions.ToBoolean(openAll);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedExpandCollapseCursorRow>(_GType)!(treeView_,logical_,expand_,openAll_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedExpandCollapseCursorRow>(UnsafeHandle)(treeView_,logical_,expand_,openAll_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5064,7 +5072,7 @@ namespace GISharp.Lib.Gtk
             var count_ = (int)count;
             var extend_ = GISharp.Runtime.BooleanExtensions.ToBoolean(extend);
             var modify_ = GISharp.Runtime.BooleanExtensions.ToBoolean(modify);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedMoveCursor>(_GType)!(treeView_,step_,count_,extend_,modify_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedMoveCursor>(UnsafeHandle)(treeView_,step_,count_,extend_,modify_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5077,10 +5085,14 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(TreeViewClass.UnmanagedRowActivated), Marshal = typeof(TreeViewClass.RowActivatedMarshal))]
         protected internal virtual void DoRowActivated(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.TreeViewColumn? column)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<TreeViewClass.UnmanagedRowActivated>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
             var column_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)(column?.UnsafeHandle ?? System.IntPtr.Zero);
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowActivated>(_GType)!(treeView_, path_, column_);
+            __inherited(treeView_, path_, column_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(path);
@@ -5095,7 +5107,7 @@ namespace GISharp.Lib.Gtk
             {
                 var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
                 var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowCollapsed>(_GType)!(treeView_, iter_, path_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedRowCollapsed>(UnsafeHandle)(treeView_, iter_, path_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(path);
@@ -5110,7 +5122,7 @@ namespace GISharp.Lib.Gtk
             {
                 var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
                 var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedRowExpanded>(_GType)!(treeView_, iter_, path_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedRowExpanded>(UnsafeHandle)(treeView_, iter_, path_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(path);
@@ -5122,7 +5134,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoSelectAll()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedSelectAll>(_GType)!(treeView_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedSelectAll>(UnsafeHandle)(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5134,7 +5146,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoSelectCursorParent()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedSelectCursorParent>(_GType)!(treeView_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedSelectCursorParent>(UnsafeHandle)(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5147,7 +5159,7 @@ namespace GISharp.Lib.Gtk
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var startEditing_ = GISharp.Runtime.BooleanExtensions.ToBoolean(startEditing);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedSelectCursorRow>(_GType)!(treeView_,startEditing_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedSelectCursorRow>(UnsafeHandle)(treeView_,startEditing_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5159,7 +5171,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoStartInteractiveSearch()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedStartInteractiveSearch>(_GType)!(treeView_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedStartInteractiveSearch>(UnsafeHandle)(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5174,7 +5186,7 @@ namespace GISharp.Lib.Gtk
             {
                 var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
                 var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedTestCollapseRow>(_GType)!(treeView_,iter_,path_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedTestCollapseRow>(UnsafeHandle)(treeView_,iter_,path_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
@@ -5191,7 +5203,7 @@ namespace GISharp.Lib.Gtk
             {
                 var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
                 var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedTestExpandRow>(_GType)!(treeView_,iter_,path_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedTestExpandRow>(UnsafeHandle)(treeView_,iter_,path_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
@@ -5205,7 +5217,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoToggleCursorRow()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedToggleCursorRow>(_GType)!(treeView_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedToggleCursorRow>(UnsafeHandle)(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -5217,7 +5229,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual bool DoUnselectAll()
         {
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<TreeViewClass.UnmanagedUnselectAll>(_GType)!(treeView_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TreeViewClass.UnmanagedUnselectAll>(UnsafeHandle)(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);

@@ -547,8 +547,12 @@ namespace GISharp.Lib.GObject
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ParamSpecClass.UnmanagedFinalize), Marshal = typeof(ParamSpecClass.FinalizeMarshal))]
         protected internal virtual void DoFinalize()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ParamSpecClass.UnmanagedFinalize>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedFinalize>(_GType)!(pspec_);
+            __inherited(pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -560,7 +564,7 @@ namespace GISharp.Lib.GObject
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValueIsValid>(_GType)!(pspec_,value_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ParamSpecClass.UnmanagedValueIsValid>(UnsafeHandle)(pspec_,value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
@@ -575,7 +579,7 @@ namespace GISharp.Lib.GObject
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValueSetDefault>(_GType)!(pspec_, value_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ParamSpecClass.UnmanagedValueSetDefault>(UnsafeHandle)(pspec_, value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
             }
@@ -588,7 +592,7 @@ namespace GISharp.Lib.GObject
             fixed (GISharp.Lib.GObject.Value* value_ = &value)
             {
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
-                var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValueValidate>(_GType)!(pspec_,value_);
+                var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ParamSpecClass.UnmanagedValueValidate>(UnsafeHandle)(pspec_,value_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
@@ -605,7 +609,7 @@ namespace GISharp.Lib.GObject
                 fixed (GISharp.Lib.GObject.Value* value1_ = &value1)
                 {
                     var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)UnsafeHandle;
-                    var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ParamSpecClass.UnmanagedValuesCmp>(_GType)!(pspec_,value1_,value2_);
+                    var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ParamSpecClass.UnmanagedValuesCmp>(UnsafeHandle)(pspec_,value1_,value2_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     var ret = (int)ret_;
                     System.GC.KeepAlive(this);

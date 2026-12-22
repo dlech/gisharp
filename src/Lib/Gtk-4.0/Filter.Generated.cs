@@ -236,7 +236,7 @@ namespace GISharp.Lib.Gtk
         protected internal virtual GISharp.Lib.Gtk.FilterMatch DoGetStrictness()
         {
             var self_ = (GISharp.Lib.Gtk.Filter.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FilterClass.UnmanagedGetStrictness>(_GType)!(self_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FilterClass.UnmanagedGetStrictness>(UnsafeHandle)(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (GISharp.Lib.Gtk.FilterMatch)ret_;
             System.GC.KeepAlive(this);
@@ -249,7 +249,7 @@ namespace GISharp.Lib.Gtk
         {
             var self_ = (GISharp.Lib.Gtk.Filter.UnmanagedStruct*)UnsafeHandle;
             var item_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)(item?.UnsafeHandle ?? System.IntPtr.Zero);
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<FilterClass.UnmanagedMatch>(_GType)!(self_,item_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<FilterClass.UnmanagedMatch>(UnsafeHandle)(self_,item_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);

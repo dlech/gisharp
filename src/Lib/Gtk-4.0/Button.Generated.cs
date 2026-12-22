@@ -1173,8 +1173,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ButtonClass.UnmanagedActivate), Marshal = typeof(ButtonClass.ActivateMarshal))]
         protected internal virtual void DoActivate()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ButtonClass.UnmanagedActivate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var button_ = (GISharp.Lib.Gtk.Button.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ButtonClass.UnmanagedActivate>(_GType)!(button_);
+            __inherited(button_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1183,8 +1187,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ButtonClass.UnmanagedClicked), Marshal = typeof(ButtonClass.ClickedMarshal))]
         protected internal virtual void DoClicked()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ButtonClass.UnmanagedClicked>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var button_ = (GISharp.Lib.Gtk.Button.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ButtonClass.UnmanagedClicked>(_GType)!(button_);
+            __inherited(button_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

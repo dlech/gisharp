@@ -1181,8 +1181,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(DialogClass.UnmanagedClose), Marshal = typeof(DialogClass.CloseMarshal))]
         protected internal virtual void DoClose()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<DialogClass.UnmanagedClose>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var dialog_ = (GISharp.Lib.Gtk.Dialog.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<DialogClass.UnmanagedClose>(_GType)!(dialog_);
+            __inherited(dialog_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1193,9 +1197,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(DialogClass.UnmanagedResponse), Marshal = typeof(DialogClass.ResponseMarshal))]
         protected internal virtual void DoResponse(int responseId)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<DialogClass.UnmanagedResponse>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var dialog_ = (GISharp.Lib.Gtk.Dialog.UnmanagedStruct*)UnsafeHandle;
             var responseId_ = (int)responseId;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<DialogClass.UnmanagedResponse>(_GType)!(dialog_, responseId_);
+            __inherited(dialog_, responseId_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

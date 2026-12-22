@@ -1399,9 +1399,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedAdjustBounds), Marshal = typeof(RangeClass.AdjustBoundsMarshal))]
         protected internal virtual void DoAdjustBounds(double newValue)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<RangeClass.UnmanagedAdjustBounds>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             var newValue_ = (double)newValue;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<RangeClass.UnmanagedAdjustBounds>(_GType)!(range_, newValue_);
+            __inherited(range_, newValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1413,7 +1417,7 @@ namespace GISharp.Lib.Gtk
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             var scroll_ = (GISharp.Lib.Gtk.ScrollType)scroll;
             var newValue_ = (double)newValue;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<RangeClass.UnmanagedChangeValue>(_GType)!(range_,scroll_,newValue_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<RangeClass.UnmanagedChangeValue>(UnsafeHandle)(range_,scroll_,newValue_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -1424,9 +1428,13 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedMoveSlider), Marshal = typeof(RangeClass.MoveSliderMarshal))]
         protected internal virtual void DoMoveSlider(GISharp.Lib.Gtk.ScrollType scroll)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<RangeClass.UnmanagedMoveSlider>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
             var scroll_ = (GISharp.Lib.Gtk.ScrollType)scroll;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<RangeClass.UnmanagedMoveSlider>(_GType)!(range_, scroll_);
+            __inherited(range_, scroll_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1435,8 +1443,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(RangeClass.UnmanagedValueChanged), Marshal = typeof(RangeClass.ValueChangedMarshal))]
         protected internal virtual void DoValueChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<RangeClass.UnmanagedValueChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<RangeClass.UnmanagedValueChanged>(_GType)!(range_);
+            __inherited(range_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

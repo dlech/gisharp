@@ -1064,7 +1064,7 @@ namespace GISharp.Lib.Gtk
             var scale_ = (GISharp.Lib.Gtk.Scale.UnmanagedStruct*)UnsafeHandle;
             int x_;
             int y_;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ScaleClass.UnmanagedGetLayoutOffsets>(_GType)!(scale_, &x_, &y_);
+            GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ScaleClass.UnmanagedGetLayoutOffsets>(UnsafeHandle)(scale_, &x_, &y_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             x = (int)x_;
             y = (int)y_;

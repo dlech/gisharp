@@ -1723,8 +1723,12 @@ System.IntPtr data);
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedConstructed), Marshal = typeof(ObjectClass.ConstructedMarshal))]
         protected internal virtual void DoConstructed()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ObjectClass.UnmanagedConstructed>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedConstructed>(_GType)!(@object_);
+            __inherited(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1733,10 +1737,14 @@ System.IntPtr data);
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedDispatchPropertiesChanged), Marshal = typeof(ObjectClass.DispatchPropertiesChangedMarshal))]
         protected internal virtual void DoDispatchPropertiesChanged(uint nPspecs, GISharp.Lib.GObject.ParamSpec pspecs)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ObjectClass.UnmanagedDispatchPropertiesChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             var nPspecs_ = (uint)nPspecs;
             var pspecs_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspecs.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedDispatchPropertiesChanged>(_GType)!(@object_, nPspecs_, pspecs_);
+            __inherited(@object_, nPspecs_, pspecs_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(pspecs);
@@ -1746,8 +1754,12 @@ System.IntPtr data);
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedDispose), Marshal = typeof(ObjectClass.DisposeMarshal))]
         protected internal virtual void DoDispose()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ObjectClass.UnmanagedDispose>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedDispose>(_GType)!(@object_);
+            __inherited(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1756,8 +1768,12 @@ System.IntPtr data);
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedFinalize), Marshal = typeof(ObjectClass.FinalizeMarshal))]
         protected internal virtual void DoFinalize()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ObjectClass.UnmanagedFinalize>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedFinalize>(_GType)!(@object_);
+            __inherited(@object_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -1771,7 +1787,7 @@ System.IntPtr data);
                 var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
                 var propertyId_ = (uint)propertyId;
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedGetProperty>(_GType)!(@object_, propertyId_, value_, pspec_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ObjectClass.UnmanagedGetProperty>(UnsafeHandle)(@object_, propertyId_, value_, pspec_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(pspec);
@@ -1782,9 +1798,13 @@ System.IntPtr data);
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ObjectClass.UnmanagedNotify), Marshal = typeof(ObjectClass.NotifyMarshal))]
         protected internal virtual void DoNotify(GISharp.Lib.GObject.ParamSpec pspec)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ObjectClass.UnmanagedNotify>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
             var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedNotify>(_GType)!(@object_, pspec_);
+            __inherited(@object_, pspec_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(pspec);
@@ -1799,7 +1819,7 @@ System.IntPtr data);
                 var @object_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
                 var propertyId_ = (uint)propertyId;
                 var pspec_ = (GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*)pspec.UnsafeHandle;
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ObjectClass.UnmanagedSetProperty>(_GType)!(@object_, propertyId_, value_, pspec_);
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ObjectClass.UnmanagedSetProperty>(UnsafeHandle)(@object_, propertyId_, value_, pspec_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(pspec);

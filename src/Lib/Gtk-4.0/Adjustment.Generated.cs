@@ -846,8 +846,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(AdjustmentClass.UnmanagedChanged), Marshal = typeof(AdjustmentClass.ChangedMarshal))]
         protected internal virtual void DoChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<AdjustmentClass.UnmanagedChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var adjustment_ = (GISharp.Lib.Gtk.Adjustment.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<AdjustmentClass.UnmanagedChanged>(_GType)!(adjustment_);
+            __inherited(adjustment_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -856,8 +860,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(AdjustmentClass.UnmanagedValueChanged), Marshal = typeof(AdjustmentClass.ValueChangedMarshal))]
         protected internal virtual void DoValueChanged()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<AdjustmentClass.UnmanagedValueChanged>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var adjustment_ = (GISharp.Lib.Gtk.Adjustment.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<AdjustmentClass.UnmanagedValueChanged>(_GType)!(adjustment_);
+            __inherited(adjustment_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

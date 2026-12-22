@@ -803,8 +803,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ToggleButtonClass.UnmanagedToggled), Marshal = typeof(ToggleButtonClass.ToggledMarshal))]
         protected internal virtual void DoToggled()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ToggleButtonClass.UnmanagedToggled>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var toggleButton_ = (GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ToggleButtonClass.UnmanagedToggled>(_GType)!(toggleButton_);
+            __inherited(toggleButton_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

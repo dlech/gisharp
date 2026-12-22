@@ -669,6 +669,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererTextClass.UnmanagedEdited), Marshal = typeof(CellRendererTextClass.EditedMarshal))]
         protected internal virtual void DoEdited(string path, string newText)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<CellRendererTextClass.UnmanagedEdited>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             System.ArgumentNullException.ThrowIfNull(path, nameof(path));
             System.ArgumentNullException.ThrowIfNull(newText, nameof(newText));
             var cellRendererText_ = (GISharp.Lib.Gtk.CellRendererText.UnmanagedStruct*)UnsafeHandle;
@@ -680,7 +684,7 @@ namespace GISharp.Lib.Gtk
             var newText_ = (byte*)newTextMarshaller_.ToUnmanaged();
             try
             {
-                GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<CellRendererTextClass.UnmanagedEdited>(_GType)!(cellRendererText_, path_, newText_);
+                __inherited(cellRendererText_, path_, newText_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
             }

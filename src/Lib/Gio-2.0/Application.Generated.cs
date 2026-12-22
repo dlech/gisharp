@@ -2380,8 +2380,12 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedActivate), Marshal = typeof(ApplicationClass.ActivateMarshal))]
         protected internal virtual void DoActivate()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedActivate>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedActivate>(_GType)!(application_);
+            __inherited(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -2390,9 +2394,13 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedAddPlatformData), Marshal = typeof(ApplicationClass.AddPlatformDataMarshal))]
         protected internal virtual void DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder builder)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedAddPlatformData>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var builder_ = (GISharp.Lib.GLib.VariantBuilder.UnmanagedStruct*)builder.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedAddPlatformData>(_GType)!(application_, builder_);
+            __inherited(application_, builder_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(builder);
@@ -2402,9 +2410,13 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedAfterEmit), Marshal = typeof(ApplicationClass.AfterEmitMarshal))]
         protected internal virtual void DoAfterEmit(GISharp.Lib.GLib.Variant platformData)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedAfterEmit>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var platformData_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)platformData.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedAfterEmit>(_GType)!(application_, platformData_);
+            __inherited(application_, platformData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(platformData);
@@ -2414,9 +2426,13 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedBeforeEmit), Marshal = typeof(ApplicationClass.BeforeEmitMarshal))]
         protected internal virtual void DoBeforeEmit(GISharp.Lib.GLib.Variant platformData)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedBeforeEmit>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var platformData_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)platformData.UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedBeforeEmit>(_GType)!(application_, platformData_);
+            __inherited(application_, platformData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(platformData);
@@ -2428,7 +2444,7 @@ namespace GISharp.Lib.Gio
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var commandLine_ = (GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*)commandLine.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedCommandLine>(_GType)!(application_,commandLine_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ApplicationClass.UnmanagedCommandLine>(UnsafeHandle)(application_,commandLine_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
             System.GC.KeepAlive(this);
@@ -2442,7 +2458,7 @@ namespace GISharp.Lib.Gio
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var options_ = (GISharp.Lib.GLib.VariantDict.UnmanagedStruct*)options.UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedHandleLocalOptions>(_GType)!(application_,options_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ApplicationClass.UnmanagedHandleLocalOptions>(UnsafeHandle)(application_,options_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (int)ret_;
             System.GC.KeepAlive(this);
@@ -2457,7 +2473,7 @@ namespace GISharp.Lib.Gio
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
             var arguments_ = (byte**)arguments.Take();
             int exitStatus_;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedLocalCommandLine>(_GType)!(application_,&arguments_,&exitStatus_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ApplicationClass.UnmanagedLocalCommandLine>(UnsafeHandle)(application_,&arguments_,&exitStatus_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             arguments = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)arguments_, -1, GISharp.Runtime.Transfer.Full);
             exitStatus = (int)exitStatus_;
@@ -2471,7 +2487,7 @@ namespace GISharp.Lib.Gio
         protected internal virtual bool DoNameLost()
         {
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            var ret_ = GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedNameLost>(_GType)!(application_);
+            var ret_ = GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<ApplicationClass.UnmanagedNameLost>(UnsafeHandle)(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
@@ -2483,6 +2499,11 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedOpen), Marshal = typeof(ApplicationClass.OpenMarshal))]
         protected internal virtual void DoOpen(GISharp.Runtime.UnownedCPtrArray<GISharp.Lib.Gio.IFile> files, string hint)
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedOpen>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
+
             fixed (System.IntPtr* filesData_ = files)
             {
                 System.ArgumentNullException.ThrowIfNull(hint, nameof(hint));
@@ -2494,7 +2515,7 @@ namespace GISharp.Lib.Gio
                 var hint_ = (byte*)hintMarshaller_.ToUnmanaged();
                 try
                 {
-                    GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedOpen>(_GType)!(application_, files_, nFiles_, hint_);
+                    __inherited(application_, files_, nFiles_, hint_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
                 }
@@ -2509,8 +2530,12 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedQuitMainloop), Marshal = typeof(ApplicationClass.QuitMainloopMarshal))]
         protected internal virtual void DoQuitMainloop()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedQuitMainloop>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedQuitMainloop>(_GType)!(application_);
+            __inherited(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -2519,8 +2544,12 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedRunMainloop), Marshal = typeof(ApplicationClass.RunMainloopMarshal))]
         protected internal virtual void DoRunMainloop()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedRunMainloop>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedRunMainloop>(_GType)!(application_);
+            __inherited(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -2529,8 +2558,12 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedShutdown), Marshal = typeof(ApplicationClass.ShutdownMarshal))]
         protected internal virtual void DoShutdown()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedShutdown>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedShutdown>(_GType)!(application_);
+            __inherited(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -2539,8 +2572,12 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(ApplicationClass.UnmanagedStartup), Marshal = typeof(ApplicationClass.StartupMarshal))]
         protected internal virtual void DoStartup()
         {
+            if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<ApplicationClass.UnmanagedStartup>(UnsafeHandle, out var __inherited))
+            {
+                return;
+            }
             var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-            GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<ApplicationClass.UnmanagedStartup>(_GType)!(application_);
+            __inherited(application_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
