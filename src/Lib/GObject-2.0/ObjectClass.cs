@@ -421,6 +421,8 @@ namespace GISharp.Lib.GObject
         )
         {
             Object.UnmanagedStruct* handle_ = null;
+            // (a floating reference stays floating, see Object.BeginNew())
+            var outer = Object.BeginNew(type_);
             try
             {
                 // find the first unmanaged type ancestor (indicated by not having
@@ -476,6 +478,10 @@ namespace GISharp.Lib.GObject
                 }
                 GMarshal.PushUnhandledException(ex);
                 return default;
+            }
+            finally
+            {
+                Object.EndNew(outer);
             }
         }
 

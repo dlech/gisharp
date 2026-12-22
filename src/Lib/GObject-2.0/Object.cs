@@ -206,8 +206,23 @@ namespace GISharp.Lib.GObject
             {
                 if (ownership == Transfer.None)
                 {
-                    // take ownership of a floating reference or add a reference
-                    g_object_ref_sink((UnmanagedStruct*)handle);
+                    if (
+                        constructingNewType != GType.Invalid
+                        && ((TypeInstance.UnmanagedStruct*)handle)->GClass->GType
+                            == constructingNewType
+                    )
+                    {
+                        // (of an object that the class constructor of a class
+                        // defined in C# is creating: a reference of its own,
+                        // so that a floating one stays floating, see
+                        // BeginNew())
+                        g_object_ref((UnmanagedStruct*)handle);
+                    }
+                    else
+                    {
+                        // take ownership of a floating reference or add a reference
+                        g_object_ref_sink((UnmanagedStruct*)handle);
+                    }
                 }
 
                 // If this.handle is zero, another thread got this proxy from
@@ -244,6 +259,42 @@ namespace GISharp.Lib.GObject
             return gtype.IsA(typeof(InitiallyUnowned).ToGType()) ? Transfer.None : Transfer.Full;
         }
 
+        // the GType of the class defined in C# whose class constructor
+        // (ObjectClass.ManagedClassConstructor) is creating an object on this
+        // thread, see BeginNew()
+        [ThreadStatic]
+        static GType constructingNewType;
+
+        // For the class constructor of a class defined in C#, while it
+        // creates an object (from its parent's constructor, which sets the
+        // construct properties, by C#'s setters, until it attaches the C#
+        // object): a C# object attached to it meanwhile doesn't sink its
+        // floating reference (of a GInitiallyUnowned), which stays floating,
+        // as GObject gives it to the caller of g_object_new(), e.g. C, whose
+        // container sinks it; Object(PropertyValues) and CreateInstance()
+        // sink it, as C# keeps it (as an object of a binding, of a C
+        // function). Returns the outer one's GType, for EndNew().
+        internal static GType BeginNew(GType type)
+        {
+            var outer = constructingNewType;
+            constructingNewType = type;
+            return outer;
+        }
+
+        internal static void EndNew(GType outer) => constructingNewType = outer;
+
+        // Sinks the floating reference of a new object, if it still is (of a
+        // class defined in C#, see BeginNew()), which its C# object, of a
+        // toggle reference, doesn't need.
+        static void SinkNew(UnmanagedStruct* handle)
+        {
+            if (g_object_is_floating(handle).IsTrue())
+            {
+                g_object_ref_sink(handle);
+                g_object_unref(handle);
+            }
+        }
+
         // Releases a new object that won't be kept (e.g. of g_object_new()
         // when a callback threw), with the ownership of its reference: the
         // caller's is dropped; a floating one is sunk and dropped. One whose
@@ -256,10 +307,9 @@ namespace GISharp.Lib.GObject
             {
                 g_object_unref(handle);
             }
-            else if (g_object_is_floating(handle).IsTrue())
+            else
             {
-                g_object_ref_sink(handle);
-                g_object_unref(handle);
+                SinkNew(handle);
             }
         }
 
@@ -895,6 +945,10 @@ namespace GISharp.Lib.GObject
             var handle = New<T>(parameters);
             var ownership = GetOwnershipOfNew(handle);
             var instance = GetInstance<T>((IntPtr)handle, ownership)!;
+            if (ownership == Transfer.None)
+            {
+                SinkNew(handle);
+            }
 
             return instance;
         }
@@ -972,6 +1026,10 @@ namespace GISharp.Lib.GObject
                 if (ownership == Transfer.Full)
                 {
                     g_object_unref(handle_);
+                }
+                else
+                {
+                    SinkNew(handle_);
                 }
                 return;
             }
