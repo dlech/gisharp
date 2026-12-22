@@ -554,6 +554,26 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestCLongValues()
+        {
+            // (a ParamSpec of C's long, which is 64 bits on LP64, as CLong)
+            var oclass = (ObjectClass)TypeClass.Get(typeof(TestCLongProperties).ToGType());
+            var l = (ParamSpecLong)oclass.FindProperty("Long");
+            var u = (ParamSpecULong)oclass.FindProperty("ULong");
+            var windows = OperatingSystem.IsWindows();
+            Assert.That(l.Minimum.Value, Is.EqualTo(windows ? int.MinValue : nint.MinValue));
+            Assert.That(l.Maximum.Value, Is.EqualTo(windows ? int.MaxValue : nint.MaxValue));
+            Assert.That(u.Minimum.Value, Is.EqualTo((nuint)0));
+            Assert.That(u.Maximum.Value, Is.EqualTo(windows ? uint.MaxValue : nuint.MaxValue));
+            // (any value of the C# property, through GObject)
+            using var obj = new TestCLongProperties();
+            obj.SetProperty("Long", new System.Runtime.InteropServices.CLong(l.Minimum.Value));
+            obj.SetProperty("ULong", new System.Runtime.InteropServices.CULong(u.Maximum.Value));
+            Assert.That(obj.Long.Value, Is.EqualTo(l.Minimum.Value));
+            Assert.That(obj.ULong.Value, Is.EqualTo(u.Maximum.Value));
+        }
+
+        [Test]
         public void TestParentConstructor()
         {
             // (a constructor of its own, with parameters, which chains to a
@@ -595,6 +615,16 @@ namespace GISharp.Test.GObject
 
             [GProperty, DefaultValue(float.NegativeInfinity)]
             public float Float { get; set; } = float.NegativeInfinity;
+        }
+
+        [GType]
+        sealed partial class TestCLongProperties : Object
+        {
+            [GProperty]
+            public System.Runtime.InteropServices.CLong Long { get; set; }
+
+            [GProperty]
+            public System.Runtime.InteropServices.CULong ULong { get; set; }
         }
 
         [GType]

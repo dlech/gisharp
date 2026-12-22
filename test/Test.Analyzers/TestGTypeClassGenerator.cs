@@ -2010,6 +2010,43 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // (of CLong and CULong, whose ParamSpec's range is of nint: not a
+        // type or member of that name in the class)
+        [TestCase("class nint { } class nuint { }", "")]
+        [TestCase("", "public static int nint; public static uint nuint;")]
+        public void TestCLongRangeNames(string types, string members)
+        {
+            var (source, diagnostics) = Run(
+                $$"""
+                using System.Runtime.InteropServices;
+                using GISharp.Runtime;
+
+                namespace N
+                {
+                    {{types}}
+
+                    [GType]
+                    public sealed partial class A : GISharp.Lib.GObject.Object
+                    {
+                        {{members}}
+
+                        [GProperty("l")]
+                        public CLong L { get; set; }
+
+                        [GProperty("u")]
+                        public CULong U { get; set; }
+                    }
+                }
+                """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning),
+                Is.Empty,
+                string.Join("\n", diagnostics.Select(x => x.ToString()))
+            );
+            Assert.That(source, Does.Contain("ParamSpecLong"));
+        }
+
         [Test]
         public void TestOldLanguageVersion()
         {

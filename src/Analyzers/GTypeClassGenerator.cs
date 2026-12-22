@@ -1070,6 +1070,7 @@ namespace GISharp.Analyzers
             var type = property.Type.ToDisplayString(typeofFormat);
             var gtype = $"{ToGType}(typeof({type}))";
             var spec = GObject + "ParamSpec";
+            const string windows = "global::System.OperatingSystem.IsWindows()";
             string Number(string t, string min, string max) =>
                 $"new {spec}{t}({head}, {min}, {max}, {DefaultOf(p, NumberType(t))}, {flagsExpression})";
             return p.Kind switch
@@ -1097,10 +1098,13 @@ namespace GISharp.Analyzers
                 ParamKind.UInt => Number("UInt", "uint.MinValue", "uint.MaxValue"),
                 ParamKind.Int64 => Number("Int64", "long.MinValue", "long.MaxValue"),
                 ParamKind.UInt64 => Number("UInt64", "ulong.MinValue", "ulong.MaxValue"),
+                // (of C's long, G_MINLONG to G_MAXLONG, as CLong has it: 32
+                // bits on Windows, else of a pointer; IntPtr, as nint is a
+                // name of the user's, if any, in the class)
                 ParamKind.Long =>
-                    $"new {spec}Long({head}, new global::System.Runtime.InteropServices.CLong(int.MinValue), new global::System.Runtime.InteropServices.CLong(int.MaxValue), default, {flagsExpression})",
+                    $"new {spec}Long({head}, new global::System.Runtime.InteropServices.CLong({windows} ? int.MinValue : global::System.IntPtr.MinValue), new global::System.Runtime.InteropServices.CLong({windows} ? int.MaxValue : global::System.IntPtr.MaxValue), default, {flagsExpression})",
                 ParamKind.ULong =>
-                    $"new {spec}ULong({head}, new global::System.Runtime.InteropServices.CULong(uint.MinValue), new global::System.Runtime.InteropServices.CULong(uint.MaxValue), default, {flagsExpression})",
+                    $"new {spec}ULong({head}, default, new global::System.Runtime.InteropServices.CULong({windows} ? uint.MaxValue : global::System.UIntPtr.MaxValue), default, {flagsExpression})",
                 ParamKind.Enum =>
                     $"new {spec}Enum({head}, {gtype}, (global::System.Enum){DefaultOf(p, type)}, {flagsExpression})",
                 ParamKind.Flags =>
