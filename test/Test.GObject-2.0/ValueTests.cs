@@ -609,6 +609,81 @@ namespace GISharp.Test.GObject
             // Assert.That (() => (ValueTestFlags)v2, Throws.InstanceOf<InvalidCastException> ());
         }
 
+        [GType]
+        enum ValueTestUIntEnum : uint
+        {
+            Low = 1,
+            High = 0x80000000,
+        }
+
+        enum ValueTestLongEnum : long
+        {
+            High = 0x80000000,
+        }
+
+        [Flags]
+        enum ValueTestShortFlags : short
+        {
+            All = -1,
+        }
+
+        [Flags, GType]
+        enum ValueTestIntFlags
+        {
+            Low = 1,
+            High = int.MinValue,
+        }
+
+        [Test]
+        public void TestEnumAndFlagsWithHighBit()
+        {
+            // (the gint of a GEnum and the guint of a GFlags are the bits of
+            // a uint-based enum's value or an int-based enum's value)
+            var enumType = typeof(ValueTestUIntEnum).ToGType();
+            var v = new Value(enumType);
+            v.Set(ValueTestUIntEnum.High);
+            Assert.That(v.Get(), Is.EqualTo(ValueTestUIntEnum.High));
+            Assert.That(v.Get<ValueTestUIntEnum>(), Is.EqualTo(ValueTestUIntEnum.High));
+            Assert.That(v.Get<int>(), Is.EqualTo(int.MinValue));
+            Assert.That(v.Get<uint>(), Is.EqualTo(0x80000000));
+            // (only of a uint-based enum: a long-based one is checked)
+            Assert.That(() => v.Set(ValueTestLongEnum.High), Throws.ArgumentException);
+            v.Unset();
+            Assert.That(
+                GISharp.Lib.GObject.Enum.ToString(enumType, ValueTestUIntEnum.High),
+                Is.EqualTo("High")
+            );
+            using var enumSpec = new ParamSpecEnum(
+                "e",
+                null,
+                null,
+                enumType,
+                ValueTestUIntEnum.High,
+                ParamFlags.Readwrite
+            );
+            Assert.That(enumSpec.DefaultValue, Is.EqualTo(ValueTestUIntEnum.High));
+
+            var flagsType = typeof(ValueTestIntFlags).ToGType();
+            v = new Value(flagsType);
+            v.Set(ValueTestIntFlags.High | ValueTestIntFlags.Low);
+            Assert.That(v.Get(), Is.EqualTo(ValueTestIntFlags.High | ValueTestIntFlags.Low));
+            Assert.That(v.Get<uint>(), Is.EqualTo(0x80000001));
+            Assert.That(v.Get<int>(), Is.EqualTo(int.MinValue + 1));
+            // (only of an int-based enum: a short-based one is checked)
+            Assert.That(() => v.Set(ValueTestShortFlags.All), Throws.ArgumentException);
+            v.Unset();
+            Assert.That(Flags.ToString(flagsType, ValueTestIntFlags.High), Is.EqualTo("High"));
+            using var flagsSpec = new ParamSpecFlags(
+                "f",
+                null,
+                null,
+                flagsType,
+                ValueTestIntFlags.High,
+                ParamFlags.Readwrite
+            );
+            Assert.That(flagsSpec.DefaultValue, Is.EqualTo(ValueTestIntFlags.High));
+        }
+
         [Test]
         public void TestString()
         {

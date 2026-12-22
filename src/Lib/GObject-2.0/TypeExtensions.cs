@@ -385,7 +385,12 @@ namespace GISharp.Lib.GObject
                                 .SingleOrDefault();
                             var valueName = enumValueAttr?.Name ?? names[i];
                             var valueNick = enumValueAttr?.Nick ?? names[i];
-                            var flagValue = new FlagsValue((uint)values[i], valueName, valueNick);
+                            // (the bits of an int-based enum's value, e.g. int.MinValue)
+                            var flagValue = new FlagsValue(
+                                unchecked((uint)values[i]),
+                                valueName,
+                                valueNick
+                            );
                             gtypeValues[i] = flagValue;
                         }
                         // zero termination

@@ -2,7 +2,6 @@
 // Copyright (c) 2015-2021 David Lechner <david@lechnology.com>
 
 using System;
-using System.Globalization;
 using GISharp.Runtime;
 
 namespace GISharp.Lib.GObject
@@ -13,7 +12,7 @@ namespace GISharp.Lib.GObject
         [Since("2.54")]
         public static string ToString(GType gEnumType, System.Enum value)
         {
-            return ToString(gEnumType, Convert.ToInt32(value, CultureInfo.InvariantCulture));
+            return ToString(gEnumType, Value.ToEnum(value));
         }
     }
 }

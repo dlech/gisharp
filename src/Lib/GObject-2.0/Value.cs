@@ -305,6 +305,18 @@ namespace GISharp.Lib.GObject
         /// </exception>
         public T Get<T>()
         {
+            // (the gint of a GEnum, or the guint of a GFlags, as it is, not
+            // converted from the value of its enum type, e.g. a uint-based
+            // enum's value that has the high bit)
+            var target = Nullable.GetUnderlyingType(typeof(T)) ?? typeof(T);
+            if (target == typeof(int) && gType.Fundamental == GType.Enum)
+            {
+                return (T)(object)Enum;
+            }
+            if (target == typeof(uint) && gType.Fundamental == GType.Flags)
+            {
+                return (T)(object)Flags;
+            }
             var value = Get(typeof(T));
             try
             {
@@ -475,7 +487,7 @@ namespace GISharp.Lib.GObject
                 }
                 else if (fundamentalType == GType.Enum)
                 {
-                    Enum = ToInteger<int>(obj);
+                    Enum = ToEnum(obj);
                 }
                 else if (fundamentalType == GType.Flags)
                 {
@@ -706,19 +718,40 @@ namespace GISharp.Lib.GObject
         /// Converts flags (an enum of any underlying type) or an integer to
         /// the bits of a GFlags value.
         /// </summary>
-        static uint ToFlags(object? obj)
+        internal static uint ToFlags(object? obj)
         {
             if (
-                obj is System.Enum
+                obj is System.Enum e
+                && System.Enum.GetUnderlyingType(e.GetType()) == typeof(int)
                 && GetInteger(obj) is { } bits
                 && bits < 0
-                && bits >= int.MinValue
             )
             {
-                // (a flag of an int-based enum that has the high bit)
+                // (a flag of an int-based enum that has the high bit; of
+                // another enum type, it is checked, as an integer)
                 return unchecked((uint)(int)bits);
             }
             return ToInteger<uint>(obj);
+        }
+
+        /// <summary>
+        /// Converts an enum (of any underlying type) or an integer to the
+        /// value of a GEnum, a gint.
+        /// </summary>
+        internal static int ToEnum(object? obj)
+        {
+            if (
+                obj is System.Enum e
+                && System.Enum.GetUnderlyingType(e.GetType()) == typeof(uint)
+                && GetInteger(obj) is { } bits
+                && bits > int.MaxValue
+            )
+            {
+                // (a value of a uint-based enum that has the high bit; of
+                // another enum type, it is checked, as an integer)
+                return unchecked((int)(uint)bits);
+            }
+            return ToInteger<int>(obj);
         }
 
         static readonly PropertyInfo unownedUtf8HandleProperty = typeof(UnownedUtf8).GetProperty(

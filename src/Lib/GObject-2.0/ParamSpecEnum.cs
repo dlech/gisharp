@@ -2,7 +2,6 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
-using System.Globalization;
 using GISharp.Runtime;
 
 namespace GISharp.Lib.GObject
@@ -44,14 +43,7 @@ namespace GISharp.Lib.GObject
             ParamFlags flags
         )
             : this(
-                (IntPtr)New(
-                    name,
-                    nick,
-                    blurb,
-                    enumType,
-                    Convert.ToInt32(defaultValue, CultureInfo.InvariantCulture),
-                    flags
-                ),
+                (IntPtr)New(name, nick, blurb, enumType, Value.ToEnum(defaultValue), flags),
                 Transfer.None
             ) { }
     }
