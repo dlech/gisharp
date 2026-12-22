@@ -11,8 +11,12 @@
   xpath: gi:repository/gi:namespace/gi:function[contains(@name,'init')]
   new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='Initialize']
 
-# more .NET-like name
+# private, wrapped by the hand-written TryInit()
 - !set-attribute
   name: name
-  value: try_init
+  value: try_init_core
   xpath: gi:repository/gi:namespace/gs:static-class[@name='Initialize']/gi:function[@name='init_check']
+- !set-attribute
+  name: gs:access-modifiers
+  value: private
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Initialize']/gi:function[@name='try_init_core']
