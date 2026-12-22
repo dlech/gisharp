@@ -226,7 +226,6 @@ namespace GISharp.Analyzers
         static readonly ImmutableHashSet<string> signalTypes = ImmutableHashSet.Create(
             "System.Runtime.InteropServices.CLong",
             "System.Runtime.InteropServices.CULong",
-            "GISharp.Runtime.ByteString",
             "GISharp.Runtime.Utf8",
             "GISharp.Runtime.Filename",
             "GISharp.Runtime.GType",
@@ -266,10 +265,13 @@ namespace GISharp.Analyzers
                 named.OriginalDefinition.SpecialType
                     is SpecialType.System_Nullable_T
                         or SpecialType.System_Enum
-                || named.OriginalDefinition.ToDisplayString() == BoxedType
+                || named.OriginalDefinition.ToDisplayString()
+                    is BoxedType
+                        or "GISharp.Runtime.ByteString"
             )
             {
-                // (Boxed has [GType] of the abstract GBoxed)
+                // (Boxed has [GType] of the abstract GBoxed; ByteString, of
+                // gchararray, but the runtime converts no gchararray to it)
                 return false;
             }
             // (a subclass of Object without [GType] of its own has its
@@ -327,8 +329,13 @@ namespace GISharp.Analyzers
                     return ParamKind.ULong;
                 case "GISharp.Runtime.Utf8":
                 case "GISharp.Runtime.Filename":
-                case "GISharp.Runtime.ByteString":
                     return ParamKind.String;
+                // (not yet: the runtime converts no gchararray to a
+                // ByteString; a Value can't be NULL, which a boxed GValue
+                // property can be, e.g. by g_object_set())
+                case "GISharp.Runtime.ByteString":
+                case "GISharp.Lib.GObject.Value":
+                    return null;
                 case "GISharp.Runtime.GType":
                     return ParamKind.GType;
                 case "GISharp.Lib.GLib.Variant":

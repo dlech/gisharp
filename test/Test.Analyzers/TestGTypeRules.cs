@@ -3312,7 +3312,8 @@ namespace GISharp.Test.Analyzers
         // | long; ulong                           | Int64; UInt64 | no |
         // | float; double                         | Float; Double | no |
         // | CLong; CULong                         | Long; ULong | no   |
-        // | string, Utf8, Filename, ByteString    | String    | no     |
+        // | string, Utf8, Filename                | String    | no     |
+        // | ByteString                            | none      | yes (the runtime converts no gchararray to it, either way) |
         // | IntPtr, nint                          | Pointer   | no     |
         // | GType                                 | GType     | no     |
         // | Variant                               | Variant   | no     |
@@ -3320,7 +3321,8 @@ namespace GISharp.Test.Analyzers
         // | a subclass by a parent's [GType]      | Object    | no     |
         // | a proxy's subclass of Boxed (also a   | Boxed     | no     |
         // | generic one, e.g. Array<T>)           |           |        |
-        // | a proxy struct (e.g. Value)           | Boxed     | no     |
+        // | Value (a proxy struct)                | none      | yes (can't be NULL, which a GValue property can be) |
+        // | another proxy struct (PollFD)         | Boxed     | no     |
         // | a generic type without [GType] of a   | the proxy's | no   |
         // | proxy (e.g. Strv<T>, of Object)       |           |        |
         // | [GType] enum of int or uint, a proxy  | Enum      | no     |
@@ -3349,7 +3351,7 @@ namespace GISharp.Test.Analyzers
             ["String", "string?", false],
             ["Utf8", "Utf8?", false],
             ["Filename", "Filename?", false],
-            ["ByteString", "ByteString?", false],
+            ["ByteString", "ByteString?", true],
             ["IntPtr", "IntPtr", false],
             ["NInt", "nint", false],
             ["GType", "GType", false],
@@ -3359,7 +3361,8 @@ namespace GISharp.Test.Analyzers
             ["Inherited", "Sub?", false],
             ["ProxyObject", "GISharp.Lib.Gio.Cancellable?", false],
             ["ProxyBoxed", "GISharp.Lib.GLib.Bytes?", false],
-            ["ProxyStruct", "Value", false],
+            ["Value", "Value", true],
+            ["ProxyStruct", "GISharp.Lib.GLib.PollFD", false],
             ["GenericOfProxy", "GISharp.Lib.GLib.Strv<Utf8>?", false],
             ["GenericProxyBoxed", "GISharp.Lib.GLib.Array<int>?", false],
             ["GenericOfObject", "Gen<int>?", false],
@@ -3448,6 +3451,36 @@ namespace GISharp.Test.Analyzers
                         )
                     : Is.Empty,
                 row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        // the whole message of GI1202, whose advice for ByteString and Value
+        // names the types to use instead
+        [TestCase("ByteString?", "GISharp.Runtime.ByteString?")]
+        [TestCase("Value", "GISharp.Lib.GObject.Value")]
+        public void TestPropertyTypeMessage(string declared, string type)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        [GType]
+                        sealed partial class Typed : GISharp.Lib.GObject.Object
+                        {
+                            [GProperty]
+                            public {{declared}} P { get; set; }
+                        }
+                        """
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Select(x => $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}"),
+                Is.EqualTo(
+                    new[]
+                    {
+                        $"GI1202: The type '{type}' of the property 'P' is not one that the runtime makes a GObject property of: a subclass of Object with a GType, a proxy of a boxed type, an enum with [GType] of int or uint, or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename; not Value, which can't be the NULL that a GValue property can be: use Variant, or the type of its values)",
+                    }
+                )
             );
         }
 
@@ -3943,6 +3976,9 @@ namespace GISharp.Test.Analyzers
         [TestCase("void D(int[] x)", "int[]")]
         [TestCase("void D(object x)", "object")]
         [TestCase("void D(int? x)", "int?")]
+        // (the runtime converts no gchararray to a ByteString, either way)
+        [TestCase("void D(ByteString? x)", "GISharp.Runtime.ByteString?")]
+        [TestCase("ByteString? D()", "GISharp.Runtime.ByteString?")]
         public void TestSignalTypeHasNoCode(string signature, string type)
         {
             var (source, diagnostics) = TestGTypeClassGenerator.RunWithRules(
@@ -3966,7 +4002,7 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(
                     new[]
                     {
-                        $"GI1208: The type '{type}' of the signal 'Signal' has no GType (or is by reference): it must be a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, IntPtr, GType, Object, ParamSpec and Variant",
+                        $"GI1208: The type '{type}' of the signal 'Signal' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
                     }
                 )
             );

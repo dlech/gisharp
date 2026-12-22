@@ -266,8 +266,8 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor PropertyType = new(
             "GI1202",
-            "The type of a property with [GProperty] must have a GType",
-            "The type '{1}' of the property '{0}' is not one that the runtime makes a GObject property of: a subclass of Object with a GType, a proxy of a boxed type, an enum with [GType] of int or uint, or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, ByteString, IntPtr, GType and Variant",
+            "The type of a property with [GProperty] must be one that the runtime makes a GObject property of",
+            "The type '{1}' of the property '{0}' is not one that the runtime makes a GObject property of: a subclass of Object with a GType, a proxy of a boxed type, an enum with [GType] of int or uint, or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename; not Value, which can't be the NULL that a GValue property can be: use Variant, or the type of its values)",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -320,8 +320,8 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor SignalType = new(
             "GI1208",
-            "The parameter and return types of a signal must have a GType",
-            "The type '{1}' of the signal '{0}' has no GType (or is by reference): it must be a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, IntPtr, GType, Object, ParamSpec and Variant",
+            "The parameter and return types of a signal must be ones that the runtime passes to GLib",
+            "The type '{1}' of the signal '{0}' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
