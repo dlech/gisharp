@@ -30,6 +30,7 @@ GI1212  | Usage | Error    | GTypeRulesAnalyzer
 GI1109  | Usage | Error    | GTypeRulesAnalyzer
 GI1110  | Usage | Error    | GTypeRulesAnalyzer
 GI1111  | Usage | Error    | GTypeRulesAnalyzer
+GI1112  | Usage | Error    | GTypeRulesAnalyzer
 GI1213  | Usage | Warning  | GTypeRulesAnalyzer
 GI1214  | Usage | Error    | GTypeRulesAnalyzer
 GI1215  | Usage | Warning  | GTypeRulesAnalyzer

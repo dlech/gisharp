@@ -237,6 +237,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor NoPrerequisite = new(
+            "GI1112",
+            "A class must be a subclass of the prerequisite of the GType interfaces that it implements",
+            "'{0}' implements {1}, whose GType interfaces GLib adds only to a subclass of '{2}' (their prerequisite): make '{0}' a subclass of '{2}', or {3}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NotObject = new(
             "GI1108",
             "A type with [GType] must be a subclass of Object or an enum",
@@ -514,6 +523,7 @@ namespace GISharp.Analyzers
             NoChainUp,
             NoChainUpAbstract,
             PropertyDispatchOverride,
+            NoPrerequisite,
             NotObject,
             ParentNoGType,
             NoMarshal,
@@ -802,6 +812,7 @@ namespace GISharp.Analyzers
             }
 
             AnalyzeInterfaces(ctx, c, type);
+            AnalyzePrerequisites(ctx, type);
             AnalyzeImplicitConstructor(ctx, c, type);
             // (of a class registered in C#, a subclass of Object)
             var model = GTypeModel.Of(type)!;
@@ -1045,6 +1056,100 @@ namespace GISharp.Analyzers
                     )
                 );
             }
+        }
+
+        // (GI1112: the generated registration of an interface of which the
+        // class isn't a subclass of the prerequisite, the T of its
+        // GInterface<T>, throws, ObjectClass.AddManagedInterface()'s, as
+        // g_type_add_interface_static() would refuse it; the
+        // interface prerequisites are its C# base interfaces, which the
+        // compiler checks)
+        static void AnalyzePrerequisites(SymbolAnalysisContext ctx, INamedTypeSymbol type)
+        {
+            if (GTypeClassGenerator.IsGeneric(type))
+            {
+                // (GI1005: never registered)
+                return;
+            }
+            // (one of each prerequisite, naming each interface that the
+            // class declares that needs it, as it names it, e.g. its
+            // implementation interface, also one that another one implements
+            // too: the runtime adds the GType interface once, so dropping
+            // only one may leave it, or GI1106)
+            var byPrerequisite = new Dictionary<INamedTypeSymbol, List<INamedTypeSymbol>>(
+                SymbolEqualityComparer.Default
+            );
+            foreach (var declared in type.Interfaces)
+            {
+                var prerequisites = declared
+                    .AllInterfaces.Prepend(declared)
+                    .Where(iface =>
+                        // (the runtime adds only an interface with [GType],
+                        // as GTypeClassGenerator.InterfacesToAdd(), of a
+                        // binding: one of C# is GI1108's)
+                        GTypeModel.AttributeOf(iface.OriginalDefinition, GTypeModel.GTypeAttribute)
+                            is AttributeData attribute
+                        && GTypeModel.IsProxy(attribute)
+                        // (the parent's rule)
+                        && !(type.BaseType is not null && Implements(type.BaseType, iface))
+                    )
+                    .SelectMany(iface => iface.Interfaces)
+                    .Where(x =>
+                        x.OriginalDefinition.ToDisplayString()
+                        == "GISharp.Lib.GObject.GInterface<T>"
+                    )
+                    .Select(x => x.TypeArguments[0])
+                    .OfType<INamedTypeSymbol>()
+                    .Where(x => !IsSubclass(type, x))
+                    .Distinct<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+                foreach (var prerequisite in prerequisites)
+                {
+                    if (!byPrerequisite.TryGetValue(prerequisite, out var interfaces))
+                    {
+                        byPrerequisite.Add(prerequisite, interfaces = []);
+                    }
+                    interfaces.Add(declared);
+                }
+            }
+            foreach (var entry in byPrerequisite)
+            {
+                var names = ListOf(entry.Value.Select(x => $"'{x.ToDisplayString()}'").ToList());
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        NoPrerequisite,
+                        type.Locations[0],
+                        type.Name,
+                        names,
+                        entry.Key.ToDisplayString(),
+                        entry.Value.Count == 1
+                            ? $"don't implement {names}"
+                            : $"implement none of {names}"
+                    )
+                );
+            }
+        }
+
+        // ('a', 'a and b', 'a, b and c')
+        static string ListOf(List<string> items) =>
+            items.Count < 2
+                ? string.Join("", items)
+                : string.Join(", ", items.Take(items.Count - 1)) + " and " + items[items.Count - 1];
+
+        static bool IsSubclass(INamedTypeSymbol type, INamedTypeSymbol parent)
+        {
+            for (ITypeSymbol? t = type; t is not null; t = t.BaseType)
+            {
+                if (
+                    SymbolEqualityComparer.Default.Equals(
+                        t.OriginalDefinition,
+                        parent.OriginalDefinition
+                    )
+                )
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         static bool Implements(INamedTypeSymbol type, INamedTypeSymbol iface) =>

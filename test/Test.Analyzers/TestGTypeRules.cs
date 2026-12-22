@@ -2873,6 +2873,181 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1112 of a class registered in C# that implements a GType
+        // interface whose prerequisite (the T of its GInterface<T>) isn't a
+        // parent of the class: g_type_add_interface_static() refuses it, so
+        // the registration throws. ICellEditable : GInterface<Widget>.
+        //
+        // | class                                                  | GI1112 | why |
+        // |--------------------------------------------------------|--------|-----|
+        // | A : Object, ICellEditableImplementation                | A      | not a Widget |
+        // | A : Widget, ICellEditableImplementation                | none   | a Widget |
+        // | A : Box (a subclass of Widget), the same               | none   | the same |
+        // | A : W, W : Widget registered in C#, the same           | none   | the same |
+        // | A : Object, IListModelImplementation (GInterface<Object>) | none | an Object |
+        // | a proxy class (not registered), the same as the first  | none   | GLib doesn't add the interface |
+        // | A : B, B : Object, ICellEditableImplementation         | B      | A's follows from B's (fixing B's fixes it) |
+        // | A : Object, IMine (IMine : GInterface<Widget>, no [GType]) | none | the runtime adds no interface without [GType] |
+        // | A : Object, ICellEditableImplementation, IMine2 (IMine2 : ICellEditable) | A, of both | once: the runtime adds ICellEditable once (dropping only one leaves it, GI1106) |
+        // | A : Object, IRootImplementation, INativeImplementation | A, of both | once: both need Widget (IRoot : INative) |
+        // | A<T> : Object, ICellEditableImplementation (GI1005)    | none   | never registered |
+        // | A : Object, IMine ([GType] IMine : GInterface<Widget>, GI1108) | none | GLib adds no interface of C# |
+        // | A : Object, ICellEditableImplementation, ICellEditable | A, of both | once, of each declared interface: dropping only one leaves GI1106 |
+        // | A : Object, IRootImplementation, INative               | A, of both | the same (and GI1106) |
+        // | A : Object, three implementation interfaces of Widget  | A, of the three | a list |
+        static readonly object[][] prerequisiteCases =
+        [
+            [
+                "Object",
+                "[GType] sealed partial class A : Object, ICellEditableImplementation { "
+                    + CellEditable
+                    + " }",
+                "A",
+            ],
+            [
+                "Widget",
+                "[GType] sealed partial class A : GISharp.Lib.Gtk.Widget, ICellEditableImplementation { "
+                    + CellEditable
+                    + " }",
+                "",
+            ],
+            [
+                "Box",
+                "[GType] sealed partial class A : GISharp.Lib.Gtk.Box, ICellEditableImplementation { "
+                    + CellEditable
+                    + " }",
+                "",
+            ],
+            [
+                "CSharpWidget",
+                "[GType] partial class W : GISharp.Lib.Gtk.Widget { } [GType] sealed partial class A : W, ICellEditableImplementation { "
+                    + CellEditable
+                    + " }",
+                "",
+            ],
+            [
+                "ObjectPrerequisite",
+                "[GType] sealed partial class A : Object, GISharp.Lib.Gio.IListModelImplementation { public GType DoGetItemType() => GType.Object; public uint DoGetNItems() => 0; public Object? DoGetItem(uint position) => null; }",
+                "",
+            ],
+            [
+                "Parent",
+                "[GType] partial class B : Object, ICellEditableImplementation { "
+                    + CellEditable
+                    + " } [GType] sealed partial class A : B { }",
+                "B",
+            ],
+            [
+                "NoGType",
+                "interface IMine : GISharp.Lib.GObject.GInterface<GISharp.Lib.Gtk.Widget> { } [GType] sealed partial class A : Object, IMine { }",
+                "",
+            ],
+            [
+                "Two",
+                "#pragma warning disable CS0618\n interface IMine2 : GISharp.Lib.Gtk.ICellEditable { } [GType] sealed partial class A : Object, ICellEditableImplementation, IMine2 { "
+                    + CellEditable
+                    + " }",
+                "A=GISharp.Lib.Gtk.ICellEditableImplementation+IMine2",
+            ],
+            [
+                "RootAndNative",
+                "[GType] sealed partial class A : Object, GISharp.Lib.Gtk.IRootImplementation, GISharp.Lib.Gtk.INativeImplementation { }",
+                "A=GISharp.Lib.Gtk.IRootImplementation+GISharp.Lib.Gtk.INativeImplementation",
+            ],
+            [
+                "UserGType",
+                "[GType] interface IMine : GISharp.Lib.GObject.GInterface<GISharp.Lib.Gtk.Widget> { } [GType] sealed partial class A : Object, IMine { }",
+                "",
+            ],
+            [
+                "Redundant",
+                "#pragma warning disable CS0618\n [GType] sealed partial class A : Object, ICellEditableImplementation, GISharp.Lib.Gtk.ICellEditable { "
+                    + CellEditable
+                    + " }",
+                "A=GISharp.Lib.Gtk.ICellEditableImplementation+GISharp.Lib.Gtk.ICellEditable",
+            ],
+            [
+                "RootAndNativeInterface",
+                "[GType] sealed partial class A : Object, GISharp.Lib.Gtk.IRootImplementation, GISharp.Lib.Gtk.INative { }",
+                "A=GISharp.Lib.Gtk.IRootImplementation+GISharp.Lib.Gtk.INative",
+            ],
+            [
+                "Three",
+                "#pragma warning disable CS0618\n [GType] sealed partial class A : Object, ICellEditableImplementation, GISharp.Lib.Gtk.IRootImplementation, GISharp.Lib.Gtk.INativeImplementation { "
+                    + CellEditable
+                    + " }",
+                "A=GISharp.Lib.Gtk.ICellEditableImplementation+GISharp.Lib.Gtk.IRootImplementation+GISharp.Lib.Gtk.INativeImplementation",
+            ],
+            [
+                "Generic",
+                "[GType] sealed partial class A<T> : Object, ICellEditableImplementation { "
+                    + CellEditable
+                    + " }",
+                "",
+            ],
+            [
+                "Proxy",
+                "class A : Object, ICellEditableImplementation { public A(IntPtr handle, Transfer ownership) : base(handle, ownership) { } "
+                    + CellEditable
+                    + " }",
+                "",
+            ],
+        ];
+
+        const string CellEditable =
+            "bool GISharp.Lib.Gtk.ICellEditable.EditingCanceled { get; set; } public void DoEditingDone() { } public void DoRemoveWidget() { }";
+
+        [TestCaseSource(nameof(prerequisiteCases))]
+        public void TestPrerequisite(string row, string source, string expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+                        using ICellEditableImplementation = GISharp.Lib.Gtk.ICellEditableImplementation;
+
+                        {{source}}
+                        """
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Where(x => x.Id.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1112")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EquivalentTo(
+                    expected == ""
+                        ? Array.Empty<string>()
+                        : expected
+                            .Split(' ')
+                            .Select(x =>
+                                x.Contains('=')
+                                    ? (x.Split('=')[0], x.Split('=')[1].Split('+'))
+                                    : (x, new[] { "GISharp.Lib.Gtk.ICellEditableImplementation" })
+                            )
+                            .Select(x =>
+                                (
+                                    x.Item1,
+                                    x.Item2.Length,
+                                    List: x.Item2.Length < 2
+                                        ? $"'{x.Item2[0]}'"
+                                        : string.Join(", ", x.Item2[..^1].Select(y => $"'{y}'"))
+                                            + $" and '{x.Item2[^1]}'"
+                                )
+                            )
+                            .Select(x =>
+                                $"'{x.Item1}' implements {x.List}, whose GType interfaces GLib adds only to a subclass of 'GISharp.Lib.Gtk.Widget' (their prerequisite): make '{x.Item1}' a subclass of 'GISharp.Lib.Gtk.Widget', or {(x.Length == 1 ? "don't implement" : "implement none of")} {x.List}"
+                            )
+                ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         // the attributes of GISharp.Runtime found by the attribute class's
         // name (as GTypeClassGenerator finds them, by GTypeModel): also those
         // of a second assembly with classes of the same names, which only
