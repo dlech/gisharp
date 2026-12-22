@@ -108,11 +108,42 @@ namespace GISharp.Test
         // is no getter of them (only a setter, which returns the old ones)
         static LogLevelFlags alwaysFatal = LogLevelFlags.Error;
 
+        // (of ExpectLog(): the part of the message, until it came)
+        [ThreadStatic]
+        static string? expectedLog;
+
+        /// <summary>
+        /// Runs <paramref name="body"/>, which must log (on this thread) a
+        /// message containing <paramref name="part"/> (e.g. a critical),
+        /// which doesn't fail the test then; once (a second one does).
+        /// </summary>
+        public static void ExpectLog(string part, Action body)
+        {
+            var previous = expectedLog;
+            expectedLog = part;
+            bool seen;
+            try
+            {
+                body();
+            }
+            finally
+            {
+                seen = expectedLog is null;
+                expectedLog = previous;
+            }
+            Assert.That(seen, $"no log message containing \"{part}\"");
+        }
+
         static void HandleLog(string? logDomain, LogLevelFlags logLevel, string? message)
         {
             // FIXME: messages on the GC finalizer thread are lost
             TestContext.Error.WriteLine(TestContext.CurrentContext?.Test?.FullName);
             TestContext.Error.WriteLine($"({logDomain}) {logLevel}: {message}");
+            if (expectedLog is { } expected && message?.Contains(expected) == true)
+            {
+                expectedLog = null;
+                return;
+            }
             if (
                 logLevel.HasFlag(LogLevelFlags.Error)
                 || logLevel.HasFlag(Critical)

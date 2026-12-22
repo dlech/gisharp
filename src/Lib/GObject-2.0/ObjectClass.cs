@@ -385,16 +385,27 @@ namespace GISharp.Lib.GObject
         )
         {
             Signal.ValidateName(name);
-            Signal.Newv(
+            // (g_signal_newv() takes a reference of its own)
+            using var closure = new Closure(callback, parameterTypes);
+            var id = Signal.Newv(
                 name,
                 ((TypeClass.UnmanagedStruct*)classStruct)->GType,
                 flags,
-                new Closure(callback, parameterTypes),
+                closure,
                 null,
                 null,
                 returnType,
                 parameterGTypes
             );
+            if (id == 0)
+            {
+                // (g_signal_newv() refused it, with a critical, e.g. of a
+                // name that a parent's signal has, of which a binding may
+                // declare no event)
+                throw new ArgumentException(
+                    $"GLib didn't install the signal '{name}' (see its critical): e.g. a parent or an interface already has a signal of the name: give the event's [GSignal] another name"
+                );
+            }
         }
 
         /// <summary>
