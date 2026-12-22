@@ -25,10 +25,41 @@ namespace GISharp.CodeGen.Syntax
             var type = ParseTypeName(
                 $"{gtypeStruct.ManagedName}.Unmanaged{field.Callback.ManagedName}"
             );
+            // (of the instance's class, or of its nearest parent not defined
+            // in C#: an override's call of the base method calls the parent
+            // class's implementation, as C does, not the declaring class's)
             var invoker =
-                $"GISharp.Lib.GObject.TypeClass.GetUnmanagedVirtualMethod<{type}>(_GType)!";
+                $"GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<{type}>(UnsafeHandle)";
 
             var returnType = method.ReturnValue.GetManagedTypeName();
+            var parameterList = method.ManagedParameters.GetParameterList();
+            // (of a method without results, no return value, error,
+            // by-reference parameter or async callback (which a caller would
+            // wait for), nothing if the class has none, as C
+            // checks the parent class's pointer, e.g. GObject's notify; of
+            // another, C's result varies, e.g. G_IO_ERROR_NOT_SUPPORTED of
+            // GFileInputStream's seek, so it throws NotSupportedException)
+            var noResults =
+                returnType.ToString() == "void"
+                && !method.ThrowsGErrorException
+                && parameterList.Parameters.All(x => x.Modifiers.Count == 0)
+                && !method.ManagedParameters.Any(x => x.Scope == "async");
+            if (noResults)
+            {
+                invoker = "__inherited";
+            }
+            var body = method.GetInvokeBlock(invoker, checkArgs: false);
+            if (noResults)
+            {
+                body = body.WithStatements(
+                    body.Statements.Insert(
+                        0,
+                        ParseStatement(
+                            $"if (!GISharp.Lib.GObject.TypeClass.TryGetInheritedVirtualMethod<{type}>(UnsafeHandle, out var __inherited))\n{{\nreturn;\n}}\n"
+                        )
+                    )
+                );
+            }
 
             var syntax = MethodDeclaration(returnType, method.ManagedName)
                 .WithAttributeLists(method.GetAttributeLists())
@@ -37,8 +68,8 @@ namespace GISharp.CodeGen.Syntax
                     Token(InternalKeyword),
                     Token(VirtualKeyword)
                 )
-                .WithParameterList(method.ManagedParameters.GetParameterList())
-                .WithBody(method.GetInvokeBlock(invoker, checkArgs: false))
+                .WithParameterList(parameterList)
+                .WithBody(body)
                 .WithLeadingTrivia(
                     TriviaList()
                         .AddRange(method.Doc.GetDocCommentTrivia())

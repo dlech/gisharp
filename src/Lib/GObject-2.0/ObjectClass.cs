@@ -209,6 +209,7 @@ namespace GISharp.Lib.GObject
             {
                 throw new GTypeException($"GLib didn't register the class '{name}'");
             }
+            TypeClass.AddManagedType(gtype);
             return gtype;
         }
 
