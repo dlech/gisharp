@@ -753,12 +753,13 @@ namespace GISharp.Analyzers
                 AddIds(@event.Type, ids);
                 sb.AppendLine(SignalOf(signal, invoke, typeName));
             }
-            // (GI1216: a field-like override of an event whose signal a
-            // parent installs, which nothing raises)
+            // (GI1216, GI1218: a field-like event that overrides or hides an
+            // event of a signal, which nothing raises)
             foreach (var @event in type.GetMembers().OfType<IEventSymbol>())
             {
                 if (
-                    GTypeRulesAnalyzer.SignalInstallerOf(@event, default) is not null
+                    GTypeRulesAnalyzer.IsFieldLike(@event, default)
+                    && GTypeRulesAnalyzer.ReplacedSignalOf(@event, default) is not null
                     && !model.Signals.Any(x =>
                         SymbolEqualityComparer.Default.Equals(x.Symbol, @event)
                     )

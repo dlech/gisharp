@@ -248,10 +248,23 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor OverrideOfSignal = new(
             "GI1216",
-            "An event must not override an event whose signal a parent installs",
-            "'{0}' overrides an event of '{1}', whose signal '{2}' GLib emits by raising '{1}', so the handlers added to '{0}' don't run: remove the override, or give it add and remove accessors that call base.{3} (for a signal of its own, declare another event with [GSignal])",
+            "A field-like or abstract event must not override an event whose signal a parent installs",
+            ReplacedSignalMessage,
             Category,
             DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1216 and GI1218: {3} is how to replace it, by the types)
+        const string ReplacedSignalMessage =
+            "'{0}' replaces '{1}', whose signal '{2}' GLib emits by raising '{1}', so the handlers added to '{0}' don't run when GLib emits '{2}': {3} (for a signal of its own, declare another public field-like event, of another name, with [GSignal])";
+
+        internal static readonly DiagnosticDescriptor HidesSignal = new(
+            "GI1218",
+            "A field-like or abstract event should not hide an event of a signal",
+            ReplacedSignalMessage,
+            Category,
+            DiagnosticSeverity.Warning,
             isEnabledByDefault: true
         );
 
@@ -543,6 +556,7 @@ namespace GISharp.Analyzers
             PropertyDispatchOverride,
             NoPrerequisite,
             OverrideOfSignal,
+            HidesSignal,
             NotObject,
             ParentNoGType,
             NoMarshal,
@@ -673,7 +687,7 @@ namespace GISharp.Analyzers
                 );
                 start.RegisterOperationBlockAction(ctx => AnalyzeChainUp(ctx, c));
                 start.RegisterSymbolAction(AnalyzePropertyDispatch, SymbolKind.Method);
-                start.RegisterSymbolAction(AnalyzeOverrideOfSignal, SymbolKind.Event);
+                start.RegisterSymbolAction(AnalyzeReplacedSignal, SymbolKind.Event);
                 start.RegisterCompilationEndAction(ctx => ReportDuplicateNames(ctx, c));
             });
         }
@@ -2049,88 +2063,264 @@ namespace GISharp.Analyzers
             );
         }
 
-        // (GI1216: the class closure of a signal that a class defined in C#
-        // installs, of its event with [GSignal], raises that class's own
-        // event, of its field: a field-like override has a field of its
-        // own, whose handlers it doesn't raise, also with a [GSignal] of
-        // its own of another name, which installs another signal)
-        static void AnalyzeOverrideOfSignal(SymbolAnalysisContext ctx)
+        // GI1216 (an override, an error) and GI1218 (new, a warning): the
+        // class closure of a signal raises the event with [GSignal] that
+        // installs it, of its field (or a binding's), so a field-like event
+        // that overrides or hides it has a field of its own, whose handlers
+        // don't run, and an abstract one has none.
+        static void AnalyzeReplacedSignal(SymbolAnalysisContext ctx)
         {
-            if (ctx.Symbol is not IEventSymbol @event)
+            if (
+                ctx.Symbol is not IEventSymbol @event
+                || ReplacedSignalOf(@event, ctx.CancellationToken)
+                    is not
+                    (IEventSymbol replaced, string name)
+            )
             {
                 return;
             }
-            // (also of an abstract override without [GSignal] of its own,
-            // GI1206's otherwise: no subclass can forward to the parent's)
-            var installer = SignalInstallerOf(@event, ctx.CancellationToken)
-                ?? (
-                    @event is { IsAbstract: true, IsOverride: true }
-                    && GTypeModel.AttributeOf(@event, GTypeModel.GSignalAttribute) is null
-                        ? InstallerOfOverridden(@event, ctx.CancellationToken)
-                        : null
-                );
-            if (installer is null)
+            var type = @event.ContainingType;
+            var self = $"{type.Name}.{@event.Name}";
+            // (accessors that call base of another delegate type don't
+            // build; nor, without virtual, its subclasses' overrides, which
+            // removing it breaks)
+            var sameType = SymbolEqualityComparer.Default.Equals(@event.Type, replaced.Type);
+            var virtualNew =
+                @event is { IsOverride: false } and ({ IsAbstract: true } or { IsVirtual: true });
+            var accessors =
+                $"a non-abstract {(virtualNew && !type.IsSealed ? "virtual " : "")}event without [GSignal] whose add and remove accessors call base.{@event.Name}";
+            var (raised, byOther) = RaisesOf(@event, ctx.CancellationToken);
+            var fix =
+                // (a raise of another delegate type builds only of an event
+                // of its own: renamed)
+                !sameType && raised
+                    ? $"rename '{self}'{(virtualNew ? " and its overrides" : "")}"
+                : virtualNew
+                    ? (
+                        sameType
+                            ? $"make it {accessors}"
+                            : $"remove or rename '{self}' and its overrides"
+                    )
+                : sameType ? $"remove '{self}', or make it {accessors}"
+                : $"remove or rename '{self}'";
+            // (raising it, which no longer builds then: emitting the signal,
+            // of its parameters and return type)
+            if (
+                raised
+                && sameType
+                && replaced.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
+            )
             {
-                return;
+                var arguments =
+                    invoke.Parameters.Length > 0
+                        ? ", default, <the arguments that it raises it with>"
+                        : "";
+                var returns = invoke.ReturnsVoid ? "" : $"<{invoke.ReturnType.ToDisplayString()}>";
+                var target = byOther ? "<the object that it raises it on>" : "this";
+                fix +=
+                    $", and where '{type.Name}' raises it, emit the signal instead: {target}.Emit{returns}(Signal.Lookup<{type.Name}>(\"{name}\"){arguments})";
             }
             ctx.ReportDiagnostic(
                 Diagnostic.Create(
-                    OverrideOfSignal,
+                    @event.IsOverride ? OverrideOfSignal : HidesSignal,
                     @event.Locations[0],
-                    $"{@event.ContainingType.Name}.{@event.Name}",
-                    $"{installer.ContainingType.Name}.{installer.Name}",
-                    GSignalModel.Of(installer)!.Name,
-                    @event.Name
+                    self,
+                    $"{replaced.ContainingType.Name}.{replaced.Name}",
+                    name,
+                    fix
                 )
             );
         }
 
-        /// <summary>
-        /// Of a field-like override of an event whose signal a parent
-        /// defined in C# installs (GI1216), the parent's event, whose class
-        /// closure raises it, else <c>null</c>.
-        /// </summary>
-        internal static IEventSymbol? SignalInstallerOf(
-            IEventSymbol @event,
-            System.Threading.CancellationToken cancellationToken
-        ) =>
-            IsFieldLike(@event, cancellationToken)
-                ? InstallerOfOverridden(@event, cancellationToken)
-                : null;
-
-        // (of an override, the nearest event that it overrides with
-        // [GSignal] of its own that installs its signal: not one of a
-        // parent's signal's name, nor one that isn't installed, GI1206 or
-        // GI1208; none past an abstract override, which a subclass can't
-        // forward to, which GI1216 reports itself)
-        static IEventSymbol? InstallerOfOverridden(
+        // (the raises of an event by its class: E(...), E.Invoke(...) or
+        // E?.Invoke(...), also of this.E or of another object's, in the
+        // class's own declarations, not a nested type's nor the
+        // generator's; by another object: in a static member, or of one)
+        static (bool Raised, bool ByOther) RaisesOf(
             IEventSymbol @event,
             System.Threading.CancellationToken cancellationToken
         )
         {
-            if (!@event.IsOverride)
+            var raised = false;
+            var byOther = false;
+            foreach (var reference in @event.ContainingType.DeclaringSyntaxReferences)
+            {
+                if (GTypeClassGenerator.IsGenerated(reference))
+                {
+                    continue;
+                }
+                var declaration = reference.GetSyntax(cancellationToken);
+                foreach (var name in declaration.DescendantNodes().OfType<IdentifierNameSyntax>())
+                {
+                    if (
+                        name.Identifier.ValueText != @event.Name
+                        || name.Ancestors().OfType<BaseTypeDeclarationSyntax>().FirstOrDefault()
+                            != declaration
+                    )
+                    {
+                        continue;
+                    }
+                    ExpressionSyntax expression = name;
+                    if (name.Parent is MemberAccessExpressionSyntax access && access.Name == name)
+                    {
+                        if (access.Expression is BaseExpressionSyntax)
+                        {
+                            continue;
+                        }
+                        expression = access;
+                    }
+                    var raise = expression.Parent switch
+                    {
+                        InvocationExpressionSyntax invocation => invocation.Expression
+                            == expression,
+                        MemberAccessExpressionSyntax
+                        {
+                            Name.Identifier.ValueText: "Invoke",
+                            Parent: InvocationExpressionSyntax
+                        } invoke => invoke.Expression == expression,
+                        ConditionalAccessExpressionSyntax
+                        {
+                            WhenNotNull: InvocationExpressionSyntax
+                            {
+                                Expression: MemberBindingExpressionSyntax
+                                {
+                                    Name.Identifier.ValueText: "Invoke"
+                                },
+                            },
+                        } conditional => conditional.Expression == expression,
+                        _ => false,
+                    };
+                    if (!raise)
+                    {
+                        continue;
+                    }
+                    raised = true;
+                    if (
+                        expression
+                            is MemberAccessExpressionSyntax { Expression: not ThisExpressionSyntax }
+                        || name.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault()
+                            is { } member
+                            && member.Modifiers.Any(x => x.IsKind(SyntaxKind.StaticKeyword))
+                    )
+                    {
+                        byOther = true;
+                    }
+                }
+            }
+            return (raised, byOther);
+        }
+
+        /// <summary>
+        /// Of a field-like or abstract instance event that overrides or
+        /// hides (through overrides and hidden events, past inaccessible
+        /// members) an event with [GSignal] that installs a signal (of a
+        /// binding, or of a class defined in C#, also of a referenced
+        /// assembly; not GI1206 nor GI1208, nor one of a parent's signal's
+        /// name), that event and its signal's name, else <c>null</c>
+        /// (GI1216, GI1218). Not of an event with [GSignal] of its own that
+        /// is abstract (GI1206) or new (a signal of its own).
+        /// </summary>
+        internal static (IEventSymbol, string)? ReplacedSignalOf(
+            IEventSymbol @event,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            if (
+                @event.IsStatic
+                || @event.DeclaringSyntaxReferences.IsEmpty
+                || !(@event.IsAbstract || IsFieldLike(@event, cancellationToken))
+                || (
+                    GTypeModel.AttributeOf(@event, GTypeModel.GSignalAttribute) is not null
+                    && (@event.IsAbstract || !@event.IsOverride)
+                )
+                // (a private one that its class raises is an event of its
+                // own: no one else adds handlers to it)
+                || @event is { IsOverride: false, DeclaredAccessibility: Accessibility.Private }
+                    && RaisesOf(@event, cancellationToken).Raised
+            )
             {
                 return null;
             }
-            for (var e = @event.OverriddenEvent; e is not null; e = e.OverriddenEvent)
+            var e = @event;
+            while (true)
             {
-                if (
-                    GTypeModel.AttributeOf(e, GTypeModel.GSignalAttribute) is not null
-                    && !GTypeModel.IsSignalOfParent(e)
-                    && GTypeModel.IsDefinedInCSharp(e.ContainingType)
-                    && GSignalModel.Of(e) is GSignalModel signal
-                    && IsInstalled(signal, cancellationToken)
-                )
+                for (var o = e.OverriddenEvent; o is not null; o = o.OverriddenEvent)
                 {
-                    return e;
+                    if (InstalledSignalOf(o, cancellationToken) is string name)
+                    {
+                        return (o, name);
+                    }
+                    // (none past an abstract or field-like event, which has
+                    // no base to call or one of its own, and which is
+                    // reported itself)
+                    if (o.IsAbstract || IsFieldLikeOrCompiled(o, cancellationToken))
+                    {
+                        return null;
+                    }
+                    e = o;
                 }
-                if (e is { IsAbstract: true, IsOverride: true })
+                // (the root of the overrides: the nearest accessible member
+                // of the name that it hides)
+                var hidden = HiddenMemberOf(e);
+                if (hidden is not IEventSymbol { IsStatic: false } h)
                 {
                     return null;
+                }
+                if (InstalledSignalOf(h, cancellationToken) is string hiddenName)
+                {
+                    return (h, hiddenName);
+                }
+                if (h.IsAbstract || IsFieldLikeOrCompiled(h, cancellationToken))
+                {
+                    return null;
+                }
+                e = h;
+            }
+        }
+
+        // (as C# finds it of the event's declaration, of its assembly)
+        static ISymbol? HiddenMemberOf(IEventSymbol @event)
+        {
+            var assembly = @event.ContainingAssembly;
+            for (var t = @event.ContainingType.BaseType; t is not null; t = t.BaseType)
+            {
+                foreach (var member in t.GetMembers(@event.Name))
+                {
+                    var accessible = member.DeclaredAccessibility switch
+                    {
+                        Accessibility.Private => false,
+                        Accessibility.Internal or Accessibility.ProtectedAndInternal =>
+                            SymbolEqualityComparer.Default.Equals(
+                                member.ContainingAssembly,
+                                assembly
+                            ),
+                        _ => true,
+                    };
+                    if (accessible)
+                    {
+                        return member;
+                    }
                 }
             }
             return null;
         }
+
+        static string? InstalledSignalOf(
+            IEventSymbol @event,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            GTypeModel.AttributeOf(@event, GTypeModel.GSignalAttribute) is not null
+            && !GTypeModel.IsSignalOfParent(@event)
+            && GSignalModel.Of(@event) is GSignalModel signal
+            && (
+                GTypeModel.IsDefinedInCSharp(@event.ContainingType)
+                    ? IsInstalled(signal, cancellationToken)
+                    // (of a binding, of metadata: not a proxy class in
+                    // source, whose signal nothing installs)
+                    : @event.DeclaringSyntaxReferences.IsEmpty
+            )
+                ? signal.Name
+                : null;
 
         // (a signal that the generated class init installs, of its event;
         // of a referenced assembly, whose analyzers checked its shape, of
@@ -2148,6 +2338,21 @@ namespace GISharp.Analyzers
                         && !signal.Symbol.IsExtern
                     : IsSignalShape(signal, cancellationToken)
             );
+
+        // (also one of a referenced assembly, whose accessors the compiler
+        // generated)
+        static bool IsFieldLikeOrCompiled(
+            IEventSymbol @event,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            IsFieldLike(@event, cancellationToken)
+            || @event.DeclaringSyntaxReferences.IsEmpty
+                && @event
+                    .AddMethod?.GetAttributes()
+                    .Any(x =>
+                        x.AttributeClass?.ToDisplayString()
+                        == "System.Runtime.CompilerServices.CompilerGeneratedAttribute"
+                    ) == true;
 
         // (a field-like event: not abstract, nor extern, nor partial, whose
         // other part has accessors)
