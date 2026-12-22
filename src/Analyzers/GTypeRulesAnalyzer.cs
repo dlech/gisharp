@@ -246,6 +246,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor OverrideOfSignal = new(
+            "GI1216",
+            "An event must not override an event whose signal a parent installs",
+            "'{0}' overrides an event of '{1}', whose signal '{2}' GLib emits by raising '{1}', so the handlers added to '{0}' don't run: remove the override, or give it add and remove accessors that call base.{3} (for a signal of its own, declare another event with [GSignal])",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NotObject = new(
             "GI1108",
             "A type with [GType] must be a subclass of Object or an enum",
@@ -524,6 +533,7 @@ namespace GISharp.Analyzers
             NoChainUpAbstract,
             PropertyDispatchOverride,
             NoPrerequisite,
+            OverrideOfSignal,
             NotObject,
             ParentNoGType,
             NoMarshal,
@@ -653,6 +663,7 @@ namespace GISharp.Analyzers
                 );
                 start.RegisterOperationBlockAction(ctx => AnalyzeChainUp(ctx, c));
                 start.RegisterSymbolAction(AnalyzePropertyDispatch, SymbolKind.Method);
+                start.RegisterSymbolAction(AnalyzeOverrideOfSignal, SymbolKind.Event);
                 start.RegisterCompilationEndAction(ctx => ReportDuplicateNames(ctx, c));
             });
         }
@@ -2027,6 +2038,124 @@ namespace GISharp.Analyzers
                 )
             );
         }
+
+        // (GI1216: the class closure of a signal that a class defined in C#
+        // installs, of its event with [GSignal], raises that class's own
+        // event, of its field: a field-like override has a field of its
+        // own, whose handlers it doesn't raise, also with a [GSignal] of
+        // its own of another name, which installs another signal)
+        static void AnalyzeOverrideOfSignal(SymbolAnalysisContext ctx)
+        {
+            if (ctx.Symbol is not IEventSymbol @event)
+            {
+                return;
+            }
+            // (also of an abstract override without [GSignal] of its own,
+            // GI1206's otherwise: no subclass can forward to the parent's)
+            var installer = SignalInstallerOf(@event, ctx.CancellationToken)
+                ?? (
+                    @event is { IsAbstract: true, IsOverride: true }
+                    && GTypeModel.AttributeOf(@event, GTypeModel.GSignalAttribute) is null
+                        ? InstallerOfOverridden(@event, ctx.CancellationToken)
+                        : null
+                );
+            if (installer is null)
+            {
+                return;
+            }
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    OverrideOfSignal,
+                    @event.Locations[0],
+                    $"{@event.ContainingType.Name}.{@event.Name}",
+                    $"{installer.ContainingType.Name}.{installer.Name}",
+                    GSignalModel.Of(installer)!.Name,
+                    @event.Name
+                )
+            );
+        }
+
+        /// <summary>
+        /// Of a field-like override of an event whose signal a parent
+        /// defined in C# installs (GI1216), the parent's event, whose class
+        /// closure raises it, else <c>null</c>.
+        /// </summary>
+        internal static IEventSymbol? SignalInstallerOf(
+            IEventSymbol @event,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            IsFieldLike(@event, cancellationToken)
+                ? InstallerOfOverridden(@event, cancellationToken)
+                : null;
+
+        // (of an override, the nearest event that it overrides with
+        // [GSignal] of its own that installs its signal: not one of a
+        // parent's signal's name, nor one that isn't installed, GI1206 or
+        // GI1208; none past an abstract override, which a subclass can't
+        // forward to, which GI1216 reports itself)
+        static IEventSymbol? InstallerOfOverridden(
+            IEventSymbol @event,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            if (!@event.IsOverride)
+            {
+                return null;
+            }
+            for (var e = @event.OverriddenEvent; e is not null; e = e.OverriddenEvent)
+            {
+                if (
+                    GTypeModel.AttributeOf(e, GTypeModel.GSignalAttribute) is not null
+                    && !GTypeModel.IsSignalOfParent(e)
+                    && GTypeModel.IsDefinedInCSharp(e.ContainingType)
+                    && GSignalModel.Of(e) is GSignalModel signal
+                    && IsInstalled(signal, cancellationToken)
+                )
+                {
+                    return e;
+                }
+                if (e is { IsAbstract: true, IsOverride: true })
+                {
+                    return null;
+                }
+            }
+            return null;
+        }
+
+        // (a signal that the generated class init installs, of its event;
+        // of a referenced assembly, whose analyzers checked its shape, of
+        // its symbol, which has no syntax)
+        internal static bool IsInstalled(
+            GSignalModel signal,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            signal.InvalidTypes.Length == 0
+            && (
+                signal.Symbol.DeclaringSyntaxReferences.IsEmpty
+                    ? signal.IsRegistered
+                        && !signal.Symbol.IsStatic
+                        && !signal.Symbol.IsAbstract
+                        && !signal.Symbol.IsExtern
+                    : IsSignalShape(signal, cancellationToken)
+            );
+
+        // (a field-like event: not abstract, nor extern, nor partial, whose
+        // other part has accessors)
+        internal static bool IsFieldLike(
+            IEventSymbol @event,
+            System.Threading.CancellationToken cancellationToken
+        ) =>
+            !@event.IsAbstract
+            && !@event.IsExtern
+            && !@event.DeclaringSyntaxReferences.IsEmpty
+            && @event.DeclaringSyntaxReferences.All(x =>
+                x.GetSyntax(cancellationToken)
+                    is VariableDeclaratorSyntax
+                    {
+                        Parent.Parent: EventFieldDeclarationSyntax declaration,
+                    }
+                && !declaration.Modifiers.Any(m => m.ValueText == "partial")
+            );
 
         static void AnalyzeChainUp(OperationBlockAnalysisContext ctx, Context c)
         {

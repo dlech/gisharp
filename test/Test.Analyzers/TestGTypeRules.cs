@@ -2873,6 +2873,177 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1216 of a field-like override of an event whose signal a parent
+        // defined in C# installs (of its own [GSignal], not of a parent's
+        // signal's name, installed: not GI1206 nor GI1208): the signal's
+        // class closure raises the parent's event, of its field, so handlers
+        // added to the override (of a field of its own) don't run. Also with
+        // no CS0067 of the override (the generated code uses it).
+        //
+        // | events                                                         | GI1216 | why |
+        // |----------------------------------------------------------------|--------|-----|
+        // | M [GSignal] virtual V; L override V                            | L.V, of M | M's closure raises M's V |
+        // | the same, L's override sealed                                  | L.V, of M | the same |
+        // | the same, L's override with [GSignal("y")] of its own          | L.V, of M | M's signal still doesn't reach it ("y" does) |
+        // | the same, L's override with add/remove that call base.V        | none   | its handlers are M's |
+        // | M virtual V (no [GSignal]); L [GSignal] override V; L sealed   | none   | L installs it: L's closure raises L's V |
+        // | the same, L not sealed; K : L override V                       | K.V, of L | L's closure raises L's V |
+        // | M [GSignal("v")]; L [GSignal("v")] override, accessors to base; K override | K.V, of M | M installs "v" (L's repeats it), K's field isn't M's |
+        // | M [GSignal("v")]; L [GSignal("v")] field-like override; K override | L.V and K.V, of M | the same |
+        // | M [GSignal] virtual V alone                                    | none   | nothing overrides it |
+        // | M [GSignal] virtual V, M a proxy (not registered)              | none   | no signal installed of it |
+        // | M [GSignal] abstract V (GI1206); L override V                  | none   | not installed (GI1206's) |
+        // | M [GSignal] virtual V of StringBuilder (GI1208); L override V  | none   | not installed (GI1208's) |
+        // | M [GSignal] virtual V; L abstract override V; K override V     | L.V, of M | no subclass of L can call base.V: not K's |
+        // | M [GSignal] virtual V; L override V with accessors of its own field | none | deliberately: the user raises it |
+        // | the same, M in another assembly                                | L.V, of M | (TestOverrideOfSignalOfLibrary) |
+        static readonly object[][] overrideOfSignalCases =
+        [
+            [
+                "Override",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; } [GType] sealed partial class L : M { public override event Action? V; }",
+                new[] { "L.V, M.V, V" },
+            ],
+            [
+                "Sealed",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; } [GType] sealed partial class L : M { public sealed override event Action? V; }",
+                new[] { "L.V, M.V, V" },
+            ],
+            [
+                "OwnSignal",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; } [GType] sealed partial class L : M { [GSignal(\"y\")] public override event Action? V; }",
+                new[] { "L.V, M.V, V" },
+            ],
+            [
+                "Forwarding",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; } [GType] sealed partial class L : M { public override event Action? V { add => base.V += value; remove => base.V -= value; } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "SignalOfOverride",
+                "[GType] partial class M : Object { public virtual event Action? V; void Raise() => V?.Invoke(); } [GType] sealed partial class L : M { [GSignal] public override event Action? V; }",
+                Array.Empty<string>(),
+            ],
+            [
+                "OverrideOfSignalOfOverride",
+                "[GType] partial class M : Object { public virtual event Action? V; void Raise() => V?.Invoke(); } [GType] partial class L : M { [GSignal] public override event Action? V; } [GType] sealed partial class K : L { public override event Action? V; }",
+                new[] { "K.V, L.V, V" },
+            ],
+            [
+                "ThroughForwarding",
+                "[GType] partial class M : Object { [GSignal(\"v\")] public virtual event Action? V; } [GType] partial class L : M { [GSignal(\"v\")] public override event Action? V { add => base.V += value; remove => base.V -= value; } } [GType] sealed partial class K : L { public override event Action? V; }",
+                new[] { "K.V, M.V, v" },
+            ],
+            [
+                "RepeatedName",
+                "[GType] partial class M : Object { [GSignal(\"v\")] public virtual event Action? V; } [GType] partial class L : M { [GSignal(\"v\")] public override event Action? V; } [GType] sealed partial class K : L { public override event Action? V; }",
+                new[] { "L.V, M.V, v", "K.V, M.V, v" },
+            ],
+            [
+                "Alone",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; }",
+                Array.Empty<string>(),
+            ],
+            [
+                "Proxy",
+                "class M : Object { public M(IntPtr handle, Transfer ownership) : base(handle, ownership) { } [GSignal] public virtual event Action? V; void Raise() => V?.Invoke(); } [GType] sealed partial class L : M { public L(IntPtr handle, Transfer ownership) : base(handle, ownership) { } public override event Action? V; void Raise() => V?.Invoke(); }",
+                Array.Empty<string>(),
+            ],
+            [
+                "Abstract",
+                "[GType] abstract partial class M : Object { [GSignal] public abstract event Action? V; } [GType] sealed partial class L : M { public override event Action? V; void Raise() => V?.Invoke(); }",
+                Array.Empty<string>(),
+            ],
+            [
+                "InvalidType",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action<System.Text.StringBuilder>? V; } [GType] sealed partial class L : M { public override event Action<System.Text.StringBuilder>? V; void Raise() => V?.Invoke(null!); }",
+                Array.Empty<string>(),
+            ],
+            [
+                "AbstractBetween",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; } [GType] abstract partial class L : M { public abstract override event Action? V; } [GType] sealed partial class K : L { public override event Action? V; void Raise() => V?.Invoke(); }",
+                new[] { "L.V, M.V, V" },
+            ],
+            [
+                "OwnAccessors",
+                "[GType] partial class M : Object { [GSignal] public virtual event Action? V; } [GType] sealed partial class L : M { Action? f; public override event Action? V { add => f += value; remove => f -= value; } void Raise() => f?.Invoke(); }",
+                Array.Empty<string>(),
+            ],
+        ];
+
+        static string Message(string @event, string installer, string name) =>
+            $"'{@event}' overrides an event of '{installer}', whose signal '{name}' GLib emits by raising '{installer}', so the handlers added to '{@event}' don't run: remove the override, or give it add and remove accessors that call base.V (for a signal of its own, declare another event with [GSignal])";
+
+        // (of a parent of a referenced assembly, which has no syntax)
+        [Test]
+        public void TestOverrideOfSignalOfLibrary()
+        {
+            var lib = TestGTypeClassGenerator.Library(
+                Usings
+                    + """
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    namespace Lib
+                    {
+                        [GType]
+                        public partial class Parent : Object
+                        {
+                            [GSignal]
+                            public virtual event Action? V;
+                        }
+                    }
+                    """
+            );
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + """
+                        [GType]
+                        sealed partial class Child : Lib.Parent
+                        {
+                            public override event Action? V;
+                        }
+                        """,
+                    [lib]
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EqualTo(new[] { Message("Child.V", "Parent.V", "V") }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [TestCaseSource(nameof(overrideOfSignalCases))]
+        public void TestOverrideOfSignal(string row, string source, string[] expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        {{source}}
+                        """
+                )
+                .Diagnostics;
+            // (also no CS0067: the generated code uses the reported ones)
+            Assert.That(
+                diagnostics.Where(x => x.Id.StartsWith("CS", StringComparison.Ordinal)),
+                Is.Empty,
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1216")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EquivalentTo(
+                    expected.Select(x => x.Split(", ")).Select(x => Message(x[0], x[1], x[2]))
+                ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         // GI1112 of a class registered in C# that implements a GType
         // interface whose prerequisite (the T of its GInterface<T>) isn't a
         // parent of the class: g_type_add_interface_static() refuses it, so

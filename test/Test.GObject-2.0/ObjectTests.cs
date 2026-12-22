@@ -896,9 +896,6 @@ namespace GISharp.Test.GObject
             Assert.That(Signal.Lookup<TestVirtualEventObject>("overriding"), Is.Zero);
             Assert.That(Signal.Lookup<TestVirtualEventObject>("virtual"), Is.Not.Zero);
             Assert.That(Signal.Lookup<TestOverrideEventObject>("virtual"), Is.Not.Zero);
-            // (one with a [GSignal] of its own of another name registers it)
-            Assert.That(Signal.Lookup<TestOverrideEventObject>("renamed"), Is.Not.Zero);
-            Assert.That(Signal.Lookup<TestVirtualEventObject>("renamed"), Is.Zero);
 
             var raised = 0;
             using var obj = TestOverrideEventObject.New();
@@ -915,9 +912,6 @@ namespace GISharp.Test.GObject
 
             [GSignal("virtual")]
             public virtual event Action? Virtual;
-
-            [GSignal("to-rename")]
-            public virtual event Action? Renamed;
         }
 
         [GType]
@@ -926,10 +920,14 @@ namespace GISharp.Test.GObject
             [GSignal("overriding")]
             public override event Action? Overriding;
 
-            public override event Action? Virtual;
-
-            [GSignal("renamed")]
-            public override event Action? Renamed;
+            // (no field-like override of Virtual, nor of an event with
+            // [GSignal]: its handlers wouldn't run, GI1216)
+            // (an override with accessors that call the parent's)
+            public override event Action? Virtual
+            {
+                add => base.Virtual += value;
+                remove => base.Virtual -= value;
+            }
 
             public static TestOverrideEventObject New() =>
                 CreateInstance<TestOverrideEventObject>();
