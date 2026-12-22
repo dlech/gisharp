@@ -35,6 +35,10 @@ namespace GISharp.Lib.GObject
         /// (e.g. <see cref="PtrArray{T}"/> of a GPtrArray), which
         /// <see cref="Get()"/> can't choose, or a <see cref="Strv{T}"/> of a
         /// GStrv, which <see cref="Get()"/> returns as a string array.
+        /// A string as a <see cref="Filename"/> is a copy of its bytes,
+        /// which needn't be UTF-8, under any filename encoding (unlike
+        /// <see cref="Filename(string)"/> of the <see cref="string"/> of
+        /// <see cref="Get()"/>, which converts it from UTF-8).
         /// </summary>
         /// <remarks>
         /// GLib doesn't know the types of the elements of a container, so
@@ -50,6 +54,16 @@ namespace GISharp.Lib.GObject
             {
                 CheckElementSize(type);
                 return GetBoxed(type);
+            }
+            if (type == typeof(Filename) && ValueGType.Fundamental == GType.String)
+            {
+                // (a copy of its bytes, which needn't be UTF-8, not of the
+                // string of Get(), which replaces those that aren't)
+                fixed (Value* value_ = &this)
+                {
+                    var ret = g_value_get_string(value_);
+                    return ret is null ? null : new Filename((IntPtr)ret, Transfer.None);
+                }
             }
             return ConvertString(Get(), type);
         }
@@ -289,8 +303,9 @@ namespace GISharp.Lib.GObject
         /// Unlike a cast of the result of <see cref="Get()"/>, numbers are
         /// converted (checked) to the requested numeric type, e.g.
         /// <c>Get&lt;int&gt;()</c> of a guint, and enums and flags to and
-        /// from integers. A string is converted to <see cref="Utf8"/> or
-        /// <see cref="Filename"/> if <typeparamref name="T"/> is one. A
+        /// from integers. A string is converted to <see cref="Utf8"/> if
+        /// <typeparamref name="T"/> is one, or copied (its bytes) to a
+        /// <see cref="Filename"/> (see <see cref="Get(Type)"/>). A
         /// generic container (e.g. a GPtrArray) is read only as a generic
         /// proxy of it (e.g. <see cref="PtrArray{T}"/>, see
         /// <see cref="Get(Type)"/>), not as its abstract type or an
