@@ -161,6 +161,91 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestPropertyOfSubclass()
+        {
+            // (the parent's class init registers the subclass, for the
+            // ParamSpec of its property, but initializes it after its own)
+            var parent = typeof(ParentWithPropertyOfSubclass).ToGType();
+            var subclass = typeof(SubclassAsPropertyType).ToGType();
+            Assert.That(subclass.Parent, Is.EqualTo(parent));
+            using var obj = new SubclassAsPropertyType();
+            using var other = new SubclassAsPropertyType();
+            obj.SetProperty(nameof(obj.Other), other);
+            Assert.That(obj.Other, Is.SameAs(other));
+        }
+
+        [Test]
+        public void TestPropertyOfSubclassFirst()
+        {
+            // (the subclass first: its parent's class init registers it,
+            // before the subclass's registration would)
+            var subclass = typeof(SubclassAsPropertyType2).ToGType();
+            var parent = typeof(ParentWithPropertyOfSubclass2).ToGType();
+            Assert.That(subclass.Parent, Is.EqualTo(parent));
+            using var obj = new SubclassAsPropertyType2();
+            using var other = new SubclassAsPropertyType2();
+            obj.SetProperty(nameof(obj.Other), other);
+            Assert.That(obj.Other, Is.SameAs(other));
+        }
+
+        [Test]
+        public void TestPropertyOfFailedSubclass()
+        {
+            // (the subclass, initialized after its parent's class init, fails
+            // by itself, each time, though it has a GType)
+            Assert.That(
+                typeof(ParentWithPropertyOfFailedSubclass).ToGType(),
+                Is.Not.EqualTo(GType.Invalid)
+            );
+            for (var i = 0; i < 2; i++)
+            {
+                var e = Assert.Catch(() => typeof(FailedSubclassAsPropertyType).ToGType());
+                Assert.That(Messages(e), Does.Contain("is a System.Int32, not a System.Int64"));
+            }
+        }
+
+        [Test]
+        public void TestPropertyOfSubclassFirstOfFailedParent()
+        {
+            // (the subclass first, which registers the parent before itself:
+            // the parent's class init registers the subclass and fails, and
+            // the subclass fails by its own name and the parent's, the first
+            // time too)
+            for (var i = 0; i < 2; i++)
+            {
+                var sub = Assert.Catch(() =>
+                    typeof(SubclassOfFailedParentAsPropertyType2).ToGType()
+                );
+                Assert.That(
+                    sub!.Message,
+                    Does.Contain(nameof(SubclassOfFailedParentAsPropertyType2))
+                );
+                Assert.That(sub.Message, Does.Contain(nameof(FailedParentWithPropertyOfSubclass2)));
+                Assert.That(Messages(sub), Does.Contain("is a System.Int32, not a System.Int64"));
+            }
+        }
+
+        [Test]
+        public void TestPropertyOfSubclassOfFailedParent()
+        {
+            // (the subclass, registered by the parent's class init, which
+            // fails, fails by the parent's name)
+            for (var i = 0; i < 2; i++)
+            {
+                var e = Assert.Catch(() => typeof(FailedParentWithPropertyOfSubclass).ToGType());
+                Assert.That(Messages(e), Does.Contain("is a System.Int32, not a System.Int64"));
+                var sub = Assert.Catch(() =>
+                    typeof(SubclassOfFailedParentAsPropertyType).ToGType()
+                );
+                Assert.That(
+                    sub!.Message,
+                    Does.Contain(nameof(SubclassOfFailedParentAsPropertyType))
+                );
+                Assert.That(sub.Message, Does.Contain(nameof(FailedParentWithPropertyOfSubclass)));
+            }
+        }
+
+        [Test]
         public void TestDefaultValueOfOverride()
         {
             using var obj = new WithDefaultValueOfOverride();
@@ -538,7 +623,71 @@ namespace GISharp.Test.GObject
             [GProperty, DefaultValue((TestFlagsOfOne)2)]
             public TestFlagsOfOne Value { get; set; }
         }
+
+        [GType]
+        partial class ParentWithPropertyOfFailedSubclass : Object
+        {
+            [GProperty]
+            public FailedSubclassAsPropertyType? Other { get; set; }
+        }
+
+        [GType]
+        sealed partial class FailedSubclassAsPropertyType : ParentWithPropertyOfFailedSubclass
+        {
+            [GProperty, DefaultValue(1)]
+            public long Number { get; set; }
+        }
+
+        [GType]
+        partial class FailedParentWithPropertyOfSubclass : Object
+        {
+            // (first: the subclass is registered before the class init fails)
+            [GProperty]
+            public SubclassOfFailedParentAsPropertyType? Other { get; set; }
+
+            [GProperty, DefaultValue(1)]
+            public long Number { get; set; }
+        }
+
+        [GType]
+        sealed partial class SubclassOfFailedParentAsPropertyType
+            : FailedParentWithPropertyOfSubclass { }
+
+        [GType]
+        partial class FailedParentWithPropertyOfSubclass2 : Object
+        {
+            // (first: the subclass is registered before the class init fails)
+            [GProperty]
+            public SubclassOfFailedParentAsPropertyType2? Other { get; set; }
+
+            [GProperty, DefaultValue(1)]
+            public long Number { get; set; }
+        }
+
+        [GType]
+        sealed partial class SubclassOfFailedParentAsPropertyType2
+            : FailedParentWithPropertyOfSubclass2 { }
 #pragma warning restore GI1214
+
+        [GType]
+        partial class ParentWithPropertyOfSubclass : Object
+        {
+            [GProperty]
+            public SubclassAsPropertyType? Other { get; set; }
+        }
+
+        [GType]
+        sealed partial class SubclassAsPropertyType : ParentWithPropertyOfSubclass { }
+
+        [GType]
+        partial class ParentWithPropertyOfSubclass2 : Object
+        {
+            [GProperty]
+            public SubclassAsPropertyType2? Other { get; set; }
+        }
+
+        [GType]
+        sealed partial class SubclassAsPropertyType2 : ParentWithPropertyOfSubclass2 { }
 
         [GType]
         partial class WithDefaultValueParent : Object

@@ -263,31 +263,57 @@ namespace GISharp.Lib.GObject
                         // interface init)
                         try
                         {
+                            // (its parent first: the parent's class init can
+                            // need this class, e.g. as the type of a property,
+                            // and so register it, before register() would)
+                            FromType(type.BaseType!);
+                            if (failedTypes.TryGetValue(type, out var failed))
+                            {
+                                failed.Throw();
+                            }
+                            if (typeMap.TryGetValue(type, out var registered))
+                            {
+                                return registered;
+                            }
                             var generatedGType = register();
                             // (mapped before its class init, which
                             // MapPropertyInfo() runs: the ParamSpec of a
                             // property of the class's own type gets its GType)
                             Add(generatedGType, type);
-                            MapPropertyInfo(generatedGType, type);
+                            if (IsParentInClassInit(type))
+                            {
+                                // (e.g. the type of a property of its parent:
+                                // a class init now would copy the parent's
+                                // class before its class init installed all of
+                                // its properties, and GLib aborts the process
+                                // when it installs the next one)
+                                deferredClassInits.Add(type);
+                                return generatedGType;
+                            }
+                            ClassInit(generatedGType, type);
+                            // (the subclasses that its class init needed)
+                            RunDeferredClassInits();
                             return generatedGType;
                         }
                         catch (Exception ex)
                         {
-                            // (GLib keeps the class, initialized without
-                            // what failed, or its GType name: each later use
-                            // fails the same)
-                            if (FailedTypeOf(ex) is not Type other)
+                            if (failedTypes.TryGetValue(type, out var recorded))
                             {
-                                failedTypes.Add(type, ExceptionDispatchInfo.Capture(ex));
+                                // (recorded during its registration, e.g. as
+                                // a deferred subclass of a parent that failed:
+                                // its own failure, each time, not the
+                                // parent's exception)
+                                if (ReferenceEquals(recorded.SourceException, ex))
+                                {
+                                    throw;
+                                }
+                                recorded.Throw();
+                            }
+                            var failure = Fail(type, ex);
+                            if (ReferenceEquals(failure, ex))
+                            {
                                 throw;
                             }
-                            // (by the failure of another class that it needs,
-                            // which is that class's)
-                            var failure = new GTypeException(
-                                $"The class '{type}' failed: it needs '{other}' (e.g. as its parent, or as the type of a property), which failed",
-                                ex
-                            );
-                            failedTypes.Add(type, ExceptionDispatchInfo.Capture(failure));
                             throw failure;
                         }
                     }
@@ -387,6 +413,89 @@ namespace GISharp.Lib.GObject
         // the classes defined in C# whose registration (or class init)
         // failed, by its exception
         static readonly Dictionary<Type, ExceptionDispatchInfo> failedTypes = [];
+
+        // the classes defined in C# whose class init runs now (on the thread
+        // that holds mapLock), and those registered during it whose class
+        // init waits for that of their parent (see Register())
+        static readonly HashSet<Type> classInits = [];
+        static readonly System.Collections.Generic.List<Type> deferredClassInits = [];
+
+        static bool IsParentInClassInit(Type type)
+        {
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                if (classInits.Contains(t))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        static void ClassInit(GType gtype, Type type)
+        {
+            classInits.Add(type);
+            try
+            {
+                MapPropertyInfo(gtype, type);
+            }
+            finally
+            {
+                classInits.Remove(type);
+            }
+        }
+
+        // the class init of the deferred classes whose parents' class init
+        // has finished (a failure is that class's, recorded for its later
+        // uses)
+        static void RunDeferredClassInits()
+        {
+            while (deferredClassInits.Find(t => !IsParentInClassInit(t)) is Type type)
+            {
+                deferredClassInits.Remove(type);
+                try
+                {
+                    ClassInit(typeMap[type], type);
+                }
+                catch (Exception ex)
+                {
+                    Fail(type, ex);
+                }
+            }
+        }
+
+        // records the failure of the registration (or class init) of a class
+        // defined in C#, and returns the exception to throw (GLib keeps the
+        // class, initialized without what failed, or its GType name: each
+        // later use fails the same)
+        static Exception Fail(Type type, Exception ex)
+        {
+            var failure = ex;
+            if (FailedTypeOf(ex) is Type other)
+            {
+                // (by the failure of another class that it needs, which is
+                // that class's)
+                failure = NeedsFailed(type, other, ex);
+            }
+            failedTypes.Add(type, ExceptionDispatchInfo.Capture(failure));
+            // (a deferred subclass, whose class init would copy the failed
+            // class)
+            foreach (var subclass in deferredClassInits.FindAll(t => t.IsSubclassOf(type)))
+            {
+                deferredClassInits.Remove(subclass);
+                failedTypes.Add(
+                    subclass,
+                    ExceptionDispatchInfo.Capture(NeedsFailed(subclass, type, failure))
+                );
+            }
+            return failure;
+        }
+
+        static GTypeException NeedsFailed(Type type, Type other, Exception ex) =>
+            new(
+                $"The class '{type}' failed: it needs '{other}' (e.g. as its parent, or as the type of a property), which failed",
+                ex
+            );
 
         // the class whose failure is the exception, or one that it wraps
         static Type? FailedTypeOf(Exception exception)
