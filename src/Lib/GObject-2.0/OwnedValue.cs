@@ -15,7 +15,9 @@ namespace GISharp.Lib.GObject
     /// call (e.g. to a callback).
     /// </summary>
     /// <remarks>
-    /// Disposing is optional: the finalizer frees the value too. It can be
+    /// Disposing is optional: the finalizer frees the value too (after GTK is
+    /// initialized, on the default main context, like <see cref="Opaque"/>
+    /// wrappers, since the value may hold a GTK object). It can be
     /// set to a <see cref="Value"/> of a compatible type with
     /// <see cref="Value.Set(object?)"/>, e.g. to pass it on.
     /// </remarks>
@@ -174,8 +176,13 @@ namespace GISharp.Lib.GObject
         {
             if (handle is not null)
             {
-                Free(handle);
+                var value = (IntPtr)handle;
                 handle = null;
+                // (it may hold e.g. the last reference to a GTK object)
+                if (!MainContextFinalizer.TryDefer(() => Free((Value*)value)))
+                {
+                    Free((Value*)value);
+                }
             }
         }
     }

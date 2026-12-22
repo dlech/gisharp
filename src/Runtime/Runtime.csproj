@@ -8,6 +8,11 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- (MainContextFinalizer) -->
+    <InternalsVisibleTo Include="GISharp.Lib.GObject.2.0" />
+    <InternalsVisibleTo Include="GISharp.Lib.Gtk.4.0" />
+  </ItemGroup>
   <ItemGroup Condition="$([MSBuild]::IsOSUnixLike())">
     <Compile Remove="CLong32.cs" />
     <Compile Remove="CULong32.cs" />

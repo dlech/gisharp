@@ -37,6 +37,14 @@ or <see cref="Initialize.TryInit()"/>; the `GApplication::startup` handler
 does it for you.
 </para>
 <para>
+Once GTK is initialized (by any of these; after <see cref="Initialize.TryInit()"/>
+failed, once a display is opened), wrappers that are finalized instead of
+disposed release their unmanaged objects on the default main context, the
+next time a thread iterates it, not on the .NET finalizer thread, since GTK
+is not thread-safe. Programs and tests that never iterate the default main
+context keep those objects alive.
+</para>
+<para>
 This function will terminate your program if it was unable to
 initialize the windowing system for some reason. If you want
 your program to fall back to a textual interface you want to

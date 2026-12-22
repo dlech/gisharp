@@ -342,6 +342,8 @@ namespace GISharp.Lib.GObject
                     // a main loop), this queues the unref there, so it happens
                     // the next time that context is iterated. Otherwise this
                     // thread acquires the context and does the unref now.
+                    // (Once GTK is initialized, the finalizer already runs
+                    // this on the default main context, see Opaque.)
                     g_main_context_invoke_full(
                         IntPtr.Zero,
                         Priority.Default,

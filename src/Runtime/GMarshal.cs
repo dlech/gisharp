@@ -271,6 +271,17 @@ namespace GISharp.Runtime
         }
 
         /// <summary>
+        /// Replaces the pending exceptions of this thread (e.g. to set them
+        /// aside while running something else) and returns the old ones.
+        /// </summary>
+        internal static List<Exception>? SwapUnhandledExceptions(List<Exception>? exceptions)
+        {
+            var old = unhandledExceptions;
+            unhandledExceptions = exceptions;
+            return old;
+        }
+
+        /// <summary>
         /// Takes the pending exception(s), if any. Several exceptions are
         /// combined into an <see cref="AggregateException"/>.
         /// </summary>
@@ -341,9 +352,11 @@ namespace GISharp.Runtime
         }
 
         /// <summary>
-        /// Raised (on the finalizer thread) for exceptions from managed
-        /// callbacks that happened while a finalizer released an unmanaged
-        /// object.
+        /// Raised for exceptions from managed callbacks that happened while a
+        /// finalizer released an unmanaged object. It is raised on the
+        /// finalizer thread or, once GTK is initialized, on the thread that
+        /// iterates the default main context (see <see cref="Opaque"/>),
+        /// where exceptions thrown by the finalizer itself are reported too.
         /// </summary>
         /// <remarks>
         /// If there are no handlers, the exception is written to

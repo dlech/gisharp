@@ -12,6 +12,15 @@ namespace GISharp.Runtime
     /// <summary>
     /// Base type for wrapping unmanged pointers
     /// </summary>
+    /// <remarks>
+    /// When a wrapper is finalized (not disposed) after GTK is initialized
+    /// (with a display, see <c>Initialize.TryInit()</c>), the unmanaged
+    /// data is released by the default main context, the next time a thread
+    /// iterates it, not by the .NET finalizer thread (GTK is not
+    /// thread-safe). Programs and tests that never iterate the default
+    /// main context after that keep those objects alive. Disposing releases
+    /// it right away on the calling thread, as always.
+    /// </remarks>
     public abstract class Opaque : IOpaque, IDisposable
     {
         /// <summary>
@@ -58,7 +67,11 @@ namespace GISharp.Runtime
         /// <inheritdoc />
         ~Opaque()
         {
-            Dispose(false);
+            // (once GTK is initialized: on the default main context)
+            if (!MainContextFinalizer.TryDefer(() => Dispose(false)))
+            {
+                Dispose(false);
+            }
         }
 
         /// <summary>
