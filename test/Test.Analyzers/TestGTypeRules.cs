@@ -3044,6 +3044,85 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1217 of a signal that returns a value whose class closure runs
+        // in the cleanup stage (When = EmissionStage.Cleanup,
+        // G_SIGNAL_RUN_CLEANUP): GLib discards the value that the class
+        // closure returns, of the event's handlers.
+        //
+        // | event                                             | GI1217 |
+        // |---------------------------------------------------|--------|
+        // | Func<bool>, When = Cleanup                        | yes    |
+        // | Func<int, string>, When = Cleanup                 | yes    |
+        // | a delegate of its own that returns bool, Cleanup  | yes    |
+        // | Func<bool> (When First, the default)              | none   |
+        // | Func<bool>, When = First                          | none   |
+        // | Func<bool>, When = Last                           | none   |
+        // | Action, When = Cleanup                            | none   |
+        // | Action<int>, When = Cleanup                       | none   |
+        // | Func<StringBuilder>, When = Cleanup (GI1208)      | none   | (not installed) |
+        // | a delegate that returns ref int, Cleanup (GI1208) | none   | (the same) |
+        static readonly object[][] cleanupReturnCases =
+        [
+            ["Func<bool>", ", When = EmissionStage.Cleanup", "bool"],
+            ["Func<int, string>", ", When = EmissionStage.Cleanup", "string"],
+            ["D", ", When = EmissionStage.Cleanup", "bool"],
+            ["Func<bool>", "", ""],
+            ["Func<bool>", ", When = EmissionStage.First", ""],
+            ["Func<bool>", ", When = EmissionStage.Last", ""],
+            ["Action", ", When = EmissionStage.Cleanup", ""],
+            ["Action<int>", ", When = EmissionStage.Cleanup", ""],
+            ["Func<System.Text.StringBuilder>", ", When = EmissionStage.Cleanup", ""],
+            ["RefD", ", When = EmissionStage.Cleanup", ""],
+        ];
+
+        [TestCaseSource(nameof(cleanupReturnCases))]
+        public void TestCleanupReturn(string type, string when, string expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        public delegate bool D();
+
+                        public delegate ref int RefD();
+
+                        [GType]
+                        sealed partial class Cleaned : Object
+                        {
+                        #pragma warning disable CS0067
+                            [GSignal("v"{{when}})]
+                            public event {{type}}? V;
+                        #pragma warning restore CS0067
+                        }
+                        """
+                )
+                .Diagnostics;
+            var row = type + when;
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.Severity >= DiagnosticSeverity.Warning && x.Id is not ("GI1217" or "GI1208")
+                ),
+                Is.Empty,
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1217")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EqualTo(
+                    expected == ""
+                        ? Array.Empty<string>()
+                        : new[]
+                        {
+                            $"'V' returns '{expected}', but its [GSignal] has When = EmissionStage.Cleanup, a stage in which GLib discards the value that the event's handlers return: remove When = EmissionStage.Cleanup, or make the event's delegate return void",
+                        }
+                ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         // GI1112 of a class registered in C# that implements a GType
         // interface whose prerequisite (the T of its GInterface<T>) isn't a
         // parent of the class: g_type_add_interface_static() refuses it, so

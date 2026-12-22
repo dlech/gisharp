@@ -354,6 +354,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor CleanupReturn = new(
+            "GI1217",
+            "A signal that returns a value must not run its class closure in the cleanup stage",
+            "'{0}' returns '{1}', but its [GSignal] has When = EmissionStage.Cleanup, a stage in which GLib discards the value that the event's handlers return: remove When = EmissionStage.Cleanup, or make the event's delegate return void",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor PropertyName = new(
             "GI1209",
             "A GObject property name must be valid",
@@ -545,6 +554,7 @@ namespace GISharp.Analyzers
             SignalEvent,
             SignalName,
             SignalType,
+            CleanupReturn,
             PropertyName,
             DuplicateSignalName,
             OverrideNotGProperty,
@@ -3021,6 +3031,36 @@ namespace GISharp.Analyzers
                             @event.Locations[0],
                             @event.Name,
                             t.ToDisplayString()
+                        )
+                    );
+                }
+
+                // (G_SIGNAL_RUN_CLEANUP: GLib invokes the class closure,
+                // which raises the event, in the cleanup stage, whose return
+                // value it doesn't accumulate; of When, an EmissionStage; of
+                // a signal that the runtime installs, not GI1208's)
+                if (
+                    signal.InvalidTypes.Length == 0
+                    && @event.Type
+                        is INamedTypeSymbol
+                        {
+                            DelegateInvokeMethod:
+                            {
+                                ReturnsVoid: false,
+                                ReturnsByRef: false,
+                                ReturnsByRefReadonly: false
+                            } invoke,
+                        }
+                    && attribute.NamedArguments.FirstOrDefault(x => x.Key == "When").Value.Value
+                        is 2
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            CleanupReturn,
+                            @event.Locations[0],
+                            @event.Name,
+                            invoke.ReturnType.ToDisplayString()
                         )
                     );
                 }
