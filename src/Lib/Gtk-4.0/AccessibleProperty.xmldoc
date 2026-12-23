@@ -148,6 +148,21 @@ The possible accessible properties of a <c>Accessible</c>.
 </member>
 
 <member name='AccessiblePropertyExtensions.InitValue(GISharp.Lib.Gtk.AccessibleProperty,GISharp.Lib.GObject.Value)'>
+<summary>
+Initializes <paramref name="value"/> with the appropriate type for the <paramref name="property"/>.
+</summary>
+<remarks>
+<para>
+This function is mostly meant for language bindings, in conjunction
+with <see cref="Accessible.UpdateProperty(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan{GISharp.Lib.Gtk.AccessibleProperty},System.ReadOnlySpan{GISharp.Lib.GObject.Value})"/>.
+</para>
+</remarks>
+<param name="property">
+a `GtkAccessibleProperty`
+</param>
+<param name="value">
+an uninitialized `GValue`
+</param>
 </member>
 
 <member name='AccessibleProperty.HelpText'>

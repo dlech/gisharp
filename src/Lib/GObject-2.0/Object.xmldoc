@@ -345,18 +345,48 @@ use this this instance as closure data.
 </member>
 
 <member name='Object.DoConstructed()'>
+<summary>
+the <c>constructed</c> function is called by g_object_new() as the
+ final step of the object creation process.  At the point of the call, all
+ construction properties have been set on the object.  The purpose of this
+ call is to allow for object initialisation steps that can only be performed
+ after construction properties have been set.  <c>constructed</c> implementors
+ should chain up to the <c>constructed</c> call of their parent class to allow it
+ to complete its initialisation.
+</summary>
 </member>
 
 <member name='Object.DoDispatchPropertiesChanged(uint,GISharp.Lib.GObject.ParamSpec)'>
+<summary>
+emits property change notification for a bunch
+ of properties. Overriding <c>dispatchPropertiesChanged</c> should be rarely
+ needed.
+</summary>
 </member>
 
 <member name='Object.DoDispose()'>
+<summary>
+the <c>dispose</c> function is supposed to drop all references to other
+ objects, but keep the instance otherwise intact, so that client method
+ invocations still work. It may be run multiple times (due to reference
+ loops). Before returning, <c>dispose</c> should chain up to the <c>dispose</c> method
+ of the parent class.
+</summary>
 </member>
 
 <member name='Object.DoFinalize()'>
+<summary>
+instance finalization function, should finish the finalization of
+ the instance begun in <c>dispose</c> and chain up to the <c>finalize</c> method of the
+ parent class.
+</summary>
 </member>
 
 <member name='Object.DoGetProperty(uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)'>
+<summary>
+the generic getter for all properties of this type. Should be
+ overridden for every type with properties.
+</summary>
 </member>
 
 <member name='Object.DoNotify(GISharp.Lib.GObject.ParamSpec)'>
@@ -379,6 +409,13 @@ called.
 </member>
 
 <member name='Object.DoSetProperty(uint,GISharp.Lib.GObject.Value,GISharp.Lib.GObject.ParamSpec)'>
+<summary>
+the generic setter for all properties of this type. Should be
+ overridden for every type with properties. If implementations of
+ <c>setProperty</c> don't emit property change notification explicitly, this will
+ be done implicitly by the type system. However, if the notify signal is
+ emitted explicitly, the type system will not emit it a second time.
+</summary>
 </member>
 
 <member name='Object'>

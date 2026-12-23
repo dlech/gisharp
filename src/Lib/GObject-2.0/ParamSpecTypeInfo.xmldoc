@@ -13,6 +13,9 @@ Prior to GLib 2.10, it specified the number of pre-allocated (cached) instances 
 </member>
 
 <member name='ParamSpecTypeInfo.instanceInit'>
+<summary>
+Location of the instance initialization function (optional).
+</summary>
 </member>
 
 <member name='ParamSpecTypeInfo.valueType'>
@@ -22,15 +25,32 @@ The #GType of values conforming to this <see cref="ParamSpec"/>
 </member>
 
 <member name='ParamSpecTypeInfo.finalize'>
+<summary>
+The instance finalization function (optional).
+</summary>
 </member>
 
 <member name='ParamSpecTypeInfo.valueSetDefault'>
+<summary>
+Resets a <c>value</c> to the default value for <c>pspec</c>
+ (recommended, the default is <see cref="Value.Reset()"/>), see
+ g_param_value_set_default().
+</summary>
 </member>
 
 <member name='ParamSpecTypeInfo.valueValidate'>
+<summary>
+Ensures that the contents of <c>value</c> comply with the
+ specifications set out by <c>pspec</c> (optional), see
+ g_param_value_validate().
+</summary>
 </member>
 
 <member name='ParamSpecTypeInfo.valuesCmp'>
+<summary>
+Compares <c>value1</c> with <c>value2</c> according to <c>pspec</c>
+ (recommended, the default is memcmp()), see g_param_values_cmp().
+</summary>
 </member>
 
 <member name='ParamSpecTypeInfo'>

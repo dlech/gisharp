@@ -29,6 +29,10 @@ by async dialog functions.
 </member>
 
 <member name='DialogErrorDomain.Quark'>
+<summary>
+Registers an error quark for an operation that requires a dialog if
+necessary.
+</summary>
 </member>
 
 </declaration>

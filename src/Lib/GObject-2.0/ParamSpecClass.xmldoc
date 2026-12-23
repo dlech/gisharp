@@ -13,18 +13,41 @@ the <see cref="Value"/> type for this parameter
 </member>
 
 <member name='UnmanagedStruct.Finalize'>
+<summary>
+The instance finalization function (optional), should chain
+ up to the finalize method of the parent class.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ValueSetDefault'>
+<summary>
+Resets a <c>value</c> to the default value for this type
+ (recommended, the default is <see cref="Value.Reset()"/>), see
+ g_param_value_set_default().
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ValueValidate'>
+<summary>
+Ensures that the contents of <c>value</c> comply with the
+ specifications set out by this type (optional), see
+ g_param_value_validate().
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ValuesCmp'>
+<summary>
+Compares <c>value1</c> with <c>value2</c> according to this type
+ (recommended, the default is memcmp()), see g_param_values_cmp().
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ValueIsValid'>
+<summary>
+Checks if contents of <c>value</c> comply with the specifications
+  set out by this type, without modifying the value. This vfunc is optional.
+  If it isn't set, GObject will use <c>valueValidate</c>. Since 2.74
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Dummy0'>

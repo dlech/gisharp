@@ -7,6 +7,9 @@
 </member>
 
 <member name='Application.ActionGroup'>
+<summary>
+The group of actions that the application exports.
+</summary>
 </member>
 
 <member name='Application.Default'>
@@ -989,18 +992,40 @@ The application must be registered before calling this function.
 </member>
 
 <member name='Application.DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder)'>
+<summary>
+invoked (locally) to add 'platform data' to be sent to
+    the primary instance when activating, opening or invoking actions. Must chain up
+</summary>
 </member>
 
 <member name='Application.DoAfterEmit(GISharp.Lib.GLib.Variant)'>
+<summary>
+invoked on the primary instance after 'activate', 'open',
+    'command-line' or any action invocation, gets the 'platform data' from
+    the calling instance. Must chain up
+</summary>
 </member>
 
 <member name='Application.DoBeforeEmit(GISharp.Lib.GLib.Variant)'>
+<summary>
+invoked on the primary instance before 'activate', 'open',
+    'command-line' or any action invocation, gets the 'platform data' from
+    the calling instance. Must chain up
+</summary>
 </member>
 
 <member name='Application.DoCommandLine(GISharp.Lib.Gio.ApplicationCommandLine)'>
+<summary>
+invoked on the primary instance when a command-line is
+  not handled locally
+</summary>
 </member>
 
 <member name='Application.DoHandleLocalOptions(GISharp.Lib.GLib.VariantDict)'>
+<summary>
+invoked locally after the parsing of the commandline
+ options has occurred. Since: 2.40
+</summary>
 </member>
 
 <member name='Application.DoTryLocalCommandLine(GISharp.Lib.GLib.Strv&lt;GISharp.Runtime.Utf8&gt;,int)'>
@@ -1032,6 +1057,9 @@ exit status to fill after processing the command line.
 </member>
 
 <member name='Application.DoNameLost()'>
+<summary>
+invoked when another instance is taking over the name. Since: 2.60
+</summary>
 </member>
 
 <member name='Application.DoOpen(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.Gio.IFile&gt;,string)'>
@@ -1066,15 +1094,33 @@ a hint (or ""), but never <c>null</c>
 </member>
 
 <member name='Application.DoQuitMainloop()'>
+<summary>
+Used to be invoked on the primary instance when the use
+    count of the application drops to zero (and after any inactivity
+    timeout, if requested). Not used anymore since 2.32
+</summary>
 </member>
 
 <member name='Application.DoRunMainloop()'>
+<summary>
+Used to be invoked on the primary instance from
+    <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> if the use-count is non-zero. Since 2.32,
+    GApplication is iterating the main context directly and is not
+    using <c>runMainloop</c> anymore
+</summary>
 </member>
 
 <member name='Application.DoShutdown()'>
+<summary>
+invoked only on the registered primary instance immediately
+     after the main loop terminates
+</summary>
 </member>
 
 <member name='Application.DoStartup()'>
+<summary>
+invoked on the primary instance immediately after registration
+</summary>
 </member>
 
 <member name='Application'>

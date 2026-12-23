@@ -146,6 +146,21 @@ integers or strings.
 </member>
 
 <member name='AccessibleRelationExtensions.InitValue(GISharp.Lib.Gtk.AccessibleRelation,GISharp.Lib.GObject.Value)'>
+<summary>
+Initializes <paramref name="value"/> with the appropriate type for the <paramref name="relation"/>.
+</summary>
+<remarks>
+<para>
+This function is mostly meant for language bindings, in conjunction
+with <see cref="Accessible.UpdateRelation(GISharp.Lib.Gtk.IAccessible,System.ReadOnlySpan{GISharp.Lib.Gtk.AccessibleRelation},System.ReadOnlySpan{GISharp.Lib.GObject.Value})"/>.
+</para>
+</remarks>
+<param name="relation">
+a `GtkAccessibleRelation`
+</param>
+<param name="value">
+an uninitialized `GValue`
+</param>
 </member>
 
 <member name='AccessibleRelation.LabelFor'>

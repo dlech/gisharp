@@ -7,18 +7,37 @@ The parent interface.
 </member>
 
 <member name='UnmanagedStruct.Hash'>
+<summary>
+A hash for a given <see cref="IIcon"/>.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Equal'>
+<summary>
+Checks if two #GIcons are equal.
+</summary>
 </member>
 
 <member name='UnmanagedStruct.ToTokens'>
+<summary>
+Serializes a <see cref="IIcon"/> into tokens. The tokens must not
+contain any whitespace. Don't implement if the <see cref="IIcon"/> can't be
+serialized (Since 2.20).
+</summary>
 </member>
 
 <member name='UnmanagedStruct.FromTokens'>
+<summary>
+Constructs a <see cref="IIcon"/> from tokens. Set the #GError if
+the tokens are malformed. Don't implement if the <see cref="IIcon"/> can't be
+serialized (Since 2.20).
+</summary>
 </member>
 
 <member name='UnmanagedStruct.Serialize'>
+<summary>
+Serializes a <see cref="IIcon"/> into a #GVariant. Since: 2.38
+</summary>
 </member>
 
 <member name='_Hash'>

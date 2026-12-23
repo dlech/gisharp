@@ -1,15 +1,28 @@
 <declaration>
 
 <member name='TypeValueTable.valueInit'>
+<summary>
+Function to initialize a GValue
+</summary>
 </member>
 
 <member name='TypeValueTable.valueFree'>
+<summary>
+Function to free a GValue
+</summary>
 </member>
 
 <member name='TypeValueTable.valueCopy'>
+<summary>
+Function to copy a GValue
+</summary>
 </member>
 
 <member name='TypeValueTable.valuePeekPointer'>
+<summary>
+Function to peek the contents of a GValue if they fit
+  into a pointer
+</summary>
 </member>
 
 <member name='TypeValueTable.collectFormat'>
@@ -30,6 +43,10 @@ A string format describing how to collect the contents of
 </member>
 
 <member name='TypeValueTable.collectValue'>
+<summary>
+Function to initialize a GValue from the values
+  collected from variadic arguments
+</summary>
 </member>
 
 <member name='TypeValueTable.lcopyFormat'>
@@ -41,6 +58,10 @@ Format description of the arguments to collect for <c>lcopyValue</c>,
 </member>
 
 <member name='TypeValueTable.lcopyValue'>
+<summary>
+Function to store the contents of a value into the
+  locations collected from variadic arguments
+</summary>
 </member>
 
 <member name='TypeValueTable'>

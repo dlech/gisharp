@@ -1,6 +1,9 @@
 <declaration>
 
 <member name='TypeCValue'>
+<summary>
+A union holding one collected value.
+</summary>
 </member>
 
 <member name='TypeCValue.vInt'>

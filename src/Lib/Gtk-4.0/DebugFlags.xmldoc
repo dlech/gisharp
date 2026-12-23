@@ -115,6 +115,9 @@ Information about icon fallback.
 </member>
 
 <member name='DebugFlags.InvertTextDir'>
+<summary>
+Inverts the default text-direction.
+</summary>
 </member>
 
 <member name='DebugFlags'>

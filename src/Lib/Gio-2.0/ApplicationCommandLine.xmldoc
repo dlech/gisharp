@@ -213,9 +213,35 @@ a <see cref="InputStream"/> for stdin
 </member>
 
 <member name='ApplicationCommandLine.DoPrintLiteral(string)'>
+<summary>
+Prints a message using the stdout print handler in the invoking process.
+</summary>
+<remarks>
+<para>
+Unlike g_application_command_line_print(), <paramref name="message"/> is not a `printf()`-style
+format string. Use this function if <paramref name="message"/> contains text you don't have
+control over, that could include `printf()` escape sequences.
+</para>
+</remarks>
+<param name="message">
+the message
+</param>
 </member>
 
 <member name='ApplicationCommandLine.DoPrinterrLiteral(string)'>
+<summary>
+Prints a message using the stderr print handler in the invoking process.
+</summary>
+<remarks>
+<para>
+Unlike g_application_command_line_printerr(), <paramref name="message"/> is not
+a `printf()`-style format string. Use this function if <paramref name="message"/> contains text
+you don't have control over, that could include `printf()` escape sequences.
+</para>
+</remarks>
+<param name="message">
+the message
+</param>
 </member>
 
 <member name='ApplicationCommandLine'>

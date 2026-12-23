@@ -1,12 +1,22 @@
 <declaration>
 
 <member name='SourceCallbackFuncs.@ref'>
+<summary>
+Called when a reference is added to the callback object
+</summary>
 </member>
 
 <member name='SourceCallbackFuncs.unref'>
+<summary>
+Called when a reference to the callback object is dropped
+</summary>
 </member>
 
 <member name='SourceCallbackFuncs.get'>
+<summary>
+Called to extract the callback function and data from the
+    callback object.
+</summary>
 </member>
 
 <member name='SourceCallbackFuncs'>
