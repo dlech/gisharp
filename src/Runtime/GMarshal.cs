@@ -159,13 +159,24 @@ namespace GISharp.Runtime
         static readonly ConditionalWeakTable<Type, StrongBox<IntPtr>> signalCallbacks = new();
 
         /// <summary>
-        /// For generated code only: the unmanaged callback (a static method
-        /// with <see cref="UnmanagedCallersOnlyAttribute"/>, of
+        /// Registers the unmanaged callback (a static method with
+        /// <see cref="UnmanagedCallersOnlyAttribute"/>, of
         /// <see cref="CallConvCdecl"/>) of the signal handler delegate type
         /// <paramref name="delegateType"/>, which
-        /// <see cref="GetCClosureUnmanagedFunctionPointer"/> gives.
+        /// <see cref="GetCClosureUnmanagedFunctionPointer"/> gives (e.g. to
+        /// <c>GISharp.Lib.GObject.CClosure</c>, or a typed event).
         /// </summary>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <remarks>
+        /// The delegate types of the bindings are registered by their
+        /// generated code. Of a delegate type of your own, call it once before
+        /// using it, e.g.:
+        /// <code>
+        /// GMarshal.AddSignalCallback(
+        ///     typeof(MyHandler),
+        ///     (IntPtr)(delegate* unmanaged[Cdecl]&lt;int, IntPtr, int&gt;)&amp;ManagedMyHandler
+        /// );
+        /// </code>
+        /// </remarks>
         public static void AddSignalCallback(Type delegateType, IntPtr callback)
         {
             ArgumentNullException.ThrowIfNull(delegateType);
@@ -215,19 +226,11 @@ namespace GISharp.Runtime
             {
                 return callback.Value;
             }
-            // (else, of a delegate type without generated registration, by
-            // reflection, which NativeAOT can break)
-            var declaringType = type.DeclaringType
-                ?? throw new ArgumentException(
-                    $"expecting signal handler delegate '{type}' to be a nested type"
-                );
-
-            var managedCallback = declaringType.GetMethod(
-                $"Managed{type.Name}",
-                BindingFlags.Static | BindingFlags.NonPublic
-            ) ?? throw new ArgumentException($"missing Managed{type.Name} in {type.DeclaringType}");
-
-            return GetUnmanagedFunctionPointer(managedCallback);
+            // (not found by reflection, which NativeAOT can break)
+            throw new ArgumentException(
+                $"The signal handler delegate type '{type}' has no registered callback: call GMarshal.AddSignalCallback(typeof({type.Name}), (System.IntPtr)(delegate* unmanaged[Cdecl]<...>)&Managed{type.Name}) once before using it, of the parameter types and return type of its [UnmanagedCallersOnly] callback (the bindings' delegate types are registered by their generated code)",
+                nameof(handler)
+            );
         }
 
         /// <summary>

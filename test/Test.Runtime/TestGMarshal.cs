@@ -161,7 +161,7 @@ namespace GISharp.Test.Runtime
             Assert.That(
                 () => handler.GetCClosureUnmanagedFunctionPointer(),
                 Throws.ArgumentException.With.Message.Contains(
-                    "missing ManagedRegisteredSignalHandler"
+                    "The signal handler delegate type 'GISharp.Test.Runtime.GMarshalTests+RegisteredSignalHandler' has no registered callback: call GMarshal.AddSignalCallback(typeof(RegisteredSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<...>)&ManagedRegisteredSignalHandler)"
                 )
             );
             var callback = (IntPtr)
