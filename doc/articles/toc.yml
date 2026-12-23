@@ -12,6 +12,14 @@
   href: custom-widget.md
 - name: Showing a list of objects
   href: list-view.md
+- name: Actions, menus and shortcuts
+  href: actions.md
+- name: Dialogs and files
+  href: dialogs.md
+- name: Styling with CSS
+  href: styling.md
+- name: Matching errors of GLib
+  href: errors.md
 - name: GValues in GISharp
   href: gvalue.md
 - name: Registering types with the runtime

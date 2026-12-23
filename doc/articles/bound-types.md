@@ -1,10 +1,12 @@
 # What is bound
 
 The bindings cover a part of GTK and of the libraries below it, which grows.
-These are the classes and interfaces that you can use, without the deprecated
-ones; their enumerations and callbacks are bound with them. A member that
-needs a type that isn't listed is left out, e.g. `Label.Attributes`, which is
-a `PangoAttrList`.
+These are the classes and interfaces of GTK, GDK, Gio, Pango and cairo that you
+can use, without the deprecated ones. Their enumerations, callbacks and plain
+structs (e.g. `TextIter` and `Gdk.Rectangle`) are bound with them, but not
+listed, nor are the types of GLib, GObject and GdkPixbuf. A member that needs
+a type that isn't bound is left out, e.g. `Label.Attributes`, which is a
+`PangoAttrList`.
 
 A type that is missing can be used with a proxy of your own: see [Registering
 types with the runtime](registration.md).

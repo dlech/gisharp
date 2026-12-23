@@ -23,6 +23,12 @@ Start here:
   handler lifetime, and measuring.
 - [Showing a list of objects](list-view.md): a `ListStore` of your own
   objects, and a `ListView` with a selection and a factory for its rows.
+- [Actions, menus and shortcuts](actions.md): actions of a window and of the
+  application, a menu button, and keys of a widget.
+- [Dialogs and files](dialogs.md): choosing, reading and writing a file,
+  asking a question, and a dialog that the user cancels.
+- [Styling with CSS](styling.md): a style sheet of your own.
+- [Matching errors of GLib](errors.md): which error it is.
 - [GValues in GISharp](gvalue.md): the managed values that the API takes
   and returns where GLib is dynamically typed.
 - [Registering types with the runtime](registration.md): what code written

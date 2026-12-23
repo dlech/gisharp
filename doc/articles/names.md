@@ -4,8 +4,10 @@ The bindings keep the names of the C libraries, so some of them are also
 names of .NET or of another binding. With `using` directives for both
 namespaces, C# reports CS0104 ("an ambiguous reference") for such a name.
 These are all of them, for the namespaces that a new project imports by itself
-(`ImplicitUsings`) and those of the bindings. (The class structs, e.g.
-`ApplicationClass`, which few programs use, clash like their classes.)
+(`ImplicitUsings`) and those of GTK and the libraries below it. (The class
+structs, e.g. `ApplicationClass`, which few programs use, clash like their
+classes. `GISharp.Lib.GIRepository`, `GISharp.Lib.GdkPixbuf` and
+`GISharp.Lib.GModule` aren't in the table.)
 
 | Name | Namespaces |
 |---|---|
@@ -35,7 +37,7 @@ These are all of them, for the namespaces that a new project imports by itself
 | `Variant` | `GISharp.Lib.GLib`, `GISharp.Lib.Pango` |
 | `Version` | `GISharp.Lib.GLib`, `GISharp.Lib.Gtk`, `System` |
 
-Most of them are in `GISharp.Lib.GLib`, which a program needs few types of. So
+Many of them are in `GISharp.Lib.GLib`, which a program needs few types of. So
 in practice, leave out `using GISharp.Lib.GLib;`, and give each type of it that
 you use an alias:
 
