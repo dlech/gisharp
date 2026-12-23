@@ -530,6 +530,152 @@ namespace GISharp.CodeGen.Syntax
         }
 
         /// <summary>
+        /// Gets the overloads of a method or constructor (and of its overload
+        /// with strings for UTF-8 bytes) that take a <c>string[]</c>, also of
+        /// a collection expression, for each parameter that is an array of
+        /// strings, e.g. <c>app.SetAccelsForAction("win.new", ["&lt;Control&gt;n"])</c>.
+        /// </summary>
+        /// <remarks>
+        /// They have a lower priority than the declaration itself, so that a
+        /// call that compiles without them (e.g. with <c>default</c>, or with
+        /// a Strv, which converts to both) is of the declaration as before.
+        /// </remarks>
+        internal static IEnumerable<T> WithStringArrayOverload<T>(
+            this GICallable callable,
+            T declaration
+        )
+            where T : BaseMethodDeclarationSyntax
+        {
+            yield return declaration;
+
+            if (
+                !declaration.Modifiers.Any(PublicKeyword)
+                // (one that is written by hand)
+                || !callable.Element.Attribute(gs + "string-array-overload").AsBool(true)
+            )
+            {
+                yield break;
+            }
+            // (the expression of each parameter that is an array of strings)
+            var arrays = callable
+                .ManagedParameters.Where(x => x.Direction == "in")
+                .Select(x => (x.ManagedName, x.IsNullable, Type: x.TryGetStringArrayType()))
+                .Where(x => x.Type is not null)
+                .ToDictionary(
+                    x => x.ManagedName,
+                    x =>
+                        (
+                            Type: x.IsNullable ? "string[]?" : "string[]",
+                            Argument: x.Type!.GetStringArrayArgument(x.ManagedName, x.IsNullable)
+                        )
+                );
+            var parameters = declaration.ParameterList.Parameters;
+            if (!parameters.Any(x => arrays.ContainsKey(x.Identifier.Text)))
+            {
+                yield break;
+            }
+
+            var parameterList = declaration.ParameterList.WithParameters(
+                SeparatedList(
+                    parameters.Select(x =>
+                        arrays.TryGetValue(x.Identifier.Text, out var array)
+                            ? x.WithType(ParseTypeName(array.Type).WithTrailingTrivia(Space))
+                            : x
+                    )
+                )
+            );
+            var argumentList = ArgumentList(
+                SeparatedList(
+                    parameters.Select(x =>
+                    {
+                        var argument = Argument(
+                            arrays.TryGetValue(x.Identifier.Text, out var array)
+                                ? ParseExpression(array.Argument)
+                                : IdentifierName(x.Identifier)
+                        );
+                        var refKind = x.Modifiers.FirstOrDefault(m =>
+                            m.IsKind(RefKeyword) || m.IsKind(OutKeyword) || m.IsKind(InKeyword)
+                        );
+                        return refKind == default ? argument : argument.WithRefKindKeyword(refKind);
+                    })
+                )
+            );
+            var priority = AttributeList()
+                .AddAttributes(
+                    Attribute(
+                            ParseName("System.Runtime.CompilerServices.OverloadResolutionPriority")
+                        )
+                        .AddArgumentListArguments(AttributeArgument(ParseExpression("-1")))
+                );
+
+            BaseMethodDeclarationSyntax overload = declaration switch
+            {
+                MethodDeclarationSyntax method => method
+                    .WithParameterList(parameterList)
+                    .WithBody(
+                        Block(
+                            method.ReturnType is PredefinedTypeSyntax p
+                            && p.Keyword.IsKind(VoidKeyword)
+                                ? ExpressionStatement(getInvocation(method))
+                                : ReturnStatement(getInvocation(method))
+                        )
+                    ),
+                ConstructorDeclarationSyntax constructor => constructor
+                    .WithParameterList(parameterList)
+                    .WithInitializer(
+                        ConstructorInitializer(ThisConstructorInitializer, argumentList)
+                    )
+                    .WithBody(Block()),
+                _ => throw new NotSupportedException($"overload of {declaration.Kind()}"),
+            };
+            // (the documentation is before the attribute)
+            yield return (T)
+                overload
+                    .WithoutLeadingTrivia()
+                    .AddAttributeLists(priority)
+                    .WithLeadingTrivia(declaration.GetLeadingTrivia());
+
+            // (an extension method as the static method it is)
+            ExpressionSyntax getInvocation(MethodDeclarationSyntax method) =>
+                InvocationExpression(IdentifierName(method.Identifier), argumentList);
+        }
+
+        // the managed type of a parameter that is an array of strings, if it
+        // is one
+        static string TryGetStringArrayType(this GIArg arg)
+        {
+            if (arg.Type is not Gir.Array { GirName: null })
+            {
+                return null;
+            }
+            var type = arg.GetSpecializedManagedType();
+            return
+                type
+                    is "GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>"
+                        or "GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Filename>"
+                        or "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>"
+                        or "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Filename>"
+                ? type
+                : null;
+        }
+
+        // the argument for a parameter of the type, of a string[] (the
+        // unowned array keeps the Strv alive)
+        static string GetStringArrayArgument(this string type, string name, bool isNullable)
+        {
+            var element = type[(type.IndexOf('<') + 1)..^1];
+            var strv =
+                $"new GISharp.Lib.GLib.Strv<{element}>({name}{(isNullable ? "" : $" ?? throw new System.ArgumentNullException(nameof({name}))")})";
+            var argument = type.StartsWith(
+                "GISharp.Runtime.UnownedCPtrArray<",
+                StringComparison.Ordinal
+            )
+                ? $"({type}){strv}"
+                : strv;
+            return isNullable ? $"{name} is null ? default({type}) : {argument}" : argument;
+        }
+
+        /// <summary>
         /// Gets the names of managed wrapper objects (this and parameters)
         /// that must be kept alive for the duration of an unmanaged call.
         /// </summary>

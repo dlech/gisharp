@@ -154,6 +154,14 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:string-array-overload``
+    Description
+        On a ``function``, ``method`` or ``constructor`` with a parameter that
+        is an array of strings: not to generate the overload with a
+        ``string[]``, as it is written by hand.
+    Values
+        ``1`` (default), ``0``
+
 ``gs:utf8-length``
     Description
         On a UTF-8 string ``parameter`` of a ``function``, ``method`` or

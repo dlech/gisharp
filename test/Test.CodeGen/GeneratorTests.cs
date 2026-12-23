@@ -870,6 +870,27 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <constructor name="new" c:identifier="test_loader_new">
+                        <return-value transfer-ownership="full"><type name="Loader" c:type="TestLoader*"/></return-value>
+                        <parameters>
+                          <parameter name="names" transfer-ownership="none" nullable="1"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></parameter>
+                        </parameters>
+                      </constructor>
+                      <function name="count" c:identifier="test_loader_count">
+                        <return-value transfer-ownership="none"><type name="gint" c:type="int"/></return-value>
+                        <parameters>
+                          <parameter name="text" transfer-ownership="none" gs:utf8-length="text_len"><type name="utf8" c:type="const char*"/></parameter>
+                          <parameter name="text_len" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
+                          <parameter name="words" transfer-ownership="none"><array length="3" zero-terminated="0" c:type="const char**"><type name="utf8"/></array></parameter>
+                          <parameter name="n_words" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
+                        </parameters>
+                      </function>
+                      <function name="skip" c:identifier="test_loader_skip" gs:string-array-overload="0">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="words" transfer-ownership="none"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></parameter>
+                        </parameters>
+                      </function>
                       <glib:signal name="failed" when="last">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -2232,6 +2253,36 @@ namespace GISharp.Test.CodeGen
                     @"event System\.Action\? FailedSignal\s*\{\s*add => throw new System\.NotSupportedException\("
                 )
             );
+        }
+
+        [Test]
+        public void TestStringArrays()
+        {
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(GetMembersOfLoader());
+            void contains(string code) => Assert.That(members, Does.Contain(strip(code)));
+
+            const string Unowned =
+                "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>";
+            const string Priority =
+                "[System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]";
+            const string Strv = "new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>";
+
+            // (the overload, and the method itself, which it calls)
+            contains($"public static void Load(GISharp.Runtime.Filename file, {Unowned} ids)");
+            contains(
+                $"{Priority} public static void Load(GISharp.Runtime.Filename file, string[] ids) {{ Load(file, {Strv}(ids ?? throw new System.ArgumentNullException(nameof(ids)))); }}"
+            );
+            // (also with a length, and of the overload with a string)
+            contains(
+                $"{Priority} public static int Count(System.ReadOnlySpan<byte> text, string[] words) {{ return Count(text, (GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>){Strv}(words ?? throw new System.ArgumentNullException(nameof(words)))); }}"
+            );
+            contains($"{Priority} public static int Count(string text, string[] words)");
+            // (NULL for null)
+            contains(
+                $"{Priority} public Loader(string[]? names) : this(names is null ? default({Unowned}) : {Strv}(names))"
+            );
+            Assert.That(members, Does.Not.Contain(strip("void Skip(string[] words)")));
         }
 
         [Test]

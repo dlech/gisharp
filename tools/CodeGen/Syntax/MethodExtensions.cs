@@ -78,7 +78,11 @@ namespace GISharp.CodeGen.Syntax
 
                     foreach (var d in method.WithTryMethod(declaration))
                     {
-                        foreach (var o in method.WithUtf8StringOverload(d))
+                        foreach (
+                            var o in method
+                                .WithUtf8StringOverload(d)
+                                .SelectMany(method.WithStringArrayOverload)
+                        )
                         {
                             yield return o;
                         }

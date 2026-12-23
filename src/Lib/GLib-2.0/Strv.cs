@@ -162,6 +162,20 @@ namespace GISharp.Lib.GLib
             : this((IntPtr)NewFromManaged(value), value.Length, Transfer.Full) { }
 
         /// <summary>
+        /// Gets a managed copy of the strings.
+        /// </summary>
+        public string[] ToStringArray()
+        {
+            var strings = new string[Length];
+            for (var i = 0; i < strings.Length; i++)
+            {
+                strings[i] = Marshal.PtrToStringUTF8(((IntPtr*)UnsafeHandle)[i])!;
+            }
+            GC.KeepAlive(this);
+            return strings;
+        }
+
+        /// <summary>
         /// Converts <see cref="Strv{T}"/> to <see cref="UnownedZeroTerminatedCPtrArray{T}"/>.
         /// </summary>
         public static implicit operator UnownedZeroTerminatedCPtrArray<T>(Strv<T> strv)

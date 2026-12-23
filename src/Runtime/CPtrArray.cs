@@ -603,6 +603,26 @@ namespace GISharp.Runtime
     public static unsafe class CPtrArrayExtensions
     {
         /// <summary>
+        /// Gets a managed copy of an array of strings (empty for
+        /// <c>NULL</c>).
+        /// </summary>
+        public static string[] ToStringArray(this UnownedZeroTerminatedCPtrArray<Utf8> array)
+        {
+            if (array.UnsafeHandle == IntPtr.Zero)
+            {
+                return [];
+            }
+            var array_ = (IntPtr*)array.UnsafeHandle;
+            var strings = new string[array.Length];
+            for (var i = 0; i < strings.Length; i++)
+            {
+                strings[i] = Marshal.PtrToStringUTF8(array_[i])!;
+            }
+            GC.KeepAlive(array.Owner);
+            return strings;
+        }
+
+        /// <summary>
         /// Casts a managed array of pointers to an unmanaged C array.
         /// </summary>
         [return: NotNullIfNotNull("array")]

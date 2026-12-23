@@ -10,3 +10,9 @@
   name: gs:custom-constructor
   value: 1
   xpath: gi:repository/gi:namespace/gi:class[@name='ThemedIcon']/gi:constructor[@name='new_with_default_fallbacks']
+
+# (written by hand)
+- !set-attribute
+  name: gs:string-array-overload
+  value: 0
+  xpath: gi:repository/gi:namespace/gi:class[@name='ThemedIcon']/gi:constructor[@name='new_from_names']
