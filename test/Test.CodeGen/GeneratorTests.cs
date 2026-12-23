@@ -2452,6 +2452,31 @@ namespace GISharp.Test.CodeGen
                     <record name="ShapeClass" c:type="GShapeClass" glib:is-gtype-struct-for="Shape"/>
                     <class name="Square" parent="Shape" c:type="GSquare" glib:type-name="GSquare" glib:get-type="g_square_get_type" glib:type-struct="SquareClass"/>
                     <record name="SquareClass" c:type="GSquareClass" glib:is-gtype-struct-for="Square"/>
+                    <callback name="CallFunc" c:type="GCallFunc">
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>
+                        <parameter name="user_data" transfer-ownership="none" nullable="1" closure="0"><type name="gpointer"/></parameter>
+                      </parameters>
+                    </callback>
+                    <class name="Caller" parent="Object" c:type="GCaller" glib:type-name="GCaller" glib:get-type="g_caller_get_type">
+                      <constructor name="new" c:identifier="g_caller_new">
+                        <return-value transfer-ownership="full"><type name="Caller" c:type="GCaller*"/></return-value>
+                        <parameters>
+                          <parameter name="func" transfer-ownership="none" scope="call" closure="1"><type name="CallFunc" c:type="GCallFunc"/></parameter>
+                          <parameter name="user_data" transfer-ownership="none" nullable="1"><type name="gpointer"/></parameter>
+                        </parameters>
+                      </constructor>
+                    </class>
+                    <class name="MaybeCaller" parent="Object" c:type="GMaybeCaller" glib:type-name="GMaybeCaller" glib:get-type="g_maybe_caller_get_type">
+                      <constructor name="new" c:identifier="g_maybe_caller_new">
+                        <return-value transfer-ownership="full"><type name="MaybeCaller" c:type="GMaybeCaller*"/></return-value>
+                        <parameters>
+                          <parameter name="func" transfer-ownership="none" nullable="1" scope="notified" closure="1" destroy="2"><type name="CallFunc" c:type="GCallFunc"/></parameter>
+                          <parameter name="user_data" transfer-ownership="none" nullable="1"><type name="gpointer"/></parameter>
+                          <parameter name="done" transfer-ownership="none" scope="async"><type name="CallFunc" c:type="GCallFunc"/></parameter>
+                        </parameters>
+                      </constructor>
+                    </class>
                   </namespace>
                 </repository>
                 """
@@ -2537,6 +2562,18 @@ namespace GISharp.Test.CodeGen
             var square = members("Square");
             Assert.That(square, Does.Contain(strip("public new struct ConstructProperties")));
             Assert.That(square, Does.Contain(strip("public string? Color { init =>")));
+
+            // one that needs a callback, which no property is: no constructor
+            // without it, and no null
+            var caller = members("Caller");
+            Assert.That(caller, Does.Not.Contain(strip("Caller(ConstructProperties properties)")));
+            Assert.That(
+                caller,
+                Does.Contain(strip("func ?? throw new System.ArgumentNullException(nameof(func))"))
+            );
+            var maybe = members("MaybeCaller");
+            Assert.That(maybe, Does.Contain(strip("MaybeCaller(ConstructProperties properties)")));
+            Assert.That(maybe, Does.Not.Contain("ArgumentNullException(nameof(func))"));
         }
 
         // Which properties of its interfaces are public properties of a class,

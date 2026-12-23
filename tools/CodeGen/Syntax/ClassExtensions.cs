@@ -302,6 +302,12 @@ namespace GISharp.CodeGen.Syntax
                 // (a subclass defined in C# has its own, with these members)
                 yield break;
             }
+            if (!hasMembers && @class.NeedsCallback())
+            {
+                // (an object without its callback, which can't be set later:
+                // GtkCallbackAction calls NULL when it is activated)
+                yield break;
+            }
             yield return ParseMemberDeclaration(
                 $$"""
                 /// <summary>
@@ -319,6 +325,18 @@ namespace GISharp.CodeGen.Syntax
                 """
             )!;
         }
+
+        // whether each constructor function needs a callback (other than the
+        // GDestroyNotify of another parameter, which the bindings supply)
+        static bool NeedsCallback(this Class @class) =>
+            @class.Constructors.Any()
+            && @class.Constructors.All(x =>
+            {
+                var parameters = x.Parameters.RegularParameters.ToArray();
+                return parameters
+                    .Where((_, i) => !parameters.Any(y => y.DestroyIndex == i))
+                    .Any(y => y.Type.Interface is Callback && !y.IsNullable);
+            });
 
         // the properties that can be set at construction, with the type that
         // declares each: the class's own, then of its interfaces, then the

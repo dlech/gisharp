@@ -787,6 +787,10 @@ namespace GISharp.CodeGen.Syntax
                     // GC handle as the user data.
 
                     var nullCheck = arg.IsNullable ? $"{arg.ManagedName} is null ? default : " : "";
+                    // (else it would fail when it is called)
+                    var callbackValue = arg.IsNullable
+                        ? arg.ManagedName
+                        : $"{arg.ManagedName} ?? throw new System.ArgumentNullException(nameof({arg.ManagedName}))";
 
                     expressions.Add(
                         ParseExpression(
@@ -795,7 +799,7 @@ namespace GISharp.CodeGen.Syntax
                     );
                     expressions.Add(
                         ParseExpression(
-                            $"var {arg.ManagedName}Handle = {nullCheck}{typeof(GCHandle)}.Alloc(({arg.ManagedName}, GISharp.Runtime.CallbackScope.{arg.Scope.ToPascalCase()}))"
+                            $"var {arg.ManagedName}Handle = {nullCheck}{typeof(GCHandle)}.Alloc(({callbackValue}, GISharp.Runtime.CallbackScope.{arg.Scope.ToPascalCase()}))"
                         )
                     );
                     expressions.Add(
