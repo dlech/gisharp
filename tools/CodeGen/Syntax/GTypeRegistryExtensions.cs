@@ -248,7 +248,7 @@ namespace GISharp.CodeGen.Syntax
         // the class that the nested Proxy class (see HasNestedProxy())
         // derives from: the first of its base list, which the generated code
         // writes fully qualified
-        static string? GetNestedProxyBase(BaseTypeDeclarationSyntax type) =>
+        static string GetNestedProxyBase(BaseTypeDeclarationSyntax type) =>
             HasNestedProxy(type)
                 ? ((TypeDeclarationSyntax)type)
                     .Members.OfType<ClassDeclarationSyntax>()

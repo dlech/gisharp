@@ -186,7 +186,7 @@ namespace GISharp.CodeGen.Syntax
         {
             var list = List<MemberDeclarationSyntax>();
             var callbacks = new List<string>();
-            string? typeName = null;
+            string typeName = null;
 
             foreach (var signal in signals)
             {
