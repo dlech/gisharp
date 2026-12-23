@@ -12907,6 +12907,51 @@ This property gets initially set to the current year.</doc>
         <gs:managed-parameters />
       </function>
     </class>
+    <class name="CallbackAction" c:symbol-prefix="callback_action" c:type="GtkCallbackAction" parent="ShortcutAction" glib:type-name="GtkCallbackAction" glib:get-type="gtk_callback_action_get_type" glib:type-struct="CallbackActionClass" gs:managed-name="CallbackAction">
+      <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="92">Invokes a callback.</doc>
+      <source-position filename="gtk/gtkshortcutaction.h" line="98" />
+      <constructor name="new" c:identifier="gtk_callback_action_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkshortcutaction.c" line="406">Create a custom action that calls the given @callback when
+activated.</doc>
+        <source-position filename="gtk/gtkshortcutaction.h" line="101" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkshortcutaction.c" line="416">A new shortcut action</doc>
+          <type name="CallbackAction" c:type="GtkShortcutAction*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="callback" transfer-ownership="none" scope="notified" closure="1" destroy="2" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkshortcutaction.c" line="408">the callback
+  to call when the action is activated</doc>
+            <type name="ShortcutFunc" c:type="GtkShortcutFunc" />
+          </parameter>
+          <parameter name="data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="data" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkshortcutaction.c" line="410">the data to be passed to @callback</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="destroy" transfer-ownership="none" scope="async" gs:managed-name="destroy" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkshortcutaction.c" line="411">the function to be called when the callback action is finalized</doc>
+            <type name="GLib.DestroyNotify" c:type="GDestroyNotify" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="callback" transfer-ownership="none" scope="notified" closure="1" destroy="2" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkshortcutaction.c" line="408">the callback
+  to call when the action is activated</doc>
+            <type name="ShortcutFunc" c:type="GtkShortcutFunc" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_callback_action_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="CallbackActionClass" c:type="GtkCallbackActionClass" disguised="1" opaque="1" glib:is-gtype-struct-for="CallbackAction" gs:managed-name="CallbackActionClass">
+      <source-position filename="gtk/gtkshortcutaction.h" line="98" />
+    </record>
     <callback name="CellAllocCallback" c:type="GtkCellAllocCallback" deprecated="1" deprecated-version="4.20" gs:dll-name="gtk-4" gs:managed-name="CellAllocCallback">
       <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.h" line="75">The type of the callback functions used for iterating over the
 cell renderers and their allocated areas inside a `GtkCellArea`,
@@ -28484,6 +28529,454 @@ Its main purpose it to undo things done in
         <gs:managed-parameters />
       </function>
     </class>
+    <class name="DropTargetAsync" c:symbol-prefix="drop_target_async" c:type="GtkDropTargetAsync" parent="EventController" glib:type-name="GtkDropTargetAsync" glib:get-type="gtk_drop_target_async_get_type" glib:type-struct="DropTargetAsyncClass" gs:managed-name="DropTargetAsync">
+      <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="39">An event controller to receive Drag-and-Drop operations, asynchronously.
+
+It is the more complete but also more complex method of handling drop
+operations compared to [class@Gtk.DropTarget], and you should only use
+it if `GtkDropTarget` doesn't provide all the features you need.
+
+To use a `GtkDropTargetAsync` to receive drops on a widget, you create
+a `GtkDropTargetAsync` object, configure which data formats and actions
+you support, connect to its signals, and then attach it to the widget
+with [method@Gtk.Widget.add_controller].
+
+During a drag operation, the first signal that a `GtkDropTargetAsync`
+emits is [signal@Gtk.DropTargetAsync::accept], which is meant to determine
+whether the target is a possible drop site for the ongoing drop. The
+default handler for the ::accept signal accepts the drop if it finds
+a compatible data format and an action that is supported on both sides.
+
+If it is, and the widget becomes a target, you will receive a
+[signal@Gtk.DropTargetAsync::drag-enter] signal, followed by
+[signal@Gtk.DropTargetAsync::drag-motion] signals as the pointer moves,
+optionally a [signal@Gtk.DropTargetAsync::drop] signal when a drop happens,
+and finally a [signal@Gtk.DropTargetAsync::drag-leave] signal when the
+pointer moves off the widget.
+
+The ::drag-enter and ::drag-motion handler return a `GdkDragAction`
+to update the status of the ongoing operation. The ::drop handler
+should decide if it ultimately accepts the drop and if it does, it
+should initiate the data transfer and finish the operation by calling
+[method@Gdk.Drop.finish].
+
+Between the ::drag-enter and ::drag-leave signals the widget is a
+current drop target, and will receive the %GTK_STATE_FLAG_DROP_ACTIVE
+state, which can be used by themes to style the widget as a drop target.</doc>
+      <source-position filename="gtk/gtkdroptargetasync.h" line="39" />
+      <constructor name="new" c:identifier="gtk_drop_target_async_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="579">Creates a new `GtkDropTargetAsync` object.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="54" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="586">the new `GtkDropTargetAsync`</doc>
+          <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="formats" transfer-ownership="full" nullable="1" allow-none="1" gs:managed-name="formats" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="581">the supported data formats</doc>
+            <type name="Gdk.ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="582">the supported actions</doc>
+            <type name="Gdk.DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="formats" transfer-ownership="full" nullable="1" allow-none="1" gs:managed-name="formats" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="581">the supported data formats</doc>
+            <type name="Gdk.ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="582">the supported actions</doc>
+            <type name="Gdk.DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <gs:managed-property name="get_actions" glib:get-property="actions" gs:dll-name="gtk-4" gs:managed-name="Actions" gs:gobject-property="actions">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="670">Gets the actions that this drop target supports.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="67" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="676">the actions that this drop target supports</doc>
+          <type name="Gdk.DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="672">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_actions" c:identifier="gtk_drop_target_async_get_actions" glib:get-property="actions" gs:dll-name="gtk-4" gs:managed-name="GetActions" gs:property-getter-for="Actions" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="670">Gets the actions that this drop target supports.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="67" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="676">the actions that this drop target supports</doc>
+          <type name="Gdk.DragAction" c:type="GdkDragAction" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="672">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_formats" glib:get-property="formats" gs:dll-name="gtk-4" gs:managed-name="Formats" gs:gobject-property="formats">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="631">Gets the data formats that this drop target accepts.
+
+If the result is %NULL, all formats are expected to be supported.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="61" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="639">the supported data formats</doc>
+          <type name="Gdk.ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="633">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_formats" c:identifier="gtk_drop_target_async_get_formats" glib:get-property="formats" gs:dll-name="gtk-4" gs:managed-name="GetFormats" gs:property-getter-for="Formats" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="631">Gets the data formats that this drop target accepts.
+
+If the result is %NULL, all formats are expected to be supported.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="61" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="639">the supported data formats</doc>
+          <type name="Gdk.ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="633">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="reject_drop" c:identifier="gtk_drop_target_async_reject_drop" gs:dll-name="gtk-4" gs:managed-name="RejectDrop">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="686">Sets the @drop as not accepted on this drag site.
+
+This function should be used when delaying the decision
+on whether to accept a drag or not until after reading
+the data.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="70" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="688">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="689">the `GdkDrop` of an ongoing drag operation</doc>
+            <type name="Gdk.Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="689">the `GdkDrop` of an ongoing drag operation</doc>
+            <type name="Gdk.Drop" c:type="GdkDrop*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_actions" c:identifier="gtk_drop_target_async_set_actions" glib:set-property="actions" gs:dll-name="gtk-4" gs:managed-name="SetActions" gs:property-setter-for="Actions" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="649">Sets the actions that this drop target supports.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="64" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="651">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="652">the supported actions</doc>
+            <type name="Gdk.DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="actions" transfer-ownership="none" gs:managed-name="actions" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="652">the supported actions</doc>
+            <type name="Gdk.DragAction" c:type="GdkDragAction" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_formats" c:identifier="gtk_drop_target_async_set_formats" glib:set-property="formats" gs:dll-name="gtk-4" gs:managed-name="SetFormats" gs:property-setter-for="Formats" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="604">Sets the data formats that this drop target will accept.</doc>
+        <source-position filename="gtk/gtkdroptargetasync.h" line="58" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="606">a `GtkDropTargetAsync`</doc>
+            <type name="DropTargetAsync" c:type="GtkDropTargetAsync*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="formats" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="formats" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="607">the supported data formats or %NULL for any format</doc>
+            <type name="Gdk.ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="formats" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="formats" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="607">the supported data formats or %NULL for any format</doc>
+            <type name="Gdk.ContentFormats" c:type="GdkContentFormats*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="actions" writable="1" transfer-ownership="none" setter="set_actions" getter="get_actions" default-value="GDK_ACTION_NONE" gs:managed-name="Actions" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="408">The `GdkDragActions` that this drop target supports.</doc>
+        <type name="Gdk.DragAction" />
+      </property>
+      <property name="formats" writable="1" transfer-ownership="none" setter="set_formats" getter="get_formats" gs:managed-name="Formats" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="418">The `GdkContentFormats` that determines the supported data formats.</doc>
+        <type name="Gdk.ContentFormats" />
+      </property>
+      <glib:signal name="accept" when="last" gs:dll-name="gtk-4" gs:managed-name="AcceptSignal">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="430">Emitted on the drop site when a drop operation is about to begin.
+
+If the drop is not accepted, %FALSE will be returned and the drop target
+will ignore the drop. If %TRUE is returned, the drop is accepted for now
+but may be rejected later via a call to [method@Gtk.DropTargetAsync.reject_drop]
+or ultimately by returning %FALSE from a [signal@Gtk.DropTargetAsync::drop]
+handler.
+
+The default handler for this signal decides whether to accept the drop
+based on the formats provided by the @drop.
+
+If the decision whether the drop will be accepted or rejected needs
+further processing, such as inspecting the data, this function should
+return %TRUE and proceed as is @drop was accepted and if it decides to
+reject the drop later, it should call [method@Gtk.DropTargetAsync.reject_drop].</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="451">%TRUE if @drop is accepted</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="433">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="1" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="433">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drag-enter" when="last" gs:dll-name="gtk-4" gs:managed-name="DragEnterSignal">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="466">Emitted on the drop site when the pointer enters the widget.
+
+It can be used to set up custom highlighting.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="477">Preferred action for this drag operation.</doc>
+          <type name="Gdk.DragAction" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="469">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="470">the x coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="471">the y coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="3" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="469">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="470">the x coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="471">the y coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drag-leave" when="last" gs:dll-name="gtk-4" gs:managed-name="DragLeaveSignal">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="516">Emitted on the drop site when the pointer leaves the widget.
+
+Its main purpose it to undo things done in
+`GtkDropTargetAsync`::drag-enter.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="519">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="1" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="519">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drag-motion" when="last" gs:dll-name="gtk-4" gs:managed-name="DragMotionSignal">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="492">Emitted while the pointer is moving over the drop target.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="501">Preferred action for this drag operation.</doc>
+          <type name="Gdk.DragAction" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="495">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="496">the x coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="497">the y coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="3" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="495">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="496">the x coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="497">the y coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drop" when="last" gs:dll-name="gtk-4" gs:managed-name="DropSignal">
+        <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="536">Emitted on the drop site when the user drops the data onto the widget.
+
+The signal handler must determine whether the pointer position is in a
+drop zone or not. If it is not in a drop zone, it returns %FALSE and no
+further processing is necessary.
+
+Otherwise, the handler returns %TRUE. In this case, this handler will
+accept the drop. The handler must ensure that [method@Gdk.Drop.finish]
+is called to let the source know that the drop is done. The call to
+[method@Gdk.Drop.finish] must only be done when all data has been received.
+
+To receive the data, use one of the read functions provided by
+[class@Gdk.Drop] such as [method@Gdk.Drop.read_async] or
+[method@Gdk.Drop.read_value_async].</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="558">whether the drop is accepted at the given pointer position</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="539">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="540">the x coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="541">the y coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="3" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drop_target_async" transfer-ownership="none" gs:managed-name="dropTargetAsync" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DropTargetAsync" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="drop" transfer-ownership="none" gs:managed-name="drop" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="539">the `GdkDrop`</doc>
+            <type name="Gdk.Drop" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="540">the x coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdroptargetasync.c" line="541">the y coordinate of the current pointer position</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_drop_target_async_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="DropTargetAsyncClass" c:type="GtkDropTargetAsyncClass" disguised="1" opaque="1" glib:is-gtype-struct-for="DropTargetAsync" gs:managed-name="DropTargetAsyncClass">
+      <source-position filename="gtk/gtkdroptargetasync.h" line="39" />
+    </record>
     <record name="DropTargetClass" c:type="GtkDropTargetClass" disguised="1" opaque="1" glib:is-gtype-struct-for="DropTarget" gs:managed-name="DropTargetClass">
       <source-position filename="gtk/gtkdroptarget.h" line="42" />
     </record>
@@ -34110,6 +34603,965 @@ performed, but other additional gesture maintenance will.</doc>
     </class>
     <record name="EventControllerClass" c:type="GtkEventControllerClass" disguised="1" opaque="1" glib:is-gtype-struct-for="EventController" gs:managed-name="EventControllerClass">
       <source-position filename="gtk/gtkeventcontroller.h" line="26" />
+    </record>
+    <class name="EventControllerFocus" c:symbol-prefix="event_controller_focus" c:type="GtkEventControllerFocus" parent="EventController" glib:type-name="GtkEventControllerFocus" glib:get-type="gtk_event_controller_focus_get_type" glib:type-struct="EventControllerFocusClass" gs:managed-name="EventControllerFocus">
+      <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="20">Tracks keyboard focus.
+
+The event controller offers [signal@Gtk.EventControllerFocus::enter]
+and [signal@Gtk.EventControllerFocus::leave] signals, as well as
+[property@Gtk.EventControllerFocus:is-focus] and
+[property@Gtk.EventControllerFocus:contains-focus] properties
+which are updated to reflect focus changes inside the widget hierarchy
+that is rooted at the controllers widget.</doc>
+      <source-position filename="gtk/gtkeventcontrollerfocus.h" line="40" />
+      <constructor name="new" c:identifier="gtk_event_controller_focus_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="275">Creates a new event controller that will handle focus events.</doc>
+        <source-position filename="gtk/gtkeventcontrollerfocus.h" line="46" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="280">a new `GtkEventControllerFocus`</doc>
+          <type name="EventController" c:type="GtkEventController*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <gs:managed-property name="contains_focus" glib:get-property="contains-focus" gs:dll-name="gtk-4" gs:managed-name="ContainsFocus" gs:gobject-property="contains-focus">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="288">Returns %TRUE if focus is within @self or one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollerfocus.h" line="49" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="294">%TRUE if focus is within @self or one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="290">a `GtkEventControllerFocus`</doc>
+            <type name="EventControllerFocus" c:type="GtkEventControllerFocus*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="contains_focus" c:identifier="gtk_event_controller_focus_contains_focus" glib:get-property="contains-focus" gs:dll-name="gtk-4" gs:managed-name="GetContainsFocus" gs:property-getter-for="ContainsFocus" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="288">Returns %TRUE if focus is within @self or one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollerfocus.h" line="49" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="294">%TRUE if focus is within @self or one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="290">a `GtkEventControllerFocus`</doc>
+            <type name="EventControllerFocus" c:type="GtkEventControllerFocus*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="is_focus" glib:get-property="is-focus" gs:dll-name="gtk-4" gs:managed-name="IsFocus" gs:gobject-property="is-focus">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="304">Returns %TRUE if focus is within @self, but not one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollerfocus.h" line="51" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="310">%TRUE if focus is within @self, but not one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="306">a `GtkEventControllerFocus`</doc>
+            <type name="EventControllerFocus" c:type="GtkEventControllerFocus*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="is_focus" c:identifier="gtk_event_controller_focus_is_focus" glib:get-property="is-focus" gs:dll-name="gtk-4" gs:managed-name="GetIsFocus" gs:property-getter-for="IsFocus" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="304">Returns %TRUE if focus is within @self, but not one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollerfocus.h" line="51" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="310">%TRUE if focus is within @self, but not one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="306">a `GtkEventControllerFocus`</doc>
+            <type name="EventControllerFocus" c:type="GtkEventControllerFocus*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <property name="contains-focus" transfer-ownership="none" getter="contains_focus" default-value="FALSE" gs:managed-name="ContainsFocus" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="205">%TRUE if focus is contained in the controllers widget.
+
+See [property@Gtk.EventControllerFocus:is-focus] for whether
+the focus is in the widget itself or inside a descendent.
+
+When handling focus events, this property is updated
+before [signal@Gtk.EventControllerFocus::enter] or
+[signal@Gtk.EventControllerFocus::leave] are emitted.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <property name="is-focus" transfer-ownership="none" getter="is_focus" default-value="FALSE" gs:managed-name="IsFocus" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="188">%TRUE if focus is in the controllers widget itself,
+as opposed to in a descendent widget.
+
+See also [property@Gtk.EventControllerFocus:contains-focus].
+
+When handling focus events, this property is updated
+before [signal@Gtk.EventControllerFocus::enter] or
+[signal@Gtk.EventControllerFocus::leave] are emitted.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <glib:signal name="enter" when="last" gs:dll-name="gtk-4" gs:managed-name="EnterSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="224">Emitted whenever the focus enters into the widget or one
+of its descendents.
+
+Note that this means you may not get an ::enter signal
+even though the widget becomes the focus location, in
+certain cases (such as when the focus moves from a descendent
+of the widget to the widget itself). If you are interested
+in these cases, you can monitor the
+[property@Gtk.EventControllerFocus:is-focus]
+property for changes.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_focus" transfer-ownership="none" gs:managed-name="eventControllerFocus" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerFocus" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_focus" transfer-ownership="none" gs:managed-name="eventControllerFocus" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerFocus" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="leave" when="last" gs:dll-name="gtk-4" gs:managed-name="LeaveSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerfocus.c" line="247">Emitted whenever the focus leaves the widget hierarchy
+that is rooted at the widget that the controller is attached to.
+
+Note that this means you may not get a ::leave signal
+even though the focus moves away from the widget, in
+certain cases (such as when the focus moves from the widget
+to a descendent). If you are interested in these cases, you
+can monitor the [property@Gtk.EventControllerFocus:is-focus]
+property for changes.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_focus" transfer-ownership="none" gs:managed-name="eventControllerFocus" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerFocus" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_focus" transfer-ownership="none" gs:managed-name="eventControllerFocus" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerFocus" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_event_controller_focus_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="EventControllerFocusClass" c:type="GtkEventControllerFocusClass" disguised="1" opaque="1" glib:is-gtype-struct-for="EventControllerFocus" gs:managed-name="EventControllerFocusClass">
+      <source-position filename="gtk/gtkeventcontrollerfocus.h" line="40" />
+    </record>
+    <class name="EventControllerKey" c:symbol-prefix="event_controller_key" c:type="GtkEventControllerKey" parent="EventController" glib:type-name="GtkEventControllerKey" glib:get-type="gtk_event_controller_key_get_type" glib:type-struct="EventControllerKeyClass" gs:managed-name="EventControllerKey">
+      <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="20">Provides access to key events.</doc>
+      <source-position filename="gtk/gtkeventcontrollerkey.h" line="40" />
+      <constructor name="new" c:identifier="gtk_event_controller_key_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="279">Creates a new event controller that will handle key events.</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="46" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="284">a new `GtkEventControllerKey`</doc>
+          <type name="EventController" c:type="GtkEventController*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <method name="forward" c:identifier="gtk_event_controller_key_forward" gs:dll-name="gtk-4" gs:managed-name="Forward">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="328">Forwards the current event of this @controller to a @widget.
+
+This function can only be used in handlers for the
+[signal@Gtk.EventControllerKey::key-pressed],
+[signal@Gtk.EventControllerKey::key-released]
+or [signal@Gtk.EventControllerKey::modifiers] signals.</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="55" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="340">whether the @widget handled the event</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="controller" transfer-ownership="none" gs:managed-name="controller" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="330">a `GtkEventControllerKey`</doc>
+            <type name="EventControllerKey" c:type="GtkEventControllerKey*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="widget" transfer-ownership="none" gs:managed-name="widget" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="331">a `GtkWidget`</doc>
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="widget" transfer-ownership="none" gs:managed-name="widget" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="331">a `GtkWidget`</doc>
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_group" gs:dll-name="gtk-4" gs:managed-name="Group">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="368">Gets the key group of the current event of this @controller.
+
+See [method@Gdk.KeyEvent.get_layout].</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="58" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="376">the key group</doc>
+          <type name="guint" c:type="guint" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="controller" transfer-ownership="none" gs:managed-name="controller" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="370">a `GtkEventControllerKey`</doc>
+            <type name="EventControllerKey" c:type="GtkEventControllerKey*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_group" c:identifier="gtk_event_controller_key_get_group" gs:dll-name="gtk-4" gs:managed-name="GetGroup" gs:property-getter-for="Group" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="368">Gets the key group of the current event of this @controller.
+
+See [method@Gdk.KeyEvent.get_layout].</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="58" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="376">the key group</doc>
+          <type name="guint" c:type="guint" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="controller" transfer-ownership="none" gs:managed-name="controller" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="370">a `GtkEventControllerKey`</doc>
+            <type name="EventControllerKey" c:type="GtkEventControllerKey*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_im_context" gs:dll-name="gtk-4" gs:managed-name="ImContext" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="312">Gets the input method context of the key @controller.</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="52" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="318">the `GtkIMContext`</doc>
+          <type name="IMContext" c:type="GtkIMContext*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="controller" transfer-ownership="none" gs:managed-name="controller" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="314">a `GtkEventControllerKey`</doc>
+            <type name="EventControllerKey" c:type="GtkEventControllerKey*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_im_context" c:identifier="gtk_event_controller_key_get_im_context" gs:dll-name="gtk-4" gs:managed-name="GetImContext" gs:property-getter-for="ImContext" gs:access-modifiers="private" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="312">Gets the input method context of the key @controller.</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="52" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="318">the `GtkIMContext`</doc>
+          <type name="IMContext" c:type="GtkIMContext*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="controller" transfer-ownership="none" gs:managed-name="controller" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="314">a `GtkEventControllerKey`</doc>
+            <type name="EventControllerKey" c:type="GtkEventControllerKey*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_im_context" c:identifier="gtk_event_controller_key_set_im_context" gs:dll-name="gtk-4" gs:managed-name="SetImContext" gs:property-setter-for="ImContext" gs:access-modifiers="private" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="292">Sets the input method context of the key @controller.</doc>
+        <source-position filename="gtk/gtkeventcontrollerkey.h" line="49" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="controller" transfer-ownership="none" gs:managed-name="controller" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="294">a `GtkEventControllerKey`</doc>
+            <type name="EventControllerKey" c:type="GtkEventControllerKey*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="im_context" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="imContext" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="295">a `GtkIMContext`</doc>
+            <type name="IMContext" c:type="GtkIMContext*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="im_context" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="imContext" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="295">a `GtkIMContext`</doc>
+            <type name="IMContext" c:type="GtkIMContext*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <glib:signal name="im-update" when="last" gs:dll-name="gtk-4" gs:managed-name="ImUpdateSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="254">Emitted whenever the input method context filters away
+a keypress and prevents the @controller receiving it.
+
+See [method@Gtk.EventControllerKey.set_im_context] and
+[method@Gtk.IMContext.filter_keypress].</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="key-pressed" when="last" gs:dll-name="gtk-4" gs:managed-name="KeyPressedSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="190">Emitted whenever a key is pressed.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="199">%TRUE if the key press was handled, %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="keyval" transfer-ownership="none" gs:managed-name="keyval" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="193">the pressed key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="keycode" transfer-ownership="none" gs:managed-name="keycode" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="194">the raw code of the pressed key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="state" transfer-ownership="none" gs:managed-name="state" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="195">the bitmask, representing the state of modifier keys and pointer buttons.</doc>
+            <type name="Gdk.ModifierType" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="3" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="keyval" transfer-ownership="none" gs:managed-name="keyval" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="193">the pressed key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="keycode" transfer-ownership="none" gs:managed-name="keycode" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="194">the raw code of the pressed key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="state" transfer-ownership="none" gs:managed-name="state" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="195">the bitmask, representing the state of modifier keys and pointer buttons.</doc>
+            <type name="Gdk.ModifierType" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="key-released" when="last" gs:dll-name="gtk-4" gs:managed-name="KeyReleasedSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="212">Emitted whenever a key is released.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="keyval" transfer-ownership="none" gs:managed-name="keyval" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="215">the released key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="keycode" transfer-ownership="none" gs:managed-name="keycode" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="216">the raw code of the released key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="state" transfer-ownership="none" gs:managed-name="state" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="217">the bitmask, representing the state of modifier keys and pointer buttons.</doc>
+            <type name="Gdk.ModifierType" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="3" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="keyval" transfer-ownership="none" gs:managed-name="keyval" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="215">the released key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="keycode" transfer-ownership="none" gs:managed-name="keycode" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="216">the raw code of the released key.</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="state" transfer-ownership="none" gs:managed-name="state" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="217">the bitmask, representing the state of modifier keys and pointer buttons.</doc>
+            <type name="Gdk.ModifierType" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="modifiers" when="last" gs:dll-name="gtk-4" gs:managed-name="ModifiersSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="232">Emitted whenever the state of modifier keys and pointer buttons change.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="240">whether to ignore modifiers</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="state" transfer-ownership="none" gs:managed-name="state" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="235">the bitmask, representing the new state of modifier keys and
+  pointer buttons.</doc>
+            <type name="Gdk.ModifierType" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="1" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_key" transfer-ownership="none" gs:managed-name="eventControllerKey" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerKey" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="state" transfer-ownership="none" gs:managed-name="state" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerkey.c" line="235">the bitmask, representing the new state of modifier keys and
+  pointer buttons.</doc>
+            <type name="Gdk.ModifierType" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_event_controller_key_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="EventControllerKeyClass" c:type="GtkEventControllerKeyClass" disguised="1" opaque="1" glib:is-gtype-struct-for="EventControllerKey" gs:managed-name="EventControllerKeyClass">
+      <source-position filename="gtk/gtkeventcontrollerkey.h" line="40" />
+    </record>
+    <class name="EventControllerMotion" c:symbol-prefix="event_controller_motion" c:type="GtkEventControllerMotion" parent="EventController" glib:type-name="GtkEventControllerMotion" glib:get-type="gtk_event_controller_motion_get_type" glib:type-struct="EventControllerMotionClass" gs:managed-name="EventControllerMotion">
+      <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="20">Tracks the pointer position.
+
+The event controller offers [signal@Gtk.EventControllerMotion::enter]
+and [signal@Gtk.EventControllerMotion::leave] signals, as well as
+[property@Gtk.EventControllerMotion:is-pointer] and
+[property@Gtk.EventControllerMotion:contains-pointer] properties
+which are updated to reflect changes in the pointer position as it
+moves over the widget.</doc>
+      <source-position filename="gtk/gtkeventcontrollermotion.h" line="39" />
+      <constructor name="new" c:identifier="gtk_event_controller_motion_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="290">Creates a new event controller that will handle motion events.</doc>
+        <source-position filename="gtk/gtkeventcontrollermotion.h" line="45" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="295">a new `GtkEventControllerMotion`</doc>
+          <type name="EventController" c:type="GtkEventController*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <gs:managed-property name="contains_pointer" glib:get-property="contains-pointer" gs:dll-name="gtk-4" gs:managed-name="ContainsPointer" gs:gobject-property="contains-pointer">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="304">Returns if a pointer is within @self or one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollermotion.h" line="48" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="310">%TRUE if a pointer is within @self or one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="306">a `GtkEventControllerMotion`</doc>
+            <type name="EventControllerMotion" c:type="GtkEventControllerMotion*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="contains_pointer" c:identifier="gtk_event_controller_motion_contains_pointer" glib:get-property="contains-pointer" gs:dll-name="gtk-4" gs:managed-name="GetContainsPointer" gs:property-getter-for="ContainsPointer" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="304">Returns if a pointer is within @self or one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollermotion.h" line="48" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="310">%TRUE if a pointer is within @self or one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="306">a `GtkEventControllerMotion`</doc>
+            <type name="EventControllerMotion" c:type="GtkEventControllerMotion*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="is_pointer" glib:get-property="is-pointer" gs:dll-name="gtk-4" gs:managed-name="IsPointer" gs:gobject-property="is-pointer">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="320">Returns if a pointer is within @self, but not one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollermotion.h" line="50" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="326">%TRUE if a pointer is within @self but not one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="322">a `GtkEventControllerMotion`</doc>
+            <type name="EventControllerMotion" c:type="GtkEventControllerMotion*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="is_pointer" c:identifier="gtk_event_controller_motion_is_pointer" glib:get-property="is-pointer" gs:dll-name="gtk-4" gs:managed-name="GetIsPointer" gs:property-getter-for="IsPointer" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="320">Returns if a pointer is within @self, but not one of its children.</doc>
+        <source-position filename="gtk/gtkeventcontrollermotion.h" line="50" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="326">%TRUE if a pointer is within @self but not one of its children</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="322">a `GtkEventControllerMotion`</doc>
+            <type name="EventControllerMotion" c:type="GtkEventControllerMotion*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <property name="contains-pointer" transfer-ownership="none" getter="contains_pointer" default-value="FALSE" gs:managed-name="ContainsPointer" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="212">Whether the pointer is in the controllers widget or a descendant.
+
+See also [property@Gtk.EventControllerMotion:is-pointer].
+
+When handling crossing events, this property is updated
+before [signal@Gtk.EventControllerMotion::enter], but after
+[signal@Gtk.EventControllerMotion::leave] is emitted.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <property name="is-pointer" transfer-ownership="none" getter="is_pointer" default-value="FALSE" gs:managed-name="IsPointer" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="195">Whether the pointer is in the controllers widget itself,
+as opposed to in a descendent widget.
+
+See also [property@Gtk.EventControllerMotion:contains-pointer].
+
+When handling crossing events, this property is updated
+before [signal@Gtk.EventControllerMotion::enter], but after
+[signal@Gtk.EventControllerMotion::leave] is emitted.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <glib:signal name="enter" when="last" gs:dll-name="gtk-4" gs:managed-name="EnterSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="230">Signals that the pointer has entered the widget.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_motion" transfer-ownership="none" gs:managed-name="eventControllerMotion" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerMotion" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="233">coordinates of pointer location</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="234">coordinates of pointer location</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_motion" transfer-ownership="none" gs:managed-name="eventControllerMotion" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerMotion" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="233">coordinates of pointer location</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="234">coordinates of pointer location</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="leave" when="last" gs:dll-name="gtk-4" gs:managed-name="LeaveSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="251">Signals that the pointer has left the widget.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_motion" transfer-ownership="none" gs:managed-name="eventControllerMotion" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerMotion" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_motion" transfer-ownership="none" gs:managed-name="eventControllerMotion" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerMotion" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="motion" when="first" gs:dll-name="gtk-4" gs:managed-name="MotionSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="265">Emitted when the pointer moves inside the widget.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_motion" transfer-ownership="none" gs:managed-name="eventControllerMotion" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerMotion" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="268">the x coordinate</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="269">the y coordinate</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_motion" transfer-ownership="none" gs:managed-name="eventControllerMotion" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerMotion" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="268">the x coordinate</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollermotion.c" line="269">the y coordinate</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_event_controller_motion_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="EventControllerMotionClass" c:type="GtkEventControllerMotionClass" disguised="1" opaque="1" glib:is-gtype-struct-for="EventControllerMotion" gs:managed-name="EventControllerMotionClass">
+      <source-position filename="gtk/gtkeventcontrollermotion.h" line="39" />
+    </record>
+    <class name="EventControllerScroll" c:symbol-prefix="event_controller_scroll" c:type="GtkEventControllerScroll" parent="EventController" glib:type-name="GtkEventControllerScroll" glib:get-type="gtk_event_controller_scroll_get_type" glib:type-struct="EventControllerScrollClass" gs:managed-name="EventControllerScroll">
+      <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="20">Handles scroll events.
+
+It is capable of handling both discrete and continuous scroll
+events from mice or touchpads, abstracting them both with the
+[signal@Gtk.EventControllerScroll::scroll] signal. Deltas in
+the discrete case are multiples of 1.
+
+In the case of continuous scroll events, `GtkEventControllerScroll`
+encloses all [signal@Gtk.EventControllerScroll::scroll] emissions
+between two [signal@Gtk.EventControllerScroll::scroll-begin] and
+[signal@Gtk.EventControllerScroll::scroll-end] signals.
+
+The behavior of the event controller can be modified by the flags
+given at creation time, or modified at a later point through
+[method@Gtk.EventControllerScroll.set_flags] (e.g. because the scrolling
+conditions of the widget changed).
+
+The controller can be set up to emit motion for either/both vertical
+and horizontal scroll events through %GTK_EVENT_CONTROLLER_SCROLL_VERTICAL,
+%GTK_EVENT_CONTROLLER_SCROLL_HORIZONTAL and %GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES.
+If any axis is disabled, the respective [signal@Gtk.EventControllerScroll::scroll]
+delta will be 0. Vertical scroll events will be translated to horizontal
+motion for the devices incapable of horizontal scrolling.
+
+The event controller can also be forced to emit discrete events on all
+devices through %GTK_EVENT_CONTROLLER_SCROLL_DISCRETE. This can be used
+to implement discrete actions triggered through scroll events (e.g.
+switching across combobox options).
+
+The %GTK_EVENT_CONTROLLER_SCROLL_KINETIC flag toggles the emission of the
+[signal@Gtk.EventControllerScroll::decelerate] signal, emitted at the end
+of scrolling with two X/Y velocity arguments that are consistent with the
+motion that was received.</doc>
+      <source-position filename="gtk/gtkeventcontrollerscroll.h" line="39" />
+      <constructor name="new" c:identifier="gtk_event_controller_scroll_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="627">Creates a new event controller that will handle scroll events.</doc>
+        <source-position filename="gtk/gtkeventcontrollerscroll.h" line="75" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="633">a new `GtkEventControllerScroll`</doc>
+          <type name="EventController" c:type="GtkEventController*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="629">flags affecting the controller behavior</doc>
+            <type name="EventControllerScrollFlags" c:type="GtkEventControllerScrollFlags" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="629">flags affecting the controller behavior</doc>
+            <type name="EventControllerScrollFlags" c:type="GtkEventControllerScrollFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <gs:managed-property name="get_flags" glib:get-property="flags" gs:dll-name="gtk-4" gs:managed-name="Flags" gs:gobject-property="flags">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="663">Gets the flags conditioning the scroll controller behavior.</doc>
+        <source-position filename="gtk/gtkeventcontrollerscroll.h" line="81" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="669">the controller flags.</doc>
+          <type name="EventControllerScrollFlags" c:type="GtkEventControllerScrollFlags" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="scroll" transfer-ownership="none" gs:managed-name="scroll" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="665">a `GtkEventControllerScroll`</doc>
+            <type name="EventControllerScroll" c:type="GtkEventControllerScroll*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_flags" c:identifier="gtk_event_controller_scroll_get_flags" glib:get-property="flags" gs:dll-name="gtk-4" gs:managed-name="GetFlags" gs:property-getter-for="Flags" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="663">Gets the flags conditioning the scroll controller behavior.</doc>
+        <source-position filename="gtk/gtkeventcontrollerscroll.h" line="81" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="669">the controller flags.</doc>
+          <type name="EventControllerScrollFlags" c:type="GtkEventControllerScrollFlags" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="scroll" transfer-ownership="none" gs:managed-name="scroll" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="665">a `GtkEventControllerScroll`</doc>
+            <type name="EventControllerScroll" c:type="GtkEventControllerScroll*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_unit" version="4.8" gs:dll-name="gtk-4" gs:managed-name="Unit">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="680">Gets the scroll unit of the last
+[signal@Gtk.EventControllerScroll::scroll] signal received.
+
+Always returns %GDK_SCROLL_UNIT_WHEEL if the
+%GTK_EVENT_CONTROLLER_SCROLL_DISCRETE flag is set.</doc>
+        <source-position filename="gtk/gtkeventcontrollerscroll.h" line="84" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="690">the scroll unit.</doc>
+          <type name="Gdk.ScrollUnit" c:type="GdkScrollUnit" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="scroll" transfer-ownership="none" gs:managed-name="scroll" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="682">a `GtkEventControllerScroll`.</doc>
+            <type name="EventControllerScroll" c:type="GtkEventControllerScroll*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_unit" c:identifier="gtk_event_controller_scroll_get_unit" version="4.8" gs:dll-name="gtk-4" gs:managed-name="GetUnit" gs:property-getter-for="Unit" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="680">Gets the scroll unit of the last
+[signal@Gtk.EventControllerScroll::scroll] signal received.
+
+Always returns %GDK_SCROLL_UNIT_WHEEL if the
+%GTK_EVENT_CONTROLLER_SCROLL_DISCRETE flag is set.</doc>
+        <source-position filename="gtk/gtkeventcontrollerscroll.h" line="84" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="690">the scroll unit.</doc>
+          <type name="Gdk.ScrollUnit" c:type="GdkScrollUnit" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="scroll" transfer-ownership="none" gs:managed-name="scroll" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="682">a `GtkEventControllerScroll`.</doc>
+            <type name="EventControllerScroll" c:type="GtkEventControllerScroll*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_flags" c:identifier="gtk_event_controller_scroll_set_flags" glib:set-property="flags" gs:dll-name="gtk-4" gs:managed-name="SetFlags" gs:property-setter-for="Flags" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="643">Sets the flags conditioning scroll controller behavior.</doc>
+        <source-position filename="gtk/gtkeventcontrollerscroll.h" line="77" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="scroll" transfer-ownership="none" gs:managed-name="scroll" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="645">a `GtkEventControllerScroll`</doc>
+            <type name="EventControllerScroll" c:type="GtkEventControllerScroll*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="646">flags affecting the controller behavior</doc>
+            <type name="EventControllerScrollFlags" c:type="GtkEventControllerScrollFlags" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="646">flags affecting the controller behavior</doc>
+            <type name="EventControllerScrollFlags" c:type="GtkEventControllerScrollFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="flags" writable="1" transfer-ownership="none" setter="set_flags" getter="get_flags" default-value="GTK_EVENT_CONTROLLER_SCROLL_NONE" gs:managed-name="Flags" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="523">The flags affecting event controller behavior.</doc>
+        <type name="EventControllerScrollFlags" />
+      </property>
+      <glib:signal name="decelerate" when="first" gs:dll-name="gtk-4" gs:managed-name="DecelerateSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="592">Emitted after scroll is finished if the
+%GTK_EVENT_CONTROLLER_SCROLL_KINETIC flag is set.
+
+@vel_x and @vel_y express the initial velocity that was
+imprinted by the scroll events. @vel_x and @vel_y are expressed in
+pixels/ms.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="vel_x" transfer-ownership="none" gs:managed-name="velX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="595">X velocity</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="vel_y" transfer-ownership="none" gs:managed-name="velY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="596">Y velocity</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="vel_x" transfer-ownership="none" gs:managed-name="velX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="595">X velocity</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="vel_y" transfer-ownership="none" gs:managed-name="velY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="596">Y velocity</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="scroll" when="last" gs:dll-name="gtk-4" gs:managed-name="ScrollSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="550">Signals that the widget should scroll by the
+amount specified by @dx and @dy.
+
+For the representation unit of the deltas, see
+[method@Gtk.EventControllerScroll.get_unit].</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="562">%TRUE if the scroll event was handled,
+  %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="dx" transfer-ownership="none" gs:managed-name="dx" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="553">X delta</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="dy" transfer-ownership="none" gs:managed-name="dy" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="554">Y delta</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="dx" transfer-ownership="none" gs:managed-name="dx" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="553">X delta</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="dy" transfer-ownership="none" gs:managed-name="dy" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="554">Y delta</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="scroll-begin" when="first" gs:dll-name="gtk-4" gs:managed-name="ScrollBeginSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="534">Signals that a new scrolling operation has begun.
+
+It will only be emitted on devices capable of it.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="scroll-end" when="first" gs:dll-name="gtk-4" gs:managed-name="ScrollEndSignal">
+        <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.c" line="576">Signals that a scrolling operation has finished.
+
+It will only be emitted on devices capable of it.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="event_controller_scroll" transfer-ownership="none" gs:managed-name="eventControllerScroll" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="EventControllerScroll" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_event_controller_scroll_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="EventControllerScrollClass" c:type="GtkEventControllerScrollClass" disguised="1" opaque="1" glib:is-gtype-struct-for="EventControllerScroll" gs:managed-name="EventControllerScrollClass">
+      <source-position filename="gtk/gtkeventcontrollerscroll.h" line="39" />
     </record>
     <bitfield name="EventControllerScrollFlags" glib:type-name="GtkEventControllerScrollFlags" glib:get-type="gtk_event_controller_scroll_flags_get_type" c:type="GtkEventControllerScrollFlags" gs:managed-name="EventControllerScrollFlags">
       <doc xml:space="preserve" filename="gtk/gtkeventcontrollerscroll.h" line="41">Describes the behavior of a `GtkEventControllerScroll`.</doc>
@@ -41485,6 +42937,379 @@ widget voluntarily relinquishes its implicit grab.</doc>
     </class>
     <record name="GestureClickClass" c:type="GtkGestureClickClass" disguised="1" opaque="1" glib:is-gtype-struct-for="GestureClick" gs:managed-name="GestureClickClass">
       <source-position filename="gtk/gtkgestureclick.h" line="38" />
+    </record>
+    <class name="GestureDrag" c:symbol-prefix="gesture_drag" c:type="GtkGestureDrag" parent="GestureSingle" glib:type-name="GtkGestureDrag" glib:get-type="gtk_gesture_drag_get_type" glib:type-struct="GestureDragClass" gs:managed-name="GestureDrag">
+      <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="20">Recognizes drag gestures.
+
+The drag operation itself can be tracked throughout the
+[signal@Gtk.GestureDrag::drag-begin],
+[signal@Gtk.GestureDrag::drag-update] and
+[signal@Gtk.GestureDrag::drag-end] signals, and the relevant
+coordinates can be extracted through
+[method@Gtk.GestureDrag.get_offset] and
+[method@Gtk.GestureDrag.get_start_point].</doc>
+      <source-position filename="gtk/gtkgesturedrag.h" line="38" />
+      <constructor name="new" c:identifier="gtk_gesture_drag_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="209">Returns a newly created `GtkGesture` that recognizes drags.</doc>
+        <source-position filename="gtk/gtkgesturedrag.h" line="44" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="214">a newly created `GtkGestureDrag`</doc>
+          <type name="Gesture" c:type="GtkGesture*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <method name="get_offset" c:identifier="gtk_gesture_drag_get_offset" gs:dll-name="gtk-4" gs:managed-name="TryGetOffset">
+        <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="263">Gets the offset from the start point.
+
+If the @gesture is active, this function returns %TRUE and
+fills in @x and @y with the coordinates of the current point,
+as an offset to the starting drag point.</doc>
+        <source-position filename="gtk/gtkgesturedrag.h" line="51" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="275">%TRUE if the gesture is active</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture" transfer-ownership="none" gs:managed-name="gesture" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="265">a `GtkGesture`</doc>
+            <type name="GestureDrag" c:type="GtkGestureDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="x">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="266">X offset for the current point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+          <parameter name="y" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="y">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="267">Y offset for the current point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="x" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="x">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="266">X offset for the current point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+          <parameter name="y" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="y">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="267">Y offset for the current point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="get_start_point" c:identifier="gtk_gesture_drag_get_start_point" gs:dll-name="gtk-4" gs:managed-name="TryGetStartPoint">
+        <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="223">Gets the point where the drag started.
+
+If the @gesture is active, this function returns %TRUE
+and fills in @x and @y with the drag start coordinates,
+in widget-relative coordinates.</doc>
+        <source-position filename="gtk/gtkgesturedrag.h" line="47" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="235">%TRUE if the gesture is active</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture" transfer-ownership="none" gs:managed-name="gesture" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="225">a `GtkGesture`</doc>
+            <type name="GestureDrag" c:type="GtkGestureDrag*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="x">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="226">X coordinate for the drag start point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+          <parameter name="y" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="y">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="227">Y coordinate for the drag start point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="x" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="x">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="226">X coordinate for the drag start point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+          <parameter name="y" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="y">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="227">Y coordinate for the drag start point</doc>
+            <type name="gdouble" c:type="double*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <glib:signal name="drag-begin" when="last" gs:dll-name="gtk-4" gs:managed-name="DragBeginSignal">
+        <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="145">Emitted whenever dragging starts.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture_drag" transfer-ownership="none" gs:managed-name="gestureDrag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureDrag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="start_x" transfer-ownership="none" gs:managed-name="startX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="148">X coordinate, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="start_y" transfer-ownership="none" gs:managed-name="startY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="149">Y coordinate, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="gesture_drag" transfer-ownership="none" gs:managed-name="gestureDrag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureDrag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="start_x" transfer-ownership="none" gs:managed-name="startX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="148">X coordinate, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="start_y" transfer-ownership="none" gs:managed-name="startY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="149">Y coordinate, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drag-end" when="last" gs:dll-name="gtk-4" gs:managed-name="DragEndSignal">
+        <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="183">Emitted whenever the dragging is finished.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture_drag" transfer-ownership="none" gs:managed-name="gestureDrag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureDrag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="offset_x" transfer-ownership="none" gs:managed-name="offsetX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="186">X offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="offset_y" transfer-ownership="none" gs:managed-name="offsetY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="187">Y offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="gesture_drag" transfer-ownership="none" gs:managed-name="gestureDrag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureDrag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="offset_x" transfer-ownership="none" gs:managed-name="offsetX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="186">X offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="offset_y" transfer-ownership="none" gs:managed-name="offsetY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="187">Y offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="drag-update" when="last" gs:dll-name="gtk-4" gs:managed-name="DragUpdateSignal">
+        <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="164">Emitted whenever the dragging point moves.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture_drag" transfer-ownership="none" gs:managed-name="gestureDrag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureDrag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="offset_x" transfer-ownership="none" gs:managed-name="offsetX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="167">X offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="offset_y" transfer-ownership="none" gs:managed-name="offsetY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="168">Y offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="gesture_drag" transfer-ownership="none" gs:managed-name="gestureDrag" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureDrag" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="offset_x" transfer-ownership="none" gs:managed-name="offsetX" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="167">X offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="offset_y" transfer-ownership="none" gs:managed-name="offsetY" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturedrag.c" line="168">Y offset, relative to the start point</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_gesture_drag_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="GestureDragClass" c:type="GtkGestureDragClass" disguised="1" opaque="1" glib:is-gtype-struct-for="GestureDrag" gs:managed-name="GestureDragClass">
+      <source-position filename="gtk/gtkgesturedrag.h" line="38" />
+    </record>
+    <class name="GestureLongPress" c:symbol-prefix="gesture_long_press" c:type="GtkGestureLongPress" parent="GestureSingle" glib:type-name="GtkGestureLongPress" glib:get-type="gtk_gesture_long_press_get_type" glib:type-struct="GestureLongPressClass" gs:managed-name="GestureLongPress">
+      <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="21">Recognizes long press gestures.
+
+This gesture is also known as “Press and Hold”.
+
+When the timeout is exceeded, the gesture is triggering the
+[signal@Gtk.GestureLongPress::pressed] signal.
+
+If the touchpoint is lifted before the timeout passes, or if
+it drifts too far of the initial press point, the
+[signal@Gtk.GestureLongPress::cancelled] signal will be emitted.
+
+How long the timeout is before the ::pressed signal gets emitted is
+determined by the [property@Gtk.Settings:gtk-long-press-time] setting.
+It can be modified by the [property@Gtk.GestureLongPress:delay-factor]
+property.</doc>
+      <source-position filename="gtk/gtkgesturelongpress.h" line="38" />
+      <constructor name="new" c:identifier="gtk_gesture_long_press_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="332">Returns a newly created `GtkGesture` that recognizes long presses.</doc>
+        <source-position filename="gtk/gtkgesturelongpress.h" line="44" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="337">a newly created `GtkGestureLongPress`.</doc>
+          <type name="Gesture" c:type="GtkGesture*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <gs:managed-property name="get_delay_factor" glib:get-property="delay-factor" gs:dll-name="gtk-4" gs:managed-name="DelayFactor" gs:gobject-property="delay-factor">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="374">Returns the delay factor.</doc>
+        <source-position filename="gtk/gtkgesturelongpress.h" line="51" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="380">the delay factor</doc>
+          <type name="gdouble" c:type="double" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture" transfer-ownership="none" gs:managed-name="gesture" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="376">A `GtkGestureLongPress`</doc>
+            <type name="GestureLongPress" c:type="GtkGestureLongPress*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_delay_factor" c:identifier="gtk_gesture_long_press_get_delay_factor" glib:get-property="delay-factor" gs:dll-name="gtk-4" gs:managed-name="GetDelayFactor" gs:property-getter-for="DelayFactor" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="374">Returns the delay factor.</doc>
+        <source-position filename="gtk/gtkgesturelongpress.h" line="51" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="380">the delay factor</doc>
+          <type name="gdouble" c:type="double" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture" transfer-ownership="none" gs:managed-name="gesture" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="376">A `GtkGestureLongPress`</doc>
+            <type name="GestureLongPress" c:type="GtkGestureLongPress*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_delay_factor" c:identifier="gtk_gesture_long_press_set_delay_factor" glib:set-property="delay-factor" gs:dll-name="gtk-4" gs:managed-name="SetDelayFactor" gs:property-setter-for="DelayFactor" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="346">Applies the given delay factor.
+
+The default long press time will be multiplied by this value.
+Valid values are in the range [0.5..2.0].</doc>
+        <source-position filename="gtk/gtkgesturelongpress.h" line="47" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture" transfer-ownership="none" gs:managed-name="gesture" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="348">A `GtkGestureLongPress`</doc>
+            <type name="GestureLongPress" c:type="GtkGestureLongPress*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="delay_factor" transfer-ownership="none" gs:managed-name="delayFactor" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="349">The delay factor to apply</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="delay_factor" transfer-ownership="none" gs:managed-name="delayFactor" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="349">The delay factor to apply</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="delay-factor" writable="1" transfer-ownership="none" setter="set_delay_factor" getter="get_delay_factor" default-value="1.000000" gs:managed-name="DelayFactor" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="283">Factor by which to modify the default timeout.</doc>
+        <type name="gdouble" c:type="gdouble" />
+      </property>
+      <glib:signal name="cancelled" when="last" gs:dll-name="gtk-4" gs:managed-name="CancelledSignal">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="316">Emitted whenever a press moved too far, or was released
+before [signal@Gtk.GestureLongPress::pressed] happened.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture_long_press" transfer-ownership="none" gs:managed-name="gestureLongPress" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureLongPress" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="gesture_long_press" transfer-ownership="none" gs:managed-name="gestureLongPress" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureLongPress" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <glib:signal name="pressed" when="last" gs:dll-name="gtk-4" gs:managed-name="PressedSignal">
+        <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="295">Emitted whenever a press goes unmoved/unreleased longer than
+what the GTK defaults tell.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="gesture_long_press" transfer-ownership="none" gs:managed-name="gestureLongPress" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureLongPress" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="298">the X coordinate where the press happened, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="299">the Y coordinate where the press happened, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="gesture_long_press" transfer-ownership="none" gs:managed-name="gestureLongPress" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="GestureLongPress" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="298">the X coordinate where the press happened, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkgesturelongpress.c" line="299">the Y coordinate where the press happened, relative to the widget allocation</doc>
+            <type name="gdouble" c:type="gdouble" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_gesture_long_press_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="GestureLongPressClass" c:type="GtkGestureLongPressClass" disguised="1" opaque="1" glib:is-gtype-struct-for="GestureLongPress" gs:managed-name="GestureLongPressClass">
+      <source-position filename="gtk/gtkgesturelongpress.h" line="38" />
     </record>
     <class name="GestureSingle" c:symbol-prefix="gesture_single" c:type="GtkGestureSingle" parent="Gesture" glib:type-name="GtkGestureSingle" glib:get-type="gtk_gesture_single_get_type" glib:type-struct="GestureSingleClass" gs:managed-name="GestureSingle">
       <doc xml:space="preserve" filename="gtk/gtkgesturesingle.c" line="21">A `GtkGesture` subclass optimized for singe-touch and mouse gestures.
@@ -76409,6 +78234,38 @@ when the widget has focus.</doc>
     <record name="ShortcutControllerClass" c:type="GtkShortcutControllerClass" disguised="1" opaque="1" glib:is-gtype-struct-for="ShortcutController" gs:managed-name="ShortcutControllerClass">
       <source-position filename="gtk/gtkshortcutcontroller.h" line="39" />
     </record>
+    <callback name="ShortcutFunc" c:type="GtkShortcutFunc" gs:dll-name="gtk-4" gs:managed-name="ShortcutFunc">
+      <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="32">Type for shortcuts based on user callbacks.</doc>
+      <source-position filename="gtk/gtkshortcutaction.h" line="42" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="40">true if the action was successful</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </return-value>
+      <parameters>
+        <parameter name="widget" transfer-ownership="none" gs:managed-name="widget" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="34">The widget passed to the activation</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="args" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="args" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="35">The arguments passed to the activation</doc>
+          <type name="GLib.Variant" c:type="GVariant*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="2" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="36">The user data provided when activating the action</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="widget" transfer-ownership="none" gs:managed-name="widget" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="34">The widget passed to the activation</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="args" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="args" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="35">The arguments passed to the activation</doc>
+          <type name="GLib.Variant" c:type="GVariant*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
     <interface name="ShortcutManager" c:symbol-prefix="shortcut_manager" c:type="GtkShortcutManager" glib:type-name="GtkShortcutManager" glib:get-type="gtk_shortcut_manager_get_type" glib:type-struct="ShortcutManagerInterface" gs:managed-name="IShortcutManager">
       <doc xml:space="preserve" filename="gtk/gtkshortcutmanager.c" line="26">An interface that is used to implement shortcut scopes.
 

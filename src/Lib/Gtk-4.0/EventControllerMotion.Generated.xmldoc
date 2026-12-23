@@ -1,0 +1,88 @@
+<declaration>
+
+<member name='EventControllerMotion.ContainsPointer'>
+<summary>
+Returns if a pointer is within this instance or one of its children.
+</summary>
+</member>
+
+<member name='EventControllerMotion.IsPointer'>
+<summary>
+Returns if a pointer is within this instance, but not one of its children.
+</summary>
+</member>
+
+<member name='EventControllerMotion.EventControllerMotion()'>
+<summary>
+Creates a new event controller that will handle motion events.
+</summary>
+</member>
+
+<member name='EnterSignalHandler'>
+<summary>
+Signals that the pointer has entered the widget.
+</summary>
+<param name="eventControllerMotion">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+coordinates of pointer location
+</param>
+<param name="y">
+coordinates of pointer location
+</param>
+</member>
+
+<member name='EventControllerMotion.EnterSignal'>
+<seealso cref="EnterSignalHandler"/>
+</member>
+
+<member name='LeaveSignalHandler'>
+<summary>
+Signals that the pointer has left the widget.
+</summary>
+<param name="eventControllerMotion">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EventControllerMotion.LeaveSignal'>
+<seealso cref="LeaveSignalHandler"/>
+</member>
+
+<member name='MotionSignalHandler'>
+<summary>
+Emitted when the pointer moves inside the widget.
+</summary>
+<param name="eventControllerMotion">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+the x coordinate
+</param>
+<param name="y">
+the y coordinate
+</param>
+</member>
+
+<member name='EventControllerMotion.MotionSignal'>
+<seealso cref="MotionSignalHandler"/>
+</member>
+
+<member name='EventControllerMotion'>
+<summary>
+Tracks the pointer position.
+</summary>
+<remarks>
+<para>
+The event controller offers <see cref="EventControllerMotion.EnterSignal"/>
+and <see cref="EventControllerMotion.LeaveSignal"/> signals, as well as
+<see cref="EventControllerMotion.IsPointer"/> and
+<see cref="EventControllerMotion.ContainsPointer"/> properties
+which are updated to reflect changes in the pointer position as it
+moves over the widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

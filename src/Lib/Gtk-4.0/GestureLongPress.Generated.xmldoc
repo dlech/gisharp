@@ -1,0 +1,80 @@
+<declaration>
+
+<member name='GestureLongPress.DelayFactor'>
+<summary>
+Returns the delay factor.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='GestureLongPress.GestureLongPress()'>
+<summary>
+Returns a newly created `GtkGesture` that recognizes long presses.
+</summary>
+</member>
+
+<member name='CancelledSignalHandler'>
+<summary>
+Emitted whenever a press moved too far, or was released
+before <see cref="GestureLongPress.PressedSignal"/> happened.
+</summary>
+<param name="gestureLongPress">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='GestureLongPress.CancelledSignal'>
+<seealso cref="CancelledSignalHandler"/>
+</member>
+
+<member name='PressedSignalHandler'>
+<summary>
+Emitted whenever a press goes unmoved/unreleased longer than
+what the GTK defaults tell.
+</summary>
+<param name="gestureLongPress">
+the instance on which the signal was invoked
+</param>
+<param name="x">
+the X coordinate where the press happened, relative to the widget allocation
+</param>
+<param name="y">
+the Y coordinate where the press happened, relative to the widget allocation
+</param>
+</member>
+
+<member name='GestureLongPress.PressedSignal'>
+<seealso cref="PressedSignalHandler"/>
+</member>
+
+<member name='GestureLongPress'>
+<summary>
+Recognizes long press gestures.
+</summary>
+<remarks>
+<para>
+This gesture is also known as “Press and Hold”.
+</para>
+<para>
+When the timeout is exceeded, the gesture is triggering the
+<see cref="GestureLongPress.PressedSignal"/> signal.
+</para>
+<para>
+If the touchpoint is lifted before the timeout passes, or if
+it drifts too far of the initial press point, the
+<see cref="GestureLongPress.CancelledSignal"/> signal will be emitted.
+</para>
+<para>
+How long the timeout is before the ::pressed signal gets emitted is
+determined by the <see cref="Settings.GtkLongPressTime"/> setting.
+It can be modified by the <see cref="GestureLongPress.DelayFactor"/>
+property.
+</para>
+</remarks>
+</member>
+
+</declaration>

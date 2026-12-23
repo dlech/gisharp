@@ -1,0 +1,127 @@
+<declaration>
+
+<member name='GestureDrag.GestureDrag()'>
+<summary>
+Returns a newly created `GtkGesture` that recognizes drags.
+</summary>
+</member>
+
+<member name='DragBeginSignalHandler'>
+<summary>
+Emitted whenever dragging starts.
+</summary>
+<param name="gestureDrag">
+the instance on which the signal was invoked
+</param>
+<param name="startX">
+X coordinate, relative to the widget allocation
+</param>
+<param name="startY">
+Y coordinate, relative to the widget allocation
+</param>
+</member>
+
+<member name='GestureDrag.DragBeginSignal'>
+<seealso cref="DragBeginSignalHandler"/>
+</member>
+
+<member name='DragEndSignalHandler'>
+<summary>
+Emitted whenever the dragging is finished.
+</summary>
+<param name="gestureDrag">
+the instance on which the signal was invoked
+</param>
+<param name="offsetX">
+X offset, relative to the start point
+</param>
+<param name="offsetY">
+Y offset, relative to the start point
+</param>
+</member>
+
+<member name='GestureDrag.DragEndSignal'>
+<seealso cref="DragEndSignalHandler"/>
+</member>
+
+<member name='DragUpdateSignalHandler'>
+<summary>
+Emitted whenever the dragging point moves.
+</summary>
+<param name="gestureDrag">
+the instance on which the signal was invoked
+</param>
+<param name="offsetX">
+X offset, relative to the start point
+</param>
+<param name="offsetY">
+Y offset, relative to the start point
+</param>
+</member>
+
+<member name='GestureDrag.DragUpdateSignal'>
+<seealso cref="DragUpdateSignalHandler"/>
+</member>
+
+<member name='GestureDrag.TryGetOffset(double,double)'>
+<summary>
+Gets the offset from the start point.
+</summary>
+<remarks>
+<para>
+If this instance is active, this function returns <c>true</c> and
+fills in <paramref name="x"/> and <paramref name="y"/> with the coordinates of the current point,
+as an offset to the starting drag point.
+</para>
+</remarks>
+<param name="x">
+X offset for the current point
+</param>
+<param name="y">
+Y offset for the current point
+</param>
+<returns>
+<c>true</c> if the gesture is active
+</returns>
+</member>
+
+<member name='GestureDrag.TryGetStartPoint(double,double)'>
+<summary>
+Gets the point where the drag started.
+</summary>
+<remarks>
+<para>
+If this instance is active, this function returns <c>true</c>
+and fills in <paramref name="x"/> and <paramref name="y"/> with the drag start coordinates,
+in widget-relative coordinates.
+</para>
+</remarks>
+<param name="x">
+X coordinate for the drag start point
+</param>
+<param name="y">
+Y coordinate for the drag start point
+</param>
+<returns>
+<c>true</c> if the gesture is active
+</returns>
+</member>
+
+<member name='GestureDrag'>
+<summary>
+Recognizes drag gestures.
+</summary>
+<remarks>
+<para>
+The drag operation itself can be tracked throughout the
+<see cref="GestureDrag.DragBeginSignal"/>,
+<see cref="GestureDrag.DragUpdateSignal"/> and
+<see cref="GestureDrag.DragEndSignal"/> signals, and the relevant
+coordinates can be extracted through
+<see cref="GestureDrag.TryGetOffset(out double,out double)"/> and
+<see cref="GestureDrag.TryGetStartPoint(out double,out double)"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

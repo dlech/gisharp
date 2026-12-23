@@ -96,7 +96,7 @@ GTK provides various actions:
 <para>
  - <c>Gtk.MnemonicAction</c>: a shortcut action that calls
    <see cref="Widget.MnemonicActivate(bool)"/>
- - <c>Gtk.CallbackAction</c>: a shortcut action that invokes
+ - <see cref="CallbackAction"/>: a shortcut action that invokes
    a given callback
  - <c>Gtk.SignalAction</c>: a shortcut action that emits a
    given signal

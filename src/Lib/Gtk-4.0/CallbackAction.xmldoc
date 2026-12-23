@@ -1,0 +1,20 @@
+<declaration>
+
+<member name='CallbackAction.CallbackAction(GISharp.Lib.Gtk.ShortcutFunc)'>
+<summary>
+Create a custom action that calls the given <paramref name="callback"/> when
+activated.
+</summary>
+<param name="callback">
+the callback
+  to call when the action is activated
+</param>
+</member>
+
+<member name='CallbackAction'>
+<summary>
+Invokes a callback.
+</summary>
+</member>
+
+</declaration>

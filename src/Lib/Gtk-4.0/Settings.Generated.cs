@@ -707,7 +707,7 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             /// <remarks>
             /// <para>
-            /// See <c>Gtk.GestureLongPress</c>.
+            /// See <see cref="GestureLongPress"/>.
             /// </para>
             /// <para>
             /// The default value is 500.

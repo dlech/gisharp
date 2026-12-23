@@ -171,6 +171,7 @@ public sealed partial class SmokeApp : Application
             Try("errors", Errors);
             Try("list view", ListViewRows);
             Try("dialogs and files", DialogsAndFiles);
+            Try("input", Input);
             try
             {
                 await Async();
@@ -365,6 +366,35 @@ public sealed partial class SmokeApp : Application
             Check("FileError.Noent", ex.Matches(FileError.Noent));
         }
         Equal("Key.Escape", 0xff1bu, Key.Escape);
+    }
+
+    void Input()
+    {
+        var controller = new EventControllerKey();
+        var pressed = 0u;
+        controller.KeyPressedSignal += (_, keyval, _, _) =>
+        {
+            pressed = keyval;
+            return true;
+        };
+        var handled = controller.Emit<bool>(
+            Signal.Lookup<EventControllerKey>("key-pressed"),
+            default,
+            Key.Escape,
+            9u,
+            default(ModifierType)
+        );
+        Check("KeyPressedSignal", handled && pressed == Key.Escape, pressed);
+        var label = new Label("a");
+        Widget? called = null;
+        var action = new CallbackAction(
+            (widget, _) =>
+            {
+                called = widget;
+                return true;
+            }
+        );
+        Check("CallbackAction", action.Activate(default, label, null) && called == label);
     }
 
     async Task Async()

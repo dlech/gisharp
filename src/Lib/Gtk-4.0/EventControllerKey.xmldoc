@@ -1,0 +1,133 @@
+<declaration>
+
+<member name='EventControllerKey.Group'>
+<summary>
+Gets the key group of the current event of this this instance.
+</summary>
+<remarks>
+<para>
+See <c>Gdk.KeyEvent.get_layout</c>.
+</para>
+</remarks>
+</member>
+
+<member name='EventControllerKey.EventControllerKey()'>
+<summary>
+Creates a new event controller that will handle key events.
+</summary>
+</member>
+
+<member name='ImUpdateSignalHandler'>
+<summary>
+Emitted whenever the input method context filters away
+a keypress and prevents the <c>controller</c> receiving it.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.EventControllerKey.set_im_context</c> and
+<c>Gtk.IMContext.filter_keypress</c>.
+</para>
+</remarks>
+<param name="eventControllerKey">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EventControllerKey.ImUpdateSignal'>
+<seealso cref="ImUpdateSignalHandler"/>
+</member>
+
+<member name='KeyPressedSignalHandler'>
+<summary>
+Emitted whenever a key is pressed.
+</summary>
+<param name="eventControllerKey">
+the instance on which the signal was invoked
+</param>
+<param name="keyval">
+the pressed key.
+</param>
+<param name="keycode">
+the raw code of the pressed key.
+</param>
+<param name="state">
+the bitmask, representing the state of modifier keys and pointer buttons.
+</param>
+<returns>
+<c>true</c> if the key press was handled, <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='EventControllerKey.KeyPressedSignal'>
+<seealso cref="KeyPressedSignalHandler"/>
+</member>
+
+<member name='KeyReleasedSignalHandler'>
+<summary>
+Emitted whenever a key is released.
+</summary>
+<param name="eventControllerKey">
+the instance on which the signal was invoked
+</param>
+<param name="keyval">
+the released key.
+</param>
+<param name="keycode">
+the raw code of the released key.
+</param>
+<param name="state">
+the bitmask, representing the state of modifier keys and pointer buttons.
+</param>
+</member>
+
+<member name='EventControllerKey.KeyReleasedSignal'>
+<seealso cref="KeyReleasedSignalHandler"/>
+</member>
+
+<member name='ModifiersSignalHandler'>
+<summary>
+Emitted whenever the state of modifier keys and pointer buttons change.
+</summary>
+<param name="eventControllerKey">
+the instance on which the signal was invoked
+</param>
+<param name="state">
+the bitmask, representing the new state of modifier keys and
+  pointer buttons.
+</param>
+<returns>
+whether to ignore modifiers
+</returns>
+</member>
+
+<member name='EventControllerKey.ModifiersSignal'>
+<seealso cref="ModifiersSignalHandler"/>
+</member>
+
+<member name='EventControllerKey.Forward(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Forwards the current event of this this instance to a <paramref name="widget"/>.
+</summary>
+<remarks>
+<para>
+This function can only be used in handlers for the
+<see cref="EventControllerKey.KeyPressedSignal"/>,
+<see cref="EventControllerKey.KeyReleasedSignal"/>
+or <see cref="EventControllerKey.ModifiersSignal"/> signals.
+</para>
+</remarks>
+<param name="widget">
+a `GtkWidget`
+</param>
+<returns>
+whether the <paramref name="widget"/> handled the event
+</returns>
+</member>
+
+<member name='EventControllerKey'>
+<summary>
+Provides access to key events.
+</summary>
+</member>
+
+</declaration>

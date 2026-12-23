@@ -1,0 +1,86 @@
+<declaration>
+
+<member name='EventControllerFocus.ContainsFocus'>
+<summary>
+Returns <c>true</c> if focus is within this instance or one of its children.
+</summary>
+</member>
+
+<member name='EventControllerFocus.IsFocus'>
+<summary>
+Returns <c>true</c> if focus is within this instance, but not one of its children.
+</summary>
+</member>
+
+<member name='EventControllerFocus.EventControllerFocus()'>
+<summary>
+Creates a new event controller that will handle focus events.
+</summary>
+</member>
+
+<member name='EnterSignalHandler'>
+<summary>
+Emitted whenever the focus enters into the widget or one
+of its descendents.
+</summary>
+<remarks>
+<para>
+Note that this means you may not get an ::enter signal
+even though the widget becomes the focus location, in
+certain cases (such as when the focus moves from a descendent
+of the widget to the widget itself). If you are interested
+in these cases, you can monitor the
+<see cref="EventControllerFocus.IsFocus"/>
+property for changes.
+</para>
+</remarks>
+<param name="eventControllerFocus">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EventControllerFocus.EnterSignal'>
+<seealso cref="EnterSignalHandler"/>
+</member>
+
+<member name='LeaveSignalHandler'>
+<summary>
+Emitted whenever the focus leaves the widget hierarchy
+that is rooted at the widget that the controller is attached to.
+</summary>
+<remarks>
+<para>
+Note that this means you may not get a ::leave signal
+even though the focus moves away from the widget, in
+certain cases (such as when the focus moves from the widget
+to a descendent). If you are interested in these cases, you
+can monitor the <see cref="EventControllerFocus.IsFocus"/>
+property for changes.
+</para>
+</remarks>
+<param name="eventControllerFocus">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EventControllerFocus.LeaveSignal'>
+<seealso cref="LeaveSignalHandler"/>
+</member>
+
+<member name='EventControllerFocus'>
+<summary>
+Tracks keyboard focus.
+</summary>
+<remarks>
+<para>
+The event controller offers <see cref="EventControllerFocus.EnterSignal"/>
+and <see cref="EventControllerFocus.LeaveSignal"/> signals, as well as
+<see cref="EventControllerFocus.IsFocus"/> and
+<see cref="EventControllerFocus.ContainsFocus"/> properties
+which are updated to reflect focus changes inside the widget hierarchy
+that is rooted at the controllers widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

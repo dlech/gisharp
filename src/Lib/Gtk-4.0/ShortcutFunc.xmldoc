@@ -1,0 +1,9 @@
+<declaration>
+
+<member name='ShortcutFunc'>
+<summary>
+Type for shortcuts based on user callbacks.
+</summary>
+</member>
+
+</declaration>

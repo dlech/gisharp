@@ -1,0 +1,170 @@
+<declaration>
+
+<member name='EventControllerScroll.Flags'>
+<summary>
+Gets the flags conditioning the scroll controller behavior.
+</summary>
+</member>
+
+<member name='EventControllerScroll.Unit'>
+<summary>
+Gets the scroll unit of the last
+<see cref="EventControllerScroll.ScrollSignal"/> signal received.
+</summary>
+<remarks>
+<para>
+Always returns %GDK_SCROLL_UNIT_WHEEL if the
+<see cref="EventControllerScrollFlags.Discrete"/> flag is set.
+</para>
+</remarks>
+</member>
+
+<member name='EventControllerScroll.EventControllerScroll(GISharp.Lib.Gtk.EventControllerScrollFlags)'>
+<summary>
+Creates a new event controller that will handle scroll events.
+</summary>
+<param name="flags">
+flags affecting the controller behavior
+</param>
+</member>
+
+<member name='DecelerateSignalHandler'>
+<summary>
+Emitted after scroll is finished if the
+<see cref="EventControllerScrollFlags.Kinetic"/> flag is set.
+</summary>
+<remarks>
+<para>
+<paramref name="velX"/> and <paramref name="velY"/> express the initial velocity that was
+imprinted by the scroll events. <paramref name="velX"/> and <paramref name="velY"/> are expressed in
+pixels/ms.
+</para>
+</remarks>
+<param name="eventControllerScroll">
+the instance on which the signal was invoked
+</param>
+<param name="velX">
+X velocity
+</param>
+<param name="velY">
+Y velocity
+</param>
+</member>
+
+<member name='EventControllerScroll.DecelerateSignal'>
+<seealso cref="DecelerateSignalHandler"/>
+</member>
+
+<member name='ScrollSignalHandler'>
+<summary>
+Signals that the widget should scroll by the
+amount specified by <paramref name="dx"/> and <paramref name="dy"/>.
+</summary>
+<remarks>
+<para>
+For the representation unit of the deltas, see
+<see cref="EventControllerScroll.Unit"/>.
+</para>
+</remarks>
+<param name="eventControllerScroll">
+the instance on which the signal was invoked
+</param>
+<param name="dx">
+X delta
+</param>
+<param name="dy">
+Y delta
+</param>
+<returns>
+<c>true</c> if the scroll event was handled,
+  <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='EventControllerScroll.ScrollSignal'>
+<seealso cref="ScrollSignalHandler"/>
+</member>
+
+<member name='ScrollBeginSignalHandler'>
+<summary>
+Signals that a new scrolling operation has begun.
+</summary>
+<remarks>
+<para>
+It will only be emitted on devices capable of it.
+</para>
+</remarks>
+<param name="eventControllerScroll">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EventControllerScroll.ScrollBeginSignal'>
+<seealso cref="ScrollBeginSignalHandler"/>
+</member>
+
+<member name='ScrollEndSignalHandler'>
+<summary>
+Signals that a scrolling operation has finished.
+</summary>
+<remarks>
+<para>
+It will only be emitted on devices capable of it.
+</para>
+</remarks>
+<param name="eventControllerScroll">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EventControllerScroll.ScrollEndSignal'>
+<seealso cref="ScrollEndSignalHandler"/>
+</member>
+
+<member name='EventControllerScroll'>
+<summary>
+Handles scroll events.
+</summary>
+<remarks>
+<para>
+It is capable of handling both discrete and continuous scroll
+events from mice or touchpads, abstracting them both with the
+<see cref="EventControllerScroll.ScrollSignal"/> signal. Deltas in
+the discrete case are multiples of 1.
+</para>
+<para>
+In the case of continuous scroll events, `GtkEventControllerScroll`
+encloses all <see cref="EventControllerScroll.ScrollSignal"/> emissions
+between two <see cref="EventControllerScroll.ScrollBeginSignal"/> and
+<see cref="EventControllerScroll.ScrollEndSignal"/> signals.
+</para>
+<para>
+The behavior of the event controller can be modified by the flags
+given at creation time, or modified at a later point through
+<see cref="EventControllerScroll.Flags"/> (e.g. because the scrolling
+conditions of the widget changed).
+</para>
+<para>
+The controller can be set up to emit motion for either/both vertical
+and horizontal scroll events through <see cref="EventControllerScrollFlags.Vertical"/>,
+<see cref="EventControllerScrollFlags.Horizontal"/> and <see cref="EventControllerScrollFlags.BothAxes"/>.
+If any axis is disabled, the respective <see cref="EventControllerScroll.ScrollSignal"/>
+delta will be 0. Vertical scroll events will be translated to horizontal
+motion for the devices incapable of horizontal scrolling.
+</para>
+<para>
+The event controller can also be forced to emit discrete events on all
+devices through <see cref="EventControllerScrollFlags.Discrete"/>. This can be used
+to implement discrete actions triggered through scroll events (e.g.
+switching across combobox options).
+</para>
+<para>
+The <see cref="EventControllerScrollFlags.Kinetic"/> flag toggles the emission of the
+<see cref="EventControllerScroll.DecelerateSignal"/> signal, emitted at the end
+of scrolling with two X/Y velocity arguments that are consistent with the
+motion that was received.
+</para>
+</remarks>
+</member>
+
+</declaration>

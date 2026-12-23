@@ -1,0 +1,257 @@
+<declaration>
+
+<member name='DropTargetAsync.Actions'>
+<summary>
+Gets the actions that this drop target supports.
+</summary>
+<remarks>
+<para>
+The default value is %GDK_ACTION_NONE.
+</para>
+</remarks>
+</member>
+
+<member name='DropTargetAsync.Formats'>
+<summary>
+Gets the data formats that this drop target accepts.
+</summary>
+<remarks>
+<para>
+If the result is <c>null</c>, all formats are expected to be supported.
+</para>
+</remarks>
+</member>
+
+<member name='DropTargetAsync.DropTargetAsync(GISharp.Lib.Gdk.ContentFormats?,GISharp.Lib.Gdk.DragAction)'>
+<summary>
+Creates a new `GtkDropTargetAsync` object.
+</summary>
+<param name="formats">
+the supported data formats
+</param>
+<param name="actions">
+the supported actions
+</param>
+</member>
+
+<member name='AcceptSignalHandler'>
+<summary>
+Emitted on the drop site when a drop operation is about to begin.
+</summary>
+<remarks>
+<para>
+If the drop is not accepted, <c>false</c> will be returned and the drop target
+will ignore the drop. If <c>true</c> is returned, the drop is accepted for now
+but may be rejected later via a call to <see cref="DropTargetAsync.RejectDrop(GISharp.Lib.Gdk.Drop)"/>
+or ultimately by returning <c>false</c> from a <see cref="DropTargetAsync.DropSignal"/>
+handler.
+</para>
+<para>
+The default handler for this signal decides whether to accept the drop
+based on the formats provided by the <paramref name="drop"/>.
+</para>
+<para>
+If the decision whether the drop will be accepted or rejected needs
+further processing, such as inspecting the data, this function should
+return <c>true</c> and proceed as is <paramref name="drop"/> was accepted and if it decides to
+reject the drop later, it should call <see cref="DropTargetAsync.RejectDrop(GISharp.Lib.Gdk.Drop)"/>.
+</para>
+</remarks>
+<param name="dropTargetAsync">
+the instance on which the signal was invoked
+</param>
+<param name="drop">
+the `GdkDrop`
+</param>
+<returns>
+<c>true</c> if <paramref name="drop"/> is accepted
+</returns>
+</member>
+
+<member name='DropTargetAsync.AcceptSignal'>
+<seealso cref="AcceptSignalHandler"/>
+</member>
+
+<member name='DragEnterSignalHandler'>
+<summary>
+Emitted on the drop site when the pointer enters the widget.
+</summary>
+<remarks>
+<para>
+It can be used to set up custom highlighting.
+</para>
+</remarks>
+<param name="dropTargetAsync">
+the instance on which the signal was invoked
+</param>
+<param name="drop">
+the `GdkDrop`
+</param>
+<param name="x">
+the x coordinate of the current pointer position
+</param>
+<param name="y">
+the y coordinate of the current pointer position
+</param>
+<returns>
+Preferred action for this drag operation.
+</returns>
+</member>
+
+<member name='DropTargetAsync.DragEnterSignal'>
+<seealso cref="DragEnterSignalHandler"/>
+</member>
+
+<member name='DragLeaveSignalHandler'>
+<summary>
+Emitted on the drop site when the pointer leaves the widget.
+</summary>
+<remarks>
+<para>
+Its main purpose it to undo things done in
+`GtkDropTargetAsync`::drag-enter.
+</para>
+</remarks>
+<param name="dropTargetAsync">
+the instance on which the signal was invoked
+</param>
+<param name="drop">
+the `GdkDrop`
+</param>
+</member>
+
+<member name='DropTargetAsync.DragLeaveSignal'>
+<seealso cref="DragLeaveSignalHandler"/>
+</member>
+
+<member name='DragMotionSignalHandler'>
+<summary>
+Emitted while the pointer is moving over the drop target.
+</summary>
+<param name="dropTargetAsync">
+the instance on which the signal was invoked
+</param>
+<param name="drop">
+the `GdkDrop`
+</param>
+<param name="x">
+the x coordinate of the current pointer position
+</param>
+<param name="y">
+the y coordinate of the current pointer position
+</param>
+<returns>
+Preferred action for this drag operation.
+</returns>
+</member>
+
+<member name='DropTargetAsync.DragMotionSignal'>
+<seealso cref="DragMotionSignalHandler"/>
+</member>
+
+<member name='DropSignalHandler'>
+<summary>
+Emitted on the drop site when the user drops the data onto the widget.
+</summary>
+<remarks>
+<para>
+The signal handler must determine whether the pointer position is in a
+drop zone or not. If it is not in a drop zone, it returns <c>false</c> and no
+further processing is necessary.
+</para>
+<para>
+Otherwise, the handler returns <c>true</c>. In this case, this handler will
+accept the drop. The handler must ensure that <see cref="Gdk.Drop.Finish(GISharp.Lib.Gdk.DragAction)"/>
+is called to let the source know that the drop is done. The call to
+<see cref="Gdk.Drop.Finish(GISharp.Lib.Gdk.DragAction)"/> must only be done when all data has been received.
+</para>
+<para>
+To receive the data, use one of the read functions provided by
+<see cref="Gdk.Drop"/> such as <c>Gdk.Drop.read_async</c> or
+<see cref="Gdk.Drop.ReadValueAsync(GISharp.Runtime.GType,int,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="dropTargetAsync">
+the instance on which the signal was invoked
+</param>
+<param name="drop">
+the `GdkDrop`
+</param>
+<param name="x">
+the x coordinate of the current pointer position
+</param>
+<param name="y">
+the y coordinate of the current pointer position
+</param>
+<returns>
+whether the drop is accepted at the given pointer position
+</returns>
+</member>
+
+<member name='DropTargetAsync.DropSignal'>
+<seealso cref="DropSignalHandler"/>
+</member>
+
+<member name='DropTargetAsync.RejectDrop(GISharp.Lib.Gdk.Drop)'>
+<summary>
+Sets the <paramref name="drop"/> as not accepted on this drag site.
+</summary>
+<remarks>
+<para>
+This function should be used when delaying the decision
+on whether to accept a drag or not until after reading
+the data.
+</para>
+</remarks>
+<param name="drop">
+the `GdkDrop` of an ongoing drag operation
+</param>
+</member>
+
+<member name='DropTargetAsync'>
+<summary>
+An event controller to receive Drag-and-Drop operations, asynchronously.
+</summary>
+<remarks>
+<para>
+It is the more complete but also more complex method of handling drop
+operations compared to <see cref="DropTarget"/>, and you should only use
+it if `GtkDropTarget` doesn't provide all the features you need.
+</para>
+<para>
+To use a `GtkDropTargetAsync` to receive drops on a widget, you create
+a `GtkDropTargetAsync` object, configure which data formats and actions
+you support, connect to its signals, and then attach it to the widget
+with <see cref="Widget.AddController(GISharp.Lib.Gtk.EventController)"/>.
+</para>
+<para>
+During a drag operation, the first signal that a `GtkDropTargetAsync`
+emits is <see cref="DropTargetAsync.AcceptSignal"/>, which is meant to determine
+whether the target is a possible drop site for the ongoing drop. The
+default handler for the ::accept signal accepts the drop if it finds
+a compatible data format and an action that is supported on both sides.
+</para>
+<para>
+If it is, and the widget becomes a target, you will receive a
+<see cref="DropTargetAsync.DragEnterSignal"/> signal, followed by
+<see cref="DropTargetAsync.DragMotionSignal"/> signals as the pointer moves,
+optionally a <see cref="DropTargetAsync.DropSignal"/> signal when a drop happens,
+and finally a <see cref="DropTargetAsync.DragLeaveSignal"/> signal when the
+pointer moves off the widget.
+</para>
+<para>
+The ::drag-enter and ::drag-motion handler return a `GdkDragAction`
+to update the status of the ongoing operation. The ::drop handler
+should decide if it ultimately accepts the drop and if it does, it
+should initiate the data transfer and finish the operation by calling
+<see cref="Gdk.Drop.Finish(GISharp.Lib.Gdk.DragAction)"/>.
+</para>
+<para>
+Between the ::drag-enter and ::drag-leave signals the widget is a
+current drop target, and will receive the <see cref="StateFlags.DropActive"/>
+state, which can be used by themes to style the widget as a drop target.
+</para>
+</remarks>
+</member>
+
+</declaration>
