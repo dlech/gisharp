@@ -816,6 +816,13 @@ namespace GISharp.Analyzers
                 : HasRequiredMembers(type)
                     ? $"static (handle, ownership) => {typeName}.__New_{hash:x8}(handle, ownership)"
                 : $"static (handle, ownership) => new {typeName}(handle, ownership)";
+            // (the types whose GTypes its class init needs: the runtime runs
+            // their module initializers before it registers the class)
+            var types = ClassInitTypes(type, model, properties);
+            var classInitTypes =
+                types.Count == 0
+                    ? ""
+                    : $", new global::System.Type[] {{ {string.Join(", ", types.Select(x => $"typeof({x})"))} }}";
             sb.AppendLine(
                 $$"""
                 {{Never}}
@@ -825,7 +832,7 @@ namespace GISharp.Analyzers
                         {{Literal(model.Name!)}},
                         typeof({{typeName}}),
                         static () => {{typeName}}.__RegisterGType_{{hash:x8}}(),
-                        {{factory}}
+                        {{factory}}{{classInitTypes}}
                     );
                 """
             );
@@ -865,6 +872,64 @@ namespace GISharp.Analyzers
             }
             sb.AppendLine("}");
             sb.AppendLine();
+        }
+
+        // the types whose GTypes the class init of a class needs, which it
+        // gets under the runtime's lock, once each, in order: of its
+        // properties that it installs, of the return values and parameters of
+        // its signals, and its interfaces (the runtime runs their module
+        // initializers before it takes the lock, as a module initializer on
+        // another thread can wait for it)
+        static List<string> ClassInitTypes(
+            INamedTypeSymbol type,
+            GTypeModel model,
+            List<GPropertyModel> properties
+        )
+        {
+            var types = new List<string>();
+            void Add(ITypeSymbol t)
+            {
+                var name = t.ToDisplayString(typeofFormat);
+                if (!types.Contains(name))
+                {
+                    types.Add(name);
+                }
+            }
+            foreach (var p in properties)
+            {
+                if (
+                    p.IsRegistered
+                    && p.Kind is not null
+                    && p.Overridden is null
+                    && !p.ImplementsInterfaceGProperty
+                )
+                {
+                    Add(p.Symbol.Type);
+                }
+            }
+            foreach (var signal in model.Signals)
+            {
+                if (
+                    GTypeRulesAnalyzer.IsSignalShape(signal, default)
+                    && signal.Symbol.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
+                    && signal.InvalidTypes.Length == 0
+                )
+                {
+                    foreach (var x in invoke.Parameters)
+                    {
+                        Add(x.Type);
+                    }
+                    if (!invoke.ReturnsVoid)
+                    {
+                        Add(invoke.ReturnType);
+                    }
+                }
+            }
+            foreach (var (@interface, _) in InterfacesToAdd(type, out _))
+            {
+                Add(@interface);
+            }
+            return types;
         }
 
         // the closed types of generic containers (an Opaque with a public

@@ -124,6 +124,38 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        // the types whose GTypes the class init of a class defined in C# needs,
+        // by its generated code (see TypeExtensions.FromType())
+        static readonly ConcurrentDictionary<Type, Type[]> managedClassInitTypes = new();
+
+        /// <summary>
+        /// For generated code only: adds a class defined in C# to
+        /// <see cref="GTypeRegistry"/>, as
+        /// <see cref="AddManagedClass(string, Type, System.Func{GType}, Func{IntPtr, Transfer, IOpaque}?)"/>,
+        /// with the types whose GTypes its class init needs (of its
+        /// properties, its signals and its interfaces), whose module
+        /// initializers <see cref="TypeExtensions.ToGType(Type)"/> runs
+        /// before it registers the class.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddManagedClass(
+            string name,
+            Type type,
+            System.Func<GType> register,
+            Func<IntPtr, Transfer, IOpaque>? factory,
+            Type[] classInitTypes
+        )
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            ArgumentNullException.ThrowIfNull(classInitTypes);
+            managedClassInitTypes[type] = classInitTypes;
+            AddManagedClass(name, type, register, factory);
+        }
+
+        // (of a class defined in C#, see AddManagedClass())
+        internal static Type[] GetClassInitTypes(Type type) =>
+            managedClassInitTypes.TryGetValue(type, out var types) ? types : [];
+
         // the number of managedClasses that RegisterManagedClasses() registered
         static int registeredCount;
 

@@ -14,6 +14,28 @@ namespace GISharp.Test.Analyzers
 {
     public class TestGTypeClassGenerator
     {
+        static readonly object MapLock = typeof(GISharp.Lib.GObject.TypeExtensions)
+            .GetField(
+                "mapLock",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static
+            )!
+            .GetValue(null)!;
+
+        // (a thread of a test that deadlocked keeps it: the tests after it
+        // fail, as they would wait for it without a limit)
+        static void EnterMapLock() =>
+            Assert.That(
+                System.Threading.Monitor.TryEnter(MapLock, System.TimeSpan.FromSeconds(10)),
+                "mapLock is held by another thread"
+            );
+
+        [SetUp]
+        public void CheckMapLock()
+        {
+            EnterMapLock();
+            System.Threading.Monitor.Exit(MapLock);
+        }
+
         // the generated source, and the diagnostics of the generator and of
         // the compilation with the generated source (errors and warnings)
         static (string Source, Diagnostic[] Diagnostics) Run(
@@ -400,6 +422,143 @@ namespace GISharp.Test.Analyzers
             Assert.That(toGType.Join(10000), Is.True, "deadlock");
             Assert.That(touch.Join(10000), Is.True, "deadlock");
             Assert.That(gtype.Name, Is.EqualTo("TestGenDeadlock"));
+        }
+
+        // (of an enum of another assembly, whose module initializer takes
+        // mapLock on another thread, that the class init of a class needs,
+        // which runs under mapLock: FromType() runs the module initializers
+        // of the types that the class init needs before it takes mapLock,
+        // else each waits for the other)
+        // (and of a class whose module's code hasn't run, whose
+        // registration FromType() gets by running its module initializer,
+        // before it takes mapLock; when it has, its module initializer,
+        // compiled, ran that of the enum's module)
+        [TestCase(true, "A")]
+        [TestCase(false, "B")]
+        public void TestClassRegistrationOfModuleInitializerOnAnotherThread(
+            bool classModuleRan,
+            string suffix
+        )
+        {
+            var enumImage = LibraryImage(
+                $$"""
+                using GISharp.Runtime;
+                namespace L
+                {
+                    [GType("TestGenClassDeadlockE{{suffix}}")]
+                    public enum E { A, B }
+
+                    public static class C
+                    {
+                        [System.Runtime.CompilerServices.ModuleInitializer]
+                        internal static void Init()
+                        {
+                            System.AppDomain.CurrentDomain.SetData("TestGenClassDeadlockStarted{{suffix}}", true);
+                            System.Threading.Thread.Sleep(300);
+                            GISharp.Lib.GObject.TypeExtensions.ToGType(typeof(string));
+                        }
+
+                        public static void Touch() { }
+                    }
+                }
+                """,
+                "TestGenClassDeadlockE" + suffix
+            );
+            // (in one context, where the class's assembly finds the enum's)
+            var context = new System.Runtime.Loader.AssemblyLoadContext(
+                "TestGenClassDeadlock" + suffix
+            );
+            var enumAssembly = context.LoadFromStream(new MemoryStream(enumImage));
+            var classAssembly = context.LoadFromStream(
+                new MemoryStream(
+                    LibraryImage(
+                        $$"""
+                        using GISharp.Lib.GObject;
+                        using GISharp.Runtime;
+                        namespace M
+                        {
+                            [GType("TestGenClassDeadlockX{{suffix}}")]
+                            public sealed partial class X : Object
+                            {
+                                [GProperty("level")]
+                                public partial L.E Level { get; set; }
+                            }
+                        }
+                        """,
+                        "TestGenClassDeadlockX" + suffix,
+                        MetadataReference.CreateFromImage(enumImage)
+                    )
+                )
+            );
+            if (classModuleRan)
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(
+                    classAssembly.ManifestModule.ModuleHandle
+                );
+            }
+            var touch = new System.Threading.Thread(() =>
+                enumAssembly.GetType("L.C")!.GetMethod("Touch")!.Invoke(null, null)
+            )
+            {
+                IsBackground = true,
+            };
+            touch.Start();
+            while (AppDomain.CurrentDomain.GetData("TestGenClassDeadlockStarted" + suffix) is null)
+            {
+                System.Threading.Thread.Sleep(1);
+            }
+            var type = classAssembly.GetType("M.X")!;
+            var gtype = default(GISharp.Runtime.GType);
+            var error = default(Exception);
+            var toGType = new System.Threading.Thread(() =>
+            {
+                try
+                {
+                    gtype = GISharp.Lib.GObject.TypeExtensions.ToGType(type);
+                }
+                catch (Exception ex)
+                {
+                    error = ex;
+                }
+            })
+            {
+                IsBackground = true,
+            };
+            toGType.Start();
+            Assert.That(toGType.Join(10000), Is.True, "deadlock");
+            Assert.That(touch.Join(10000), Is.True, "deadlock");
+            Assert.That(error, Is.Null);
+            Assert.That(gtype.Name, Is.EqualTo("TestGenClassDeadlockX" + suffix));
+            using var objectClass = (GISharp.Lib.GObject.ObjectClass)
+                GISharp.Lib.GObject.TypeClass.Get(gtype);
+            Assert.That(
+                objectClass.FindProperty("level")!.ValueType.Name,
+                Is.EqualTo("TestGenClassDeadlockE" + suffix)
+            );
+        }
+
+        // (on the thread that holds mapLock, e.g. code that a class init
+        // runs, of an enum whose module's code hasn't run: its module
+        // initializer runs there, as there is no other way to get it)
+        [Test]
+        public void TestEnumRegistrationUnderMapLock()
+        {
+            var assembly = System.Reflection.Assembly.Load(
+                LibraryImage(
+                    "using GISharp.Runtime;\nnamespace L { [GType(\"TestGenUnderLock\")] public enum E { A } }",
+                    "TestGenUnderLock"
+                )
+            );
+            EnterMapLock();
+            try
+            {
+                var gtype = GISharp.Lib.GObject.TypeExtensions.ToGType(assembly.GetType("L.E")!);
+                Assert.That(gtype.Name, Is.EqualTo("TestGenUnderLock"));
+            }
+            finally
+            {
+                System.Threading.Monitor.Exit(MapLock);
+            }
         }
 
         [TestCase("[GType(\"TestGenProxy\", IsProxyForUnmanagedType = true)] public enum E { A }")]

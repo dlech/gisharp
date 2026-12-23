@@ -590,8 +590,16 @@ namespace GISharp.Lib.GObject
             {
                 return gtype;
             }
-            // (of an enum not registered yet: outside mapLock)
-            if (type.IsEnum)
+            // (of an enum not registered yet, and of a class defined in C#,
+            // its own and those of the types that its registration needs:
+            // outside mapLock, see RunModuleInitializer(); on the thread
+            // that holds it, e.g. code that a class init runs, only of an
+            // enum, as there is no other way to get its registration)
+            if (!Monitor.IsEntered(mapLock))
+            {
+                RunModuleInitializers(type, []);
+            }
+            else if (type.IsEnum)
             {
                 RunModuleInitializer(type);
             }
@@ -602,6 +610,56 @@ namespace GISharp.Lib.GObject
                     return gtype;
                 }
                 return Register(type);
+            }
+        }
+
+        // the module initializers that registering type runs: of an enum's
+        // module, and of a class defined in C# (whose registration its
+        // module's initializer adds), its parents' and those of the types
+        // whose GTypes their class inits need (as of the types of their
+        // properties, a class of another assembly, whose code hasn't run)
+        static void RunModuleInitializers(Type type, HashSet<Type> visited)
+        {
+            if (!visited.Add(type))
+            {
+                return;
+            }
+            if (type.HasElementType)
+            {
+                RunModuleInitializers(type.GetElementType()!, visited);
+                return;
+            }
+            if (type.IsGenericType)
+            {
+                foreach (var argument in type.GetGenericArguments())
+                {
+                    RunModuleInitializers(argument, visited);
+                }
+            }
+            if (type.IsEnum)
+            {
+                RunModuleInitializer(type);
+                return;
+            }
+            for (
+                var t = type;
+                t is not null && t.IsSubclassOf(typeof(Object)) && !IsMapped(t);
+                t = t.BaseType
+            )
+            {
+                RunModuleInitializer(t);
+                foreach (var needed in ObjectClass.GetClassInitTypes(t))
+                {
+                    RunModuleInitializers(needed, visited);
+                }
+            }
+        }
+
+        static bool IsMapped(Type type)
+        {
+            lock (mapLock)
+            {
+                return typeMap.ContainsKey(type);
             }
         }
 
