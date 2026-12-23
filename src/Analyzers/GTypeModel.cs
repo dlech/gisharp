@@ -807,9 +807,22 @@ namespace GISharp.Analyzers
                     {
                         continue;
                     }
+                    // (of a class defined in C#, one that the runtime
+                    // installs, GI1201 and GI1202 else)
+                    if (
+                        GTypeModel.IsDefinedInCSharp(t)
+                        && !(p.IsRegistered && p.IsInstance && p.Kind is not null)
+                    )
+                    {
+                        continue;
+                    }
+                    // (one that implements a GType interface's: its
+                    // override redirects to a parent's of the name, if any,
+                    // else to the interface's)
                     if (p.ImplementsInterfaceGProperty)
                     {
-                        return FlagsOf(p.InterfaceProperty!);
+                        return ParamSpecOfParents(t.BaseType, name)
+                            ?? FlagsOf(p.InterfaceProperty!, property);
                     }
                     if (p.Original is not null)
                     {
@@ -825,17 +838,28 @@ namespace GISharp.Analyzers
         /// The flags of the ParamSpec of a property with [GProperty] (of a
         /// class or a GType interface) by its accessors and Construct; of a
         /// binding, a construct-only property has no setter, but is
-        /// writable.
+        /// writable; of a class of a referenced assembly, whose non-public
+        /// accessors aren't seen, writable by its ConstructProperties
+        /// member too. Named by <paramref name="by"/>, the property of a
+        /// class that implements an interface's.
         /// </summary>
-        internal static ParamSpecFlags FlagsOf(IPropertySymbol property)
+        internal static ParamSpecFlags FlagsOf(IPropertySymbol property, IPropertySymbol? by = null)
         {
             var attribute = GTypeModel.GPropertyOf(property);
             var constructOnly = attribute is not null && ConstructOf(attribute) == 2;
-            return new ParamSpecFlags(
-                property,
-                property.GetMethod is not null,
+            var type = property.ContainingType;
+            var writable =
                 property.SetMethod is not null
-                    || constructOnly && !GTypeModel.IsDefinedInCSharp(property.ContainingType),
+                || constructOnly && !GTypeModel.IsDefinedInCSharp(type)
+                || property.DeclaringSyntaxReferences.IsEmpty
+                    && GTypeModel.IsDefinedInCSharp(type)
+                    && type.GetTypeMembers("ConstructProperties")
+                        .Any(x => !x.GetMembers(property.Name).IsEmpty);
+            return new ParamSpecFlags(
+                by ?? property,
+                property.Type,
+                property.GetMethod is not null,
+                writable,
                 constructOnly
             );
         }
@@ -947,19 +971,27 @@ namespace GISharp.Analyzers
     {
         public ParamSpecFlags(
             IPropertySymbol property,
+            ITypeSymbol valueType,
             bool readable,
             bool writable,
             bool constructOnly
         )
         {
             Property = property;
+            ValueType = valueType;
             Readable = readable;
             Writable = writable;
             ConstructOnly = constructOnly;
         }
 
-        /// <summary>The property (with [GProperty]) that makes it.</summary>
+        /// <summary>
+        /// The property (with [GProperty]) of the class that makes it (of
+        /// one that implements an interface's, that one).
+        /// </summary>
         public IPropertySymbol Property { get; }
+
+        /// <summary>The type of its value (of an interface's, that one's).</summary>
+        public ITypeSymbol ValueType { get; }
 
         public bool Readable { get; }
 

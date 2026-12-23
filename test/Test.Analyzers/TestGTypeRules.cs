@@ -3436,6 +3436,358 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1219 of a property that implements a GType interface's property
+        // whose name a C# parent's property has: GLib's
+        // g_object_class_override_property() takes the parent's (before the
+        // interface's), and then checks it against the interface's (a
+        // critical if it doesn't fit). GtkOrientable:orientation is a
+        // writable GtkOrientation.
+        //
+        // | parent's "orientation"                             | GI1219 | why |
+        // |----------------------------------------------------|--------|-----|
+        // | Orientation, Construct = Only (overridden)         | yes    | construct-only |
+        // | int                                                | yes    | another type |
+        // | Orientation, get-only                              | yes    | not writable |
+        // | int, of the grandparent                            | yes    | the same, of any C# parent |
+        // | Orientation, Construct = Only, inherited (none declared) | Kid  | the same, of the class |
+        // | int, get-only                                      | yes    | both, in one message |
+        // | int, internal (GI1201: not installed)              | none   | GLib takes the interface's |
+        // | int, of an explicit implementation                 | Kid.IOrientable.Orientation | of the property |
+        // | Orientation, get/set (overridden)                  | none   | it fits (InterfacePropertyOfParentTests) |
+        // | Orientation Dir, get/set                           | none   | the same |
+        // | the parent implements GtkOrientable                | none   | the parent's is the interface's |
+        // | int "number"                                       | none   | another name |
+        static readonly object[][] interfacePropertyOfParentCases =
+        [
+            [
+                "ConstructOnly",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\", Construct = GPropertyConstruct.Only)] public virtual GISharp.Lib.Gtk.Orientation Orientation { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public override GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                new[]
+                {
+                    new[]
+                    {
+                        "Kid.Orientation",
+                        "Par.Orientation",
+                        "is construct-only",
+                        "not be construct-only (remove Construct = GPropertyConstruct.Only)",
+                    },
+                },
+            ],
+            [
+                "OtherType",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public int Number { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                new[]
+                {
+                    new[]
+                    {
+                        "Kid.Orientation",
+                        "Par.Number",
+                        "has the type 'int', not 'GISharp.Lib.Gtk.Orientation'",
+                        "be of the type 'GISharp.Lib.Gtk.Orientation'",
+                    },
+                },
+            ],
+            [
+                "NotWritable",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public GISharp.Lib.Gtk.Orientation Dir { get; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                new[] { new[] { "Kid.Orientation", "Par.Dir", "isn't writable", "have a setter" } },
+            ],
+            [
+                "Grandparent",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public int Number { get; set; } } [GType] partial class Mid : Par { } [GType] sealed partial class Kid : Mid, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                new[]
+                {
+                    new[]
+                    {
+                        "Kid.Orientation",
+                        "Par.Number",
+                        "has the type 'int', not 'GISharp.Lib.Gtk.Orientation'",
+                        "be of the type 'GISharp.Lib.Gtk.Orientation'",
+                    },
+                },
+            ],
+            [
+                "Inherited",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\", Construct = GPropertyConstruct.Only)] public GISharp.Lib.Gtk.Orientation Orientation { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { }",
+                new[]
+                {
+                    new[]
+                    {
+                        "Kid",
+                        "Par.Orientation",
+                        "is construct-only",
+                        "not be construct-only (remove Construct = GPropertyConstruct.Only)",
+                    },
+                },
+            ],
+            [
+                "TwoProblems",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public int Number { get; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                new[]
+                {
+                    new[]
+                    {
+                        "Kid.Orientation",
+                        "Par.Number",
+                        "has the type 'int', not 'GISharp.Lib.Gtk.Orientation' and isn't writable",
+                        "be of the type 'GISharp.Lib.Gtk.Orientation' and have a setter",
+                    },
+                },
+            ],
+            [
+                "UnregisteredParent",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] internal int Number { get; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                Array.Empty<string[]>(),
+            ],
+            [
+                "Explicit",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public int Number { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { GISharp.Lib.Gtk.Orientation GISharp.Lib.Gtk.IOrientable.Orientation { get; set; } }",
+                new[]
+                {
+                    new[]
+                    {
+                        "Kid.IOrientable.Orientation",
+                        "Par.Number",
+                        "has the type 'int', not 'GISharp.Lib.Gtk.Orientation'",
+                        "be of the type 'GISharp.Lib.Gtk.Orientation'",
+                    },
+                },
+            ],
+            [
+                "Fits",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public virtual GISharp.Lib.Gtk.Orientation Orientation { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public override GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                Array.Empty<string[]>(),
+            ],
+            [
+                "FitsOtherName",
+                "[GType] partial class Par : Object { [GProperty(\"orientation\")] public GISharp.Lib.Gtk.Orientation Dir { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                Array.Empty<string[]>(),
+            ],
+            [
+                "ParentImplements",
+                "[GType] partial class Par : Object, GISharp.Lib.Gtk.IOrientableImplementation { public virtual GISharp.Lib.Gtk.Orientation Orientation { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public override GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                Array.Empty<string[]>(),
+            ],
+            [
+                "OtherName",
+                "[GType] partial class Par : Object { [GProperty(\"number\")] public int Number { get; set; } } [GType] sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation { public GISharp.Lib.Gtk.Orientation Orientation { get; set; } }",
+                Array.Empty<string[]>(),
+            ],
+        ];
+
+        // GI1219 of an interface property that a class implements by an
+        // inherited property, of no GObject property of the name: GLib
+        // finds none (the generator overrides only the class's own); and
+        // following its two fixes. Also not of a string of another type
+        // (Utf8 and string are G_TYPE_STRING), nor of a library's parent
+        // whose private setter isn't seen (writable by its
+        // ConstructProperties member).
+        //
+        // | parent's Orientation                         | GI1219 |
+        // |----------------------------------------------|--------|
+        // | without [GProperty]                          | not found |
+        // | [GProperty("dir")]                           | not found |
+        // | the same, Kid declares it with new           | none (fix 1) |
+        // | [GProperty("orientation")]                   | none (fix 2) |
+        // | of a library, [GProperty("orientation")], private set | none |
+        // | Utf8 "text" of GtkEditable's string         | none |
+        [TestCase("public GISharp.Lib.Gtk.Orientation Orientation { get; set; }", "", true)]
+        [TestCase(
+            "[GProperty(\"dir\")] public GISharp.Lib.Gtk.Orientation Orientation { get; set; }",
+            "",
+            true
+        )]
+        [TestCase(
+            "[GProperty(\"dir\")] public GISharp.Lib.Gtk.Orientation Orientation { get; set; }",
+            "public new GISharp.Lib.Gtk.Orientation Orientation { get; set; }",
+            false
+        )]
+        [TestCase(
+            "[GProperty(\"orientation\")] public GISharp.Lib.Gtk.Orientation Orientation { get; set; }",
+            "",
+            false
+        )]
+        public void TestInterfacePropertyNotFound(string parent, string child, bool notFound)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        [GType]
+                        partial class Par : Object
+                        {
+                            {{parent}}
+                        }
+
+                        [GType]
+                        sealed partial class Kid : Par, GISharp.Lib.Gtk.IOrientableImplementation
+                        {
+                            {{child}}
+                        }
+                        """
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics
+                    .Where(x =>
+                        x.Severity == DiagnosticSeverity.Error
+                        || x.Id.StartsWith("GI", StringComparison.Ordinal)
+                    )
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EqualTo(
+                    notFound
+                        ? new[]
+                        {
+                            "'Kid' implements 'IOrientable.Orientation', the GObject property 'orientation' of a GType interface, by the inherited 'Par.Orientation', which isn't a GObject property of that name, so GLib finds none for 'Kid' and refuses it: declare the property 'Orientation' in 'Kid', with new and the accessors of 'IOrientable.Orientation', or give 'Par.Orientation' [GProperty(\"orientation\")]",
+                        }
+                        : Array.Empty<string>()
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestInterfacePropertyOfLibraryParentAndString()
+        {
+            var lib = TestGTypeClassGenerator.Library(
+                Usings
+                    + """
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    namespace Lib
+                    {
+                        [GType]
+                        public partial class LibPar : Object
+                        {
+                            [GProperty("orientation")]
+                            public GISharp.Lib.Gtk.Orientation Dir { get; private set; }
+                        }
+
+                        [GType]
+                        public partial class TextPar : Object
+                        {
+                            [GProperty("text")]
+                            public GISharp.Runtime.Utf8? Txt { get; set; }
+                        }
+                    }
+                    """
+            );
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + """
+                        [GType]
+                        sealed partial class Kid : Lib.LibPar, GISharp.Lib.Gtk.IOrientableImplementation
+                        {
+                            public GISharp.Lib.Gtk.Orientation Orientation { get; set; }
+                        }
+
+                        [GType]
+                        sealed partial class Texter : Lib.TextPar, GISharp.Lib.Gtk.IEditableImplementation
+                        {
+                            public string? Text { get; set; }
+                        }
+                        """,
+                    [lib]
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Where(x => x.Id == "GI1219"),
+                Is.Empty,
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        // (of a bound parent: Gtk.Svg's uint "state", GAction's a GVariant;
+        // only not implementing the interface fixes it)
+        [Test]
+        public void TestInterfacePropertyOfBoundParent()
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + """
+                        [GType]
+                        sealed partial class MySvg : GISharp.Lib.Gtk.Svg, GISharp.Lib.Gio.IActionImplementation
+                        {
+                            public bool Enabled => true;
+
+                            public GISharp.Lib.GLib.VariantType? ParameterType => null;
+
+                            GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IAction.State => null;
+
+                            public GISharp.Lib.GLib.VariantType? StateType => null;
+
+                            void GISharp.Lib.Gio.IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+
+                            void GISharp.Lib.Gio.IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+
+                            bool GISharp.Lib.Gio.IActionImplementation.DoGetEnabled() => true;
+
+                            GISharp.Runtime.UnownedUtf8 GISharp.Lib.Gio.IActionImplementation.DoGetName() => default;
+
+                            GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IActionImplementation.DoGetParameterType() => null;
+
+                            GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IActionImplementation.DoGetState() => null;
+
+                            GISharp.Lib.GLib.Variant? GISharp.Lib.Gio.IActionImplementation.DoGetStateHint() => null;
+
+                            GISharp.Lib.GLib.VariantType? GISharp.Lib.Gio.IActionImplementation.DoGetStateType() => null;
+                        }
+                        """
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1219")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "'MySvg.IAction.State' implements 'IAction.State', the GObject property 'state' of a GType interface, but GLib takes the property 'Svg.State' of the bound parent 'Svg' of that name for it, which has the type 'uint', not 'GISharp.Lib.GLib.Variant?': don't implement IAction in a subclass of 'Svg'",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [TestCaseSource(nameof(interfacePropertyOfParentCases))]
+        public void TestInterfacePropertyOfParent(string row, string source, string[][] expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        using Object = GISharp.Lib.GObject.Object;
+
+                        {{source}}
+                        """
+                )
+                .Diagnostics;
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.Severity == DiagnosticSeverity.Error
+                    && x.Id != "GI1219"
+                    && !(row == "UnregisteredParent" && x.Id == "GI1201")
+                ),
+                Is.Empty,
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.Id == "GI1219")
+                    .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
+                Is.EquivalentTo(
+                    expected.Select(x =>
+                        $"'{x[0]}' implements 'IOrientable.Orientation', the GObject property 'orientation' of a GType interface, but GLib takes the parent's property '{x[1]}' of that name for it, which {x[2]}: change '{x[1]}' to {x[3]}{(x[0].Contains('.', StringComparison.Ordinal) ? ", or give it another name by its [GProperty]" : "")}"
+                    )
+                ),
+                row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
         // GI1112 of a class registered in C# that implements a GType
         // interface whose prerequisite (the T of its GInterface<T>) isn't a
         // parent of the class: g_type_add_interface_static() refuses it, so
