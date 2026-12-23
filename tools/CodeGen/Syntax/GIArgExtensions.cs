@@ -1069,6 +1069,18 @@ namespace GISharp.CodeGen.Syntax
                         )
                     );
                 }
+                else if (arg.Type.GirName == "guint" && $"{type}" == $"{typeof(int)}")
+                {
+                    // (the guint of a hash function as the int of
+                    // GetHashCode(): any 32 bits, so half of them are
+                    // negative; the libraries are compiled with overflow
+                    // checks)
+                    expressions.Add(
+                        ParseExpression(
+                            $"{@var}{arg.ManagedName} = unchecked(({type}){arg.ManagedName}_)"
+                        )
+                    );
+                }
                 else
                 {
                     expressions.Add(
