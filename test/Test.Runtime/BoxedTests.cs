@@ -12,6 +12,26 @@ namespace GISharp.Test.GObject
     public class BoxedTests
     {
         [Test]
+        public void TestCopyWhileAnExceptionIsPending()
+        {
+            // (as in a callback, after another callback of the same call threw)
+            using var boxed = new Boxed<object>(new object());
+            var type = Boxed.GetManagedGType(typeof(Boxed<object>));
+            GMarshal.PushUnhandledException(new InvalidOperationException("pending"));
+            try
+            {
+                Assert.That(type.Fundamental, Is.EqualTo(GType.Boxed));
+            }
+            finally
+            {
+                Assert.That(
+                    () => GMarshal.PopUnhandledException(),
+                    Throws.InnerException.TypeOf<InvalidOperationException>()
+                );
+            }
+        }
+
+        [Test]
         public void TestBoxingManagedType()
         {
             var expected = new object();

@@ -208,9 +208,10 @@ namespace GISharp.Runtime
         {
             get
             {
-                var ret = g_type_fundamental(this);
-                GMarshal.PopUnhandledException();
-                return ret;
+                // (no PopUnhandledException(): it calls nothing managed, and a
+                // proxy is made with it in a callback, where the exception
+                // of an earlier callback of the same call may be pending)
+                return g_type_fundamental(this);
             }
         }
 
