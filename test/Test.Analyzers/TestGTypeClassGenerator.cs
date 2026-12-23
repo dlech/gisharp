@@ -54,6 +54,13 @@ namespace GISharp.Test.Analyzers
             string source,
             string name = "Library",
             params MetadataReference[] more
+        ) => MetadataReference.CreateFromImage(LibraryImage(source, name, more));
+
+        // (its image, e.g. to load)
+        internal static byte[] LibraryImage(
+            string source,
+            string name = "Library",
+            params MetadataReference[] more
         )
         {
             var compilation = CSharpCompilation.Create(
@@ -82,7 +89,7 @@ namespace GISharp.Test.Analyzers
             using var image = new MemoryStream();
             var emitted = output.Emit(image);
             Assert.That(emitted.Success, string.Join("\n", emitted.Diagnostics));
-            return MetadataReference.CreateFromImage(image.ToArray());
+            return image.ToArray();
         }
 
         // (of a language version)
@@ -180,6 +187,13 @@ namespace GISharp.Test.Analyzers
             "\"TestGenEnum\",true,newint[]{0,1,2}"
         )]
         [TestCase("public enum E : uint { A = 0xFFFFFFFF }", "newint[]{-1}")]
+        // (by the unsigned value, else by declaration, as GetEnumValues(),
+        // which the runtime used before, of up to 16 values: GLib's lookups
+        // take the first of a value)
+        [TestCase(
+            "public enum E { Z = 3, A = 1, Alias = 1, M = -1 }",
+            "newint[]{1,1,3,-1},newstring[]{\"A\",\"Alias\",\"Z\",\"M\"}"
+        )]
         [TestCase(
             "public enum E { [GEnumMember(\"n\", \"k\")] A, [GEnumMember(nick: \"m\")] B }",
             "newstring[]{\"n\",\"B\"},newstring[]{\"k\",\"m\"}"
@@ -194,7 +208,7 @@ namespace GISharp.Test.Analyzers
             Assert.That(diagnostics, Is.Empty);
             Assert.That(
                 Strip(source),
-                Does.Contain("AddManagedEnum(\"TestGenEnum\"").And.Contain(expected)
+                Does.Contain(".Module,\"TestGenEnum\"").And.Contain(expected)
             );
         }
 
@@ -208,7 +222,7 @@ namespace GISharp.Test.Analyzers
                 "using GISharp.Runtime;\nnamespace Ns { public class Outer { [GType] private enum Inner { A } static Inner Use() => Inner.A; } }"
             );
             Assert.That(diagnostics, Is.Empty);
-            Assert.That(Strip(source), Does.Contain("AddManagedEnum(\"Ns-Outer+Inner\",false"));
+            Assert.That(Strip(source), Does.Contain(".Module,\"Ns-Outer+Inner\",false"));
         }
 
         [Test]
@@ -219,7 +233,173 @@ namespace GISharp.Test.Analyzers
                 "using GISharp.Runtime;\n[GType(\"TestGenFileEnum\")] file enum E { A }"
             );
             Assert.That(diagnostics, Is.Empty);
-            Assert.That(Strip(source), Does.Contain("AddManagedEnum(\"TestGenFileEnum\",false"));
+            Assert.That(Strip(source), Does.Contain(".Module,\"TestGenFileEnum\",false"));
+        }
+
+        // (two file-local enums of a name, in two files: each its own, not a
+        // hint name twice, CS8785, which drops all the generated code)
+        [Test]
+        public void TestEnumRegistrationOfFileLocalOfOneName()
+        {
+            var (source, diagnostics) = RunWithRules(
+                "",
+                "using GISharp.Runtime;\n[GType(\"TestGenFileOne\")] file enum E { A }",
+                "using GISharp.Runtime;\n[GType(\"TestGenFileTwo\")] file enum E { B }"
+            );
+            Assert.That(diagnostics, Is.Empty);
+            Assert.That(Strip(source), Does.Contain("\"TestGenFileOne\",false"));
+            Assert.That(Strip(source), Does.Contain("\"TestGenFileTwo\",false"));
+        }
+
+        // (of a library of enums only, none of whose code has run, so CoreCLR
+        // hasn't run its module initializer; and of two of one GType name in
+        // two assemblies, each its own values, as GI1104 is of one
+        // compilation only)
+        [Test]
+        public void TestEnumRegistrationOfLibraryOfEnumsOnly()
+        {
+            var one = System.Reflection.Assembly.Load(
+                LibraryImage(
+                    "using GISharp.Runtime;\nnamespace L { [GType(\"TestGenEnumOnly\")] public enum E { A, B } }",
+                    "TestGenEnumOnly1"
+                )
+            );
+            var type = one.GetType("L.E")!;
+            var gtype = GISharp.Lib.GObject.TypeExtensions.ToGType(type);
+            Assert.That(gtype.Name, Is.EqualTo("TestGenEnumOnly"));
+
+            var two = System.Reflection.Assembly.Load(
+                LibraryImage(
+                    "using GISharp.Runtime;\nnamespace L { [GType(\"TestGenEnumOnly2\")] public enum E { C = 7 } }",
+                    "TestGenEnumOnly2"
+                )
+            );
+            var three = System.Reflection.Assembly.Load(
+                LibraryImage(
+                    "using GISharp.Runtime;\nnamespace L { [GType(\"TestGenEnumOnly2\")] public enum E { D = 9 } }",
+                    "TestGenEnumOnly3"
+                )
+            );
+            // (the module initializer of three first)
+            System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(
+                three.ManifestModule.ModuleHandle
+            );
+            var twoGType = GISharp.Lib.GObject.TypeExtensions.ToGType(two.GetType("L.E")!);
+            using var enumClass = (GISharp.Lib.GObject.EnumClass)
+                GISharp.Lib.GObject.TypeClass.Get(twoGType);
+            Assert.That(GISharp.Lib.GObject.Enum.TryGetValue(enumClass, 7, out _), Is.True);
+            Assert.That(GISharp.Lib.GObject.Enum.TryGetValue(enumClass, 9, out _), Is.False);
+        }
+
+        // (the registrations of an assembly, of its enums and its signal
+        // handler delegate types, don't keep a collectible
+        // AssemblyLoadContext of it from unloading)
+        [Test]
+        public void TestRegistrationOfCollectibleAssembly()
+        {
+            var context = LoadCollectible();
+            for (var i = 0; i < 20 && context.IsAlive; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            Assert.That(context.IsAlive, Is.False);
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(
+            System.Runtime.CompilerServices.MethodImplOptions.NoInlining
+        )]
+        static WeakReference LoadCollectible()
+        {
+            var context = new System.Runtime.Loader.AssemblyLoadContext(
+                "TestGenCollectible",
+                isCollectible: true
+            );
+            using var image = new MemoryStream(
+                LibraryImage(
+                    """
+                    using GISharp.Runtime;
+                    namespace L
+                    {
+                        [GType("TestGenCollectible")]
+                        public enum E { A }
+
+                        public delegate void H();
+
+                        public static class C
+                        {
+                            [System.Runtime.CompilerServices.ModuleInitializer]
+                            internal static void Init() =>
+                                GMarshal.AddSignalCallback(typeof(H), (System.IntPtr)1);
+                        }
+                    }
+                    """,
+                    "TestGenCollectible"
+                )
+            );
+            var assembly = context.LoadFromStream(image);
+            System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(
+                assembly.ManifestModule.ModuleHandle
+            );
+            context.Unload();
+            return new WeakReference(context);
+        }
+
+        // (the module initializer of the enum's assembly, which FromType()
+        // runs, takes mapLock on another thread: FromType() runs it before
+        // taking mapLock, else each waits for the other)
+        [Test]
+        public void TestEnumRegistrationOfModuleInitializerOnAnotherThread()
+        {
+            var assembly = System.Reflection.Assembly.Load(
+                LibraryImage(
+                    """
+                    using GISharp.Runtime;
+                    namespace L
+                    {
+                        [GType("TestGenDeadlock")]
+                        public enum E { A }
+
+                        public static class C
+                        {
+                            [System.Runtime.CompilerServices.ModuleInitializer]
+                            internal static void Init()
+                            {
+                                System.AppDomain.CurrentDomain.SetData("TestGenDeadlockStarted", true);
+                                System.Threading.Thread.Sleep(300);
+                                GISharp.Lib.GObject.TypeExtensions.ToGType(typeof(string));
+                            }
+
+                            public static void Touch() { }
+                        }
+                    }
+                    """,
+                    "TestGenDeadlock"
+                )
+            );
+            var touch = new System.Threading.Thread(() =>
+                assembly.GetType("L.C")!.GetMethod("Touch")!.Invoke(null, null)
+            )
+            {
+                IsBackground = true,
+            };
+            touch.Start();
+            while (AppDomain.CurrentDomain.GetData("TestGenDeadlockStarted") is null)
+            {
+                System.Threading.Thread.Sleep(1);
+            }
+            var type = assembly.GetType("L.E")!;
+            var gtype = default(GISharp.Runtime.GType);
+            var toGType = new System.Threading.Thread(() =>
+                gtype = GISharp.Lib.GObject.TypeExtensions.ToGType(type)
+            )
+            {
+                IsBackground = true,
+            };
+            toGType.Start();
+            Assert.That(toGType.Join(10000), Is.True, "deadlock");
+            Assert.That(touch.Join(10000), Is.True, "deadlock");
+            Assert.That(gtype.Name, Is.EqualTo("TestGenDeadlock"));
         }
 
         [TestCase("[GType(\"TestGenProxy\", IsProxyForUnmanagedType = true)] public enum E { A }")]

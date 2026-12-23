@@ -168,6 +168,15 @@ namespace GISharp.Test.Runtime
                 (delegate* unmanaged[Cdecl]<void*, GISharp.Runtime.Boolean>)&Callback;
             GMarshal.AddSignalCallback(typeof(RegisteredSignalHandler), callback);
             Assert.That(handler.GetCClosureUnmanagedFunctionPointer(), Is.EqualTo(callback));
+            // (again, of the same callback; not of another)
+            GMarshal.AddSignalCallback(typeof(RegisteredSignalHandler), callback);
+            Assert.That(
+                () => GMarshal.AddSignalCallback(typeof(RegisteredSignalHandler), callback + 1),
+                Throws.ArgumentException.With.Message.Contains(
+                    "already has another registered callback"
+                )
+            );
+            Assert.That(handler.GetCClosureUnmanagedFunctionPointer(), Is.EqualTo(callback));
 
             Assert.That(
                 () => GMarshal.AddSignalCallback(typeof(string), callback),

@@ -154,11 +154,9 @@ namespace GISharp.Runtime
         }
 
         // the managed callbacks of the signal handler delegate types, by
-        // their generated code
-        static readonly System.Collections.Concurrent.ConcurrentDictionary<
-            Type,
-            IntPtr
-        > signalCallbacks = new();
+        // their generated code (weakly of the type, which a collectible
+        // AssemblyLoadContext can unload)
+        static readonly ConditionalWeakTable<Type, StrongBox<IntPtr>> signalCallbacks = new();
 
         /// <summary>
         /// For generated code only: the unmanaged callback (a static method
@@ -179,7 +177,16 @@ namespace GISharp.Runtime
             {
                 throw new ArgumentNullException(nameof(callback));
             }
-            signalCallbacks[delegateType] = callback;
+            // (once: another callback of a type, as of a binding's, would
+            // be called with arguments that it doesn't take)
+            var registered = signalCallbacks.GetValue(delegateType, _ => new(callback));
+            if (registered.Value != callback)
+            {
+                throw new ArgumentException(
+                    $"The signal handler delegate type '{delegateType}' already has another registered callback",
+                    nameof(callback)
+                );
+            }
         }
 
         /// <summary>
@@ -193,7 +200,8 @@ namespace GISharp.Runtime
         /// Pointer to the unmanaged function.
         /// </returns>
         /// <exception cref="ArgumentException">
-        /// Thrown if delegate does not have a matching managed callback method.
+        /// The delegate's type has no registered callback (see
+        /// <see cref="AddSignalCallback"/>).
         /// </exception>
         public static IntPtr GetCClosureUnmanagedFunctionPointer(this Delegate? handler)
         {
@@ -205,7 +213,7 @@ namespace GISharp.Runtime
             var type = handler.GetType();
             if (signalCallbacks.TryGetValue(type, out var callback))
             {
-                return callback;
+                return callback.Value;
             }
             // (else, of a delegate type without generated registration, by
             // reflection, which NativeAOT can break)
