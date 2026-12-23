@@ -188,6 +188,13 @@ namespace GISharp.CodeGen.Syntax
 
             foreach (var signal in signals)
             {
+                // (of one that isn't introspectable, or that failed to
+                // generate before)
+                if (signal.IsNotGenerated())
+                {
+                    list = list.AddUnboundEventDeclaration(signal);
+                    continue;
+                }
                 try
                 {
                     // (all of a signal's members or none)
@@ -204,11 +211,29 @@ namespace GISharp.CodeGen.Syntax
                 catch (Exception ex)
                 {
                     signal.LogException(ex);
-                    list = list.Add(signal.GetUnboundEventDeclaration());
+                    list = list.AddUnboundEventDeclaration(signal);
                 }
             }
 
             return list;
+        }
+
+        static SyntaxList<MemberDeclarationSyntax> AddUnboundEventDeclaration(
+            this SyntaxList<MemberDeclarationSyntax> list,
+            Signal signal
+        )
+        {
+            try
+            {
+                return list.Add(signal.GetUnboundEventDeclaration());
+            }
+            catch (Exception ex)
+            {
+                // (of its name only, which may fail too: logged, as of the
+                // signal, once)
+                signal.LogException(ex);
+                return list;
+            }
         }
 
         /// <summary>
@@ -228,7 +253,7 @@ namespace GISharp.CodeGen.Syntax
             var declaration = (EventDeclarationSyntax)
                 ParseMemberDeclaration(
                     $$"""
-                    [System.Obsolete("GISharp doesn't bind the signal \"{{signal.GirName}}\" (its parameter or return types)", true)]
+                    [System.Obsolete("GISharp doesn't bind the signal \"{{signal.GirName}}\"", true)]
                     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
                     public event System.Action? {{signal.ManagedName}} { add { } remove { } }
                     """

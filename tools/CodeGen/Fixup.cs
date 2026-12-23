@@ -744,6 +744,20 @@ namespace GISharp.CodeGen
                 .ToList();
             foreach (var element in elementsToRemove)
             {
+                // (a signal of a class or an interface that is generated:
+                // kept, as one that failed to generate, of which only an
+                // event that can't be used is generated, with its name,
+                // which GLib registers, for the analyzer, GI1210)
+                if (
+                    element.Name == glib + "signal"
+                    && element.Parent is { } parent
+                    && (parent.Name == gi + "class" || parent.Name == gi + "interface")
+                    && !parent.AncestorsAndSelf().Any(x => x.IsSkipped())
+                )
+                {
+                    element.SetAttributeValue(gs + "failed-to-generate", "1");
+                    continue;
+                }
                 element.Remove();
             }
 
