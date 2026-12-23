@@ -923,6 +923,9 @@ namespace GISharp.Test.CodeGen
                           <parameter name="n_words" transfer-ownership="none"><type name="gsize" c:type="gsize"/></parameter>
                         </parameters>
                       </function>
+                      <function name="find_names" c:identifier="test_loader_find_names">
+                        <return-value transfer-ownership="full" nullable="1"><array zero-terminated="1"><type name="utf8"/></array></return-value>
+                      </function>
                       <function name="skip" c:identifier="test_loader_skip" gs:string-array-overload="0">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -2346,6 +2349,19 @@ namespace GISharp.Test.CodeGen
             contains("a copy of the strings");
             // (one that can't be set)
             contains($"public {Unowned} Rules {{ get => GetRules(); }}");
+        }
+
+        [Test]
+        public void TestNullableStringArrayReturn()
+        {
+            var members = string.Concat(GetMembersOfLoader().Where(x => !char.IsWhiteSpace(x)));
+            Assert.That(members, Does.Contain("Strv<GISharp.Runtime.Utf8>?FindNames()"));
+            Assert.That(
+                members,
+                Does.Contain(
+                    "varret=ret_isnull?null:newGISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>("
+                )
+            );
         }
 
         [Test]

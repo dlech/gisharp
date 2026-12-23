@@ -998,10 +998,13 @@ namespace GISharp.CodeGen.Syntax
                     lengthArg = $"(int){lengthParameter.ManagedName}_";
                 }
 
-                // TODO: handle nullable case
+                var nullCheck =
+                    arg is ReturnValue && arg.IsNullable
+                        ? $"{arg.ManagedName}_ is null ? null : "
+                        : "";
                 expressions.Add(
                     ParseExpression(
-                        $"{@var}{arg.ManagedName} = new {type}((System.IntPtr){arg.ManagedName}_, {lengthArg}, {ownership})"
+                        $"{@var}{arg.ManagedName} = {nullCheck}new {type}((System.IntPtr){arg.ManagedName}_, {lengthArg}, {ownership})"
                     )
                 );
             }
@@ -1024,6 +1027,10 @@ namespace GISharp.CodeGen.Syntax
                 )
                 {
                     getter = $"new {type}({arg.ManagedName}_, {lengthArg})";
+                }
+                else if (arg is ReturnValue && arg.IsNullable)
+                {
+                    getter = $"{arg.ManagedName}_ is null ? null : {getter}";
                 }
 
                 expressions.Add(ParseExpression($"{@var}{arg.ManagedName} = {getter}"));
@@ -1143,6 +1150,15 @@ namespace GISharp.CodeGen.Syntax
                     getter = $"{arg.ManagedName}_ is null ? default({type}) : {getter}";
                 }
                 expressions.Add(ParseExpression($"{@var}{arg.ManagedName} = {getter}"));
+            }
+            else if (arg.Type.GirName is "GLib.List" or "GLib.SList" && !arg.IsNullable)
+            {
+                // (NULL is the empty list)
+                expressions.Add(
+                    ParseExpression(
+                        $"{@var}{arg.ManagedName} = new {type}((System.IntPtr){arg.ManagedName}_, {ownership})"
+                    )
+                );
             }
             else if (arg.Type.IsOpaque())
             {
