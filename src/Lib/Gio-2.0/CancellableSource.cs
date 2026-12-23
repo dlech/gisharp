@@ -36,6 +36,7 @@ namespace GISharp.Lib.Gio
             var notify_ = (delegate* unmanaged[Cdecl]<IntPtr, void>)&GMarshal.DestroyGCHandle;
             g_source_set_callback(source_, func_, data_, notify_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(source);
         }
     }
 }

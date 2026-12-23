@@ -11,11 +11,18 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// the <see cref="EnumClass"/> for the enum
         /// </summary>
-        public EnumClass EnumClass =>
-            Opaque.GetInstance<EnumClass>(
-                (IntPtr)((UnmanagedStruct*)UnsafeHandle)->EnumClass,
-                Transfer.None
-            );
+        public EnumClass EnumClass
+        {
+            get
+            {
+                var ret = Opaque.GetInstance<EnumClass>(
+                    (IntPtr)((UnmanagedStruct*)UnsafeHandle)->EnumClass,
+                    Transfer.None
+                );
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// default value for the property specified
@@ -27,6 +34,7 @@ namespace GISharp.Lib.GObject
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->DefaultValue;
                 var gType = ((UnmanagedStruct*)UnsafeHandle)->EnumClass->GTypeClass.GType;
                 var ret = (System.Enum)System.Enum.ToObject(gType.ToType(), ret_);
+                GC.KeepAlive(this);
                 return ret;
             }
         }

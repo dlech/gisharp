@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
+using System;
 using System.Threading;
 using GISharp.Runtime;
 
@@ -32,6 +33,7 @@ namespace GISharp.Lib.GLib
             {
                 SynchronizationContext.SetSynchronizationContext(oldSyncContext);
             }
+            GC.KeepAlive(this);
         }
     }
 }

@@ -77,7 +77,9 @@ namespace GISharp.Lib.GLib
             {
                 try
                 {
-                    return Data[index];
+                    var ret = Data[index];
+                    GC.KeepAlive(this);
+                    return ret;
                 }
                 catch (IndexOutOfRangeException)
                 {

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
+using System;
 using System.Runtime.InteropServices;
 using GISharp.Runtime;
 
@@ -11,17 +12,41 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// minimum value for the property specified
         /// </summary>
-        public CLong Minimum => ((UnmanagedStruct*)UnsafeHandle)->Minimum;
+        public CLong Minimum
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Minimum;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// maximum value for the property specified
         /// </summary>
-        public CLong Maximum => ((UnmanagedStruct*)UnsafeHandle)->Maximum;
+        public CLong Maximum
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Maximum;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// default value for the property specified
         /// </summary>
-        public new CLong DefaultValue => ((UnmanagedStruct*)UnsafeHandle)->DefaultValue;
+        public new CLong DefaultValue
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->DefaultValue;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         static readonly GType _GType = paramSpecTypes[5];
     }

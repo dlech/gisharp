@@ -54,9 +54,25 @@ namespace GISharp.Lib.GObject
         /// the replacement byte for bytes which don't match <see cref="CsetFirst"/>
         /// or <see cref="CsetNth"/> .
         /// </summary>
-        public sbyte Substitutor => ((UnmanagedStruct*)UnsafeHandle)->Substitutor;
+        public sbyte Substitutor
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Substitutor;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
-        uint Bitfield => ((UnmanagedStruct*)UnsafeHandle)->Bits5;
+        uint Bitfield
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Bits5;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// replace empty string by <c>null</c>

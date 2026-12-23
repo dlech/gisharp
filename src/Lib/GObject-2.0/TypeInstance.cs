@@ -15,7 +15,9 @@ namespace GISharp.Lib.GObject
         public GType GetGType()
         {
             var typeInstance = (UnmanagedStruct*)UnsafeHandle;
-            return typeInstance->GClass->GType;
+            var ret = typeInstance->GClass->GType;
+            GC.KeepAlive(this);
+            return ret;
         }
 
         /// <summary>

@@ -245,7 +245,10 @@ namespace GISharp.Lib.GLib
         public static VariantType NewTuple(params VariantType[] items)
         {
             using var itemsArray = items.ToWeakCPtrArray();
-            return NewTuple(itemsArray);
+            var ret = NewTuple(itemsArray);
+            // (itemsArray doesn't keep them)
+            GC.KeepAlive(items);
+            return ret;
         }
 
         /// <summary>
@@ -262,6 +265,7 @@ namespace GISharp.Lib.GLib
             var length_ = g_variant_type_get_string_length(type_);
             GMarshal.PopUnhandledException();
             var ret = Marshal.PtrToStringUTF8((IntPtr)ret_, (int)length_)!;
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -311,11 +315,13 @@ namespace GISharp.Lib.GLib
                         "only valid for tuple an dictionary entry types"
                     );
                 }
-                if (g_variant_type_equal(type_, (UnmanagedStruct*)Tuple.UnsafeHandle).IsTrue())
+                using var tuple = Tuple;
+                if (g_variant_type_equal(type_, (UnmanagedStruct*)tuple.UnsafeHandle).IsTrue())
                 {
                     throw new InvalidOperationException("only valid for non-generic tuple types");
                 }
                 this.type = type;
+                GC.KeepAlive(type);
             }
 
             public IEnumerator<VariantType> GetEnumerator() => new ItemsEnumerator(type);
@@ -346,7 +352,9 @@ namespace GISharp.Lib.GLib
                     {
                         throw new InvalidOperationException();
                     }
-                    return new VariantType((IntPtr)current, Transfer.None);
+                    var ret = new VariantType((IntPtr)current, Transfer.None);
+                    GC.KeepAlive(type);
+                    return ret;
                 }
             }
 
@@ -370,7 +378,9 @@ namespace GISharp.Lib.GLib
                     current = g_variant_type_next(current);
                 }
 
-                return current is not null;
+                var ret = current is not null;
+                GC.KeepAlive(type);
+                return ret;
             }
 
             public void Reset()

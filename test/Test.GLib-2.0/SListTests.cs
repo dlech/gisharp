@@ -306,5 +306,29 @@ namespace GISharp.Test.GLib
             using var other = new SList<Variant>();
             Assert.That(list, Is.Not.EqualTo(other));
         }
+
+        [Test]
+        public void TestEnumeratorKeepsList([Values] bool isWeak)
+        {
+            // (e.g. foreach over the return value of a method)
+            [System.Runtime.CompilerServices.MethodImpl(
+                System.Runtime.CompilerServices.MethodImplOptions.NoInlining
+            )]
+            static System.Collections.IEnumerator enumerate(
+                bool isWeak,
+                out System.WeakReference reference
+            )
+            {
+                SList list = isWeak ? new WeakSList<Variant>() : new SList<Variant>();
+                reference = new System.WeakReference(list);
+                return ((System.Collections.Generic.IEnumerable<Variant>)list).GetEnumerator();
+            }
+
+            var enumerator = enumerate(isWeak, out var reference);
+            System.GC.Collect();
+            System.GC.WaitForPendingFinalizers();
+            Assert.That(reference.IsAlive, Is.True);
+            System.GC.KeepAlive(enumerator);
+        }
     }
 }

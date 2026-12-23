@@ -61,7 +61,9 @@ namespace GISharp.Runtime
                 throw new ArgumentOutOfRangeException(nameof(index));
             }
             var element_ = ((IntPtr*)UnsafeHandle)[index];
-            return GetInstance<T>(element_, Transfer.None);
+            var ret = GetInstance<T>(element_, Transfer.None);
+            GC.KeepAlive(this);
+            return ret;
         }
 
         private protected ReadOnlySpan<IntPtr> Data => new((void*)UnsafeHandle, Length);
@@ -239,6 +241,7 @@ namespace GISharp.Runtime
                     var array_ = (IntPtr*)UnsafeHandle;
                     for (length = 0; array_[length] != IntPtr.Zero; length++) { }
                 }
+                GC.KeepAlive(this);
                 return length;
             }
         }
@@ -305,6 +308,7 @@ namespace GISharp.Runtime
                     Transfer.None
                 );
             }
+            GC.KeepAlive(this);
         }
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();

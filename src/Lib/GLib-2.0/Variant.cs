@@ -108,6 +108,7 @@ namespace GISharp.Lib.GLib
             nuint length_;
             var ret_ = g_variant_dup_string(value_, &length_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
             return new DBusObjectPath((IntPtr)ret_, (int)length_, Transfer.Full);
         }
 
@@ -121,6 +122,7 @@ namespace GISharp.Lib.GLib
             nuint length_;
             var ret_ = g_variant_dup_string(value_, &length_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
             return new DBusSignature((IntPtr)ret_, (int)length_, Transfer.Full);
         }
 
@@ -433,7 +435,9 @@ namespace GISharp.Lib.GLib
             {
                 throw new InvalidCastException();
             }
-            return v.GetString();
+            string ret = v.GetString();
+            GC.KeepAlive(v);
+            return ret;
         }
 
         /// <summary>
@@ -624,7 +628,10 @@ namespace GISharp.Lib.GLib
         public static Variant CreateArray(VariantType? childType, params Variant[] children)
         {
             using var childrenArray = children.ToWeakCPtrArray();
-            return new Variant(childType, childrenArray);
+            var ret = new Variant(childType, childrenArray);
+            // (childrenArray doesn't keep them)
+            GC.KeepAlive(children);
+            return ret;
         }
 
         static UnmanagedStruct* NewBytestringArray(UnownedZeroTerminatedCPtrArray<ByteString> value)
@@ -737,6 +744,7 @@ namespace GISharp.Lib.GLib
 
             var ret = g_variant_new_tuple(children_, nChildren_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(children);
             return ret;
         }
 
@@ -1010,6 +1018,7 @@ namespace GISharp.Lib.GLib
             {
                 g_variant_store(value_, (IntPtr)data_);
                 GMarshal.PopUnhandledException();
+                GC.KeepAlive(this);
             }
         }
 

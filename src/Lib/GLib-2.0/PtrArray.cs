@@ -18,7 +18,15 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// number of pointers in the array
         /// </summary>
-        private protected uint Len => ((UnmanagedStruct*)UnsafeHandle)->Len;
+        private protected uint Len
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Len;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         static UnmanagedStruct* New()
         {
@@ -96,6 +104,7 @@ namespace GISharp.Lib.GLib
             var array_ = (UnmanagedStruct*)UnsafeHandle;
             g_ptr_array_add(array_, data);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -135,6 +144,7 @@ namespace GISharp.Lib.GLib
             var array_ = (UnmanagedStruct*)UnsafeHandle;
             g_ptr_array_insert(array_, index, data);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -160,6 +170,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_ptr_array_remove(array_, data);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -186,6 +197,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_ptr_array_remove_fast(array_, data);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -262,6 +274,7 @@ namespace GISharp.Lib.GLib
             }
             g_ptr_array_remove_range(array_, (uint)index, (uint)length);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -278,6 +291,7 @@ namespace GISharp.Lib.GLib
             var array_ = (UnmanagedStruct*)UnsafeHandle;
             g_ptr_array_set_free_func(array_, elementFreeFunc);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -295,6 +309,7 @@ namespace GISharp.Lib.GLib
             ArgumentOutOfRangeException.ThrowIfNegative(length);
             g_ptr_array_set_size(array_, length);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -336,6 +351,7 @@ namespace GISharp.Lib.GLib
             g_ptr_array_sort(array_, compareFunc_);
             GMarshal.PopUnhandledException();
             GC.KeepAlive(unmanagedCompareFunc);
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -393,6 +409,7 @@ namespace GISharp.Lib.GLib
             GMarshal.PopUnhandledException();
             index = (int)index_;
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
             return ret;
         }
     }
@@ -484,6 +501,7 @@ namespace GISharp.Lib.GLib
                 data_ = elementCopyFunc(data_);
             }
             Add(data_);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -512,6 +530,7 @@ namespace GISharp.Lib.GLib
                 data_ = elementCopyFunc(data_);
             }
             Insert(index, data_);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -534,7 +553,9 @@ namespace GISharp.Lib.GLib
         public bool Remove(T data)
         {
             var data_ = data.UnsafeHandle;
-            return Remove(data_);
+            var ret = Remove(data_);
+            GC.KeepAlive(data);
+            return ret;
         }
 
         /// <summary>
@@ -546,7 +567,11 @@ namespace GISharp.Lib.GLib
         /// <param name="index">
         /// the index of the pointer to remove
         /// </param>
-        public new void RemoveAt(int index) => base.RemoveAt(index);
+        public new void RemoveAt(int index)
+        {
+            base.RemoveAt(index);
+            GC.KeepAlive(this);
+        }
 
         /// <summary>
         /// Removes the first occurrence of the given pointer from the pointer
@@ -568,7 +593,9 @@ namespace GISharp.Lib.GLib
         public bool RemoveFast(T data)
         {
             var data_ = data.UnsafeHandle;
-            return RemoveFast(data_);
+            var ret = RemoveFast(data_);
+            GC.KeepAlive(data);
+            return ret;
         }
 
         /// <summary>
@@ -581,7 +608,11 @@ namespace GISharp.Lib.GLib
         /// <param name="index">
         /// the index of the pointer to remove
         /// </param>
-        public new void RemoveAtFast(int index) => base.RemoveAtFast(index);
+        public new void RemoveAtFast(int index)
+        {
+            base.RemoveAtFast(index);
+            GC.KeepAlive(this);
+        }
 
         /// <summary>
         /// Sorts the array, using <paramref name="compareFunc"/> which should be a qsort()-style
@@ -618,6 +649,7 @@ namespace GISharp.Lib.GLib
                 {
                     var ret_ = Data[index];
                     var ret = GetInstance<T>(ret_, Transfer.None);
+                    GC.KeepAlive(this);
                     return ret;
                 }
                 catch (IndexOutOfRangeException)
@@ -650,15 +682,10 @@ namespace GISharp.Lib.GLib
         public int IndexOf(T data)
         {
             var data_ = data.UnsafeHandle;
-            for (int i = 0; i < Len; i++)
-            {
-                var ptr = Data[i];
-                if (ptr == data_)
-                {
-                    return i;
-                }
-            }
-            return -1;
+            var ret = Data.IndexOf(data_);
+            GC.KeepAlive(data);
+            GC.KeepAlive(this);
+            return ret;
         }
 
         /// <summary>

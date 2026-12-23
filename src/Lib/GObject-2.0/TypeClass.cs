@@ -39,7 +39,15 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets the GType of this type.
         /// </summary>
-        public GType GType => *(GType*)UnsafeHandle;
+        public GType GType
+        {
+            get
+            {
+                var ret = *(GType*)UnsafeHandle;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// For internal runtime use only.

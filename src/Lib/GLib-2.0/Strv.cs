@@ -51,6 +51,7 @@ namespace GISharp.Lib.GLib
                     length = (int)g_strv_length((UnmanagedStruct*)UnsafeHandle);
                     GMarshal.PopUnhandledException();
                 }
+                GC.KeepAlive(this);
                 return length;
             }
         }
@@ -224,6 +225,7 @@ namespace GISharp.Lib.GLib
                 var str = GetInstance<T>(str_, Transfer.None);
                 yield return str;
             }
+            GC.KeepAlive(this);
         }
 
         IEnumerator<T> IEnumerable<T>.GetEnumerator() => GetIEnumerator();

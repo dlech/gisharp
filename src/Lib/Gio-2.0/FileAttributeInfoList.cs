@@ -73,7 +73,15 @@ namespace GISharp.Lib.Gio
         /// <summary>
         /// the number of values in the list.
         /// </summary>
-        public int Count => ((UnmanagedStruct*)UnsafeHandle)->NInfos;
+        public int Count
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->NInfos;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         private IEnumerator<FileAttributeInfo> GetEnumerator()
         {

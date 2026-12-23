@@ -141,6 +141,7 @@ namespace GISharp.Runtime
             var v1_ = (byte*)UnsafeHandle;
             var v2_ = (byte*)other.UnsafeHandle;
             var ret = g_str_equal(v1_, v2_);
+            GC.KeepAlive(other);
             return ret.IsTrue();
         }
 
@@ -443,7 +444,9 @@ namespace GISharp.Runtime
         {
             var str1_ = (byte*)UnsafeHandle;
             var str2_ = (byte*)(other?.UnsafeHandle ?? IntPtr.Zero);
-            return g_strcmp0(str1_, str2_) == 0;
+            var ret = g_strcmp0(str1_, str2_) == 0;
+            GC.KeepAlive(other);
+            return ret;
         }
 
         /// <summary>
@@ -662,6 +665,7 @@ namespace GISharp.Runtime
                 {
                     yield return b;
                 }
+                GC.KeepAlive(utf8);
             }
         }
 
@@ -705,6 +709,7 @@ namespace GISharp.Runtime
                         }
                         var ret_ = g_utf8_get_char(current);
                         var ret = (Rune)ret_;
+                        GC.KeepAlive(utf8);
                         return ret;
                     }
                 }
@@ -719,7 +724,9 @@ namespace GISharp.Runtime
                     if (current is null)
                     {
                         current = (byte*)utf8.UnsafeHandle;
-                        return *current != default;
+                        var isAny = *current != default;
+                        GC.KeepAlive(utf8);
+                        return isAny;
                     }
 
                     // subsequent calls
@@ -733,7 +740,9 @@ namespace GISharp.Runtime
                         return false;
                     }
                     current = g_utf8_find_next_char(current, null);
-                    return *current != default;
+                    var ret = *current != default;
+                    GC.KeepAlive(utf8);
+                    return ret;
                 }
 
                 public void Reset()
@@ -865,7 +874,12 @@ namespace GISharp.Runtime
             : base(handle, ownership)
         {
             // TODO: save length
-            _Value = new(() => Marshal.PtrToStringUTF8(UnsafeHandle)!);
+            _Value = new(() =>
+            {
+                var ret = Marshal.PtrToStringUTF8(UnsafeHandle)!;
+                GC.KeepAlive(this);
+                return ret;
+            });
         }
 
         /// <inheritdoc/>
@@ -1003,6 +1017,7 @@ namespace GISharp.Runtime
                 if (lengthInCharacters == -1)
                 {
                     lengthInCharacters = (int)g_utf8_strlen((byte*)UnsafeHandle, -1).Value;
+                    GC.KeepAlive(this);
                 }
 
                 return lengthInCharacters;
@@ -1040,6 +1055,8 @@ namespace GISharp.Runtime
             var str1_ = (byte*)UnsafeHandle;
             var str2_ = (byte*)(other?.UnsafeHandle ?? IntPtr.Zero);
             var ret = g_strcmp0(str1_, str2_);
+            GC.KeepAlive(this);
+            GC.KeepAlive(other);
             return ret;
         }
 

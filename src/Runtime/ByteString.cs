@@ -31,6 +31,7 @@ namespace GISharp.Runtime
                         (byte*)UnsafeHandle,
                         int.MaxValue
                     ).IndexOf<byte>(0);
+                    GC.KeepAlive(this);
                 }
                 return length;
             }
@@ -134,6 +135,8 @@ namespace GISharp.Runtime
                 return false;
             }
             var ret_ = g_strcmp0((byte*)handle, (byte*)other.handle);
+            GC.KeepAlive(this);
+            GC.KeepAlive(other);
             return ret_ == 0;
         }
 
@@ -150,6 +153,7 @@ namespace GISharp.Runtime
             if (cached == 0)
             {
                 var hash = handle == IntPtr.Zero ? 0 : g_str_hash((byte*)handle);
+                GC.KeepAlive(this);
                 Interlocked.CompareExchange(ref hashCode, (1L << 32) | hash, 0);
                 cached = Volatile.Read(ref hashCode);
             }

@@ -11,11 +11,18 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// the <see cref="FlagsClass"/> for the flags
         /// </summary>
-        public FlagsClass FlagsClass =>
-            Opaque.GetInstance<FlagsClass>(
-                (IntPtr)((UnmanagedStruct*)UnsafeHandle)->FlagsClass,
-                Transfer.None
-            );
+        public FlagsClass FlagsClass
+        {
+            get
+            {
+                var ret = Opaque.GetInstance<FlagsClass>(
+                    (IntPtr)((UnmanagedStruct*)UnsafeHandle)->FlagsClass,
+                    Transfer.None
+                );
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// default value for the property specified
@@ -27,6 +34,7 @@ namespace GISharp.Lib.GObject
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->DefaultValue;
                 var gType = ((UnmanagedStruct*)UnsafeHandle)->FlagsClass->GTypeClass.GType;
                 var ret = (System.Enum)System.Enum.ToObject(gType.ToType(), ret_);
+                GC.KeepAlive(this);
                 return ret;
             }
         }

@@ -1491,6 +1491,7 @@ namespace GISharp.Lib.GObject
                     g_value_set_boxed(value_, boxed_);
                     GMarshal.PopUnhandledException();
                 }
+                GC.KeepAlive(value);
             }
         }
 

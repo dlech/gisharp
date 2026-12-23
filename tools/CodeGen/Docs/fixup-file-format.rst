@@ -158,7 +158,8 @@ Attributes
     Description
         On a ``constant``: its managed name is its name in the GIR, which isn't
         changed to PascalCase, e.g. for names that differ only in their case
-        as ``GDK_KEY_a`` and ``GDK_KEY_A``.
+        as ``GDK_KEY_a`` and ``GDK_KEY_A``. (One that starts with a digit still
+        gets a ``_`` before it.)
     Values
         ``1``, ``0`` (default)
 

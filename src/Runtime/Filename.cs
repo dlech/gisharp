@@ -107,6 +107,7 @@ namespace GISharp.Runtime
         {
             var filename_ = (byte*)UnsafeHandle;
             var ret_ = g_filename_display_name(filename_);
+            GC.KeepAlive(this);
             using var utf8 = new Utf8((IntPtr)ret_, Transfer.Full);
             return utf8;
         }

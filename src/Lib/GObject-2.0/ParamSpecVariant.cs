@@ -18,6 +18,7 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->Type;
                 var ret = Opaque.GetInstance<VariantType>((IntPtr)ret_, Transfer.None);
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -31,6 +32,7 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->DefaultValue;
                 var ret = Opaque.GetInstance<Variant>((IntPtr)ret_, Transfer.None);
+                GC.KeepAlive(this);
                 return ret;
             }
         }

@@ -94,6 +94,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_slist_copy(list_);
             GMarshal.PopUnhandledException();
             var ret = new WeakSList<T>((IntPtr)ret_, Transfer.Container);
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -122,16 +123,19 @@ namespace GISharp.Lib.GLib
             g_slist_foreach(list_, func_, userData_);
             GMarshal.PopUnhandledException();
             userDataHandle.Free();
+            GC.KeepAlive(this);
         }
 
         private protected void Free()
         {
             g_slist_free((UnmanagedStruct*)handle);
+            GC.KeepAlive(this);
         }
 
         private protected void FreeFull(delegate* unmanaged[Cdecl]<IntPtr, void> freeFunc)
         {
             g_slist_free_full((UnmanagedStruct*)handle, freeFunc);
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -150,6 +154,7 @@ namespace GISharp.Lib.GLib
             var list_ = (UnmanagedStruct*)handle;
             var ret = g_slist_index(list_, data);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -208,6 +213,7 @@ namespace GISharp.Lib.GLib
                 Marshal.GetFunctionPointerForDelegate(func);
             handle = (IntPtr)g_slist_insert_sorted(list_, data, func_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(func);
         }
 
         /// <summary>
@@ -227,6 +233,7 @@ namespace GISharp.Lib.GLib
                 var list_ = (UnmanagedStruct*)handle;
                 var ret = g_slist_length(list_);
                 GMarshal.PopUnhandledException();
+                GC.KeepAlive(this);
                 return (int)ret;
             }
         }
@@ -320,6 +327,7 @@ namespace GISharp.Lib.GLib
                 Marshal.GetFunctionPointerForDelegate(compareFunc);
             handle = (IntPtr)g_slist_sort(list_, compareFunc_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(compareFunc);
         }
     }
 
@@ -337,8 +345,18 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);
 
+        // (kept alive with the enumerator, e.g. a temporary one; null for a
+        // list that has no object)
+        readonly SList? list;
         readonly IntPtr start;
         IntPtr next;
+
+        internal SListEnumerator(SList list)
+            : this(list.UnsafeHandle)
+        {
+            this.list = list;
+            GC.KeepAlive(list);
+        }
 
         internal SListEnumerator(IntPtr start)
             : base(IntPtr.Zero)
@@ -351,8 +369,18 @@ namespace GISharp.Lib.GLib
         public void Reset() => next = start;
 
         /// <inheritdoc/>
-        public T Current =>
-            GetInstance<T>(((SList.UnmanagedStruct*)UnsafeHandle)->Data, Transfer.None);
+        public T Current
+        {
+            get
+            {
+                var ret = GetInstance<T>(
+                    ((SList.UnmanagedStruct*)UnsafeHandle)->Data,
+                    Transfer.None
+                );
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         object? IEnumerator.Current => Current;
 
@@ -365,6 +393,7 @@ namespace GISharp.Lib.GLib
             }
             handle = next;
             next = (IntPtr)((SList.UnmanagedStruct*)UnsafeHandle)->Next;
+            GC.KeepAlive(this);
             return true;
         }
     }
@@ -462,6 +491,7 @@ namespace GISharp.Lib.GLib
         public void Append(T data)
         {
             Append(data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -501,7 +531,12 @@ namespace GISharp.Lib.GLib
         /// the index of the element containing the data,
         ///     or -1 if the data is not found
         /// </returns>
-        public int IndexOf(T data) => IndexOf(data?.UnsafeHandle ?? IntPtr.Zero);
+        public int IndexOf(T data)
+        {
+            var ret = IndexOf(data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(data);
+            return ret;
+        }
 
         /// <summary>
         /// Inserts a new element into the list at the given position.
@@ -518,6 +553,7 @@ namespace GISharp.Lib.GLib
         public void Insert(T data, int position)
         {
             Insert(data?.UnsafeHandle ?? IntPtr.Zero, position);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -532,6 +568,8 @@ namespace GISharp.Lib.GLib
         public void InsertBefore(SListEnumerator<T>? sibling, T data)
         {
             InsertBefore(sibling?.UnsafeHandle ?? IntPtr.Zero, data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(sibling);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -564,6 +602,7 @@ namespace GISharp.Lib.GLib
                 }
             }
             InsertSorted(data?.UnsafeHandle ?? IntPtr.Zero, func_);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -586,6 +625,7 @@ namespace GISharp.Lib.GLib
                 }
                 var ret_ = NthData(n);
                 var ret = GetInstance<T>(ret_, Transfer.None);
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -599,6 +639,7 @@ namespace GISharp.Lib.GLib
         public void Prepend(T data)
         {
             Prepend(data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(data);
         }
 
         /// <summary>
@@ -609,7 +650,11 @@ namespace GISharp.Lib.GLib
         /// <param name="data">
         /// the data of the element to remove
         /// </param>
-        public void Remove(T data) => Remove(data?.UnsafeHandle ?? IntPtr.Zero);
+        public void Remove(T data)
+        {
+            Remove(data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(data);
+        }
 
         /// <summary>
         /// Removes all list nodes with data equal to <paramref name="data"/>.
@@ -620,7 +665,11 @@ namespace GISharp.Lib.GLib
         /// <param name="data">
         /// data to remove
         /// </param>
-        public void RemoveAll(T data) => RemoveAll(data?.UnsafeHandle ?? IntPtr.Zero);
+        public void RemoveAll(T data)
+        {
+            RemoveAll(data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(data);
+        }
 
         /// <summary>
         /// Sorts a <see cref="SList{T}"/> using the given comparison function.
@@ -652,9 +701,9 @@ namespace GISharp.Lib.GLib
             Sort(compareFunc_);
         }
 
-        IEnumerator IEnumerable.GetEnumerator() => new SListEnumerator<T>(UnsafeHandle);
+        IEnumerator IEnumerable.GetEnumerator() => new SListEnumerator<T>(this);
 
-        IEnumerator<T> IEnumerable<T>.GetEnumerator() => new SListEnumerator<T>(UnsafeHandle);
+        IEnumerator<T> IEnumerable<T>.GetEnumerator() => new SListEnumerator<T>(this);
     }
 
     /// <summary>
@@ -809,7 +858,12 @@ namespace GISharp.Lib.GLib
         /// the index of the element containing the data,
         ///     or -1 if the data is not found
         /// </returns>
-        public int IndexOf(T data) => IndexOf(data?.UnsafeHandle ?? IntPtr.Zero);
+        public int IndexOf(T data)
+        {
+            var ret = IndexOf(data?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(data);
+            return ret;
+        }
 
         /// <summary>
         /// Inserts a new element into the list at the given position.
@@ -837,6 +891,7 @@ namespace GISharp.Lib.GLib
         public void InsertBefore(SListEnumerator<T>? sibling, T data)
         {
             InsertBefore(sibling?.UnsafeHandle ?? IntPtr.Zero, CopyData(data));
+            GC.KeepAlive(sibling);
         }
 
         /// <summary>
@@ -891,6 +946,7 @@ namespace GISharp.Lib.GLib
                 }
                 var ret_ = NthData(n);
                 var ret = GetInstance<T>(ret_, Transfer.None);
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -989,8 +1045,8 @@ namespace GISharp.Lib.GLib
             Sort(compareFunc_);
         }
 
-        IEnumerator IEnumerable.GetEnumerator() => new SListEnumerator<T>(UnsafeHandle);
+        IEnumerator IEnumerable.GetEnumerator() => new SListEnumerator<T>(this);
 
-        IEnumerator<T> IEnumerable<T>.GetEnumerator() => new SListEnumerator<T>(UnsafeHandle);
+        IEnumerator<T> IEnumerable<T>.GetEnumerator() => new SListEnumerator<T>(this);
     }
 }

@@ -17,7 +17,15 @@ namespace GISharp.Lib.GLib
         /// Gets the number of elements in the array including the possible
         /// terminating zero element.
         /// </summary>
-        public int Length => (int)((UnmanagedStruct*)UnsafeHandle)->Len;
+        public int Length
+        {
+            get
+            {
+                var ret = (int)((UnmanagedStruct*)UnsafeHandle)->Len;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// Creates a new <see cref="Array"/> with a reference count of 1.
@@ -87,6 +95,7 @@ namespace GISharp.Lib.GLib
                 g_array_append_vals(array_, (IntPtr)data_, len_);
                 GMarshal.PopUnhandledException();
             }
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -103,6 +112,7 @@ namespace GISharp.Lib.GLib
                 var array_ = (UnmanagedStruct*)UnsafeHandle;
                 var ret = g_array_get_element_size(array_);
                 GMarshal.PopUnhandledException();
+                GC.KeepAlive(this);
                 return (int)ret;
             }
         }
@@ -131,6 +141,7 @@ namespace GISharp.Lib.GLib
                 g_array_insert_vals(array_, index_, (IntPtr)data_, len_);
                 GMarshal.PopUnhandledException();
             }
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -154,6 +165,7 @@ namespace GISharp.Lib.GLib
                 g_array_prepend_vals(array_, (IntPtr)data_, len_);
                 GMarshal.PopUnhandledException();
             }
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -172,6 +184,7 @@ namespace GISharp.Lib.GLib
             }
             g_array_remove_index(array_, (uint)index);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -192,6 +205,7 @@ namespace GISharp.Lib.GLib
             }
             g_array_remove_index_fast(array_, (uint)index);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -219,6 +233,7 @@ namespace GISharp.Lib.GLib
             }
             g_array_remove_range(array_, (uint)index, (uint)length);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -235,6 +250,7 @@ namespace GISharp.Lib.GLib
             ArgumentOutOfRangeException.ThrowIfNegative(length);
             g_array_set_size(array_, (uint)length);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -295,6 +311,7 @@ namespace GISharp.Lib.GLib
             g_array_sort(array_, compareFunc_);
             GMarshal.PopUnhandledException();
             GC.KeepAlive(unmanagedCompareFunc);
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -488,7 +505,9 @@ namespace GISharp.Lib.GLib
             {
                 try
                 {
-                    return Data[index];
+                    var ret = Data[index];
+                    GC.KeepAlive(this);
+                    return ret;
                 }
                 catch (IndexOutOfRangeException)
                 {
@@ -505,6 +524,7 @@ namespace GISharp.Lib.GLib
                 {
                     throw new ArgumentOutOfRangeException(nameof(index));
                 }
+                GC.KeepAlive(this);
             }
         }
 

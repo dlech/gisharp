@@ -131,15 +131,14 @@ namespace GISharp.Lib.GObject
             var pspec_ = ObjectClass.FindProperty(class_, detail);
             // (e.g. "max-value" of "max_value", by which GLib finds it too)
             var name = pspec_ is null ? null : Marshal.PtrToStringUTF8((IntPtr)pspec_->Name);
+            var message =
+                name == detail ? null
+                : name is null ? ObjectClass.NoSuchProperty(class_, detail)
+                : $"No such property \"{detail}\": the GObject name of the property is \"{name}\"";
             GC.KeepAlive(instance);
-            if (name != detail)
+            if (message is not null)
             {
-                throw new ArgumentException(
-                    name is null
-                        ? ObjectClass.NoSuchProperty(class_, detail)
-                        : $"No such property \"{detail}\": the GObject name of the property is \"{name}\"",
-                    paramName
-                );
+                throw new ArgumentException(message, paramName);
             }
         }
 
@@ -442,6 +441,7 @@ namespace GISharp.Lib.GObject
                     paramTypes_
                 );
                 GMarshal.PopUnhandledException();
+                GC.KeepAlive(classClosure);
                 return ret;
             }
         }
@@ -591,6 +591,8 @@ namespace GISharp.Lib.GObject
                 data_
             );
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(instance);
+            GC.KeepAlive(closure);
             return ret;
         }
     }

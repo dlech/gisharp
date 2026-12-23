@@ -18,6 +18,7 @@ namespace GISharp.Lib.GObject
             {
                 var ret_ = ((UnmanagedStruct*)UnsafeHandle)->ElementSpec;
                 var ret = GetInstance((IntPtr)ret_, Transfer.None)!;
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -25,7 +26,15 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// if greater than 0, arrays of this property will always have this many elements
         /// </summary>
-        public uint FixedNElements => ((UnmanagedStruct*)UnsafeHandle)->FixedNElements;
+        public uint FixedNElements
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->FixedNElements;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         static readonly GType _GType = paramSpecTypes[18];
     }

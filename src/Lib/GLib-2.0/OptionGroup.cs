@@ -106,7 +106,9 @@ namespace GISharp.Lib.GLib
         {
             var utf8 = (Utf8)str;
             userData.Strings.Add(utf8);
-            return (byte*)(utf8?.UnsafeHandle ?? IntPtr.Zero);
+            var ret = (byte*)(utf8?.UnsafeHandle ?? IntPtr.Zero);
+            GC.KeepAlive(utf8);
+            return ret;
         }
 
         /// <summary>
@@ -129,6 +131,7 @@ namespace GISharp.Lib.GLib
                 g_option_group_add_entries(group_, entries_);
                 GMarshal.PopUnhandledException();
             }
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -259,6 +262,7 @@ namespace GISharp.Lib.GLib
                     argDescription_
                 )
             );
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -305,6 +309,7 @@ namespace GISharp.Lib.GLib
                     argDescription_
                 )
             );
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -351,6 +356,7 @@ namespace GISharp.Lib.GLib
                     argDescription_
                 )
             );
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -397,6 +403,7 @@ namespace GISharp.Lib.GLib
                     argDescription_
                 )
             );
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -442,6 +449,7 @@ namespace GISharp.Lib.GLib
                     argDescription_
                 )
             );
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -504,6 +512,7 @@ namespace GISharp.Lib.GLib
                     argDescription_
                 )
             );
+            GC.KeepAlive(this);
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]

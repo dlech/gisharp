@@ -44,19 +44,51 @@ namespace GISharp.Lib.GObject
         /// <see cref="ParamFlags"/> flags for this parameter, e.g. whether the
         /// property is readable or writable
         /// </summary>
-        public ParamFlags Flags => ((UnmanagedStruct*)UnsafeHandle)->Flags;
+        public ParamFlags Flags
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Flags;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// The <see cref="Value"/> type for this parameter
         /// </summary>
-        public GType ValueType => ((UnmanagedStruct*)UnsafeHandle)->ValueType;
+        public GType ValueType
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->ValueType;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// <see cref="GType"/> type that uses (introduces) this parameter
         /// </summary>
-        internal GType OwnerType => ((UnmanagedStruct*)UnsafeHandle)->OwnerType;
+        internal GType OwnerType
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->OwnerType;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
-        uint RefCount => ((UnmanagedStruct*)UnsafeHandle)->RefCount;
+        uint RefCount
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->RefCount;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern IntPtr g_param_spec_ref(IntPtr pspec);
@@ -100,6 +132,7 @@ namespace GISharp.Lib.GObject
                 destroy_
             );
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <inheritdoc />
@@ -148,12 +181,8 @@ namespace GISharp.Lib.GObject
                 var pspec_ = (UnmanagedStruct*)UnsafeHandle;
                 var ret = g_param_spec_get_qdata(pspec_, quark);
                 GMarshal.PopUnhandledException();
-                if (ret == IntPtr.Zero)
-                {
-                    return null;
-                }
-                var gcHandle = (GCHandle)ret;
-                var data = gcHandle.Target;
+                var data = ret == IntPtr.Zero ? null : ((GCHandle)ret).Target;
+                GC.KeepAlive(this);
                 return data;
             }
             set
@@ -172,6 +201,7 @@ namespace GISharp.Lib.GObject
                     g_param_spec_set_qdata_full(pspec_, quark, data_, destroy_);
                     GMarshal.PopUnhandledException();
                 }
+                GC.KeepAlive(this);
             }
         }
 

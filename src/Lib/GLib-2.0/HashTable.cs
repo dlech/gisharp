@@ -31,6 +31,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_add(hashTable_, key_);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
+            GC.KeepAlive(key);
             return ret;
         }
 
@@ -42,6 +44,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_contains(hashTable_, key_);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
+            GC.KeepAlive(key);
             return ret;
         }
 
@@ -60,6 +64,7 @@ namespace GISharp.Lib.GLib
             userDataHandle.Free();
             GMarshal.PopUnhandledException();
             var ret = GetInstance<TValue>(ret_, Transfer.None);
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -94,6 +99,7 @@ namespace GISharp.Lib.GLib
             g_hash_table_foreach(hashTable_, func_, userData_);
             userDataHandle.Free();
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         private sealed record ForeachUserData(Type TKey, Type TValue, Delegate Func);
@@ -129,6 +135,7 @@ namespace GISharp.Lib.GLib
             userDataHandle.Free();
             GMarshal.PopUnhandledException();
             var ret = (int)ret_;
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -164,6 +171,7 @@ namespace GISharp.Lib.GLib
         {
             g_hash_table_remove_all((UnmanagedStruct*)UnsafeHandle);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
 
         /// <summary>
@@ -178,6 +186,7 @@ namespace GISharp.Lib.GLib
             {
                 var ret = g_hash_table_size((UnmanagedStruct*)UnsafeHandle);
                 GMarshal.PopUnhandledException();
+                GC.KeepAlive(this);
                 return (int)ret;
             }
         }
@@ -189,6 +198,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_get_keys(hashTable_);
             GMarshal.PopUnhandledException();
             var ret = new WeakList<TKey>((IntPtr)ret_, Transfer.Container);
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -199,6 +209,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_get_values(hashTable_);
             GMarshal.PopUnhandledException();
             var ret = new WeakList<TValue>((IntPtr)ret_, Transfer.Container);
+            GC.KeepAlive(this);
             return ret;
         }
 
@@ -212,6 +223,9 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_insert(hashTable_, key_, value_);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
+            GC.KeepAlive(key);
+            GC.KeepAlive(value);
             return ret;
         }
 
@@ -224,6 +238,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_lookup(hashTable_, key_);
             GMarshal.PopUnhandledException();
             var ret = GetInstance<TValue>(ret_, Transfer.None);
+            GC.KeepAlive(this);
+            GC.KeepAlive(key);
             return ret;
         }
 
@@ -244,6 +260,8 @@ namespace GISharp.Lib.GLib
             origKey = GetInstance<TKey>(origKey_, Transfer.None);
             value = GetInstance<TValue>(value_, Transfer.None);
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
+            GC.KeepAlive(lookupKey);
             return ret;
         }
 
@@ -255,6 +273,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_remove(hashTable_, key_);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
+            GC.KeepAlive(key);
             return ret;
         }
 
@@ -268,6 +288,9 @@ namespace GISharp.Lib.GLib
             var ret_ = g_hash_table_replace(hashTable_, key_, value_);
             GMarshal.PopUnhandledException();
             var ret = ret_.IsTrue();
+            GC.KeepAlive(this);
+            GC.KeepAlive(key);
+            GC.KeepAlive(value);
             return ret;
         }
 

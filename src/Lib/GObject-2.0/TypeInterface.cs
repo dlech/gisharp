@@ -25,6 +25,14 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets the instance type
         /// </summary>
-        public GType InstanceType => ((UnmanagedStruct*)UnsafeHandle)->GInstanceType;
+        public GType InstanceType
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->GInstanceType;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
     }
 }

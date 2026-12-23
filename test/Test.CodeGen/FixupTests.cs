@@ -30,6 +30,31 @@ namespace GISharp.Test.CodeGen
             gir.ApplyFixup(Fixup.Parse(new StringReader(yaml)).ToList());
 
         [Test]
+        public void TestKeepName()
+        {
+            var gir = XDocument.Parse(
+                """
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="KeepName" version="1.0">
+                    <constant name="KEY_a" value="1" c:type="KEY_a"><type name="gint"/></constant>
+                    <constant name="KEY_b" value="2" c:type="KEY_b" gs:keep-name="1"><type name="gint"/></constant>
+                    <constant name="0_b" value="3" c:type="0_b" gs:keep-name="1"><type name="gint"/></constant>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+            XNamespace gs = "http://gisharp.org/introspection/gisharp/1.0";
+            Assert.That(
+                gir.Descendants(gi + "constant")
+                    .Select(x => x.Attribute(gs + "managed-name")?.Value),
+                Is.EqualTo(new[] { "KeyA", "KEY_b", "_0_b" })
+            );
+        }
+
+        [Test]
         public void TestChangeNamespacedAttribute()
         {
             var gir = NewGir();

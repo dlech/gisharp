@@ -12,14 +12,30 @@ namespace GISharp.Lib.GObject
 {
     unsafe partial class Closure
     {
-        uint BitFields => ((UnmanagedStruct*)UnsafeHandle)->Bits0;
+        uint BitFields
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Bits0;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         uint RefCount => BitFields & 0x7FFF;
 
         // ref_count:15, meta_marshal_nouse:1, n_guards:1, n_fnotifiers:2,
         // n_inotifiers:8, in_inotify:1, floating:1, derivative_flag:1,
         // in_marshal:1, is_invalid:1
-        bool IsFloating => ((((UnmanagedStruct*)handle)->Bits0 >> 28) & 1) != 0;
+        bool IsFloating
+        {
+            get
+            {
+                var ret = ((((UnmanagedStruct*)handle)->Bits0 >> 28) & 1) != 0;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// For internal runtime use only.
@@ -138,6 +154,7 @@ namespace GISharp.Lib.GObject
                     IntPtr.Zero
                 );
                 GMarshal.PopUnhandledException();
+                GC.KeepAlive(this);
 
                 return returnValue.Get<T>();
             }
@@ -327,7 +344,9 @@ namespace GISharp.Lib.GObject
             {
                 return (IntPtr)closure_;
             }
-            return (IntPtr)g_closure_ref(closure_);
+            var ret = (IntPtr)g_closure_ref(closure_);
+            GC.KeepAlive(this);
+            return ret;
         }
 
         /// <inheritdoc/>

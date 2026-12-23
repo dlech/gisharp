@@ -28,7 +28,15 @@ namespace GISharp.Lib.GObject
             Runtime.Boolean,
             void> toggleNotifyDelegate;
 
-        uint RefCount => ((UnmanagedStruct*)UnsafeHandle)->RefCount;
+        uint RefCount
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->RefCount;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         // (set by Initialize(), which every constructor calls)
         ObjectClass objectClass = null!;
@@ -505,6 +513,7 @@ namespace GISharp.Lib.GObject
                 }
 
                 var rooted = System.Threading.Volatile.Read(in object_->RefCount) > 1;
+                GC.KeepAlive(this);
                 if (rooted && !strongHandle.IsAllocated)
                 {
                     strongHandle = GCHandle.Alloc(this);
@@ -1146,6 +1155,7 @@ namespace GISharp.Lib.GObject
                     {
                         var message =
                             $"A '{gtype.Name}' can't be created with '{name}': {ObjectClass.NoSuchProperty((ObjectClass.UnmanagedStruct*)objClass.UnsafeHandle, name)}";
+                        GC.KeepAlive(objClass);
                         throw new ArgumentException(message, nameof(values));
                     }
                     var value = new Value(paramSpec.ValueType);
@@ -1967,16 +1977,20 @@ namespace GISharp.Lib.GObject
             var class_ = *(ObjectClass.UnmanagedStruct**)UnsafeHandle;
             ArgumentNullException.ThrowIfNull(name, paramName);
             var pspec_ = ObjectClass.FindProperty(class_, name);
-            if (pspec_ is null)
-            {
-                throw new ArgumentException(ObjectClass.NoSuchProperty(class_, name), paramName);
-            }
+            var message = pspec_ is null ? ObjectClass.NoSuchProperty(class_, name) : null;
             GC.KeepAlive(this);
+            if (message is not null)
+            {
+                throw new ArgumentException(message, paramName);
+            }
             return pspec_;
         }
 
-        partial void CheckNotifyArgs(string propertyName) =>
+        partial void CheckNotifyArgs(string propertyName)
+        {
             FindProperty(propertyName, nameof(propertyName));
+            GC.KeepAlive(this);
+        }
 
         // (GLib only logs a critical, and returns NULL)
         void CheckBind(
@@ -2007,6 +2021,8 @@ namespace GISharp.Lib.GObject
                 CheckBindBoolean(source_, sourceProperty, nameof(sourceProperty));
                 CheckBindBoolean(target_, targetProperty, nameof(targetProperty));
             }
+            GC.KeepAlive(this);
+            GC.KeepAlive(target);
         }
 
         static void CheckBindBoolean(
@@ -2061,8 +2077,12 @@ namespace GISharp.Lib.GObject
         }
 
         // a value of the type of a property
-        Value NewPropertyValue(string propertyName) =>
-            new(FindProperty(propertyName, nameof(propertyName))->ValueType);
+        Value NewPropertyValue(string propertyName)
+        {
+            var ret = new Value(FindProperty(propertyName, nameof(propertyName))->ValueType);
+            GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Sets a property on an object.
@@ -2105,11 +2125,8 @@ namespace GISharp.Lib.GObject
                 var data_ = g_object_get_data(object_, key_);
                 GMarshal.PopUnhandledException();
                 GMarshal.Free((IntPtr)key_);
-                if (data_ == IntPtr.Zero)
-                {
-                    return null;
-                }
-                var data = GCHandle.FromIntPtr(data_).Target;
+                var data = data_ == IntPtr.Zero ? null : GCHandle.FromIntPtr(data_).Target;
+                GC.KeepAlive(this);
                 return data;
             }
             set
@@ -2130,6 +2147,7 @@ namespace GISharp.Lib.GObject
                     GMarshal.PopUnhandledException();
                 }
                 GMarshal.Free((IntPtr)key_);
+                GC.KeepAlive(this);
             }
         }
 
@@ -2147,6 +2165,7 @@ namespace GISharp.Lib.GObject
                 var ret_ = g_object_get_qdata(object_, quark);
                 GMarshal.PopUnhandledException();
                 var ret = GCHandle.FromIntPtr(ret_).Target;
+                GC.KeepAlive(this);
                 return ret;
             }
             set
@@ -2165,6 +2184,7 @@ namespace GISharp.Lib.GObject
                     g_object_set_qdata_full(object_, quark, data, destroy_);
                     GMarshal.PopUnhandledException();
                 }
+                GC.KeepAlive(this);
             }
         }
 
@@ -2342,6 +2362,7 @@ namespace GISharp.Lib.GObject
             {
                 handle = UnsafeHandle;
                 g_object_ref((UnmanagedStruct*)handle);
+                GC.KeepAlive(this);
             }
             constructingView = (this, handle);
             try

@@ -235,6 +235,14 @@ namespace GISharp.Runtime
         /// <summary>
         /// Gets the managed instance wrapped by this boxed instance.
         /// </summary>
-        public T Value => (T)GCHandle.FromIntPtr(UnsafeHandle).Target!;
+        public T Value
+        {
+            get
+            {
+                var ret = (T)GCHandle.FromIntPtr(UnsafeHandle).Target!;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
     }
 }

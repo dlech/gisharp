@@ -39,7 +39,15 @@ namespace GISharp.Lib.GLib
         /// <summary>
         /// Gets the number of elements in the <see cref="ByteArray"/>.
         /// </summary>
-        public int Length => (int)((UnmanagedStruct*)UnsafeHandle)->Len;
+        public int Length
+        {
+            get
+            {
+                var ret = (int)((UnmanagedStruct*)UnsafeHandle)->Len;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <inheritdoc/>
         int IReadOnlyCollection<byte>.Count => Length;
@@ -60,7 +68,9 @@ namespace GISharp.Lib.GLib
             {
                 try
                 {
-                    return Data[index];
+                    var ret = Data[index];
+                    GC.KeepAlive(this);
+                    return ret;
                 }
                 catch (IndexOutOfRangeException)
                 {
@@ -77,6 +87,7 @@ namespace GISharp.Lib.GLib
                 {
                     throw new ArgumentOutOfRangeException(nameof(index));
                 }
+                GC.KeepAlive(this);
             }
         }
 
@@ -173,7 +184,12 @@ namespace GISharp.Lib.GLib
         /// </summary>
         /// <returns>The index or <c>-1</c> if <paramref name="item"/> was not found.</returns>
         /// <param name="item">The item to search for.</param>
-        public int IndexOf(byte item) => Data.IndexOf(item);
+        public int IndexOf(byte item)
+        {
+            var ret = Data.IndexOf(item);
+            GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Copies elements of this array to <paramref name="array"/>, starting
@@ -235,6 +251,7 @@ namespace GISharp.Lib.GLib
             g_byte_array_sort(array_, compareFunc_);
             GMarshal.PopUnhandledException();
             GC.KeepAlive(unmanagedCompareFunc);
+            GC.KeepAlive(this);
         }
 
         IEnumerator<byte> GetEnumerator()

@@ -37,13 +37,29 @@ namespace GISharp.Lib.GLib
         /// Gets the error domain (aka error quark).
         /// </summary>
         /// <value>The domain value.</value>
-        public Quark Domain => ((UnmanagedStruct*)UnsafeHandle)->Domain;
+        public Quark Domain
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Domain;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// Gets the error code.
         /// </summary>
         /// <value>The code.</value>
-        public int Code => ((UnmanagedStruct*)UnsafeHandle)->Code;
+        public int Code
+        {
+            get
+            {
+                var ret = ((UnmanagedStruct*)UnsafeHandle)->Code;
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// Gets the error message.

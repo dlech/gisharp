@@ -102,6 +102,7 @@ namespace GISharp.Runtime
                     throw new ArgumentOutOfRangeException(nameof(index));
                 }
                 var ret = this_[index];
+                GC.KeepAlive(this);
                 return ret;
             }
         }
@@ -143,7 +144,15 @@ namespace GISharp.Runtime
         /// <summary>
         /// Indicates whether the current instance is empty.
         /// </summary>
-        public bool IsEmpty => EqualityComparer<T>.Default.Equals(((T*)UnsafeHandle)[0], default);
+        public bool IsEmpty
+        {
+            get
+            {
+                var ret = EqualityComparer<T>.Default.Equals(((T*)UnsafeHandle)[0], default);
+                GC.KeepAlive(this);
+                return ret;
+            }
+        }
 
         /// <summary>
         /// For internal runtime use only.
@@ -218,7 +227,9 @@ namespace GISharp.Runtime
                     current++;
                 }
 
-                return !EqualityComparer<T>.Default.Equals(*current, default);
+                var ret = !EqualityComparer<T>.Default.Equals(*current, default);
+                GC.KeepAlive(array);
+                return ret;
             }
         }
 

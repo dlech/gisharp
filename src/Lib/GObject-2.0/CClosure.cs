@@ -44,6 +44,7 @@ namespace GISharp.Lib.GObject
                 CLibrary.GetSymbol("gobject-2.0", "g_cclosure_marshal_generic");
             g_closure_set_marshal(closure_, marshalGeneric_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(this);
         }
     }
 }
