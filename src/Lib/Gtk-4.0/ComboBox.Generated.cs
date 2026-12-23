@@ -816,6 +816,10 @@ namespace GISharp.Lib.Gtk
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.ICellEditable.RemoveWidgetSignalHandler RemoveWidgetSignal { add => AddEventSignalHandler("remove-widget", value); remove => RemoveEventSignalHandler("remove-widget", value); }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("editing-canceled")]
+        public bool EditingCanceled { get => (bool)GetProperty("editing-canceled")!; set => SetProperty("editing-canceled", value); }
+
         /// <summary>
         /// Creates a new empty `GtkComboBox` with an entry.
         /// </summary>

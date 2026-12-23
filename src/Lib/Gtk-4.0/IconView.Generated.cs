@@ -1061,6 +1061,22 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnselectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnselectAllSignalHandler);
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("hadjustment", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
+        public GISharp.Lib.Gtk.Adjustment? Hadjustment { get => (GISharp.Lib.Gtk.Adjustment?)GetProperty("hadjustment")!; set => SetProperty("hadjustment", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("hscroll-policy")]
+        public GISharp.Lib.Gtk.ScrollablePolicy HscrollPolicy { get => (GISharp.Lib.Gtk.ScrollablePolicy)GetProperty("hscroll-policy")!; set => SetProperty("hscroll-policy", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("vadjustment", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
+        public GISharp.Lib.Gtk.Adjustment? Vadjustment { get => (GISharp.Lib.Gtk.Adjustment?)GetProperty("vadjustment")!; set => SetProperty("vadjustment", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("vscroll-policy")]
+        public GISharp.Lib.Gtk.ScrollablePolicy VscrollPolicy { get => (GISharp.Lib.Gtk.ScrollablePolicy)GetProperty("vscroll-policy")!; set => SetProperty("vscroll-policy", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

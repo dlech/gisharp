@@ -619,6 +619,14 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggledSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CheckButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggledSignalHandler);
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("action-name")]
+        public string? ActionName { get => (string?)GetProperty("action-name")!; set => SetProperty("action-name", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("action-target")]
+        public GISharp.Lib.GLib.Variant? ActionTarget { get => (GISharp.Lib.GLib.Variant?)GetProperty("action-target")!; set => SetProperty("action-target", value); }
+
         /// <summary>
         /// Creates a new `GtkCheckButton` with the given text and a mnemonic.
         /// </summary>

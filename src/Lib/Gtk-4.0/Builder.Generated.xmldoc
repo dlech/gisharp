@@ -845,7 +845,7 @@ For instance, in the example below the “label” property of the
 </para>
 <para>
 For more information, see the documentation of the
-<see cref="GObject.Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)"/> method.
+<c>GObject.Object.bind_property</c> method.
 </para>
 <para>
 Please note that another way to set up bindings between objects in .ui files

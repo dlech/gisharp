@@ -629,6 +629,14 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ClickedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Button.UnmanagedStruct*, System.IntPtr, void>)&ManagedClickedSignalHandler);
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("action-name")]
+        public string? ActionName { get => (string?)GetProperty("action-name")!; set => SetProperty("action-name", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("action-target")]
+        public GISharp.Lib.GLib.Variant? ActionTarget { get => (GISharp.Lib.GLib.Variant?)GetProperty("action-target")!; set => SetProperty("action-target", value); }
+
         /// <summary>
         /// Creates a new button containing an icon from the current icon theme.
         /// </summary>

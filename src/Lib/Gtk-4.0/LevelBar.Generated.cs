@@ -580,6 +580,10 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(OffsetChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.LevelBar.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedOffsetChangedSignalHandler);
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("orientation")]
+        public GISharp.Lib.Gtk.Orientation Orientation { get => (GISharp.Lib.Gtk.Orientation)GetProperty("orientation")!; set => SetProperty("orientation", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

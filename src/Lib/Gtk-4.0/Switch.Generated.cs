@@ -532,6 +532,14 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StateSetSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Switch.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedStateSetSignalHandler);
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("action-name")]
+        public string? ActionName { get => (string?)GetProperty("action-name")!; set => SetProperty("action-name", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("action-target")]
+        public GISharp.Lib.GLib.Variant? ActionTarget { get => (GISharp.Lib.GLib.Variant?)GetProperty("action-target")!; set => SetProperty("action-target", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

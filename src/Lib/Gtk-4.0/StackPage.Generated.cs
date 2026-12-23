@@ -166,6 +166,10 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("accessible-role")]
+        public GISharp.Lib.Gtk.AccessibleRole AccessibleRole { get => (GISharp.Lib.Gtk.AccessibleRole)GetProperty("accessible-role")!; set => SetProperty("accessible-role", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

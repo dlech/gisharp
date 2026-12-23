@@ -871,6 +871,38 @@ namespace GISharp.Lib.Gtk
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IEditable.InsertTextSignalHandler InsertTextSignal { add => AddEventSignalHandler("insert-text", value); remove => RemoveEventSignalHandler("insert-text", value); }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("editing-canceled")]
+        public bool EditingCanceled { get => (bool)GetProperty("editing-canceled")!; set => SetProperty("editing-canceled", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("editable")]
+        public bool Editable { get => (bool)GetProperty("editable")!; set => SetProperty("editable", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("enable-undo")]
+        public bool EnableUndo { get => (bool)GetProperty("enable-undo")!; set => SetProperty("enable-undo", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("max-width-chars")]
+        public int MaxWidthChars { get => (int)GetProperty("max-width-chars")!; set => SetProperty("max-width-chars", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("selection-bound")]
+        public int SelectionBound { get => (int)GetProperty("selection-bound")!; }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("text")]
+        public string? Text { get => (string?)GetProperty("text")!; set => SetProperty("text", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("width-chars")]
+        public int WidthChars { get => (int)GetProperty("width-chars")!; set => SetProperty("width-chars", value); }
+
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("orientation")]
+        public GISharp.Lib.Gtk.Orientation Orientation { get => (GISharp.Lib.Gtk.Orientation)GetProperty("orientation")!; set => SetProperty("orientation", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

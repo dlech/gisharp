@@ -626,6 +626,18 @@ namespace GISharp.Lib.Gtk
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IColorChooser.ColorActivatedSignalHandler ColorActivatedSignal { add => AddEventSignalHandler("color-activated", value); remove => RemoveEventSignalHandler("color-activated", value); }
 
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.ColorDialog] and [class@Gtk.ColorDialogButton]\n  instead of widgets implementing `GtkColorChooser`")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("rgba")]
+        public GISharp.Lib.Gdk.Rgba? Rgba { get => (GISharp.Lib.Gdk.Rgba?)GetProperty("rgba")!; set => SetProperty("rgba", value); }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.ColorDialog] and [class@Gtk.ColorDialogButton]\n  instead of widgets implementing `GtkColorChooser`")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("use-alpha")]
+        public bool UseAlpha { get => (bool)GetProperty("use-alpha")!; set => SetProperty("use-alpha", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

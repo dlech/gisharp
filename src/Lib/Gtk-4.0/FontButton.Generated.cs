@@ -663,6 +663,42 @@ namespace GISharp.Lib.Gtk
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IFontChooser.FontActivatedSignalHandler FontActivatedSignal { add => AddEventSignalHandler("font-activated", value); remove => RemoveEventSignalHandler("font-activated", value); }
 
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("font")]
+        public string? Font { get => (string?)GetProperty("font")!; set => SetProperty("font", value); }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("font-features")]
+        public string? FontFeatures { get => (string?)GetProperty("font-features")!; }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("language")]
+        public string? Language { get => (string?)GetProperty("language")!; set => SetProperty("language", value); }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("level")]
+        public GISharp.Lib.Gtk.FontChooserLevel Level { get => (GISharp.Lib.Gtk.FontChooserLevel)GetProperty("level")!; set => SetProperty("level", value); }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("preview-text")]
+        public string? PreviewText { get => (string?)GetProperty("preview-text")!; set => SetProperty("preview-text", value); }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("show-preview-entry")]
+        public bool ShowPreviewEntry { get => (bool)GetProperty("show-preview-entry")!; set => SetProperty("show-preview-entry", value); }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

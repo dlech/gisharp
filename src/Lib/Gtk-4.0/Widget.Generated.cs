@@ -972,6 +972,10 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnrealizeSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnrealizeSignalHandler);
         }
 
+        /// <inheritdoc />
+        [GISharp.Runtime.GPropertyAttribute("accessible-role")]
+        public GISharp.Lib.Gtk.AccessibleRole AccessibleRole { get => (GISharp.Lib.Gtk.AccessibleRole)GetProperty("accessible-role")!; set => SetProperty("accessible-role", value); }
+
         /// <summary>
         /// Obtains the default reading direction.
         /// </summary>
