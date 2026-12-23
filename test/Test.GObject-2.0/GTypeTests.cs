@@ -286,30 +286,10 @@ namespace GISharp.Test.GObject
                 )
             );
 
-            // define a private static readonly field named _GType
-            var gtypeField = typeBuilder.DefineField(
-                "_GType",
-                typeof(GType),
-                FieldAttributes.Private | FieldAttributes.Static | FieldAttributes.InitOnly
-            );
-
-            // define a static constructor that sets the value of _GType to GetDummyGType()
-            var staticCtor = typeBuilder.DefineConstructor(
-                MethodAttributes.Private
-                    | MethodAttributes.HideBySig
-                    | MethodAttributes.SpecialName
-                    | MethodAttributes.RTSpecialName
-                    | MethodAttributes.Static,
-                CallingConventions.Standard,
-                null
-            );
-            var getDummyGType = GetType().GetMethod(nameof(GetDummyGType))!;
-            var generator = staticCtor.GetILGenerator();
-            generator.Emit(OpCodes.Call, getDummyGType);
-            generator.Emit(OpCodes.Stsfld, gtypeField);
-            generator.Emit(OpCodes.Ret);
-
             var expectedType = typeBuilder.CreateType();
+            // (which registers itself, as a hand-written proxy does: GISharp
+            // doesn't search the assemblies for it)
+            GTypeRegistry.Register(dummyTypeName, expectedType, static () => GetDummyGType(), null);
 
             // and try the test again
 

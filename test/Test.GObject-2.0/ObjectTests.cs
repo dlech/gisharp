@@ -107,13 +107,50 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestSubclassOfUnregisteredProxy()
+        {
+            // (the error names the parent's registration, not [GType])
+            Assert.That(
+                () => typeof(GenericOfUnregisteredProxy<int>).ToGType(),
+                Throws
+                    .ArgumentException.With.Message.Contains(
+                        "has the GType of its parent 'GISharp.Test.GObject.ObjectTests+UnregisteredProxy', but: "
+                    )
+                    .And.Message.Contains(
+                        "GTypeRegistry.Register(\"GisharpTestUnregisteredProxy\", typeof(GISharp.Test.GObject.ObjectTests.UnregisteredProxy), static () => <its GType, e.g. of its C get_type() function>, static (handle, ownership) => new GISharp.Test.GObject.ObjectTests.UnregisteredProxy(handle, ownership))"
+                    )
+            );
+            // (not of a type that registering the parent wouldn't give
+            // a GType: not generic, or whose parent has no [GType] of its
+            // own)
+            Assert.That(
+                () => typeof(SubclassOfUnregisteredProxy).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("has no [GType] of its own")
+            );
+            Assert.That(
+                () => typeof(GenericOfSubclassOfUnregisteredProxy<int>).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("has no [GType] of its own")
+            );
+            // (of an interface, with its proxy base)
+            Assert.That(
+                () => typeof(IUnregisteredProxy).ToGType(),
+                Throws.ArgumentException.With.Message.Contains(
+                    "typeof(GISharp.Test.GObject.ObjectTests.IUnregisteredProxy), static () => <its GType, e.g. of its C get_type() function>, null, typeof(<the class that wraps the objects of private classes of it>), if it has one)"
+                )
+            );
+        }
+
+        [Test]
         public void TestSubclass()
         {
             // Test that a subclass is properly registered with the GObject
             // type system.
 
             // Objects without the GType attribute will fail.
-            Assert.That(() => typeof(TestObject1).ToGType(), Throws.ArgumentException);
+            Assert.That(
+                () => typeof(TestObject1).ToGType(),
+                Throws.ArgumentException.With.Message.Contains("has no [GType] of its own")
+            );
 
             // Objects that do not inherit from GISharp.Lib.GObject.Object fail
             Assert.That(() => typeof(TestObject2).ToGType(), Throws.ArgumentException);
@@ -550,6 +587,36 @@ namespace GISharp.Test.GObject
         // (which the analyzer reports too)
 #pragma warning disable GI1101
         sealed class TestObject1 : Object { }
+
+        // a hand-written proxy that isn't registered, and a C# class that has
+        // its GType
+        [GType("GisharpTestUnregisteredProxy", IsProxyForUnmanagedType = true)]
+        public class UnregisteredProxy : Object
+        {
+            public UnregisteredProxy(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        public class SubclassOfUnregisteredProxy : UnregisteredProxy
+        {
+            public SubclassOfUnregisteredProxy(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        public class GenericOfSubclassOfUnregisteredProxy<T> : SubclassOfUnregisteredProxy
+        {
+            public GenericOfSubclassOfUnregisteredProxy(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        public class GenericOfUnregisteredProxy<T> : UnregisteredProxy
+        {
+            public GenericOfUnregisteredProxy(IntPtr handle, Transfer ownership)
+                : base(handle, ownership) { }
+        }
+
+        [GType("GisharpTestUnregisteredInterface", IsProxyForUnmanagedType = true)]
+        public interface IUnregisteredProxy { }
 #pragma warning restore GI1101
 
         // This will fail because it does not inherit from GISharp.Lib.GObject.Object

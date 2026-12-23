@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2020 David Lechner <david@lechnology.com>
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 
@@ -12,6 +13,9 @@ namespace GISharp.Runtime
     /// </summary>
     public static class ReflectionExtensions
     {
+        const string TrimMessage =
+            "It looks at the interfaces and properties of the property's declaring type by reflection, which trimming can remove; GISharp's runtime doesn't use it";
+
         /// <summary>
         /// Tries to get the matching PropertyInfo from the interface that is
         /// implemented by this property.
@@ -21,6 +25,7 @@ namespace GISharp.Runtime
         /// does not implement an interface property.
         /// </returns>
         /// <param name="info">The PropertyInfo to check.</param>
+        [RequiresUnreferencedCode(TrimMessage)]
         public static PropertyInfo? TryGetMatchingInterfacePropertyInfo(this PropertyInfo info)
         {
             if (info.DeclaringType!.IsInterface)
@@ -50,6 +55,7 @@ namespace GISharp.Runtime
             ) ?? candidates.FirstOrDefault();
         }
 
+        [RequiresUnreferencedCode(TrimMessage)]
         static PropertyInfo GetInterfaceProperty(InterfaceMapping mapping, MethodInfo accessor)
         {
             var index = Array.IndexOf(mapping.TargetMethods, accessor);
@@ -72,6 +78,7 @@ namespace GISharp.Runtime
         /// "my-prop" for <c>[GProperty("my_prop")]</c>), by which GLib sets
         /// and gets the property.
         /// </remarks>
+        [RequiresUnreferencedCode(TrimMessage)]
         public static string? TryGetGPropertyName(this PropertyInfo info)
         {
             // GLib overrides an interface's GObject property, or else the
@@ -100,6 +107,7 @@ namespace GISharp.Runtime
 
         // the property of a parent that the property overrides (the nearest
         // one), or null
+        [RequiresUnreferencedCode(TrimMessage)]
         static PropertyInfo? TryGetOverriddenProperty(this PropertyInfo info)
         {
             var accessor = info.GetAccessors(true)[0];

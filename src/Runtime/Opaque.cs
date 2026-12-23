@@ -236,10 +236,23 @@ namespace GISharp.Runtime
 
         // the name of a type as C# that compiles without a using directive
         // (e.g. "GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>", "N.Outer<int>.Inner")
-        static string CSharpName(Type type) =>
-            keywords.TryGetValue(type, out var keyword)
-                ? keyword
-                : CSharpName(type, type.IsGenericType ? type.GetGenericArguments() : []);
+        internal static string CSharpName(Type type) =>
+            keywords.TryGetValue(type, out var keyword) ? keyword
+            : type.IsArray ? ArrayName(type)
+            : CSharpName(type, type.IsGenericType ? type.GetGenericArguments() : []);
+
+        // (C# writes the ranks of an array of arrays outermost first, e.g.
+        // int[][,], an array of int[,])
+        static string ArrayName(Type type)
+        {
+            var ranks = "";
+            while (type.IsArray && type.GetElementType() is Type element)
+            {
+                ranks += $"[{new string(',', type.GetArrayRank() - 1)}]";
+                type = element;
+            }
+            return CSharpName(type) + ranks;
+        }
 
         // (of a type nested in a generic type, the closed type's arguments are
         // the outer types' and then its own)

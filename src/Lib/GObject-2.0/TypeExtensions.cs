@@ -35,10 +35,6 @@ namespace GISharp.Lib.GObject
 
         readonly record struct NearestType(Type Type, int TypesVersion, int RegistryVersion);
 
-        // GType names of the types with a GTypeAttribute in each loaded
-        // assembly that isn't dynamic, indexed the first time it is searched
-        static readonly Dictionary<Assembly, Dictionary<string, Type>> gtypeNames = new();
-
         /// <summary>
         /// Adds bidirectional mapping of type/GType
         /// </summary>
@@ -195,38 +191,38 @@ namespace GISharp.Lib.GObject
                     }
                     else
                     {
-                        // enums and interfaces can't have method implementations,
-                        // so we need to find the associated static type for the
-                        // actual implementation.
-                        var implementationType = type;
-                        if (type.IsEnum)
+                        // (a hand-written proxy registers itself: GISharp
+                        // doesn't search for its GType by reflection, which
+                        // NativeAOT can break)
+                        if (!type.IsDefined(typeof(GTypeAttribute), false))
                         {
-                            // Error domain enums have "Domain" suffix for extensions class.
-                            var suffix = type.CustomAttributes.Any(x =>
-                                x.AttributeType == typeof(GErrorDomainAttribute)
+                            // (a generic type has its parent's GType, as
+                            // above, but this parent is a proxy that isn't
+                            // registered)
+                            if (
+                                type.IsGenericType
+                                && type.BaseType is Type b
+                                && b != typeof(Boxed)
+                                && b.GetCustomAttribute<GTypeAttribute>(false)
+                                    is { IsProxyForUnmanagedType: true } parentAttribute
+                                && !GTypeRegistry.TryGet(b, out _)
                             )
-                                ? "Domain"
-                                : "Extensions";
-                            implementationType = type.Assembly.GetType(type.FullName + suffix)
-                                ?? implementationType;
-                        }
-                        else if (type.IsGenericType && type.BaseType != typeof(Boxed))
-                        {
-                            implementationType = type.BaseType
-                                ?? throw new ArgumentException(
-                                    "generic type without base type",
+                            {
+                                throw new ArgumentException(
+                                    $"'{type}' has the GType of its parent '{b}', but: "
+                                        + UnregisteredProxyMessage(b, parentAttribute.Name),
                                     nameof(type)
                                 );
-                            isParentGType = true;
+                            }
+                            throw new ArgumentException(
+                                $"'{type}' has no [GType] of its own (its parent's is inherited): a class defined in C# needs [GType], and GISharp.Analyzers generates its registration",
+                                nameof(type)
+                            );
                         }
-                        var gtypeField = implementationType.GetField("_GType", Static | NonPublic);
-                        if (gtypeField is null)
-                        {
-                            var message =
-                                $"Could not find _GType field for {implementationType.FullName}.";
-                            throw new ArgumentException(message, nameof(type));
-                        }
-                        gtype = (GType)gtypeField.GetValue(null)!;
+                        throw new ArgumentException(
+                            UnregisteredProxyMessage(type, gtypeAttribute.Name),
+                            nameof(type)
+                        );
                     }
                     if (gtype == GType.Invalid)
                     {
@@ -647,7 +643,8 @@ namespace GISharp.Lib.GObject
         {
             if (!TryToType(gtype, out var type))
             {
-                var message = $"Could not find type for GType '{gtype.Name}' in loaded assemblies.";
+                var message =
+                    $"GISharp has no managed type of the GType '{gtype.Name}': the generated bindings register theirs, and a hand-written proxy of it registers once before it is used with GTypeRegistry.Register(\"{gtype.Name}\", typeof(<its proxy>), static () => <its GType>, <its factory, or null>) (GISharp doesn't search the assemblies for it)";
                 throw new GTypeException(message);
             }
             return type;
@@ -686,38 +683,32 @@ namespace GISharp.Lib.GObject
                         return true;
                     }
 
-                    // types declared elsewhere (e.g. hand-written proxies)
-                    type = FindDeclaredType(gtype.Name);
-                    if (type is null)
+                    // (a hand-written proxy registers itself, see
+                    // GTypeRegistry.Register(): GISharp doesn't search the
+                    // assemblies for it by reflection, which NativeAOT can
+                    // break)
+                    // e.g. an object whose class is private to its
+                    // library, but not enums, boxed types or interfaces,
+                    // where the parent's type is no use
+                    if (gtype.IsClassed && gtype.IsInstantiatable && gtype.Parent != GType.Invalid)
                     {
-                        // e.g. an object whose class is private to its
-                        // library, but not enums, boxed types or interfaces,
-                        // where the parent's type is no use
-                        if (
-                            gtype.IsClassed
-                            && gtype.IsInstantiatable
-                            && gtype.Parent != GType.Invalid
-                        )
+                        if (GetNearestType(gtype) is not Type nearestType)
                         {
-                            if (GetNearestType(gtype) is not Type nearestType)
-                            {
-                                return false;
-                            }
-                            // The versions from before the lookups, so that it
-                            // is looked up again if anything changed meanwhile
-                            // (including the types that the lookup itself maps,
-                            // which costs one more lookup).
-                            nearestTypes[gtype] = new NearestType(
-                                nearestType,
-                                typesVersionBefore,
-                                registryVersion
-                            );
-                            type = nearestType;
-                            return true;
+                            return false;
                         }
-                        return false;
+                        // The versions from before the lookups, so that it
+                        // is looked up again if anything changed meanwhile
+                        // (including the types that the lookup itself maps,
+                        // which costs one more lookup).
+                        nearestTypes[gtype] = new NearestType(
+                            nearestType,
+                            typesVersionBefore,
+                            registryVersion
+                        );
+                        type = nearestType;
+                        return true;
                     }
-                    Register(type);
+                    return false;
                 }
                 else
                 {
@@ -729,61 +720,23 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        /// <summary>
-        /// Finds a type with a <see cref="GTypeAttribute"/> for the GType name
-        /// in the loaded assemblies. Must hold mapLock.
-        /// </summary>
-        static Type? FindDeclaredType(string? name)
+        // the error of a hand-written proxy ([GType(IsProxyForUnmanagedType =
+        // true)]) that isn't registered: with the exact registration
+        static string UnregisteredProxyMessage(Type type, string? name)
         {
-            if (name is null)
-            {
-                return null;
-            }
-            foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                if (asm.IsDynamic || asm.IsCollectible)
-                {
-                    // types can be added later (or the assembly unloaded), so
-                    // no index
-                    var type = (
-                        asm.IsDynamic ? asm.DefinedTypes : asm.ExportedTypes
-                    ).FirstOrDefault(t =>
-                        !t.IsGenericTypeDefinition
-                        && t.GetCustomAttributes<GTypeAttribute>().Any(a => a.Name == name)
-                    );
-                    if (type is not null)
-                    {
-                        return type;
-                    }
-                    continue;
-                }
-                if (!gtypeNames.TryGetValue(asm, out var names))
-                {
-                    names = new Dictionary<string, Type>();
-                    foreach (var t in asm.ExportedTypes)
-                    {
-                        // (not a generic type: [GType] is inherited, so it
-                        // would be found by its parent's name)
-                        if (t.IsGenericTypeDefinition)
-                        {
-                            continue;
-                        }
-                        foreach (var a in t.GetCustomAttributes<GTypeAttribute>())
-                        {
-                            if (a.Name is string n)
-                            {
-                                names.TryAdd(n, t);
-                            }
-                        }
-                    }
-                    gtypeNames.Add(asm, names);
-                }
-                if (names.TryGetValue(name, out var found))
-                {
-                    return found;
-                }
-            }
-            return null;
+            name ??= type.GetGTypeName();
+            var typeName = Opaque.CSharpName(type);
+            var factory =
+                type.IsEnum || type.IsInterface || type.IsAbstract
+                    ? "null"
+                    : $"static (handle, ownership) => new {typeName}(handle, ownership)";
+            // (an interface's or abstract class's proxy base wraps the objects
+            // of the private classes that implement or derive from it)
+            var proxyBase =
+                type.IsInterface || (type.IsAbstract && !type.IsEnum)
+                    ? ", typeof(<the class that wraps the objects of private classes of it>), if it has one"
+                    : "";
+            return $"'{type}' is a proxy of the unmanaged type '{name}' ([GType(IsProxyForUnmanagedType = true)]) that isn't registered (GISharp doesn't search for its GType by reflection): register it once before it is used with GTypeRegistry.Register(\"{name}\", typeof({typeName}), static () => <its GType, e.g. of its C get_type() function>, {factory}{proxyBase}) (the generated bindings register theirs)";
         }
 
         /// <summary>

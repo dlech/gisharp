@@ -26,7 +26,7 @@ namespace GISharp.Test
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         private static extern GType g_initable_get_type();
 
-        private static readonly GType _GType = g_initable_get_type();
+        internal static readonly GType _GType = g_initable_get_type();
 
         [GVirtualMethod(
             typeof(InitableIface.UnmanagedInit),
@@ -155,7 +155,7 @@ namespace GISharp.Test
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         private static extern GType g_network_monitor_get_type();
 
-        private static readonly GType _GType = g_network_monitor_get_type();
+        internal static new readonly GType _GType = g_network_monitor_get_type();
 
         [GProperty("connectivity")]
         NetworkConnectivity Connectivity { get; }
@@ -203,7 +203,7 @@ namespace GISharp.Test
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern GType g_network_connectivity_get_type();
 
-        static readonly GType _GType = g_network_connectivity_get_type();
+        internal static readonly GType _GType = g_network_connectivity_get_type();
     }
 
     sealed unsafe class NetworkMonitorInterface : TypeInterface
@@ -529,7 +529,7 @@ namespace GISharp.Test
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         private static extern GType g_async_result_get_type();
 
-        private static readonly GType _GType = g_async_result_get_type();
+        internal static readonly GType _GType = g_async_result_get_type();
 
         [GVirtualMethod(
             typeof(AsyncResultIface.UnmanagedGetUserData),
@@ -703,7 +703,7 @@ namespace GISharp.Test
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern GType g_task_get_type();
 
-        static readonly GType _GType = g_task_get_type();
+        internal static readonly GType _GType = g_task_get_type();
 
         [DllImport("gio-2.0", CallingConvention = CallingConvention.Cdecl)]
         internal static extern IntPtr g_task_new(
@@ -796,6 +796,54 @@ namespace GISharp.Test
             }
             var ret = ret_.IsTrue();
             return ret;
+        }
+    }
+
+    // (the hand-written proxies register themselves, as the generated
+    // bindings do: GISharp doesn't search the assemblies for them; not if
+    // the binding of Gio is loaded too)
+    static class TestProxyRegistrations
+    {
+#pragma warning disable CA2255 // before any of them is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void Register()
+        {
+            GTypeRegistry.TryRegister(
+                "GInitable",
+                typeof(IInitable),
+                static () => IInitable._GType,
+                null,
+                out _
+            );
+            GTypeRegistry.TryRegister(
+                "GNetworkMonitor",
+                typeof(INetworkMonitor),
+                static () => INetworkMonitor._GType,
+                null,
+                out _
+            );
+            GTypeRegistry.TryRegister(
+                "GNetworkConnectivity",
+                typeof(NetworkConnectivity),
+                static () => NetworkConnectivityExtensions._GType,
+                null,
+                out _
+            );
+            GTypeRegistry.TryRegister(
+                "GAsyncResult",
+                typeof(IAsyncResult),
+                static () => IAsyncResult._GType,
+                null,
+                out _
+            );
+            GTypeRegistry.TryRegister(
+                "GTask",
+                typeof(GTask),
+                static () => GTask._GType,
+                null,
+                out _
+            );
         }
     }
 }

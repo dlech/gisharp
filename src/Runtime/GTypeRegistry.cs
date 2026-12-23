@@ -55,7 +55,7 @@ namespace GISharp.Runtime
         ) => Register(name, type, getGType, factory, null);
 
         /// <summary>
-        /// For generated code only: of an interface (or abstract class), with
+        /// Of an interface (or abstract class), with
         /// the class that its proxy derives from (see
         /// <see cref="Entry.ProxyBase"/>).
         /// </summary>
@@ -96,7 +96,7 @@ namespace GISharp.Runtime
         ) => TryRegister(name, type, getGType, factory, null, out existing);
 
         /// <summary>
-        /// For generated code only: <see cref="TryRegister(string, Type,
+        /// <see cref="TryRegister(string, Type,
         /// Func{GType}?, Func{IntPtr, Transfer, IOpaque}?, out Entry?)"/> with
         /// the class that the proxy of an interface (or abstract class)
         /// derives from (see <see cref="Entry.ProxyBase"/>).

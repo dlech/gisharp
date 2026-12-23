@@ -86,6 +86,21 @@ namespace GISharp.Test.Runtime
                     "Opaque.AddFactory(typeof(GISharp.Test.Runtime.OpaqueTests.Outer<long>.Inner), static (handle, ownership) => new GISharp.Test.Runtime.OpaqueTests.Outer<long>.Inner(handle, ownership))"
                 )
             );
+            // (of an array of a generic type)
+            Assert.That(
+                Opaque.NoFactory(typeof(Outer<int[]>.Inner)).Message,
+                Does.Contain("typeof(GISharp.Test.Runtime.OpaqueTests.Outer<int[]>.Inner)")
+            );
+            Assert.That(
+                Opaque.NoFactory(typeof(Outer<int[][,]>.Inner)).Message,
+                Does.Contain("typeof(GISharp.Test.Runtime.OpaqueTests.Outer<int[][,]>.Inner)")
+            );
+            Assert.That(
+                Opaque.NoFactory(typeof(Outer<Outer<long>.Inner[,]>.Inner)).Message,
+                Does.Contain(
+                    "typeof(GISharp.Test.Runtime.OpaqueTests.Outer<GISharp.Test.Runtime.OpaqueTests.Outer<long>.Inner[,]>.Inner)"
+                )
+            );
         }
 
         sealed class Registered : Opaque

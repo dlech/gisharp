@@ -29,7 +29,12 @@ namespace GISharp.Test.GObject
         {
             // invalid because IsProxyForUnmanagedType = true but there is no
             // matching GType property.
-            Assert.That(() => typeof(TestEnum3).ToGType(), Throws.ArgumentException);
+            Assert.That(
+                () => typeof(TestEnum3).ToGType(),
+                Throws.ArgumentException.With.Message.Contains(
+                    "GTypeRegistry.Register(\"GISharp-Test-GObject-EnumTests+TestEnum3\", typeof(GISharp.Test.GObject.EnumTests.TestEnum3), static () => <its GType, e.g. of its C get_type() function>, null)"
+                )
+            );
         }
 
         [Test]
