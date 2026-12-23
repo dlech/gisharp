@@ -252,6 +252,33 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor RangeIgnored = new(
+            "GI1223",
+            "The [Range] of a property with [GProperty] must be one that GLib takes",
+            "The [Range] of '{0}' has no effect: {1}",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor RangeOrder = new(
+            "GI1224",
+            "The range of a property with [GProperty] must have its default value",
+            "The [Range] of '{0}' has a minimum, {1}, greater than its maximum, {2}, which GLib rejects (the generator gives the property no range): give it [Range({2}, {1})]",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor RangeDefault = new(
+            "GI1224",
+            "The range of a property with [GProperty] must have its default value",
+            "The default value of '{0}', {1}, is outside its [Range], {2} to {3}, so GLib makes no property of it: {4}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor StartValue = new(
             "GI1222",
             "A property with [GProperty] should start as its default value",
@@ -646,6 +673,9 @@ namespace GISharp.Analyzers
             NoChainUpAbstract,
             AutoSetter,
             PartialInitializer,
+            RangeIgnored,
+            RangeOrder,
+            RangeDefault,
             StartValue,
             PropertyDispatchOverride,
             NoPrerequisite,
@@ -2357,8 +2387,15 @@ namespace GISharp.Analyzers
         // of an initializer of a partial one (CS8050); with the code to write,
         // which starts as its default value (GI1222); whether it's partial or
         // reported, so GI1222 isn't
-        static bool AnalyzeNotify(SymbolAnalysisContext ctx, Context c, GPropertyModel p)
+        static bool AnalyzeNotify(
+            SymbolAnalysisContext ctx,
+            Context c,
+            GPropertyModel p,
+            out bool partialFix
+        )
         {
+            // (whether it is, or its fix makes it, a partial property)
+            partialFix = false;
             var property = p.Symbol;
             // (of a property that goes into the model, of a class with its own
             // [GType] of C# 9 or later, whose code is generated: not one that
@@ -2387,15 +2424,58 @@ namespace GISharp.Analyzers
             // ([DefaultValue] of the initializer's value, of one that has one)
             var argument = initializer is null
                 ? null
-                : DefaultValueArgument(model, initializer, property.Type, ctx.CancellationToken);
-            TryDefaultValue(c, property, out var hasDefault, out _, out var defaultText);
+                : DefaultValueArgument(model, initializer, property.Type, ctx.CancellationToken, p);
+            // (of a value outside its [Range]: not one to start as, GI1224)
+            var outsideRange =
+                argument is null
+                && initializer is not null
+                && DefaultValueArgument(model, initializer, property.Type, ctx.CancellationToken)
+                    is not null;
+            var outside =
+                $"remove '= {initializer}', which is outside its [Range] (it starts as its default value, which the generator initializes it to)";
+            // (not of a [DefaultValue] that GI1214 rejects: its fix first)
+            if (
+                !TryDefaultValue(
+                    c,
+                    property,
+                    out var hasDefault,
+                    out var defaultValue,
+                    out var defaultText
+                )
+            )
+            {
+                return true;
+            }
+            // (starting as its [DefaultValue]: not as null, of a reference
+            // that isn't nullable)
+            var startsAsDefault =
+                hasDefault
+                && (
+                    defaultValue is not null
+                    || !property.Type.IsReferenceType
+                    || property.Type.NullableAnnotation != NullableAnnotation.NotAnnotated
+                );
+            var changeDefault = $"change its [DefaultValue] to [DefaultValue({argument})]";
             var type = declaration.Type.ToString();
             var field = "_" + char.ToLowerInvariant(property.Name[0]) + property.Name.Substring(1);
             // (starting as its default value: of [DefaultValue], or of the
             // initializer, with [DefaultValue] of it)
-            var start = hasDefault ? defaultText : initializer?.ToString();
+            // (of a default value outside its [Range], GI1224's, which gives
+            // the value: not it, nor an initializer whose value isn't known
+            // to be in it)
+            var defaultOutside =
+                p is { Range.IsValid: true, Kind: ParamKind rangeKind }
+                && !p.Range.Contains(defaultValue, rangeKind);
+            var start =
+                startsAsDefault && !defaultOutside ? defaultText
+                : outsideRange || defaultOutside && argument is null ? null
+                : initializer?.ToString();
             var addDefault =
-                !hasDefault && argument is not null ? $", and [DefaultValue({argument})]" : "";
+                !startsAsDefault && argument is not null
+                    ? hasDefault
+                        ? $", and {changeDefault}"
+                        : $", and [DefaultValue({argument})]"
+                    : "";
             var handWrittenAccessors = string.Join(
                 " and ",
                 accessors.Accessors.Select(x =>
@@ -2415,11 +2495,15 @@ namespace GISharp.Analyzers
                 $"give it a backing field {field}{(start is null ? "" : $" = {start}")}, {handWrittenAccessors}{addDefault}";
             var withoutInitializer =
                 initializer is null ? ""
-                : hasDefault
+                : startsAsDefault
                     ? $", without '= {initializer}' (it starts as its [DefaultValue], which the generator initializes it to)"
-                : $", without '= {initializer}', and with [DefaultValue({argument})], which the generator initializes it to";
+                : outsideRange
+                    ? $", without '= {initializer}', which is outside its [Range] (it starts as its default value, which the generator initializes it to)"
+                : $", without '= {initializer}', and {(hasDefault ? changeDefault : $"with [DefaultValue({argument})]")}, which the generator initializes it to";
             if (declaration.Modifiers.Any(SyntaxKind.PartialKeyword))
             {
+                partialFix =
+                    initializer is null || startsAsDefault || argument is not null || outsideRange;
                 if (initializer is not null)
                 {
                     ctx.ReportDiagnostic(
@@ -2427,10 +2511,11 @@ namespace GISharp.Analyzers
                             PartialInitializer,
                             initializer.GetLocation(),
                             property.Name,
-                            hasDefault
+                            startsAsDefault
                                     ? $"remove '= {initializer}' (it starts as its [DefaultValue], which the generator initializes it to)"
                                 : argument is not null
-                                    ? $"remove '= {initializer}', and give it [DefaultValue({argument})], which the generator initializes it to"
+                                    ? $"remove '= {initializer}', and {(hasDefault ? changeDefault : $"give it [DefaultValue({argument})]")}, which the generator initializes it to"
+                                : outsideRange ? outside
                                 : $"make it not partial, and {handWritten}"
                         )
                     );
@@ -2450,7 +2535,8 @@ namespace GISharp.Analyzers
             var partial =
                 declaration.SyntaxTree.Options
                     is CSharpParseOptions { LanguageVersion: >= LanguageVersion.CSharp13 }
-                && (initializer is null || hasDefault || argument is not null);
+                && (initializer is null || startsAsDefault || argument is not null || outsideRange);
+            partialFix = partial;
             var accessorList = string.Join(
                 " ",
                 accessors.Accessors.Select(x =>
@@ -2468,6 +2554,118 @@ namespace GISharp.Analyzers
                 )
             );
             return true;
+        }
+
+        // GI1223 of a [Range] that GLib doesn't take, which has no effect
+        // (with what to write); GI1224 of one that it rejects, and makes no
+        // property of: of a minimum greater than its maximum, or that
+        // doesn't have the default value (its [DefaultValue], or 0)
+        static void AnalyzeRange(
+            SymbolAnalysisContext ctx,
+            Context c,
+            GPropertyModel p,
+            bool partialFix
+        )
+        {
+            var property = p.Symbol;
+            if (
+                p.Kind is not ParamKind kind
+                || !p.IsRegistered
+                || p.Range is not PropertyRange range
+                || range.Attribute.ApplicationSyntaxReference?.GetSyntax(ctx.CancellationToken)
+                    is not SyntaxNode syntax
+            )
+            {
+                return;
+            }
+            var location = syntax.GetLocation();
+            if (range.Problem is string problem)
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(RangeIgnored, location, property.Name, problem)
+                );
+                return;
+            }
+            var minimum = PropertyRange.Literal(range.Minimum, kind);
+            var maximum = PropertyRange.Literal(range.Maximum, kind);
+            if (!range.IsValid)
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        RangeOrder,
+                        location,
+                        property.Name,
+                        PropertyRange.Number(range.Minimum),
+                        PropertyRange.Number(range.Maximum)
+                    )
+                );
+                return;
+            }
+            // (not of one GI1214 reports)
+            if (
+                !TryDefaultValue(
+                    c,
+                    property,
+                    out var hasDefault,
+                    out var defaultValue,
+                    out var defaultText
+                ) || defaultValue is float.NaN or double.NaN
+            )
+            {
+                return;
+            }
+            if (range.Contains(defaultValue, kind))
+            {
+                return;
+            }
+            var declaration = property
+                .DeclaringSyntaxReferences.Select(x => x.GetSyntax(ctx.CancellationToken))
+                .OfType<PropertyDeclarationSyntax>()
+                .FirstOrDefault();
+            // (of an initializer of a value in the range, that value)
+            var initial =
+                declaration?.Initializer?.Value is ExpressionSyntax initializer
+                && c.ModelOf(declaration.SyntaxTree) is SemanticModel model
+                    ? DefaultValueArgument(
+                        model,
+                        initializer,
+                        property.Type,
+                        ctx.CancellationToken,
+                        p
+                    )
+                    : null;
+            var below =
+                (
+                    defaultValue is null
+                        ? 0d
+                        : System.Convert.ToDouble(
+                            defaultValue,
+                            System.Globalization.CultureInfo.InvariantCulture
+                        )
+                ) < range.Minimum;
+            var bound = initial ?? (below ? minimum : maximum);
+            var give = hasDefault
+                ? $"change its [DefaultValue] to [DefaultValue({bound})]"
+                : $"give it [DefaultValue({bound})]";
+            // (of one that isn't a construct property, that the generator
+            // doesn't implement, nor implements by GI1220's or GI1221's fix,
+            // the value it starts as, GI1222)
+            var generated = partialFix;
+            var fix =
+                initial is not null ? $"{give}, of its initializer"
+                : generated || p.IsConstruct ? give
+                : $"{give}, and initialize it (or the field that its getter returns) to the same value, '= {bound}'";
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    RangeDefault,
+                    location,
+                    property.Name,
+                    hasDefault ? defaultText : "the default of its type",
+                    minimum,
+                    maximum,
+                    fix
+                )
+            );
         }
 
         // (a generic class, or one in one, whose code isn't generated, GI1005)
@@ -2523,16 +2721,35 @@ namespace GISharp.Analyzers
         }
 
         // the argument of [DefaultValue] of an initializer's value, of a
-        // property of the type, if it has one: a constant (cast, of another
-        // type, as (long)5) or string.Empty ("")
+        // property of the type, if it has one that GLib takes (GI1214,
+        // GI1215): a constant (cast, of another type, as (long)5; of
+        // default, its type's literal) or string.Empty ("")
         static string? DefaultValueArgument(
             SemanticModel? model,
             ExpressionSyntax expression,
             ITypeSymbol type,
-            System.Threading.CancellationToken cancellationToken
+            System.Threading.CancellationToken cancellationToken,
+            GPropertyModel? p = null
         )
         {
-            if (model?.GetOperation(expression, cancellationToken) is not IOperation operation)
+            var plain = type.WithNullableAnnotation(NullableAnnotation.None);
+            if (
+                model?.GetOperation(expression, cancellationToken) is not IOperation operation
+                || plain.TypeKind != TypeKind.Enum
+                    && plain.SpecialType
+                        is not (
+                            SpecialType.System_Boolean
+                            or SpecialType.System_SByte
+                            or SpecialType.System_Byte
+                            or SpecialType.System_Int32
+                            or SpecialType.System_UInt32
+                            or SpecialType.System_Int64
+                            or SpecialType.System_UInt64
+                            or SpecialType.System_Single
+                            or SpecialType.System_Double
+                            or SpecialType.System_String
+                        )
+            )
             {
                 return null;
             }
@@ -2540,11 +2757,32 @@ namespace GISharp.Analyzers
             {
                 return "\"\"";
             }
-            if (!operation.ConstantValue.HasValue)
+            if (
+                !operation.ConstantValue.HasValue
+                || operation.ConstantValue.Value is float.NaN or double.NaN
+                || !IsEnumValue(plain, operation.ConstantValue.Value)
+                // (nor outside its [Range], GI1224)
+                || p is { Range.IsValid: true, Kind: ParamKind kind }
+                    && !p.Range.Contains(operation.ConstantValue.Value, kind)
+            )
             {
                 return null;
             }
-            var plain = type.WithNullableAnnotation(NullableAnnotation.None);
+            if (
+                expression
+                is DefaultExpressionSyntax
+                    or LiteralExpressionSyntax { RawKind: (int)SyntaxKind.DefaultLiteralExpression }
+            )
+            {
+                // (not [DefaultValue(default)], which is ambiguous, CS0121)
+                return plain.SpecialType switch
+                {
+                    SpecialType.System_String => "null",
+                    SpecialType.System_Boolean => "false",
+                    SpecialType.System_Int32 => "0",
+                    _ => $"({plain.ToDisplayString()})0",
+                };
+            }
             if (
                 operation.Type is null
                 || SymbolEqualityComparer.Default.Equals(operation.Type, plain)
@@ -2620,6 +2858,10 @@ namespace GISharp.Analyzers
                     out var defaultText
                 )
                 || !IsEnumValue(property.Type, defaultValue)
+                // (GI1224's: a default value outside its [Range])
+                || p is { Range.IsValid: true, Kind: ParamKind kind }
+                    && defaultValue is not (float.NaN or double.NaN)
+                    && !p.Range.Contains(defaultValue, kind)
                 || c.ModelOf(declaration.SyntaxTree) is not SemanticModel model
             )
             {
@@ -2667,6 +2909,12 @@ namespace GISharp.Analyzers
                 }
                 field = backing.Name;
                 clause = declarator.Initializer;
+                // (of a field in another file of the partial class)
+                if (c.ModelOf(declarator.SyntaxTree) is not SemanticModel fieldModel)
+                {
+                    return;
+                }
+                model = fieldModel;
             }
             // (of a constant, string.Empty or default(T); not another, of a
             // value not known here)
@@ -2685,7 +2933,8 @@ namespace GISharp.Analyzers
                     model,
                     clause.Value,
                     property.Type,
-                    ctx.CancellationToken
+                    ctx.CancellationToken,
+                    p
                 );
                 if (value.ConstantValue.HasValue)
                 {
@@ -2717,7 +2966,19 @@ namespace GISharp.Analyzers
             string fix;
             if (!hasDefault)
             {
-                fix = argument is null ? "" : giveDefault;
+                // (of a value outside its [Range], to start as the default
+                // of its type, which GI1224 checks)
+                var outsideRange =
+                    argument is null
+                    && clause is not null
+                    && start is not null
+                    && p is { Range.IsValid: true, Kind: ParamKind rangeKind }
+                    && !p.Range.Contains(start, rangeKind);
+                fix =
+                    argument is not null ? giveDefault
+                    : !outsideRange ? ""
+                    : field is null ? $"remove '= {clause!.Value}', which is outside its [Range]"
+                    : $"remove the initializer of '{field}', which is outside its [Range]";
             }
             else if (argument is null || start is null)
             {
@@ -2988,10 +3249,11 @@ namespace GISharp.Analyzers
                     continue;
                 }
 
-                if (!AnalyzeNotify(ctx, c, p))
+                if (!AnalyzeNotify(ctx, c, p, out var partialFix))
                 {
                     AnalyzeStartValue(ctx, c, p);
                 }
+                AnalyzeRange(ctx, c, p, partialFix);
 
                 if (!propertyName.IsMatch(name))
                 {

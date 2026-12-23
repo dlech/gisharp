@@ -1030,6 +1030,15 @@ namespace GISharp.Analyzers
             {
                 return $"The [DefaultValue] of the property {property} is NaN, which is in no range: GLib makes no property of it";
             }
+            // (GI1224)
+            if (
+                p.Range is { IsValid: true } range
+                && p.Kind is ParamKind kind
+                && !range.Contains(value, kind)
+            )
+            {
+                return $"The default value of the property {property}, {System.Convert.ToString(value ?? 0, CultureInfo.InvariantCulture)}, is outside its [Range]: GLib makes no property of it";
+            }
             if (p.Symbol.Type is not INamedTypeSymbol { TypeKind: TypeKind.Enum } enumType)
             {
                 return null;
@@ -1095,8 +1104,10 @@ namespace GISharp.Analyzers
             // does, as of one that C sets)
             flags.Add("ExplicitNotify");
             // (of infinite bounds, GLib's validation refuses NaN only, which
-            // it clamps to NaN, unequal to itself: GObject sets it too)
-            if (p.Kind is ParamKind.Float or ParamKind.Double)
+            // it clamps to NaN, unequal to itself: GObject sets it too; of a
+            // [Range], GLib clamps a value outside it)
+            var range = p.Range is { IsValid: true } r ? r : null;
+            if (p.Kind is ParamKind.Float or ParamKind.Double || range is not null)
             {
                 flags.Add("LaxValidation");
             }
@@ -1118,7 +1129,9 @@ namespace GISharp.Analyzers
             var spec = GObject + "ParamSpec";
             const string windows = "global::System.OperatingSystem.IsWindows()";
             string Number(string t, string min, string max) =>
-                $"new {spec}{t}({head}, {min}, {max}, {DefaultOf(p, NumberType(t))}, {flagsExpression})";
+                range is null
+                    ? $"new {spec}{t}({head}, {min}, {max}, {DefaultOf(p, NumberType(t))}, {flagsExpression})"
+                    : $"new {spec}{t}({head}, {PropertyRange.Literal(range.Minimum, p.Kind!.Value)}, {PropertyRange.Literal(range.Maximum, p.Kind!.Value)}, {DefaultOf(p, NumberType(t))}, {flagsExpression})";
             return p.Kind switch
             {
                 ParamKind.GType =>
@@ -1188,6 +1201,15 @@ namespace GISharp.Analyzers
         // the default value of a property as an expression of the type (its
         // [DefaultValue] of the property's type, as GI1214 has it, else the
         // type's default)
+        // (null! of a reference that isn't nullable, whose [DefaultValue] is
+        // null: as GLib's, not CS8625)
+        static string NonNull(string value, ITypeSymbol type) =>
+            type.IsReferenceType
+            && type.NullableAnnotation == NullableAnnotation.NotAnnotated
+            && (value == "null" || value.StartsWith("default(", System.StringComparison.Ordinal))
+                ? value + "!"
+                : value;
+
         static string DefaultOf(GPropertyModel p, string type, IPropertySymbol? of = null)
         {
             var fallback = type == "string" ? "null" : $"default({type})";
@@ -2215,9 +2237,15 @@ namespace GISharp.Analyzers
                     model is not null
                     && GTypeModel.AttributeOf(owner, "System.ComponentModel.DefaultValueAttribute")
                         is not null
-                        ? " = " + DefaultOf(model, propertyType, owner)
+                        ? " = " + NonNull(DefaultOf(model, propertyType, owner), property.Type)
                         : "";
                 var notify = model is null ? "" : $" this.Notify({Literal(model.Name)});";
+                // (to the [Range] of the ParamSpec, as GLib clamps a value
+                // that it sets)
+                var clamp = GPropertyModel.Of(owner)
+                    is { Kind: ParamKind kind, Range.IsValid: true } ranged
+                    ? $"global::System.Math.Clamp(value, {PropertyRange.Literal(ranged.Range!.Minimum, kind)}, {PropertyRange.Literal(ranged.Range!.Maximum, kind)})"
+                    : null;
                 // (not CS0649 of a get-only one, which only its default sets)
                 sb.AppendLine(
                     $$"""
@@ -2238,9 +2266,9 @@ namespace GISharp.Analyzers
                         {
                             SyntaxKind.GetAccessorDeclaration => $"{modifiers}get => this.{field};",
                             SyntaxKind.InitAccessorDeclaration =>
-                                $"{modifiers}init => this.{field} = value;",
+                                $"{modifiers}init => this.{field} = {clamp ?? "value"};",
                             _ =>
-                                $"{modifiers}set {{ var changed = !global::System.Collections.Generic.EqualityComparer<{propertyType}>.Default.Equals(this.{field}, value); this.{field} = value; if (changed) {{{notify} }} }}",
+                                $"{modifiers}set {{ {(clamp is null ? "" : $"value = {clamp}; ")}var changed = !global::System.Collections.Generic.EqualityComparer<{propertyType}>.Default.Equals(this.{field}, value); this.{field} = value; if (changed) {{{notify} }} }}",
                         }
                     );
                 }

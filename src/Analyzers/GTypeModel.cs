@@ -723,6 +723,13 @@ namespace GISharp.Analyzers
         public ParamKind? Kind => GTypeModel.ParamKindOf(Symbol.Type);
 
         /// <summary>
+        /// Its <c>[Range]</c> (of DataAnnotations), as its ParamSpec's
+        /// minimum and maximum, or why GLib doesn't take it; <c>null</c> of
+        /// none.
+        /// </summary>
+        public PropertyRange? Range => PropertyRange.Of(this);
+
+        /// <summary>
         /// A construct (or construct-only) property, by its
         /// <c>[GProperty]</c>.
         /// </summary>
@@ -1066,5 +1073,267 @@ namespace GISharp.Analyzers
 
         /// <summary>Of a binding (not defined in C#).</summary>
         public bool IsBound => !GTypeModel.IsDefinedInCSharp(Property.ContainingType);
+    }
+
+    /// <summary>
+    /// The <c>[Range]</c> of a property with <c>[GProperty]</c>, which the
+    /// generator makes its ParamSpec's minimum and maximum (with
+    /// LaxValidation, so GLib clamps a value outside them), and a generated
+    /// partial property's set accessor clamps to.
+    /// </summary>
+    sealed class PropertyRange
+    {
+        public const string AttributeName = "System.ComponentModel.DataAnnotations.RangeAttribute";
+
+        PropertyRange(AttributeData attribute, double minimum, double maximum, string? problem)
+        {
+            Attribute = attribute;
+            Minimum = minimum;
+            Maximum = maximum;
+            Problem = problem;
+        }
+
+        public AttributeData Attribute { get; }
+
+        public double Minimum { get; }
+
+        public double Maximum { get; }
+
+        /// <summary>
+        /// Why GLib doesn't take it, and what to write; <c>null</c> of one
+        /// that it takes (of a minimum not greater than its maximum).
+        /// </summary>
+        public string? Problem { get; }
+
+        /// <summary>Of the ParamSpec: no problem, and in order.</summary>
+        public bool IsValid => Problem is null && Minimum <= Maximum;
+
+        /// <summary>
+        /// Whether a default value (<c>null</c>, the type's) of a property of
+        /// the kind is in the range, as GLib compares it: in the property's
+        /// type, with the bounds as the generated code has them.
+        /// </summary>
+        public bool Contains(object? value, ParamKind kind)
+        {
+            var number = value ?? 0;
+            try
+            {
+                switch (kind)
+                {
+                    case ParamKind.Float:
+                        var f = (float)System.Convert.ToDouble(number, invariant);
+                        return f >= (float)Minimum && f <= (float)Maximum;
+                    case ParamKind.Double:
+                        var d = System.Convert.ToDouble(number, invariant);
+                        return d >= Minimum && d <= Maximum;
+                    case ParamKind.UInt64:
+                        var u = System.Convert.ToUInt64(number, invariant);
+                        return u >= (ulong)Minimum && u <= (ulong)Maximum;
+                    default:
+                        var l = System.Convert.ToInt64(number, invariant);
+                        return l >= (long)Minimum && l <= (long)Maximum;
+                }
+            }
+            catch (System.OverflowException)
+            {
+                return false;
+            }
+        }
+
+        static readonly System.Globalization.CultureInfo invariant = System
+            .Globalization
+            .CultureInfo
+            .InvariantCulture;
+
+        public static PropertyRange? Of(GPropertyModel p)
+        {
+            if (GTypeModel.AttributeOf(p.Symbol, AttributeName) is not AttributeData attribute)
+            {
+                return null;
+            }
+            if (p.Original is IPropertySymbol original)
+            {
+                return new(
+                    attribute,
+                    0,
+                    0,
+                    $"GLib overrides the property with the ParamSpec of '{original.ContainingType.Name}.{original.Name}', of its range: remove it"
+                );
+            }
+            var kind = p.Kind;
+            if (Bounds(kind) is not (double low, double high))
+            {
+                return new(
+                    attribute,
+                    0,
+                    0,
+                    $"GLib has no range of a property of '{p.Symbol.Type.ToDisplayString()}', only of sbyte, byte, int, uint, long, ulong, float and double: remove it"
+                );
+            }
+            var arguments = attribute.ConstructorArguments;
+            double min,
+                max;
+            if (arguments.Length == 2 && arguments[0].Value is int a && arguments[1].Value is int b)
+            {
+                min = a;
+                max = b;
+            }
+            else if (
+                arguments.Length == 2
+                && arguments[0].Value is double c
+                && arguments[1].Value is double d
+            )
+            {
+                min = c;
+                max = d;
+            }
+            else
+            {
+                // (Range(Type, string, string), whose strings it converts
+                // when it validates)
+                const System.Globalization.NumberStyles style = System
+                    .Globalization
+                    .NumberStyles
+                    .Float;
+                var numbers =
+                    arguments.Length == 3
+                    && arguments[1].Value is string s1
+                    && arguments[2].Value is string s2
+                    && double.TryParse(s1, style, invariant, out var x)
+                    && double.TryParse(s2, style, invariant, out var y)
+                        ? $"[Range({Number(x)}, {Number(y)})]"
+                        : "[Range(minimum, maximum)]";
+                return new(
+                    attribute,
+                    0,
+                    0,
+                    $"Range(Type, string, string) converts its bounds when it validates, and the generator doesn't: give them as numbers, {numbers}"
+                );
+            }
+            if (double.IsNaN(min) || double.IsNaN(max))
+            {
+                return new(
+                    attribute,
+                    0,
+                    0,
+                    "NaN is in no range: give it numbers, [Range(minimum, maximum)]"
+                );
+            }
+            var minimumExclusive = attribute.NamedArguments.Any(x =>
+                x.Key == "MinimumIsExclusive" && x.Value.Value is true
+            );
+            var maximumExclusive = attribute.NamedArguments.Any(x =>
+                x.Key == "MaximumIsExclusive" && x.Value.Value is true
+            );
+            var integer = kind is not (ParamKind.Float or ParamKind.Double);
+            var reasons = new List<string>();
+            if (minimumExclusive || maximumExclusive)
+            {
+                reasons.Add(
+                    "GLib's range includes its bounds, which MinimumIsExclusive or MaximumIsExclusive exclude"
+                );
+            }
+            if (integer && (System.Math.Floor(min) != min || System.Math.Floor(max) != max))
+            {
+                reasons.Add("the range of an integer property has whole numbers");
+            }
+            if (min < low || max > high)
+            {
+                reasons.Add(
+                    $"its bounds are outside the values of '{p.Symbol.Type.ToDisplayString()}'"
+                );
+            }
+            if (reasons.Count == 0)
+            {
+                return new(attribute, min, max, null);
+            }
+            string fix;
+            if (integer)
+            {
+                // (the whole numbers that it includes, of the type)
+                var lo = System.Math.Max(
+                    minimumExclusive ? System.Math.Floor(min) + 1 : System.Math.Ceiling(min),
+                    low
+                );
+                var hi = System.Math.Min(
+                    maximumExclusive ? System.Math.Ceiling(max) - 1 : System.Math.Floor(max),
+                    high
+                );
+                fix =
+                    lo <= hi
+                        ? $"give it [Range({Number(lo)}, {Number(hi)})]"
+                        : $"it includes no value of '{p.Symbol.Type.ToDisplayString()}': remove it, or give it bounds that include some";
+            }
+            else if (minimumExclusive || maximumExclusive)
+            {
+                fix =
+                    "give it the bounds that it includes, without MinimumIsExclusive and MaximumIsExclusive";
+            }
+            else
+            {
+                fix =
+                    $"give it [Range({Number(System.Math.Max(min, low))}, {Number(System.Math.Min(max, high))})]";
+            }
+            return new(attribute, min, max, string.Join("; ", reasons) + ": " + fix);
+        }
+
+        // (the values of a type that has a range; not CLong or CULong, whose
+        // size depends on the platform)
+        static (double, double)? Bounds(ParamKind? kind) =>
+            kind switch
+            {
+                ParamKind.Char => (sbyte.MinValue, sbyte.MaxValue),
+                ParamKind.UChar => (byte.MinValue, byte.MaxValue),
+                ParamKind.Int => (int.MinValue, int.MaxValue),
+                ParamKind.UInt => (uint.MinValue, uint.MaxValue),
+                // (of doubles that convert: not 2^63 or 2^64, which
+                // (double)long.MaxValue and (double)ulong.MaxValue are)
+                ParamKind.Int64 => (long.MinValue, 9223372036854774784d),
+                ParamKind.UInt64 => (0d, 18446744073709549568d),
+                ParamKind.Float => (double.NegativeInfinity, double.PositiveInfinity),
+                ParamKind.Double => (double.NegativeInfinity, double.PositiveInfinity),
+                _ => null,
+            };
+
+        /// <summary>An argument of [Range]: an int, or a double.</summary>
+        public static string Number(double value) =>
+            double.IsPositiveInfinity(value) ? "double.PositiveInfinity"
+            : double.IsNegativeInfinity(value) ? "double.NegativeInfinity"
+            : System.Math.Floor(value) == value && value >= int.MinValue && value <= int.MaxValue
+                ? ((int)value).ToString(invariant)
+            : Double(value);
+
+        static string Double(double value)
+        {
+            var text = value.ToString("R", invariant);
+            return text.IndexOfAny(['.', 'E']) < 0 ? text + ".0" : text;
+        }
+
+        /// <summary>
+        /// A value of the range as a constant of the property's type (as
+        /// [DefaultValue] takes it, and the generated code).
+        /// </summary>
+        public static string Literal(double value, ParamKind kind) =>
+            kind switch
+            {
+                ParamKind.Double => double.IsPositiveInfinity(value) ? "double.PositiveInfinity"
+                : double.IsNegativeInfinity(value) ? "double.NegativeInfinity"
+                : Double(value),
+                ParamKind.Float => double.IsPositiveInfinity(value) ? "float.PositiveInfinity"
+                : double.IsNegativeInfinity(value) ? "float.NegativeInfinity"
+                : $"(float){Double(value)}",
+                ParamKind.Int => ((long)value).ToString(invariant),
+                ParamKind.UInt64 => $"(ulong){((ulong)value).ToString(invariant)}",
+                ParamKind.Char => $"(sbyte)({((long)value).ToString(invariant)})",
+                _ => $"({Keyword(kind)}){((long)value).ToString(invariant)}",
+            };
+
+        static string Keyword(ParamKind kind) =>
+            kind switch
+            {
+                ParamKind.UChar => "byte",
+                ParamKind.UInt => "uint",
+                _ => "long",
+            };
     }
 }

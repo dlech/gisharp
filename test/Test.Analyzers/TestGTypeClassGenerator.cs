@@ -35,6 +35,12 @@ namespace GISharp.Test.Analyzers
             params string[] files
         ) => Run(source, false, LanguageVersion.Latest, [], rules: true, files);
 
+        // (of a language version)
+        internal static (string Source, Diagnostic[] Diagnostics) RunWithRules(
+            string source,
+            LanguageVersion version
+        ) => Run(source, false, version, [], rules: true, []);
+
         // (with more references, as a library of Library())
         internal static (string Source, Diagnostic[] Diagnostics) RunWithRules(
             string source,
