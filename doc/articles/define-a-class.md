@@ -166,8 +166,11 @@ A UI definition uses those names, and an enum value's name or nick:
 `[GSignal]` on an event installs a GObject signal, whose parameters and return
 value are those of the event's delegate. Handlers added to the event run when the
 signal is emitted, also from C. Emit it with
-`this.Emit(Signal.Lookup<Counter>("overflowed"), …)`: invoking the event's delegate
-from C# runs only the C# handlers. `When` gives the stage that the C# class
+`this.Emit(Signal.Lookup<Counter>("overflowed"))`: invoking the event's delegate
+from C# runs only the C# handlers. The arguments of a signal that has parameters
+come after the detail, which is `default` for none:
+`this.Emit(Signal.Lookup<Counter>("changed"), default, oldCount, newCount)`, or
+`this.Emit<bool>(…)` for one that returns a value. `When` gives the stage that the C# class
 handler runs at.
 
 ## Virtual methods
