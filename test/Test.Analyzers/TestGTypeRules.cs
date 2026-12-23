@@ -5996,6 +5996,32 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestSignalNameOfUnboundSignal()
+        {
+            // (of a bound signal that GISharp doesn't bind: its name only,
+            // by an event that can't be used, e.g. GtkTextBuffer's
+            // "insert-child-anchor"; GLib refuses it as any other)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    sealed partial class Anchored : GISharp.Lib.Gtk.TextBuffer
+                    {
+                        [GSignal("insert-child-anchor")]
+                        public event Action? Anchor;
+
+                        void Raise() => Anchor?.Invoke();
+                    }
+                    """
+            );
+            Assert.That(
+                Of(diagnostics, "GI1210"),
+                Is.EqualTo(new[] { "Anchor: GI1210" }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
         public void TestParentNoGType()
         {
             var diagnostics = Run(
