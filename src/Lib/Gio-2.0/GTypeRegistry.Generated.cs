@@ -10,6 +10,16 @@ namespace GISharp.Lib.Gio
 #pragma warning restore CA2255
         internal static void Register()
         {
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.Application), new string[] { "action-group", "application-id", "flags", "inactivity-timeout", "is-busy", "is-registered", "is-remote", "resource-base-path", "version" }, new string[] { "ActionGroup", "ApplicationId", "Flags", "InactivityTimeout", "IsBusy", "IsRegistered", "IsRemote", "ResourceBasePath", "Version" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.ApplicationCommandLine), new string[] { "is-remote" }, new string[] { "IsRemote" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.IAction), new string[] { "enabled", "name", "parameter-type", "state", "state-type" }, new string[] { "Enabled", "Name", "ParameterType", "State", "StateType" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.IDebugController), new string[] { "debug-enabled" }, new string[] { "DebugEnabled" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.IOStream), new string[] { "input-stream", "output-stream", "closed" }, new string[] { "InputStream", "OutputStream", "IsClosed" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.Permission), new string[] { "allowed", "can-acquire", "can-release" }, new string[] { "Allowed", "CanAcquire", "CanRelease" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.PropertyAction), new string[] { "enabled", "invert-boolean", "name", "parameter-type", "state", "state-type" }, new string[] { "Enabled", "InvertBoolean", "Name", "ParameterType", "State", "StateType" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.SimpleAction), new string[] { "enabled", "name", "parameter-type", "state", "state-type" }, new string[] { "Enabled", "Name", "ParameterType", "State", "StateType" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.Task), new string[] { "completed" }, new string[] { "Completed" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.ThemedIcon), new string[] { "use-default-fallbacks", "names" }, new string[] { "UseDefaultFallbacks", "Names" });
             GISharp.Lib.Gio.Application.__RegisterApplicationSignalCallbacks();
             GISharp.Lib.Gio.Cancellable.__RegisterCancellableSignalCallbacks();
             GISharp.Lib.Gio.IActionGroup.__RegisterIActionGroupSignalCallbacks();

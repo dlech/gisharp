@@ -11,6 +11,9 @@ namespace GISharp.Lib.GObject
         internal static void Register()
         {
             GISharp.Lib.GObject.Object.__RegisterObjectSignalCallbacks();
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.GObject.Binding), new string[] { "flags", "source", "source-property", "target", "target-property" }, new string[] { "Flags", "Source", "SourceProperty", "Target", "TargetProperty" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.GObject.BindingGroup), new string[] { "source" }, new string[] { "Source" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.GObject.SignalGroup), new string[] { "target", "target-type" }, new string[] { "Target", "TargetType" });
             GISharp.Lib.GObject.SignalGroup.__RegisterSignalGroupSignalCallbacks();
             GISharp.Runtime.GTypeRegistry.Register("GBinding", typeof(GISharp.Lib.GObject.Binding), static () => GISharp.Lib.GObject.Binding._GType, static (handle, ownership) => new GISharp.Lib.GObject.Binding(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GBindingFlags", typeof(GISharp.Lib.GObject.BindingFlags), static () => GISharp.Lib.GObject.BindingFlagsExtensions._GType, null);

@@ -10,6 +10,14 @@ namespace GISharp.Lib.Gdk
 #pragma warning restore CA2255
         internal static void Register()
         {
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Clipboard), new string[] { "content", "display", "formats", "local" }, new string[] { "Content", "Display", "Formats", "IsLocal" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.ContentProvider), new string[] { "formats", "storable-formats" }, new string[] { "Formats", "StorableFormats" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Cursor), new string[] { "fallback", "hotspot-x", "hotspot-y", "name", "texture" }, new string[] { "Fallback", "HotspotX", "HotspotY", "Name", "Texture" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Display), new string[] { "input-shapes", "shadow-width", "composited", "rgba" }, new string[] { "InputShapes", "ShadowWidth", "IsComposited", "IsRgba" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Drag), new string[] { "actions", "content", "display", "formats", "selected-action", "surface" }, new string[] { "Actions", "Content", "Display", "Formats", "SelectedAction", "Surface" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Drop), new string[] { "actions", "display", "drag", "formats", "surface" }, new string[] { "Actions", "Display", "Drag", "Formats", "Surface" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Surface), new string[] { "cursor", "display", "height", "mapped", "scale", "scale-factor", "width" }, new string[] { "Cursor", "Display", "Height", "Mapped", "Scale", "ScaleFactor", "Width" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Texture), new string[] { "height", "width" }, new string[] { "Height", "Width" });
             GISharp.Lib.Gdk.Clipboard.__RegisterClipboardSignalCallbacks();
             GISharp.Lib.Gdk.ContentProvider.__RegisterContentProviderSignalCallbacks();
             GISharp.Lib.Gdk.Display.__RegisterDisplaySignalCallbacks();
