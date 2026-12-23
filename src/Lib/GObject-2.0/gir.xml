@@ -2443,7 +2443,7 @@ A g_object_add_toggle_ref() must be released with g_object_remove_toggle_ref().<
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="bind_property" c:identifier="g_object_bind_property" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="BindProperty">
+      <method name="bind_property" c:identifier="g_object_bind_property" version="2.26" gs:pinvoke-only="1" gs:dll-name="gobject-2.0" gs:managed-name="BindProperty">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="1369">Creates a binding between @source_property on @source and @target_property
 on @target.
 
@@ -2627,7 +2627,7 @@ g_object_bind_property_with_closures() instead.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="bind_property_with_closures" c:identifier="g_object_bind_property_with_closures" shadows="bind_property" version="2.26" gs:dll-name="gobject-2.0" gs:managed-name="BindProperty">
+      <method name="bind_property_with_closures" c:identifier="g_object_bind_property_with_closures" shadows="bind_property" version="2.26" gs:pinvoke-only="1" gs:dll-name="gobject-2.0" gs:managed-name="BindProperty">
         <doc xml:space="preserve" filename="gobject/gbinding.c" line="1538">Creates a binding between @source_property on @source and @target_property
 on @target, allowing you to set the transformation functions to be used by
 the binding.

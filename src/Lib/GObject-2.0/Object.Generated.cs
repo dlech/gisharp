@@ -308,39 +308,6 @@ namespace GISharp.Lib.GObject
         /* <type name="BindingFlags" type="GBindingFlags" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.BindingFlags flags);
-        partial void CheckBindPropertyArgs(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags);
-
-        /// <include file="Object.xmldoc" path="declaration/member[@name='Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Lib.GObject.Binding BindProperty(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags)
-        {
-            System.ArgumentNullException.ThrowIfNull(sourceProperty, nameof(sourceProperty));
-            System.ArgumentNullException.ThrowIfNull(targetProperty, nameof(targetProperty));
-            CheckBindPropertyArgs(sourceProperty, target, targetProperty, flags);
-            var source_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
-            var target_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)target.UnsafeHandle;
-            var flags_ = (GISharp.Lib.GObject.BindingFlags)flags;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn sourcePropertyMarshaller_ = new();
-            sourcePropertyMarshaller_.FromManaged(sourceProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var sourceProperty_ = (byte*)sourcePropertyMarshaller_.ToUnmanaged();
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn targetPropertyMarshaller_ = new();
-            targetPropertyMarshaller_.FromManaged(targetProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var targetProperty_ = (byte*)targetPropertyMarshaller_.ToUnmanaged();
-            try
-            {
-                var ret_ = g_object_bind_property(source_,sourceProperty_,target_,targetProperty_,flags_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GObject.Binding.GetInstance<GISharp.Lib.GObject.Binding>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
-                System.GC.KeepAlive(this);
-                System.GC.KeepAlive(target);
-                return ret;
-            }
-            finally
-            {
-                sourcePropertyMarshaller_.Free();
-                targetPropertyMarshaller_.Free();
-            }
-        }
 
         /// <summary>
         /// Complete version of g_object_bind_property().
@@ -512,43 +479,6 @@ namespace GISharp.Lib.GObject
         /* <type name="Closure" type="GClosure*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GObject.Closure.UnmanagedStruct* transformFrom);
-        partial void CheckBindPropertyArgs(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags, GISharp.Lib.GObject.Closure transformTo, GISharp.Lib.GObject.Closure transformFrom);
-
-        /// <include file="Object.xmldoc" path="declaration/member[@name='Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure,GISharp.Lib.GObject.Closure)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.26")]
-        public GISharp.Lib.GObject.Binding BindProperty(string sourceProperty, GISharp.Lib.GObject.Object target, string targetProperty, GISharp.Lib.GObject.BindingFlags flags, GISharp.Lib.GObject.Closure transformTo, GISharp.Lib.GObject.Closure transformFrom)
-        {
-            System.ArgumentNullException.ThrowIfNull(sourceProperty, nameof(sourceProperty));
-            System.ArgumentNullException.ThrowIfNull(targetProperty, nameof(targetProperty));
-            CheckBindPropertyArgs(sourceProperty, target, targetProperty, flags, transformTo, transformFrom);
-            var source_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)UnsafeHandle;
-            var target_ = (GISharp.Lib.GObject.Object.UnmanagedStruct*)target.UnsafeHandle;
-            var flags_ = (GISharp.Lib.GObject.BindingFlags)flags;
-            var transformTo_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)transformTo.UnsafeHandle;
-            var transformFrom_ = (GISharp.Lib.GObject.Closure.UnmanagedStruct*)transformFrom.UnsafeHandle;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn sourcePropertyMarshaller_ = new();
-            sourcePropertyMarshaller_.FromManaged(sourceProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var sourceProperty_ = (byte*)sourcePropertyMarshaller_.ToUnmanaged();
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn targetPropertyMarshaller_ = new();
-            targetPropertyMarshaller_.FromManaged(targetProperty, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var targetProperty_ = (byte*)targetPropertyMarshaller_.ToUnmanaged();
-            try
-            {
-                var ret_ = g_object_bind_property_with_closures(source_,sourceProperty_,target_,targetProperty_,flags_,transformTo_,transformFrom_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GObject.Binding.GetInstance<GISharp.Lib.GObject.Binding>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
-                System.GC.KeepAlive(this);
-                System.GC.KeepAlive(target);
-                System.GC.KeepAlive(transformTo);
-                System.GC.KeepAlive(transformFrom);
-                return ret;
-            }
-            finally
-            {
-                sourcePropertyMarshaller_.Free();
-                targetPropertyMarshaller_.Free();
-            }
-        }
 
         /// <summary>
         /// This is a variant of g_object_get_data() which returns

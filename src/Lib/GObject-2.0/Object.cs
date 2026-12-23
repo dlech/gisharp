@@ -9,6 +9,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using GISharp.Lib.GLib;
@@ -1350,6 +1351,132 @@ namespace GISharp.Lib.GObject
         }
 
         /// <summary>
+        /// Creates a binding between <paramref name="sourceProperty"/> of this
+        /// instance and <paramref name="targetProperty"/> of
+        /// <paramref name="target"/>: whenever the source property changes, the
+        /// target property is set to the same value (GLib converts it if the
+        /// types differ).
+        /// </summary>
+        /// <param name="sourceProperty">
+        /// the GObject name of the property of this instance to bind
+        /// </param>
+        /// <param name="target">the target object</param>
+        /// <param name="targetProperty">
+        /// the GObject name of the property of <paramref name="target"/> to bind
+        /// </param>
+        /// <param name="flags">flags to pass to <see cref="Binding"/></param>
+        /// <returns>
+        /// the binding, which lasts until <see cref="Binding.Unbind"/>, or until
+        /// this instance or <paramref name="target"/> is finalized
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// An object has no property of the name, or one that can't be bound:
+        /// the source property has to be readable, the target property
+        /// writable after construction (each both for
+        /// <see cref="BindingFlags.Bidirectional"/>), and they can't be the
+        /// same property of the same object, nor other than <c>bool</c> for
+        /// <see cref="BindingFlags.InvertBoolean"/> without a transformation
+        /// function.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// A callback, e.g. the set accessor of the target property with
+        /// <see cref="BindingFlags.SyncCreate"/>, has ended the binding, e.g.
+        /// by disposing <paramref name="target"/>.
+        /// </exception>
+        /// <remarks>
+        /// An exception of a callback, e.g. of the set accessor of the target
+        /// property with <see cref="BindingFlags.SyncCreate"/>, is thrown
+        /// here, and there is no binding then.
+        /// </remarks>
+        [Since("2.26")]
+        public Binding BindProperty(
+            string sourceProperty,
+            Object target,
+            string targetProperty,
+            BindingFlags flags
+        ) =>
+            BindProperty(
+                sourceProperty,
+                target,
+                targetProperty,
+                flags,
+                default(BindingTransformFunc),
+                null
+            );
+
+        /// <summary>
+        /// Creates a binding, as
+        /// <see cref="BindProperty(string,Object,string,BindingFlags,BindingTransformFunc,BindingTransformFunc)"/>,
+        /// with closures as the transformation functions.
+        /// </summary>
+        /// <param name="sourceProperty">
+        /// the GObject name of the property of this instance to bind
+        /// </param>
+        /// <param name="target">the target object</param>
+        /// <param name="targetProperty">
+        /// the GObject name of the property of <paramref name="target"/> to bind
+        /// </param>
+        /// <param name="flags">flags to pass to <see cref="Binding"/></param>
+        /// <param name="transformTo">
+        /// transforms from this instance to the <paramref name="target"/>
+        /// </param>
+        /// <param name="transformFrom">
+        /// transforms from the <paramref name="target"/> to this instance
+        /// </param>
+        /// <returns>the binding</returns>
+        /// <exception cref="ArgumentException">
+        /// An object has no property of the name, or one that can't be bound:
+        /// the source property has to be readable, the target property
+        /// writable after construction (each both for
+        /// <see cref="BindingFlags.Bidirectional"/>), and they can't be the
+        /// same property of the same object, nor other than <c>bool</c> for
+        /// <see cref="BindingFlags.InvertBoolean"/> without a transformation
+        /// function.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// A callback, e.g. the set accessor of the target property with
+        /// <see cref="BindingFlags.SyncCreate"/>, has ended the binding, e.g.
+        /// by disposing <paramref name="target"/>. (Not if a transformation
+        /// function got the <see cref="Binding"/> before: that is returned.)
+        /// </exception>
+        /// <remarks>
+        /// An exception of a callback, e.g. of the set accessor of the target
+        /// property with <see cref="BindingFlags.SyncCreate"/>, is thrown
+        /// here, and there is no binding then.
+        /// </remarks>
+        [Since("2.26")]
+        public Binding BindProperty(
+            string sourceProperty,
+            Object target,
+            string targetProperty,
+            BindingFlags flags,
+            Closure transformTo,
+            Closure transformFrom
+        )
+        {
+            ArgumentNullException.ThrowIfNull(transformTo);
+            ArgumentNullException.ThrowIfNull(transformFrom);
+            CheckBind(sourceProperty, target, targetProperty, flags, true);
+            // (a disposed one throws before RefClosure() of the other)
+            _ = transformFrom.UnsafeHandle;
+            // (not g_object_bind_property_with_closures(), which doesn't tell
+            // that the binding is gone, see Bind())
+            return Bind(
+                sourceProperty,
+                target,
+                targetProperty,
+                flags,
+                new()
+                {
+                    ClosureTo_ = RefClosure(transformTo),
+                    ClosureFrom_ = RefClosure(transformFrom),
+                },
+                &BindPropertyClosureTo,
+                &BindPropertyClosureFrom
+            );
+        }
+
+        /// <summary>
         /// Creates a binding between <paramref name="sourceProperty"/> on
         /// this instance and <paramref name="targetProperty"/> on <paramref name="target"/>,
         /// allowing you to set the transformation functions to be used by
@@ -1368,6 +1495,10 @@ namespace GISharp.Lib.GObject
         /// just call <see cref="Binding.Unbind"/> on the returned <see cref="Binding"/> instance.
         ///
         /// An <see cref="Object"/> can have multiple bindings.
+        ///
+        /// An exception of a callback, e.g. of the set accessor of the target
+        /// property with <see cref="BindingFlags.SyncCreate"/>, is thrown
+        /// here, and there is no binding then.
         /// </remarks>
         /// <param name="sourceProperty">
         /// the property on this instance to bind
@@ -1394,6 +1525,21 @@ namespace GISharp.Lib.GObject
         /// the two <see cref="Object"/> instances. The binding is released
         /// whenever the <see cref="Binding"/> reference count reaches zero.
         /// </returns>
+        /// <exception cref="ArgumentException">
+        /// An object has no property of the name, or one that can't be bound:
+        /// the source property has to be readable, the target property
+        /// writable after construction (each both for
+        /// <see cref="BindingFlags.Bidirectional"/>), and they can't be the
+        /// same property of the same object, nor other than <c>bool</c> for
+        /// <see cref="BindingFlags.InvertBoolean"/> without a transformation
+        /// function.
+        /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// A callback, e.g. the set accessor of the target property with
+        /// <see cref="BindingFlags.SyncCreate"/>, has ended the binding, e.g.
+        /// by disposing <paramref name="target"/>. (Not if a transformation
+        /// function got the <see cref="Binding"/> before: that is returned.)
+        /// </exception>
         [Since("2.26")]
         public Binding BindProperty(
             string sourceProperty,
@@ -1404,58 +1550,291 @@ namespace GISharp.Lib.GObject
             BindingTransformFunc? transformFrom
         )
         {
-            CheckBind(sourceProperty, target, targetProperty);
-            var userData = new BindDataUserData();
-            var source_ = (UnmanagedStruct*)UnsafeHandle;
+            CheckBind(
+                sourceProperty,
+                target,
+                targetProperty,
+                flags,
+                transformTo is not null || transformFrom is not null
+            );
+            return Bind(
+                sourceProperty,
+                target,
+                targetProperty,
+                flags,
+                new() { TransformTo = transformTo, TransformFrom = transformFrom },
+                transformTo is null ? null : &BindPropertyTransformTo,
+                transformFrom is null ? null : &BindPropertyTransformFrom
+            );
+        }
+
+        Binding Bind(
+            string sourceProperty,
+            Object target,
+            string targetProperty,
+            BindingFlags flags,
+            BindDataUserData userData,
+            delegate* unmanaged[Cdecl]<
+                Binding.UnmanagedStruct*,
+                Value*,
+                Value*,
+                IntPtr,
+                Runtime.Boolean> transformTo_,
+            delegate* unmanaged[Cdecl]<
+                Binding.UnmanagedStruct*,
+                Value*,
+                Value*,
+                IntPtr,
+                Runtime.Boolean> transformFrom_
+        )
+        {
             using var sourcePropertyCopy = new TemporaryUtf8(
                 sourceProperty,
                 stackalloc byte[TemporaryUtf8.BufferSize]
             );
-            var sourceProperty_ = sourcePropertyCopy.Pointer;
-            var target_ = (UnmanagedStruct*)target.UnsafeHandle;
             using var targetPropertyCopy = new TemporaryUtf8(
                 targetProperty,
                 stackalloc byte[TemporaryUtf8.BufferSize]
             );
-            var targetProperty_ = targetPropertyCopy.Pointer;
-            userData.TransformTo = transformTo;
-            var transformTo_ = (delegate* unmanaged[Cdecl]<
-                Binding.UnmanagedStruct*,
-                Value*,
-                Value*,
-                IntPtr,
-                Runtime.Boolean>)(transformTo is null ? null : &BindPropertyTransformTo);
-            userData.TransformFrom = transformFrom;
-            var transformFrom_ = (delegate* unmanaged[Cdecl]<
-                Binding.UnmanagedStruct*,
-                Value*,
-                Value*,
-                IntPtr,
-                Runtime.Boolean>)(transformFrom is null ? null : &BindPropertyTransformFrom);
-            var userData_ = (IntPtr)GCHandle.Alloc(userData);
-            var notify_ = (delegate* unmanaged[Cdecl]<IntPtr, void>)&BindPropertyNotify;
-            var ret_ = g_object_bind_property_full(
-                source_,
-                sourceProperty_,
-                target_,
-                targetProperty_,
+            var handle = GCHandle.Alloc(userData);
+            var binding_ = g_object_bind_property_full(
+                (UnmanagedStruct*)UnsafeHandle,
+                sourcePropertyCopy.Pointer,
+                (UnmanagedStruct*)target.UnsafeHandle,
+                targetPropertyCopy.Pointer,
                 flags,
                 transformTo_,
                 transformFrom_,
-                userData_,
-                notify_
+                (IntPtr)handle,
+                &BindPropertyNotify
             );
-            GMarshal.PopUnhandledException();
-            var ret = GetInstance<Binding>((IntPtr)ret_, Transfer.None)!;
+            // (popped first, as GetInstance() would throw it)
+            ExceptionDispatchInfo? exception = null;
+            try
+            {
+                GMarshal.PopUnhandledException();
+            }
+            catch (Exception ex)
+            {
+                exception = ExceptionDispatchInfo.Capture(ex);
+            }
+            // With SyncCreate, GLib has set the target property, and a
+            // callback (an accessor, a handler, a transform function) may have
+            // ended the binding, e.g. disposed the target: binding_ may be
+            // freed then, but not the C# object that a transform function got
+            // (which that may have disposed, if the binding hasn't ended).
+            var ret = userData.IsNotified
+                ? userData.NewBinding
+                : GetInstance<Binding>((IntPtr)binding_, Transfer.None);
+            // (the user data, which lasts as long as the binding, must not
+            // keep the C# object)
+            userData.IsCreated = true;
+            userData.NewBinding = null;
+            if (binding_ is null && !userData.IsNotified)
+            {
+                userData.UnrefClosures();
+                handle.Free();
+            }
             GC.KeepAlive(this);
             GC.KeepAlive(target);
-            return ret;
+            if (exception is not null)
+            {
+                // (the caller doesn't get the binding, and couldn't unbind it)
+                if (!userData.IsNotified)
+                {
+                    ret?.Unbind();
+                }
+                exception.Throw();
+            }
+            return ret
+                ?? throw new InvalidOperationException(
+                    userData.IsNotified
+                        ? "A callback has ended the binding, e.g. by disposing its source or target"
+                        // (CheckBind() has the reasons for which GLib refuses)
+                        : "GLib refused to bind the properties"
+                );
         }
 
         private sealed class BindDataUserData
         {
             public BindingTransformFunc? TransformTo;
             public BindingTransformFunc? TransformFrom;
+
+            // (with a reference of their own, as the caller may dispose its
+            // C# objects while the binding lasts)
+            public Closure.UnmanagedStruct* ClosureTo_;
+            public Closure.UnmanagedStruct* ClosureFrom_;
+
+            // if Bind() has returned
+            public bool IsCreated;
+
+            // the C# object of the binding, if a transform function was
+            // called before that
+            public Binding? NewBinding;
+
+            // if GLib has released this: the binding is unbound or freed
+            public bool IsNotified;
+
+            // (natively, as Dispose() of a C# object throws the exception of a
+            // callback that is pending)
+            public void UnrefClosures()
+            {
+                if (ClosureTo_ is not null)
+                {
+                    g_closure_unref(ClosureTo_);
+                }
+                if (ClosureFrom_ is not null)
+                {
+                    g_closure_unref(ClosureFrom_);
+                }
+            }
+
+            public Binding GetBinding(Binding.UnmanagedStruct* binding_)
+            {
+                var binding = GetInstance<Binding>((IntPtr)binding_, Transfer.None)!;
+                if (!IsCreated)
+                {
+                    NewBinding = binding;
+                }
+                return binding;
+            }
+        }
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern Closure.UnmanagedStruct* g_closure_ref(Closure.UnmanagedStruct* closure);
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_closure_unref(Closure.UnmanagedStruct* closure);
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_closure_set_marshal(Closure.UnmanagedStruct* closure, IntPtr marshal);
+
+        // (as g_object_bind_property_with_closures(), which gives a closure
+        // without a marshaller, as g_cclosure_new() makes it, the generic one)
+        static Closure.UnmanagedStruct* RefClosure(Closure closure)
+        {
+            var closure_ = g_closure_ref((Closure.UnmanagedStruct*)closure.UnsafeHandle);
+            GC.KeepAlive(closure);
+            if (closure_->Marshal is null)
+            {
+                g_closure_set_marshal(
+                    closure_,
+                    CLibrary.GetSymbol("gobject-2.0", "g_cclosure_marshal_generic")
+                );
+            }
+            return closure_;
+        }
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_closure_invoke(
+            Closure.UnmanagedStruct* closure,
+            Value* returnValue,
+            uint nParamValues,
+            Value* paramValues,
+            IntPtr invocationHint
+        );
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_value_set_boxed(Value* value, IntPtr vBoxed);
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern IntPtr g_value_get_boxed(Value* value);
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern Runtime.Boolean g_value_get_boolean(Value* value);
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_value_copy(Value* srcValue, Value* destValue);
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern void g_value_unset(Value* value);
+
+        // (as g_object_bind_property_with_closures(): the closure's arguments
+        // are the binding and the two GValues, boxed, of which it changes the
+        // second; its exception is left pending, for the caller of GLib, and
+        // the managed methods of Value would throw it here)
+        static Runtime.Boolean InvokeTransform(
+            Closure.UnmanagedStruct* closure_,
+            Binding binding,
+            Value* fromValue_,
+            Value* toValue_
+        )
+        {
+            var params_ = stackalloc Value[3];
+            Value ret = default;
+            for (var i = 0; i < 3; i++)
+            {
+                params_[i] = default;
+            }
+            try
+            {
+                params_[0].Init(typeof(Binding).ToGType());
+                params_[0].Set(binding);
+                params_[1].Init(typeof(Value).ToGType());
+                g_value_set_boxed(&params_[1], (IntPtr)fromValue_);
+                params_[2].Init(typeof(Value).ToGType());
+                g_value_set_boxed(&params_[2], (IntPtr)toValue_);
+                ret.Init(GType.Boolean);
+                g_closure_invoke(closure_, &ret, 3, params_, IntPtr.Zero);
+                var isSet = g_value_get_boolean(&ret);
+                if (isSet.IsTrue())
+                {
+                    g_value_copy((Value*)g_value_get_boxed(&params_[2]), toValue_);
+                }
+                return isSet;
+            }
+            finally
+            {
+                for (var i = 0; i < 3; i++)
+                {
+                    if (params_[i].ValueGType != GType.Invalid)
+                    {
+                        g_value_unset(&params_[i]);
+                    }
+                }
+            }
+        }
+
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static Runtime.Boolean BindPropertyClosureTo(
+            Binding.UnmanagedStruct* binding_,
+            Value* fromValue_,
+            Value* toValue_,
+            IntPtr userData_
+        )
+        {
+            try
+            {
+                var userData = (BindDataUserData)((GCHandle)userData_).Target!;
+                var binding = userData.GetBinding(binding_);
+                return InvokeTransform(userData.ClosureTo_, binding, fromValue_, toValue_);
+            }
+            catch (Exception ex)
+            {
+                GMarshal.PushUnhandledException(ex);
+                return default;
+            }
+        }
+
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        private static Runtime.Boolean BindPropertyClosureFrom(
+            Binding.UnmanagedStruct* binding_,
+            Value* fromValue_,
+            Value* toValue_,
+            IntPtr userData_
+        )
+        {
+            try
+            {
+                var userData = (BindDataUserData)((GCHandle)userData_).Target!;
+                var binding = userData.GetBinding(binding_);
+                return InvokeTransform(userData.ClosureFrom_, binding, fromValue_, toValue_);
+            }
+            catch (Exception ex)
+            {
+                GMarshal.PushUnhandledException(ex);
+                return default;
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -1468,11 +1847,11 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                var binding = GetInstance<Binding>((IntPtr)binding_, Transfer.None)!;
                 ref var toValue = ref Unsafe.AsRef<Value>(toValue_);
                 ref var fromValue = ref Unsafe.AsRef<Value>(fromValue_);
                 var gcHandle = (GCHandle)userData_;
                 var userData = (BindDataUserData)gcHandle.Target!;
+                var binding = userData.GetBinding(binding_);
                 var ret = userData.TransformTo!(binding, toValue, ref fromValue);
                 return ret.ToBoolean();
             }
@@ -1493,11 +1872,11 @@ namespace GISharp.Lib.GObject
         {
             try
             {
-                var binding = GetInstance<Binding>((IntPtr)binding_, Transfer.None)!;
                 ref var toValue = ref Unsafe.AsRef<Value>(toValue_);
                 ref var fromValue = ref Unsafe.AsRef<Value>(fromValue_);
                 var gcHandle = (GCHandle)userData_;
                 var userData = (BindDataUserData)gcHandle.Target!;
+                var binding = userData.GetBinding(binding_);
                 var ret = userData.TransformFrom!(binding, toValue, ref fromValue);
                 return ret.ToBoolean();
             }
@@ -1514,6 +1893,9 @@ namespace GISharp.Lib.GObject
             try
             {
                 var gcHandle = (GCHandle)userData_;
+                var userData = (BindDataUserData)gcHandle.Target!;
+                userData.IsNotified = true;
+                userData.UnrefClosures();
                 gcHandle.Free();
             }
             catch (Exception ex)
@@ -1596,13 +1978,74 @@ namespace GISharp.Lib.GObject
         partial void CheckNotifyArgs(string propertyName) =>
             FindProperty(propertyName, nameof(propertyName));
 
-        void CheckBind(string sourceProperty, Object target, string targetProperty)
+        // (GLib only logs a critical, and returns NULL)
+        void CheckBind(
+            string sourceProperty,
+            Object target,
+            string targetProperty,
+            BindingFlags flags,
+            bool hasTransform
+        )
         {
-            FindProperty(sourceProperty, nameof(sourceProperty));
+            var source_ = FindProperty(sourceProperty, nameof(sourceProperty));
             ArgumentNullException.ThrowIfNull(target);
-            target.FindProperty(targetProperty, nameof(targetProperty));
+            var target_ = target.FindProperty(targetProperty, nameof(targetProperty));
             CheckBindName(sourceProperty, nameof(sourceProperty));
             CheckBindName(targetProperty, nameof(targetProperty));
+            if (UnsafeHandle == target.UnsafeHandle && source_ == target_)
+            {
+                throw new ArgumentException(
+                    $"The property \"{targetProperty}\" can't be bound to itself",
+                    nameof(targetProperty)
+                );
+            }
+            var both = flags.HasFlag(BindingFlags.Bidirectional);
+            CheckBindFlags(source_, sourceProperty, true, both, nameof(sourceProperty));
+            CheckBindFlags(target_, targetProperty, both, true, nameof(targetProperty));
+            if (flags.HasFlag(BindingFlags.InvertBoolean) && !hasTransform)
+            {
+                CheckBindBoolean(source_, sourceProperty, nameof(sourceProperty));
+                CheckBindBoolean(target_, targetProperty, nameof(targetProperty));
+            }
+        }
+
+        static void CheckBindBoolean(
+            ParamSpec.UnmanagedStruct* pspec_,
+            string name,
+            string paramName
+        )
+        {
+            if (pspec_->ValueType != GType.Boolean)
+            {
+                throw new ArgumentException(
+                    $"The property \"{name}\" isn't a bool, so InvertBoolean can't invert it",
+                    paramName
+                );
+            }
+        }
+
+        static void CheckBindFlags(
+            ParamSpec.UnmanagedStruct* pspec_,
+            string name,
+            bool read,
+            bool write,
+            string paramName
+        )
+        {
+            var flags = pspec_->Flags;
+            var problem =
+                read && !flags.HasFlag(ParamFlags.Readable) ? "isn't readable"
+                : write && !flags.HasFlag(ParamFlags.Writable) ? "isn't writable"
+                : write && flags.HasFlag(ParamFlags.ConstructOnly)
+                    ? "can only be set at construction"
+                : null;
+            if (problem is not null)
+            {
+                throw new ArgumentException(
+                    $"The property \"{name}\" {problem}, so it can't be the {(paramName == "sourceProperty" ? "source" : "target")} of this binding",
+                    paramName
+                );
+            }
         }
 
         // (GLib finds a property by "Type::name" too, but doesn't bind it)
@@ -1616,22 +2059,6 @@ namespace GISharp.Lib.GObject
                 );
             }
         }
-
-        partial void CheckBindPropertyArgs(
-            string sourceProperty,
-            Object target,
-            string targetProperty,
-            BindingFlags flags
-        ) => CheckBind(sourceProperty, target, targetProperty);
-
-        partial void CheckBindPropertyArgs(
-            string sourceProperty,
-            Object target,
-            string targetProperty,
-            BindingFlags flags,
-            Closure transformTo,
-            Closure transformFrom
-        ) => CheckBind(sourceProperty, target, targetProperty);
 
         // a value of the type of a property
         Value NewPropertyValue(string propertyName) =>

@@ -43,6 +43,12 @@
   value: 1
   xpath: gi:repository/gi:namespace/gi:class[@name='Object']/gi:method[@name='bind_property_full']
 
+# (Object.cs has BindProperty(), which unbinds if a callback throws)
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='Object']/gi:method[@name='bind_property' or @name='bind_property_with_closures']
+
 # expose more methods
 - !set-attribute
   name: introspectable
