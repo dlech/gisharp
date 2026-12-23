@@ -1,0 +1,22 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.GetSection'>
+<summary>
+Return the section that covers the given position. If
+  the position is outside the number of items, returns a single range from
+  n_items to G_MAXUINT
+</summary>
+</member>
+
+<member name='SectionModelInterface'>
+<summary>
+The list of virtual functions for the `GtkSectionModel` interface.
+No function must be implemented, but unless `GtkSectionModel::get_section()`
+is implemented, the whole model will just be a single section.
+</summary>
+</member>
+
+</declaration>

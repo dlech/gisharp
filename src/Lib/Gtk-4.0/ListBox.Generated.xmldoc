@@ -61,6 +61,12 @@ between rows.
 </summary>
 </member>
 
+<member name='ListBox.TabBehavior'>
+<summary>
+Returns the behavior of the &lt;kbd&gt;Tab&lt;/kbd&gt; and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt; keys.
+</summary>
+</member>
+
 <member name='ListBox.ListBox()'>
 <summary>
 Creates a new `GtkListBox` container.

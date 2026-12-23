@@ -1,0 +1,78 @@
+<declaration>
+
+<member name='ListBase.Orientation'>
+<summary>
+The orientation of the list. See GtkOrientable:orientation
+for details.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="Orientation.Vertical"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ListBase'>
+<summary>
+The abstract base class for GTK's list widgets.
+</summary>
+<remarks>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkListBase` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;A&lt;/kbd&gt; or &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;&amp;sol;&lt;/kbd&gt;
+  selects all items.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;A&lt;/kbd&gt; or
+  &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;&amp;bsol;&lt;/kbd&gt; unselects all items.
+</para>
+<para>
+The focused item is controlled by the navigation keys below, combined
+with the &lt;kbd&gt;Ctrl&lt;/kbd&gt; modifier to prevent moving the selection,
+and the &lt;kbd&gt;Shift&lt;/kbd&gt; modifier to extend the current selection.
+</para>
+<para>
+- &lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;→&lt;/kbd&gt;, &lt;kbd&gt;↑&lt;/kbd&gt;, &lt;kbd&gt;↓&lt;/kbd&gt; move the focus
+  on the next item in the designed direction.
+- &lt;kbd&gt;Home&lt;/kbd&gt; and &lt;kbd&gt;End&lt;/kbd&gt; focus the first or last item.
+- &lt;kbd&gt;PgUp&lt;/kbd&gt; and &lt;kbd&gt;PgDn&lt;/kbd&gt; move the focus one page up or down.
+</para>
+<para>
+List item widgets support the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Enter&lt;/kbd&gt; activates the item.
+- &lt;kbd&gt;␣&lt;/kbd&gt; selects the item, with the same &lt;kbd&gt;Ctrl&lt;/kbd&gt; and
+  &lt;kbd&gt;Shift&lt;/kbd&gt; modifiers combinations as the navigation keys.
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkListBase` defines a set of built-in actions:
+</para>
+<para>
+- `list.scroll-to-item` moves the visible area to the item at given position
+  with the minimum amount of scrolling required. If the item is already
+  visible, nothing happens.
+- `list.select-item` changes the selection.
+- `list.select-all` selects all items in the model, if the selection model
+  supports it.
+- `list.unselect-all` unselects all items in the model, if the selection
+  model supports it.
+</para>
+<para>
+List item widgets install the following actions:
+</para>
+<para>
+- `listitem.select` changes selection if the item is selectable.
+- `listitem.scroll-to` moves the visible area of the list to this item with
+  the minimum amount of scrolling required.
+</para>
+</remarks>
+</member>
+
+</declaration>

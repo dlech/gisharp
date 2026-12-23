@@ -18,6 +18,19 @@ the sizes of children on page switch.
 </summary>
 </member>
 
+<member name='Stack.Pages'>
+<summary>
+Returns a `GListModel` that contains the pages of the stack.
+</summary>
+<remarks>
+<para>
+This can be used to keep an up-to-date view. The model also
+implements <see cref="ISelectionModel"/> and can be used to track
+and modify the visible page.
+</para>
+</remarks>
+</member>
+
 <member name='Stack.TransitionDuration'>
 <summary>
 Returns the amount of time (in milliseconds) that
@@ -226,7 +239,7 @@ setting.
 child, which holds additional per-child properties. You
 obtain the `GtkStackPage` for a child with <see cref="Stack.GetPage(GISharp.Lib.Gtk.Widget)"/>
 and you can obtain a `GtkSelectionModel` containing all the pages
-with <c>Gtk.Stack.get_pages</c>.
+with <see cref="Stack.Pages"/>.
 </para>
 <para>
 # GtkStack as GtkBuildable

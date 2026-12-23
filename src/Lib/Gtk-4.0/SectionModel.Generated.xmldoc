@@ -1,0 +1,143 @@
+<declaration>
+
+<member name='SectionsChangedSignalHandler'>
+<summary>
+Emitted when the start-of-section state of some of the items in <c>model</c> changes.
+</summary>
+<remarks>
+<para>
+Note that this signal does not specify the new section state of the
+items, they need to be queried manually. It is also not necessary for
+a model to change the section state of any of the items in the section
+model, though it would be rather useless to emit such a signal.
+</para>
+<para>
+The <see cref="Gio.IListModel.ItemsChangedSignal"/> implies the effect of the
+<see cref="ISectionModel.SectionsChangedSignal"/> signal for all the items
+it covers.
+</para>
+</remarks>
+<param name="sectionModel">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+The first item that may have changed
+</param>
+<param name="nItems">
+number of items with changes
+</param>
+</member>
+
+<member name='ISectionModel.SectionsChangedSignal'>
+<seealso cref="SectionsChangedSignalHandler"/>
+</member>
+
+<member name='ISectionModel'>
+<summary>
+An interface that adds support for sections to list models.
+</summary>
+<remarks>
+<para>
+A `GtkSectionModel` groups successive items into so-called sections. List widgets
+like `GtkListView` and `GtkGridView` then allow displaying section headers for
+these sections by installing a header factory.
+</para>
+<para>
+Many GTK list models support sections inherently, or they pass through the sections
+of a model they are wrapping.
+</para>
+<para>
+When the section groupings of a model change, the model will emit the
+<see cref="ISectionModel.SectionsChangedSignal"/> signal by calling the
+<see cref="SectionModel.SectionsChanged(GISharp.Lib.Gtk.ISectionModel,uint,uint)"/> function. All sections in the given range
+then need to be queried again.
+The <see cref="Gio.IListModel.ItemsChangedSignal"/> signal has the same effect, all sections in
+that range are invalidated, too.
+</para>
+</remarks>
+</member>
+
+<member name='ISectionModelImplementation.DoGetSection(uint,uint,uint)'>
+<summary>
+Query the section that covers the given position. The number of
+items in the section can be computed by `out_end - out_start`.
+</summary>
+<remarks>
+<para>
+If the position is larger than the number of items, a single
+range from n_items to G_MAXUINT will be returned.
+</para>
+</remarks>
+<param name="position">
+the position of the item to query
+</param>
+<param name="outStart">
+the position of the first item in the section
+</param>
+<param name="outEnd">
+the position of the first item not part of the section
+  anymore.
+</param>
+</member>
+
+<member name='SectionModel.GetSection(GISharp.Lib.Gtk.ISectionModel,uint,uint,uint)'>
+<summary>
+Query the section that covers the given position. The number of
+items in the section can be computed by `out_end - out_start`.
+</summary>
+<remarks>
+<para>
+If the position is larger than the number of items, a single
+range from n_items to G_MAXUINT will be returned.
+</para>
+</remarks>
+<param name="self">
+a `GtkSectionModel`
+</param>
+<param name="position">
+the position of the item to query
+</param>
+<param name="outStart">
+the position of the first item in the section
+</param>
+<param name="outEnd">
+the position of the first item not part of the section
+  anymore.
+</param>
+</member>
+
+<member name='SectionModel.SectionsChanged(GISharp.Lib.Gtk.ISectionModel,uint,uint)'>
+<summary>
+This function emits the <see cref="ISectionModel.SectionsChangedSignal"/>
+signal to notify about changes to sections.
+</summary>
+<remarks>
+<para>
+It must cover all positions that used to be a section start or that
+are now a section start. It does not have to cover all positions for
+which the section has changed.
+</para>
+<para>
+The <see cref="Gio.IListModel.ItemsChangedSignal"/> implies the effect of the
+<see cref="ISectionModel.SectionsChangedSignal"/> signal for all the items
+it covers.
+</para>
+<para>
+It is recommended that when changes to the items cause section changes
+in a larger range, that the larger range is included in the emission
+of the <see cref="Gio.IListModel.ItemsChangedSignal"/> instead of emitting
+two signals.
+</para>
+</remarks>
+<param name="self">
+a `GtkSectionModel`
+</param>
+<param name="position">
+the first changed item
+</param>
+<param name="nItems">
+the number of changed items
+</param>
+</member>
+
+</declaration>

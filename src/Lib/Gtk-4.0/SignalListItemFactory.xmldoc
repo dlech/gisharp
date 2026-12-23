@@ -1,0 +1,180 @@
+<declaration>
+
+<member name='SignalListItemFactory.SignalListItemFactory()'>
+<summary>
+Creates a new `GtkSignalListItemFactory`.
+</summary>
+<remarks>
+<para>
+You need to connect signal handlers before you use it.
+</para>
+</remarks>
+</member>
+
+<member name='BindSignalHandler'>
+<summary>
+Emitted when an object has been bound to an item.
+</summary>
+<remarks>
+<para>
+The handler for this signal must set
+to populate the listitem with widgets.
+</para>
+<para>
+After this signal was emitted, the object might be shown in
+a <see cref="ListView"/> or other widget.
+</para>
+<para>
+The <see cref="SignalListItemFactory.UnbindSignal"/> signal is the
+opposite of this signal and can be used to undo everything done
+in this signal.
+</para>
+</remarks>
+<param name="signalListItemFactory">
+the instance on which the signal was invoked
+</param>
+<param name="object">
+The `GObject` to bind
+</param>
+</member>
+
+<member name='SignalListItemFactory.BindSignal'>
+<seealso cref="BindSignalHandler"/>
+</member>
+
+<member name='SetupSignalHandler'>
+<summary>
+Emitted when a newly created listitem needs to be prepared for use.
+</summary>
+<remarks>
+<para>
+It is the first signal emitted for every listitem.
+</para>
+<para>
+The handler for this signal must call <see cref="ListItem.Child"/>
+to populate the listitem with widgets.
+</para>
+<para>
+The <see cref="SignalListItemFactory.TeardownSignal"/> signal is the opposite
+of this signal and can be used to undo everything done in this signal.
+</para>
+</remarks>
+<param name="signalListItemFactory">
+the instance on which the signal was invoked
+</param>
+<param name="object">
+the `GObject` to set up
+</param>
+</member>
+
+<member name='SignalListItemFactory.SetupSignal'>
+<seealso cref="SetupSignalHandler"/>
+</member>
+
+<member name='TeardownSignalHandler'>
+<summary>
+Emitted when an object is about to be destroyed.
+</summary>
+<remarks>
+<para>
+It is the last signal ever emitted for this <paramref name="object"/>.
+</para>
+<para>
+This signal is the opposite of the <see cref="SignalListItemFactory.SetupSignal"/>
+signal and should be used to undo everything done in that signal.
+</para>
+</remarks>
+<param name="signalListItemFactory">
+the instance on which the signal was invoked
+</param>
+<param name="object">
+The `GObject` to tear down
+</param>
+</member>
+
+<member name='SignalListItemFactory.TeardownSignal'>
+<seealso cref="TeardownSignalHandler"/>
+</member>
+
+<member name='UnbindSignalHandler'>
+<summary>
+Emitted when an object has been unbound from its item.
+</summary>
+<remarks>
+<para>
+This happens for example when a listitem was removed from use
+in a list widget and its <see cref="ListItem.Item"/> is about
+to be unset.
+</para>
+<para>
+This signal is the opposite of the <see cref="SignalListItemFactory.BindSignal"/>
+signal and should be used to undo everything done in that signal.
+</para>
+</remarks>
+<param name="signalListItemFactory">
+the instance on which the signal was invoked
+</param>
+<param name="object">
+The `GObject` to unbind
+</param>
+</member>
+
+<member name='SignalListItemFactory.UnbindSignal'>
+<seealso cref="UnbindSignalHandler"/>
+</member>
+
+<member name='SignalListItemFactory'>
+<summary>
+Emits signals to manage listitems.
+</summary>
+<remarks>
+<para>
+Signals are emitted for every listitem in the same order:
+</para>
+<para>
+ 1. <see cref="SignalListItemFactory.SetupSignal"/> is emitted to set up permanent
+ things on the listitem. This usually means constructing the widgets used in
+ the row and adding them to the listitem.
+</para>
+<para>
+ 2. <see cref="SignalListItemFactory.BindSignal"/> is emitted to bind the item passed
+ via <see cref="ListItem.Item"/> to the widgets that have been created in
+ step 1 or to add item-specific widgets. Signals are connected to listen to
+ changes - both to changes in the item to update the widgets or to changes
+ in the widgets to update the item. After this signal has been called, the
+ listitem may be shown in a list widget.
+</para>
+<para>
+ 3. <see cref="SignalListItemFactory.UnbindSignal"/> is emitted to undo everything
+ done in step 2. Usually this means disconnecting signal handlers. Once this
+ signal has been called, the listitem will no longer be used in a list
+ widget.
+</para>
+<para>
+ 4. <see cref="SignalListItemFactory.BindSignal"/> and
+ <see cref="SignalListItemFactory.UnbindSignal"/> may be emitted multiple times
+ again to bind the listitem for use with new items. By reusing listitems,
+ potentially costly setup can be avoided. However, it means code needs to
+ make sure to properly clean up the listitem in step 3 so that no information
+ from the previous use leaks into the next one.
+</para>
+<para>
+ 5. <see cref="SignalListItemFactory.TeardownSignal"/> is emitted to allow undoing
+ the effects of <see cref="SignalListItemFactory.SetupSignal"/>. After this signal
+ was emitted on a listitem, the listitem will be destroyed and not be used again.
+</para>
+<para>
+Note that during the signal emissions, changing properties on the listitems
+passed will not trigger notify signals as the listitem's notifications are
+frozen. See <see cref="GObject.Object.FreezeNotify()"/> for details.
+</para>
+<para>
+For tracking changes in other properties in the listitem, the
+::notify signal is recommended. The signal can be connected in the
+<see cref="SignalListItemFactory.SetupSignal"/> signal and removed again during
+<see cref="SignalListItemFactory.TeardownSignal"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

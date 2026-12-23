@@ -1,0 +1,88 @@
+<declaration>
+
+<member name='SingleSelection.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='SingleSelection.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='SingleSelection.Autoselect'>
+<summary>
+Checks if autoselect has been enabled or disabled via
+<see cref="SingleSelection.Autoselect"/>.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='SingleSelection.CanUnselect'>
+<summary>
+If <c>true</c>, <see cref="SelectionModel.UnselectItem(GISharp.Lib.Gtk.ISelectionModel,uint)"/> is supported and allows
+unselecting the selected item.
+</summary>
+</member>
+
+<member name='SingleSelection.Model'>
+<summary>
+Gets the model that this instance is wrapping.
+</summary>
+</member>
+
+<member name='SingleSelection.Selected'>
+<summary>
+Gets the position of the selected item.
+</summary>
+<remarks>
+<para>
+If no item is selected, %GTK_INVALID_LIST_POSITION is returned.
+</para>
+<para>
+The default value is <see cref="uint.MaxValue"/>.
+</para>
+</remarks>
+</member>
+
+<member name='SingleSelection.SelectedItem'>
+<summary>
+Gets the selected item.
+</summary>
+<remarks>
+<para>
+If no item is selected, <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
+<member name='SingleSelection.SingleSelection(GISharp.Lib.Gio.IListModel?)'>
+<summary>
+Creates a new selection to handle <paramref name="model"/>.
+</summary>
+<param name="model">
+the `GListModel` to manage
+</param>
+</member>
+
+<member name='SingleSelection'>
+<summary>
+A selection model that allows selecting a single item.
+</summary>
+<remarks>
+<para>
+Note that the selection is *persistent* -- if the selected item is removed
+and re-added in the same <see cref="Gio.IListModel.ItemsChangedSignal"/> emission, it
+stays selected. In particular, this means that changing the sort order of an
+underlying sort model will preserve the selection.
+</para>
+</remarks>
+</member>
+
+</declaration>

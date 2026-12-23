@@ -1,0 +1,92 @@
+<declaration>
+
+<member name='UnmanagedStruct.GIface'>
+</member>
+
+<member name='UnmanagedStruct.IsSelected'>
+<summary>
+Return if the item at the given position is selected.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetSelectionInRange'>
+<summary>
+Return a bitset with all currently selected
+  items in the given range. By default, this function will call
+  `GtkSelectionModel::is_selected()` on all items in the given range.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SelectItem'>
+<summary>
+Select the item in the given position. If the operation
+  is known to fail, return <c>false</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UnselectItem'>
+<summary>
+Unselect the item in the given position. If the
+  operation is known to fail, return <c>false</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SelectRange'>
+<summary>
+Select all items in the given range. If the operation
+  is unsupported or known to fail for all items, return <c>false</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UnselectRange'>
+<summary>
+Unselect all items in the given range. If the
+  operation is unsupported or known to fail for all items, return
+  <c>false</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SelectAll'>
+<summary>
+Select all items in the model. If the operation is
+  unsupported or known to fail for all items, return <c>false</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.UnselectAll'>
+<summary>
+Unselect all items in the model. If the operation is
+  unsupported or known to fail for all items, return <c>false</c>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.SetSelection'>
+<summary>
+Set selection state of all items in mask to selected.
+  See <see cref="SelectionModel.SetSelection(GISharp.Lib.Gtk.ISelectionModel,GISharp.Lib.Gtk.Bitset,GISharp.Lib.Gtk.Bitset)"/> for a detailed explanation
+  of this function.
+</summary>
+</member>
+
+<member name='SelectionModelInterface'>
+<summary>
+The list of virtual functions for the `GtkSelectionModel` interface.
+No function must be implemented, but unless `GtkSelectionModel::is_selected()`
+is implemented, it will not be possible to select items in the set.
+</summary>
+<remarks>
+<para>
+The model does not need to implement any functions to support either
+selecting or unselecting items. Of course, if the model does not do that,
+it means that users cannot select or unselect items in a list widget
+using the model.
+</para>
+<para>
+All selection functions fall back to `GtkSelectionModel::set_selection()`
+so it is sufficient to implement just that function for full selection
+support.
+</para>
+</remarks>
+</member>
+
+</declaration>

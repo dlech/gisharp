@@ -36,7 +36,7 @@ Returns a `GListModel` that contains the pages of the notebook.
 <remarks>
 <para>
 This can be used to keep an up-to-date view. The model also
-implements <c>Gtk.SelectionModel</c> and can be used to track
+implements <see cref="ISelectionModel"/> and can be used to track
 and modify the visible page.
 </para>
 </remarks>

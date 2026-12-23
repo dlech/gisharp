@@ -1,0 +1,123 @@
+<declaration>
+
+<member name='ListItem.AccessibleDescription'>
+<summary>
+Gets the accessible description of this instance.
+</summary>
+</member>
+
+<member name='ListItem.AccessibleLabel'>
+<summary>
+Gets the accessible label of this instance.
+</summary>
+</member>
+
+<member name='ListItem.Activatable'>
+<summary>
+Checks if a listitem has been set to be activatable via
+<see cref="ListItem.Activatable"/>.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListItem.Child'>
+<summary>
+Gets the child previously set via <see cref="ListItem.Child"/>
+or `NULL` if none was set.
+</summary>
+</member>
+
+<member name='ListItem.Focusable'>
+<summary>
+Checks if a listitem has been set to be focusable via
+<see cref="ListItem.Focusable"/>.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListItem.Item'>
+<summary>
+Gets the model item that associated with this instance.
+</summary>
+<remarks>
+<para>
+If this instance is unbound, this function returns `NULL`.
+</para>
+</remarks>
+</member>
+
+<member name='ListItem.Position'>
+<summary>
+Gets the position in the model that this instance currently displays.
+</summary>
+<remarks>
+<para>
+If this instance is unbound, `GTK_INVALID_LIST_POSITION` is returned.
+</para>
+<para>
+The default value is <see cref="uint.MaxValue"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ListItem.Selectable'>
+<summary>
+Checks if a listitem has been set to be selectable via
+<see cref="ListItem.Selectable"/>.
+</summary>
+<remarks>
+<para>
+Do not confuse this function with <see cref="ListItem.Selected"/>.
+</para>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ListItem.Selected'>
+<summary>
+Checks if the item is displayed as selected.
+</summary>
+<remarks>
+<para>
+The selected state is maintained by the list widget and its model
+and cannot be set otherwise.
+</para>
+</remarks>
+</member>
+
+<member name='ListItem'>
+<summary>
+Used by list widgets to represent items in a <see cref="Gio.IListModel"/>.
+</summary>
+<remarks>
+<para>
+`GtkListItem` objects are managed by the list widget (with its factory)
+and cannot be created by applications, but they need to be populated
+by application code. This is done by calling <see cref="ListItem.Child"/>.
+</para>
+<para>
+`GtkListItem` objects exist in 2 stages:
+</para>
+<para>
+1. The unbound stage where the listitem is not currently connected to
+   an item in the list. In that case, the <see cref="ListItem.Item"/>
+   property is set to `NULL`.
+</para>
+<para>
+2. The bound stage where the listitem references an item from the list.
+   The <see cref="ListItem.Item"/> property is not `NULL`.
+</para>
+</remarks>
+</member>
+
+</declaration>

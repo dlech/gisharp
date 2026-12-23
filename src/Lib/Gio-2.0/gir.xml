@@ -31304,6 +31304,430 @@ in the model change.</doc>
         </callback>
       </field>
     </record>
+    <class name="ListStore" c:symbol-prefix="list_store" c:type="GListStore" parent="GObject.Object" glib:type-name="GListStore" glib:get-type="g_list_store_get_type" glib:type-struct="ListStoreClass" gs:managed-name="ListStore">
+      <doc xml:space="preserve" filename="gio/gliststore.c" line="30">`GListStore` is a simple implementation of [iface@Gio.ListModel] that stores
+all items in memory.
+
+It provides insertions, deletions, and lookups in logarithmic time
+with a fast path for the common case of iterating the list linearly.</doc>
+      <source-position filename="gio/gliststore.h" line="38" />
+      <implements name="ListModel" gs:managed-name="ListModel" />
+      <constructor name="new" c:identifier="g_list_store_new" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="237">Creates a new #GListStore with items of type @item_type. @item_type
+must be a subclass of #GObject.</doc>
+        <source-position filename="gio/gliststore.h" line="41" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gliststore.c" line="244">a new #GListStore</doc>
+          <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="item_type" transfer-ownership="none" gs:managed-name="itemType" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="239">the #GType of items in the list</doc>
+            <type name="GType" c:type="GType" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="item_type" transfer-ownership="none" gs:managed-name="itemType" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="239">the #GType of items in the list</doc>
+            <type name="GType" c:type="GType" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <method name="append" c:identifier="g_list_store_append" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="Append">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="361">Appends @item to @store. @item must be of type #GListStore:item-type.
+
+This function takes a ref on @item.
+
+Use g_list_store_splice() to append multiple items at the same time
+efficiently.</doc>
+        <source-position filename="gio/gliststore.h" line="60" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="363">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="364">the new item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="364">the new item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="find" c:identifier="g_list_store_find" version="2.64" gs:dll-name="gio-2.0" gs:managed-name="TryFind">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="611">Looks up the given @item in the list store by looping over the items until
+the first occurrence of @item. If @item was not found, then @position will
+not be set, and this method will return %FALSE.
+
+If you need to compare the two items with a custom comparison function, use
+g_list_store_find_with_equal_func() with a custom #GEqualFunc instead.</doc>
+        <source-position filename="gio/gliststore.h" line="78" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gliststore.c" line="624">Whether @store contains @item. If it was found, @position will be
+set to the position where @item occurred for the first time.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="613">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="614">an item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="position" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="position">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="615">the first position of @item, if it was found.</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="614">an item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="position" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="position">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="615">the first position of @item, if it was found.</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="find_with_equal_func" c:identifier="g_list_store_find_with_equal_func" version="2.64" gs:dll-name="gio-2.0" gs:managed-name="TryFindWithEqualFunc" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="520">Looks up the given @item in the list store by looping over the items and
+comparing them with @equal_func until the first occurrence of @item which
+matches. If @item was not found, then @position will not be set, and this
+method will return %FALSE.
+
+@item is always passed as second parameter to @equal_func.
+
+Since GLib 2.76 it is possible to pass `NULL` for @item.</doc>
+        <source-position filename="gio/gliststore.h" line="83" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gliststore.c" line="536">Whether @store contains @item. If it was found, @position will be
+set to the position where @item occurred for the first time.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="522">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="item" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="523">an item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="equal_func" transfer-ownership="none" scope="call" gs:managed-name="equalFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="524">A custom equality check function</doc>
+            <type name="GLib.EqualFunc" c:type="GEqualFunc" />
+          </parameter>
+          <parameter name="position" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="position">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="525">the first position of @item, if it was found.</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="item" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="523">an item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="equal_func" transfer-ownership="none" scope="call" gs:managed-name="equalFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="524">A custom equality check function</doc>
+            <type name="GLib.EqualFunc" c:type="GEqualFunc" />
+          </parameter>
+          <parameter name="position" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="position">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="525">the first position of @item, if it was found.</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="find_with_equal_func_full" c:identifier="g_list_store_find_with_equal_func_full" version="2.74" gs:pinvoke-only="1" gs:dll-name="gio-2.0" gs:managed-name="TryFindWithEqualFuncFull">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="553">Like g_list_store_find_with_equal_func() but with an additional @user_data
+that is passed to @equal_func.
+
+@item is always passed as second parameter to @equal_func.
+
+Since GLib 2.76 it is possible to pass `NULL` for @item.</doc>
+        <source-position filename="gio/gliststore.h" line="89" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gliststore.c" line="568">Whether @store contains @item. If it was found, @position will be
+set to the position where @item occurred for the first time.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="555">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="item" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="556">an item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="equal_func" transfer-ownership="none" scope="call" closure="2" gs:managed-name="equalFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="557">A custom equality check function</doc>
+            <type name="GLib.EqualFuncFull" c:type="GEqualFuncFull" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="558">user data for @equal_func</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="position" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="position">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="559">the first position of @item, if it was found.</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="item" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="556">an item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="equal_func" transfer-ownership="none" scope="call" closure="2" gs:managed-name="equalFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="557">A custom equality check function</doc>
+            <type name="GLib.EqualFuncFull" c:type="GEqualFuncFull" />
+          </parameter>
+          <parameter name="position" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="position">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="559">the first position of @item, if it was found.</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="insert" c:identifier="g_list_store_insert" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="Insert">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="260">Inserts @item into @store at @position. @item must be of type
+#GListStore:item-type or derived from it. @position must be smaller
+than the length of the list, or equal to it to append.
+
+This function takes a ref on @item.
+
+Use g_list_store_splice() to insert multiple items at the same time
+efficiently.</doc>
+        <source-position filename="gio/gliststore.h" line="44" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="262">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="263">the position at which to insert the new item</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="264">the new item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="263">the position at which to insert the new item</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="264">the new item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="insert_sorted" c:identifier="g_list_store_insert_sorted" version="2.44" gs:pinvoke-only="1" gs:dll-name="gio-2.0" gs:managed-name="InsertSorted">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="294">Inserts @item into @store at a position to be determined by the
+@compare_func.
+
+The list must already be sorted before calling this function or the
+result is undefined.  Usually you would approach this by only ever
+inserting items by way of this function.
+
+This function takes a ref on @item.</doc>
+        <source-position filename="gio/gliststore.h" line="49" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gliststore.c" line="310">the position at which @item was inserted</doc>
+          <type name="guint" c:type="guint" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="296">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="297">the new item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="compare_func" transfer-ownership="none" scope="call" closure="2" gs:managed-name="compareFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="298">pairwise comparison function for sorting</doc>
+            <type name="GLib.CompareDataFunc" c:type="GCompareDataFunc" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="299">user data for @compare_func</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="item" transfer-ownership="none" gs:managed-name="item" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="297">the new item</doc>
+            <type name="GObject.Object" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="compare_func" transfer-ownership="none" scope="call" closure="2" gs:managed-name="compareFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="298">pairwise comparison function for sorting</doc>
+            <type name="GLib.CompareDataFunc" c:type="GCompareDataFunc" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="remove" c:identifier="g_list_store_remove" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="Remove">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="390">Removes the item from @store that is at @position. @position must be
+smaller than the current length of the list.
+
+Use g_list_store_splice() to remove multiple items at the same time
+efficiently.</doc>
+        <source-position filename="gio/gliststore.h" line="64" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="392">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="393">the position of the item that is to be removed</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="393">the position of the item that is to be removed</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="remove_all" c:identifier="g_list_store_remove_all" version="2.44" gs:dll-name="gio-2.0" gs:managed-name="RemoveAll">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="418">Removes all items from @store.</doc>
+        <source-position filename="gio/gliststore.h" line="68" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="420">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="sort" c:identifier="g_list_store_sort" version="2.46" gs:pinvoke-only="1" gs:dll-name="gio-2.0" gs:managed-name="Sort">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="335">Sort the items in @store according to @compare_func.</doc>
+        <source-position filename="gio/gliststore.h" line="55" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="337">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="compare_func" transfer-ownership="none" scope="call" closure="1" gs:managed-name="compareFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="338">pairwise comparison function for sorting</doc>
+            <type name="GLib.CompareDataFunc" c:type="GCompareDataFunc" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="339">user data for @compare_func</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="compare_func" transfer-ownership="none" scope="call" closure="1" gs:managed-name="compareFunc" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="338">pairwise comparison function for sorting</doc>
+            <type name="GLib.CompareDataFunc" c:type="GCompareDataFunc" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="splice" c:identifier="g_list_store_splice" version="2.44" gs:pinvoke-only="1" gs:dll-name="gio-2.0" gs:managed-name="Splice">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="440">Changes @store by removing @n_removals items and adding @n_additions
+items to it. @additions must contain @n_additions items of type
+#GListStore:item-type.  %NULL is not permitted.
+
+This function is more efficient than g_list_store_insert() and
+g_list_store_remove(), because it only emits
+#GListModel::items-changed once for the change.
+
+This function takes a ref on each item in @additions.
+
+The parameters @position and @n_removals must be correct (ie:
+@position + @n_removals must be less than or equal to the length of
+the list at the time this function is called).</doc>
+        <source-position filename="gio/gliststore.h" line="71" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="store" transfer-ownership="none" gs:managed-name="store" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="442">a #GListStore</doc>
+            <type name="ListStore" c:type="GListStore*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="443">the position at which to make the change</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="n_removals" transfer-ownership="none" gs:managed-name="nRemovals" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="444">the number of items to remove</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="additions" transfer-ownership="none" gs:managed-name="additions" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="445">the items to add</doc>
+            <array length="3" zero-terminated="0" c:type="gpointer*" gs:is-pointer="1">
+              <type name="GObject.Object" />
+            </array>
+          </parameter>
+          <parameter name="n_additions" transfer-ownership="none" gs:managed-name="nAdditions" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="446">the number of items to add</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="443">the position at which to make the change</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="n_removals" transfer-ownership="none" gs:managed-name="nRemovals" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="444">the number of items to remove</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+          <parameter name="additions" transfer-ownership="none" gs:managed-name="additions" direction="in">
+            <doc xml:space="preserve" filename="gio/gliststore.c" line="445">the items to add</doc>
+            <array length="3" zero-terminated="0" c:type="gpointer*" gs:is-pointer="1">
+              <type name="GObject.Object" />
+            </array>
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="item-type" version="2.44" writable="1" construct-only="1" transfer-ownership="none" gs:managed-name="ItemType">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="149">The type of items contained in this list store. Items must be
+subclasses of #GObject.</doc>
+        <type name="GType" c:type="GType" />
+      </property>
+      <property name="n-items" version="2.74" transfer-ownership="none" default-value="0" gs:managed-name="NItems">
+        <doc xml:space="preserve" filename="gio/gliststore.c" line="161">The number of items contained in this list store.</doc>
+        <type name="guint" c:type="guint" />
+      </property>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_list_store_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="ListStoreClass" c:type="GListStoreClass" glib:is-gtype-struct-for="ListStore" gs:managed-name="ListStoreClass">
+      <source-position filename="gio/gliststore.h" line="38" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="GObject.ObjectClass" c:type="GObjectClass" />
+      </field>
+    </record>
     <interface name="LoadableIcon" c:symbol-prefix="loadable_icon" c:type="GLoadableIcon" glib:type-name="GLoadableIcon" glib:get-type="g_loadable_icon_get_type" glib:type-struct="LoadableIconIface" gs:managed-name="ILoadableIcon">
       <doc xml:space="preserve" filename="gio/gloadableicon.c" line="31">`GLoadableIcon` extends the [iface@Gio.Icon] interface and adds the ability
 to load icons from streams.</doc>

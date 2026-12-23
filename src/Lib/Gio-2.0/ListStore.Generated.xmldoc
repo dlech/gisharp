@@ -1,0 +1,126 @@
+<declaration>
+
+<member name='ListStore.ItemType'>
+<summary>
+The type of items contained in this list store. Items must be
+subclasses of #GObject.
+</summary>
+</member>
+
+<member name='ListStore.NItems'>
+<summary>
+The number of items contained in this list store.
+</summary>
+</member>
+
+<member name='ListStore.ListStore(GISharp.Runtime.GType)'>
+<summary>
+Creates a new <see cref="ListStore"/> with items of type <paramref name="itemType"/>. <paramref name="itemType"/>
+must be a subclass of #GObject.
+</summary>
+<param name="itemType">
+the #GType of items in the list
+</param>
+</member>
+
+<member name='ListStore.Append(GISharp.Lib.GObject.Object)'>
+<summary>
+Appends <paramref name="item"/> to this instance. <paramref name="item"/> must be of type <see cref="ListStore"/>:item-type.
+</summary>
+<remarks>
+<para>
+This function takes a ref on <paramref name="item"/>.
+</para>
+<para>
+Use g_list_store_splice() to append multiple items at the same time
+efficiently.
+</para>
+</remarks>
+<param name="item">
+the new item
+</param>
+</member>
+
+<member name='ListStore.TryFind(GISharp.Lib.GObject.Object,uint)'>
+<summary>
+Looks up the given <paramref name="item"/> in the list store by looping over the items until
+the first occurrence of <paramref name="item"/>. If <paramref name="item"/> was not found, then <paramref name="position"/> will
+not be set, and this method will return <c>false</c>.
+</summary>
+<remarks>
+<para>
+If you need to compare the two items with a custom comparison function, use
+g_list_store_find_with_equal_func() with a custom #GEqualFunc instead.
+</para>
+</remarks>
+<param name="item">
+an item
+</param>
+<param name="position">
+the first position of <paramref name="item"/>, if it was found.
+</param>
+<returns>
+Whether this instance contains <paramref name="item"/>. If it was found, <paramref name="position"/> will be
+set to the position where <paramref name="item"/> occurred for the first time.
+</returns>
+</member>
+
+<member name='ListStore.Insert(uint,GISharp.Lib.GObject.Object)'>
+<summary>
+Inserts <paramref name="item"/> into this instance at <paramref name="position"/>. <paramref name="item"/> must be of type
+<see cref="ListStore"/>:item-type or derived from it. <paramref name="position"/> must be smaller
+than the length of the list, or equal to it to append.
+</summary>
+<remarks>
+<para>
+This function takes a ref on <paramref name="item"/>.
+</para>
+<para>
+Use g_list_store_splice() to insert multiple items at the same time
+efficiently.
+</para>
+</remarks>
+<param name="position">
+the position at which to insert the new item
+</param>
+<param name="item">
+the new item
+</param>
+</member>
+
+<member name='ListStore.Remove(uint)'>
+<summary>
+Removes the item from this instance that is at <paramref name="position"/>. <paramref name="position"/> must be
+smaller than the current length of the list.
+</summary>
+<remarks>
+<para>
+Use g_list_store_splice() to remove multiple items at the same time
+efficiently.
+</para>
+</remarks>
+<param name="position">
+the position of the item that is to be removed
+</param>
+</member>
+
+<member name='ListStore.RemoveAll()'>
+<summary>
+Removes all items from this instance.
+</summary>
+</member>
+
+<member name='ListStore'>
+<summary>
+`GListStore` is a simple implementation of <see cref="IListModel"/> that stores
+all items in memory.
+</summary>
+<remarks>
+<para>
+It provides insertions, deletions, and lookups in logarithmic time
+with a fast path for the common case of iterating the list linearly.
+</para>
+</remarks>
+</member>
+
+</declaration>

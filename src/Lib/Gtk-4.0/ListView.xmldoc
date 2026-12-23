@@ -1,0 +1,234 @@
+<declaration>
+
+<member name='ListView.EnableRubberband'>
+<summary>
+Returns whether rows can be selected by dragging with the mouse.
+</summary>
+</member>
+
+<member name='ListView.Factory'>
+<summary>
+Gets the factory that's currently used to populate list items.
+</summary>
+</member>
+
+<member name='ListView.HeaderFactory'>
+<summary>
+Gets the factory that's currently used to populate section headers.
+</summary>
+</member>
+
+<member name='ListView.Model'>
+<summary>
+Gets the model that's currently used to read the items displayed.
+</summary>
+</member>
+
+<member name='ListView.ShowSeparators'>
+<summary>
+Returns whether the listview should show separators
+between rows.
+</summary>
+</member>
+
+<member name='ListView.SingleClickActivate'>
+<summary>
+Returns whether rows will be activated on single click and
+selected on hover.
+</summary>
+</member>
+
+<member name='ListView.TabBehavior'>
+<summary>
+Gets the behavior set for the &lt;kbd&gt;Tab&lt;/kbd&gt; key.
+</summary>
+</member>
+
+<member name='ListView.ListView(GISharp.Lib.Gtk.ISelectionModel?,GISharp.Lib.Gtk.ListItemFactory?)'>
+<summary>
+Creates a new `GtkListView` that uses the given <paramref name="factory"/> for
+mapping items to widgets.
+</summary>
+<remarks>
+<para>
+The function takes ownership of the
+arguments, so you can write code like
+```c
+list_view = gtk_list_view_new (create_model (),
+  gtk_builder_list_item_factory_new_from_resource ("/resource.ui"));
+```
+</para>
+</remarks>
+<param name="model">
+the model to use
+</param>
+<param name="factory">
+The factory to populate items with
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when a row has been activated by the user.
+</summary>
+<remarks>
+<para>
+Activation usually happens via the list.activate-item action of
+the `GtkListView`.
+</para>
+<para>
+This allows for a convenient way to handle activation in a listview.
+See <see cref="ListItem.Activatable"/> for details on how to use
+this signal.
+</para>
+</remarks>
+<param name="listView">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+position of item to activate
+</param>
+</member>
+
+<member name='ListView.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ListView'>
+<summary>
+Presents a large dynamic list of items.
+</summary>
+<remarks>
+<para>
+`GtkListView` uses its factory to generate one row widget for each visible
+item and shows them in a linear display, either vertically or horizontally.
+</para>
+<para>
+The <see cref="ListView.ShowSeparators"/> property offers a simple way to
+display separators between the rows.
+</para>
+<para>
+`GtkListView` allows the user to select items according to the selection
+characteristics of the model. For models that allow multiple selected items,
+it is possible to turn on _rubberband selection_, using
+<see cref="ListView.EnableRubberband"/>.
+</para>
+<para>
+If you need multiple columns with headers, see <c>Gtk.ColumnView</c>.
+</para>
+<para>
+To learn more about the list widget framework, see the
+[overview](section-list-widget.html).
+</para>
+<para>
+An example of using `GtkListView`:
+```c
+static void
+setup_listitem_cb (GtkListItemFactory *factory,
+                   GtkListItem        *list_item)
+{
+  GtkWidget *image;
+</para>
+<para>
+  image = gtk_image_new ();
+  gtk_image_set_icon_size (GTK_IMAGE (image), GTK_ICON_SIZE_LARGE);
+  gtk_list_item_set_child (list_item, image);
+}
+</para>
+<para>
+static void
+bind_listitem_cb (GtkListItemFactory *factory,
+                  GtkListItem        *list_item)
+{
+  GtkWidget *image;
+  GAppInfo *app_info;
+</para>
+<para>
+  image = gtk_list_item_get_child (list_item);
+  app_info = gtk_list_item_get_item (list_item);
+  gtk_image_set_from_gicon (GTK_IMAGE (image), g_app_info_get_icon (app_info));
+}
+</para>
+<para>
+static void
+activate_cb (GtkListView  *list,
+             guint         position,
+             gpointer      unused)
+{
+  GAppInfo *app_info;
+</para>
+<para>
+  app_info = g_list_model_get_item (G_LIST_MODEL (gtk_list_view_get_model (list)), position);
+  g_app_info_launch (app_info, NULL, NULL, NULL);
+  g_object_unref (app_info);
+}
+</para>
+<para>
+...
+</para>
+<para>
+  model = create_application_list ();
+</para>
+<para>
+  factory = gtk_signal_list_item_factory_new ();
+  g_signal_connect (factory, "setup", G_CALLBACK (setup_listitem_cb), NULL);
+  g_signal_connect (factory, "bind", G_CALLBACK (bind_listitem_cb), NULL);
+</para>
+<para>
+  list = gtk_list_view_new (GTK_SELECTION_MODEL (gtk_single_selection_new (model)), factory);
+</para>
+<para>
+  g_signal_connect (list, "activate", G_CALLBACK (activate_cb), NULL);
+</para>
+<para>
+  gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (sw), list);
+```
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkListView` defines a set of built-in actions:
+</para>
+<para>
+- `list.activate-item` activates the item at given position by emitting
+  the <see cref="ListView.ActivateSignal"/> signal.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+listview[.separators][.rich-list][.navigation-sidebar][.data-table]
+├── row[.activatable]
+│
+├── row[.activatable]
+│
+┊
+╰── [rubberband]
+```
+</para>
+<para>
+`GtkListView` uses a single CSS node named `listview`. It may carry the
+`.separators` style class, when <see cref="ListView.ShowSeparators"/>
+property is set. Each child widget uses a single CSS node named `row`.
+If the <see cref="ListItem.Activatable"/> property is set, the
+corresponding row will have the `.activatable` style class. For
+rubberband selection, a node with name `rubberband` is used.
+</para>
+<para>
+The main listview node may also carry style classes to select
+the style of [list presentation](section-list-widget.html#list-styles):
+.rich-list, .navigation-sidebar or .data-table.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkListView` uses the <see cref="AccessibleRole.List"/> role, and the list
+items use the <see cref="AccessibleRole.ListItem"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -25,6 +25,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("interpolate-size")]
         public bool InterpolateSize { get => GetInterpolateSize(); set => SetInterpolateSize(value); }
 
+        /// <include file="Stack.xmldoc" path="declaration/member[@name='Stack.Pages']/*" />
+        [GISharp.Runtime.GPropertyAttribute("pages")]
+        public GISharp.Lib.Gtk.ISelectionModel Pages { get => GetPages(); }
+
         /// <include file="Stack.xmldoc" path="declaration/member[@name='Stack.TransitionDuration']/*" />
         [GISharp.Runtime.GPropertyAttribute("transition-duration")]
         public uint TransitionDuration { get => GetTransitionDuration(); set => SetTransitionDuration(value); }
@@ -844,6 +848,42 @@ namespace GISharp.Lib.Gtk
             var ret = GISharp.Lib.Gtk.StackPage.GetInstance<GISharp.Lib.Gtk.StackPage>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(child);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns a `GListModel` that contains the pages of the stack.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This can be used to keep an up-to-date view. The model also
+        /// implements [iface@Gtk.SelectionModel] and can be used to track
+        /// and modify the visible page.
+        /// </para>
+        /// </remarks>
+        /// <param name="stack">
+        /// a `GtkStack`
+        /// </param>
+        /// <returns>
+        /// a `GtkSelectionModel` for the stack's children
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="SelectionModel" type="GtkSelectionModel*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* gtk_stack_get_pages(
+        /* <type name="Stack" type="GtkStack*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Stack.UnmanagedStruct* stack);
+        partial void CheckGetPagesArgs();
+
+        private GISharp.Lib.Gtk.ISelectionModel GetPages()
+        {
+            CheckGetPagesArgs();
+            var stack_ = (GISharp.Lib.Gtk.Stack.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_stack_get_pages(stack_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
             return ret;
         }
 

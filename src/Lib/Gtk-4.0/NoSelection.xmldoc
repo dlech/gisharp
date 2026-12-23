@@ -1,0 +1,45 @@
+<declaration>
+
+<member name='NoSelection.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='NoSelection.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='NoSelection.Model'>
+<summary>
+Gets the model that this instance is wrapping.
+</summary>
+</member>
+
+<member name='NoSelection.NoSelection(GISharp.Lib.Gio.IListModel?)'>
+<summary>
+Creates a new selection to handle <paramref name="model"/>.
+</summary>
+<param name="model">
+the `GListModel` to manage
+</param>
+</member>
+
+<member name='NoSelection'>
+<summary>
+A selection model that does not allow selecting anything.
+</summary>
+<remarks>
+<para>
+This model is meant to be used as a simple wrapper around a `GListModel`
+when a `GtkSelectionModel` is required.
+</para>
+<para>
+`GtkNoSelection` passes through sections from the underlying model.
+</para>
+</remarks>
+</member>
+
+</declaration>

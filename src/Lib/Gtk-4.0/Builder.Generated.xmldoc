@@ -794,7 +794,7 @@ child objects using the `&lt;child&gt;` element.
 A noteworthy special case to the general rule that only objects implementing
 `GtkBuildable` may specify how to handle the `&lt;child&gt;` element is that
 `GtkBuilder` provides special support for adding objects to a
-<c>Gio.ListStore</c> by using the `&lt;child&gt;` element. For instance:
+<see cref="Gio.ListStore"/> by using the `&lt;child&gt;` element. For instance:
 </para>
 <para>
 ```xml

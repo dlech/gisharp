@@ -1,0 +1,419 @@
+<declaration>
+
+<member name='Bitset.Maximum'>
+<summary>
+Returns the largest value in this instance.
+</summary>
+<remarks>
+<para>
+If this instance is empty, 0 is returned.
+</para>
+</remarks>
+</member>
+
+<member name='Bitset.Minimum'>
+<summary>
+Returns the smallest value in this instance.
+</summary>
+<remarks>
+<para>
+If this instance is empty, `G_MAXUINT` is returned.
+</para>
+</remarks>
+</member>
+
+<member name='Bitset.Size'>
+<summary>
+Gets the number of values that were added to the set.
+</summary>
+<remarks>
+<para>
+For example, if the set is empty, 0 is returned.
+</para>
+<para>
+Note that this function returns a `guint64`, because when all
+values are set, the return value is `G_MAXUINT + 1`. Unless you
+are sure this cannot happen (it can't with `GListModel`), be sure
+to use a 64bit type.
+</para>
+</remarks>
+</member>
+
+<member name='Bitset.IsEmpty'>
+<summary>
+Check if no value is contained in bitset.
+</summary>
+</member>
+
+<member name='Bitset.Bitset()'>
+<summary>
+Creates a new empty bitset.
+</summary>
+</member>
+
+<member name='Bitset.Bitset(uint,uint)'>
+<summary>
+Creates a bitset with the given range set.
+</summary>
+<param name="start">
+first value to add
+</param>
+<param name="nItems">
+number of consecutive values to add
+</param>
+</member>
+
+<member name='Bitset.Add(uint)'>
+<summary>
+Adds <paramref name="value"/> to this instance if it wasn't part of it before.
+</summary>
+<param name="value">
+value to add
+</param>
+<returns>
+<c>true</c> if <paramref name="value"/> was not part of this instance and this instance
+  was changed
+</returns>
+</member>
+
+<member name='Bitset.AddRange(uint,uint)'>
+<summary>
+Adds all values from <paramref name="start"/> (inclusive) to <paramref name="start"/> + <paramref name="nItems"/>
+(exclusive) in this instance.
+</summary>
+<param name="start">
+first value to add
+</param>
+<param name="nItems">
+number of consecutive values to add
+</param>
+</member>
+
+<member name='Bitset.AddRangeClosed(uint,uint)'>
+<summary>
+Adds the closed range [<paramref name="first"/>, <paramref name="last"/>], so <paramref name="first"/>, <paramref name="last"/> and all
+values in between. <paramref name="first"/> must be smaller than <paramref name="last"/>.
+</summary>
+<param name="first">
+first value to add
+</param>
+<param name="last">
+last value to add
+</param>
+</member>
+
+<member name='Bitset.AddRectangle(uint,uint,uint,uint)'>
+<summary>
+Interprets the values as a 2-dimensional boolean grid with the given <paramref name="stride"/>
+and inside that grid, adds a rectangle with the given <paramref name="width"/> and <paramref name="height"/>.
+</summary>
+<param name="start">
+first value to add
+</param>
+<param name="width">
+width of the rectangle
+</param>
+<param name="height">
+height of the rectangle
+</param>
+<param name="stride">
+row stride of the grid
+</param>
+</member>
+
+<member name='Bitset.Contains(uint)'>
+<summary>
+Checks if the given <paramref name="value"/> has been added to this instance
+</summary>
+<param name="value">
+the value to check
+</param>
+<returns>
+<c>true</c> if this instance contains <paramref name="value"/>
+</returns>
+</member>
+
+<member name='Bitset.Copy()'>
+<summary>
+Creates a copy of this instance.
+</summary>
+<returns>
+A new bitset that contains the same
+  values as this instance
+</returns>
+</member>
+
+<member name='Bitset.Difference(GISharp.Lib.Gtk.Bitset)'>
+<summary>
+Sets this instance to be the symmetric difference of this instance and <paramref name="other"/>.
+</summary>
+<remarks>
+<para>
+The symmetric difference is set this instance to contain all values that
+were either contained in this instance or in <paramref name="other"/>, but not in both.
+This operation is also called an XOR.
+</para>
+<para>
+It is allowed for this instance and <paramref name="other"/> to be the same bitset. The bitset
+will be emptied in that case.
+</para>
+</remarks>
+<param name="other">
+the `GtkBitset` to compute the difference from
+</param>
+</member>
+
+<member name='Bitset.Equals(GISharp.Lib.Gtk.Bitset)'>
+<summary>
+Returns <c>true</c> if this instance and <paramref name="other"/> contain the same values.
+</summary>
+<param name="other">
+another `GtkBitset`
+</param>
+<returns>
+<c>true</c> if this instance and <paramref name="other"/> contain the same values
+</returns>
+</member>
+
+<member name='Bitset.GetNth(uint)'>
+<summary>
+Returns the value of the <paramref name="nth"/> item in self.
+</summary>
+<remarks>
+<para>
+If <paramref name="nth"/> is &gt;= the size of this instance, 0 is returned.
+</para>
+</remarks>
+<param name="nth">
+index of the item to get
+</param>
+<returns>
+the value of the <paramref name="nth"/> item in this instance
+</returns>
+</member>
+
+<member name='Bitset.GetSizeInRange(uint,uint)'>
+<summary>
+Gets the number of values that are part of the set from <paramref name="first"/> to <paramref name="last"/>
+(inclusive).
+</summary>
+<remarks>
+<para>
+Note that this function returns a `guint64`, because when all values are
+set, the return value is `G_MAXUINT + 1`. Unless you are sure this cannot
+happen (it can't with `GListModel`), be sure to use a 64bit type.
+</para>
+</remarks>
+<param name="first">
+the first element to include
+</param>
+<param name="last">
+the last element to include
+</param>
+<returns>
+The number of values in the set from <paramref name="first"/> to <paramref name="last"/>.
+</returns>
+</member>
+
+<member name='Bitset.Intersect(GISharp.Lib.Gtk.Bitset)'>
+<summary>
+Sets this instance to be the intersection of this instance and <paramref name="other"/>.
+</summary>
+<remarks>
+<para>
+In other words, remove all values from this instance that are not part of <paramref name="other"/>.
+</para>
+<para>
+It is allowed for this instance and <paramref name="other"/> to be the same bitset. Nothing will
+happen in that case.
+</para>
+</remarks>
+<param name="other">
+the `GtkBitset` to intersect with
+</param>
+</member>
+
+<member name='Bitset.Remove(uint)'>
+<summary>
+Removes <paramref name="value"/> from this instance if it was part of it before.
+</summary>
+<param name="value">
+value to remove
+</param>
+<returns>
+<c>true</c> if <paramref name="value"/> was part of this instance and this instance
+  was changed
+</returns>
+</member>
+
+<member name='Bitset.RemoveAll()'>
+<summary>
+Removes all values from the bitset so that it is empty again.
+</summary>
+</member>
+
+<member name='Bitset.RemoveRange(uint,uint)'>
+<summary>
+Removes all values from <paramref name="start"/> (inclusive) to <paramref name="start"/> + <paramref name="nItems"/> (exclusive)
+in this instance.
+</summary>
+<param name="start">
+first value to remove
+</param>
+<param name="nItems">
+number of consecutive values to remove
+</param>
+</member>
+
+<member name='Bitset.RemoveRangeClosed(uint,uint)'>
+<summary>
+Removes the closed range [<paramref name="first"/>, <paramref name="last"/>], so <paramref name="first"/>, <paramref name="last"/> and all
+values in between. <paramref name="first"/> must be smaller than <paramref name="last"/>.
+</summary>
+<param name="first">
+first value to remove
+</param>
+<param name="last">
+last value to remove
+</param>
+</member>
+
+<member name='Bitset.RemoveRectangle(uint,uint,uint,uint)'>
+<summary>
+Interprets the values as a 2-dimensional boolean grid with the given <paramref name="stride"/>
+and inside that grid, removes a rectangle with the given <paramref name="width"/> and <paramref name="height"/>.
+</summary>
+<param name="start">
+first value to remove
+</param>
+<param name="width">
+width of the rectangle
+</param>
+<param name="height">
+height of the rectangle
+</param>
+<param name="stride">
+row stride of the grid
+</param>
+</member>
+
+<member name='Bitset.ShiftLeft(uint)'>
+<summary>
+Shifts all values in this instance to the left by <paramref name="amount"/>.
+</summary>
+<remarks>
+<para>
+Values smaller than <paramref name="amount"/> are discarded.
+</para>
+</remarks>
+<param name="amount">
+amount to shift all values to the left
+</param>
+</member>
+
+<member name='Bitset.ShiftRight(uint)'>
+<summary>
+Shifts all values in this instance to the right by <paramref name="amount"/>.
+</summary>
+<remarks>
+<para>
+Values that end up too large to be held in a #guint are discarded.
+</para>
+</remarks>
+<param name="amount">
+amount to shift all values to the right
+</param>
+</member>
+
+<member name='Bitset.Splice(uint,uint,uint)'>
+<summary>
+This is a support function for `GListModel` handling, by mirroring
+the `GlistModel::items-changed` signal.
+</summary>
+<remarks>
+<para>
+First, it "cuts" the values from <paramref name="position"/> to <paramref name="removed"/> from
+the bitset. That is, it removes all those values and shifts
+all larger values to the left by <paramref name="removed"/> places.
+</para>
+<para>
+Then, it "pastes" new room into the bitset by shifting all values
+larger than <paramref name="position"/> by <paramref name="added"/> spaces to the right. This frees
+up space that can then be filled.
+</para>
+</remarks>
+<param name="position">
+position at which to slice
+</param>
+<param name="removed">
+number of values to remove
+</param>
+<param name="added">
+number of values to add
+</param>
+</member>
+
+<member name='Bitset.Subtract(GISharp.Lib.Gtk.Bitset)'>
+<summary>
+Sets this instance to be the subtraction of <paramref name="other"/> from this instance.
+</summary>
+<remarks>
+<para>
+In other words, remove all values from this instance that are part of <paramref name="other"/>.
+</para>
+<para>
+It is allowed for this instance and <paramref name="other"/> to be the same bitset. The bitset
+will be emptied in that case.
+</para>
+</remarks>
+<param name="other">
+the `GtkBitset` to subtract
+</param>
+</member>
+
+<member name='Bitset.Union(GISharp.Lib.Gtk.Bitset)'>
+<summary>
+Sets this instance to be the union of this instance and <paramref name="other"/>.
+</summary>
+<remarks>
+<para>
+That is, add all values from <paramref name="other"/> into this instance that weren't part of it.
+</para>
+<para>
+It is allowed for this instance and <paramref name="other"/> to be the same bitset. Nothing will
+happen in that case.
+</para>
+</remarks>
+<param name="other">
+the `GtkBitset` to union with
+</param>
+</member>
+
+<member name='Bitset'>
+<summary>
+A set of unsigned integers.
+</summary>
+<remarks>
+<para>
+Another name for this data structure is “bitmap”.
+</para>
+<para>
+The current implementation is based on [roaring bitmaps](https://roaringbitmap.org/).
+</para>
+<para>
+A bitset allows adding a set of integers and provides support for set operations
+like unions, intersections and checks for equality or if a value is contained
+in the set. `GtkBitset` also contains various functions to query metadata about
+the bitset, such as the minimum or maximum values or its size.
+</para>
+<para>
+The fastest way to iterate values in a bitset is <c>Gtk.BitsetIter</c>.
+</para>
+<para>
+The main use case for `GtkBitset` is implementing complex selections for
+<see cref="ISelectionModel"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

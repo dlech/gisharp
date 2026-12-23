@@ -42,6 +42,11 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("show-separators")]
         public bool ShowSeparators { get => GetShowSeparators(); set => SetShowSeparators(value); }
 
+        /// <include file="ListBox.xmldoc" path="declaration/member[@name='ListBox.TabBehavior']/*" />
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        [GISharp.Runtime.GPropertyAttribute("tab-behavior")]
+        public GISharp.Lib.Gtk.ListTabBehavior TabBehavior { get => GetTabBehavior(); set => SetTabBehavior(value); }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -93,6 +98,13 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("show-separators")]
             public bool ShowSeparators { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "show-separators", value); }
+
+            /// <summary>
+            /// Behavior of the &lt;kbd&gt;Tab&lt;/kbd&gt; key
+            /// </summary>
+            [GISharp.Runtime.SinceAttribute("4.18")]
+            [GISharp.Runtime.GProperty("tab-behavior")]
+            public GISharp.Lib.Gtk.ListTabBehavior TabBehavior { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "tab-behavior", value); }
 
             /// <summary>
             /// The accessible role of the given `GtkAccessible` implementation.
@@ -1078,6 +1090,37 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the behavior of the &lt;kbd&gt;Tab&lt;/kbd&gt; and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt; keys.
+        /// </summary>
+        /// <param name="box">
+        /// a `GtkListBox`
+        /// </param>
+        /// <returns>
+        /// the tab behavior
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="ListTabBehavior" type="GtkListTabBehavior" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.ListTabBehavior gtk_list_box_get_tab_behavior(
+        /* <type name="ListBox" type="GtkListBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListBox.UnmanagedStruct* box);
+        partial void CheckGetTabBehaviorArgs();
+
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        private GISharp.Lib.Gtk.ListTabBehavior GetTabBehavior()
+        {
+            CheckGetTabBehaviorArgs();
+            var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_list_box_get_tab_behavior(box_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (GISharp.Lib.Gtk.ListTabBehavior)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Insert the @child into the @box at @position.
         /// </summary>
         /// <remarks>
@@ -1557,6 +1600,39 @@ namespace GISharp.Lib.Gtk
             var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
             var showSeparators_ = GISharp.Runtime.BooleanExtensions.ToBoolean(showSeparators);
             gtk_list_box_set_show_separators(box_, showSeparators_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the behavior of the &lt;kbd&gt;Tab&lt;/kbd&gt; and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Tab&lt;/kbd&gt; keys.
+        /// </summary>
+        /// <param name="box">
+        /// a `GtkListBox`
+        /// </param>
+        /// <param name="behavior">
+        /// the tab behavior
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_list_box_set_tab_behavior(
+        /* <type name="ListBox" type="GtkListBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListBox.UnmanagedStruct* box,
+        /* <type name="ListTabBehavior" type="GtkListTabBehavior" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListTabBehavior behavior);
+        partial void CheckSetTabBehaviorArgs(GISharp.Lib.Gtk.ListTabBehavior behavior);
+
+        [GISharp.Runtime.SinceAttribute("4.18")]
+        private void SetTabBehavior(GISharp.Lib.Gtk.ListTabBehavior behavior)
+        {
+            CheckSetTabBehaviorArgs(behavior);
+            var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
+            var behavior_ = (GISharp.Lib.Gtk.ListTabBehavior)behavior;
+            gtk_list_box_set_tab_behavior(box_, behavior_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

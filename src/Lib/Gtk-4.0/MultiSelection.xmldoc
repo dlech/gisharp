@@ -1,0 +1,36 @@
+<declaration>
+
+<member name='MultiSelection.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='MultiSelection.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='MultiSelection.Model'>
+<summary>
+Returns the underlying model of this instance.
+</summary>
+</member>
+
+<member name='MultiSelection.MultiSelection(GISharp.Lib.Gio.IListModel?)'>
+<summary>
+Creates a new selection to handle <paramref name="model"/>.
+</summary>
+<param name="model">
+the `GListModel` to manage
+</param>
+</member>
+
+<member name='MultiSelection'>
+<summary>
+A selection model that allows selecting multiple elements.
+</summary>
+</member>
+
+</declaration>

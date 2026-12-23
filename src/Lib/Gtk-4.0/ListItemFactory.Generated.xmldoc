@@ -1,0 +1,67 @@
+<declaration>
+
+<member name='ListItemFactory'>
+<summary>
+Creates widgets for the items taken from a `GListModel`.
+</summary>
+<remarks>
+<para>
+This is one of the core concepts of handling list widgets such
+as <see cref="ListView"/> or <c>Gtk.GridView</c>.
+</para>
+<para>
+The `GtkListItemFactory` is tasked with creating widgets for items
+taken from the model when the views need them and updating them as
+the items displayed by the view change.
+</para>
+<para>
+A view is usually only able to display anything after both a factory
+and a model have been set on the view. So it is important that you do
+not skip this step when setting up your first view.
+</para>
+<para>
+Because views do not display the whole list at once but only a few
+items, they only need to maintain a few widgets at a time. They will
+instruct the `GtkListItemFactory` to create these widgets and bind them
+to the items that are currently displayed.
+</para>
+<para>
+As the list model changes or the user scrolls to the list, the items will
+change and the view will instruct the factory to bind the widgets to those
+new items.
+</para>
+<para>
+The actual widgets used for displaying those widgets is provided by you.
+</para>
+<para>
+When the factory needs widgets created, it will create a `GtkListItem`
+and hand it to your code to set up a widget for. This list item will provide
+various properties with information about what item to display and provide
+you with some opportunities to configure its behavior. See the
+<see cref="ListItem"/> documentation for further details.
+</para>
+<para>
+Various implementations of `GtkListItemFactory` exist to allow you different
+ways to provide those widgets. The most common implementations are
+<c>Gtk.BuilderListItemFactory</c> which takes a `GtkBuilder` .ui file
+and then creates widgets and manages everything automatically from the
+information in that file and <see cref="SignalListItemFactory"/> which allows
+you to connect to signals with your own code and retain full control over
+how the widgets are setup and managed.
+</para>
+<para>
+A `GtkListItemFactory` is supposed to be final - that means its behavior should
+not change and the first widget created from it should behave the same way as
+the last widget created from it.
+If you intend to do changes to the behavior, it is recommended that you create
+a new `GtkListItemFactory` which will allow the views to recreate its widgets.
+</para>
+<para>
+Once you have chosen your factory and created it, you need to set it on the view
+widget you want to use it with, such as via <see cref="ListView.Factory"/>.
+Reusing factories across different views is allowed, but very uncommon.
+</para>
+</remarks>
+</member>
+
+</declaration>
