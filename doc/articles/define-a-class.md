@@ -1,0 +1,115 @@
+# Defining a GObject class in C#
+
+A class defined in C# can be a GObject class: GLib (and C code, as GTK) can create
+its objects, set and read its properties, connect to its signals and call its
+virtual methods. The GISharp source generator writes the registration code, and its
+analyzer reports, as an error or warning with the fix, anything that GLib wouldn't
+take.
+
+## The class
+
+```csharp
+using System;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using GISharp.Lib.GObject;
+using GISharp.Runtime;
+using Object = GISharp.Lib.GObject.Object; // (not System.Object)
+
+[GType("MyAppCounter")]
+public sealed partial class Counter : Object
+{
+    [GProperty]
+    [DefaultValue(1)]
+    [Range(1, 100)]
+    public partial int Step { get; set; }
+
+    [GProperty]
+    public partial int Count { get; private set; }
+
+    [GSignal("overflowed")]
+    public event Action? Overflowed;
+
+    public Counter(int step) : this(new ConstructProperties { Step = step }) { }
+
+    public void Increment()
+    {
+        Count += Step;
+        if (Count > 1000)
+        {
+            Count = 0;
+            this.Emit(Signal.Lookup<Counter>("overflowed"));
+        }
+    }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        // (the construct properties are set here)
+    }
+}
+```
+
+- `[GType]` makes it a GObject class. The class (and any class that it is nested in)
+  is `partial`, for the generated code. Its GType name is the name given to
+  `[GType]`, or else its full name with `.` as `-` (as `MyApp-Counter`).
+- Its parent is `Object` or another GObject class: a binding (as
+  `GISharp.Lib.Gtk.Widget`) or a class defined in C#.
+- GLib knows the class once C# uses it (`typeof(Counter).ToGType()`, or creating an
+  object). A `GtkBuilder` called from C#, and a C# widget class that sets its
+  template, register every class of the assemblies in use first, so a UI definition
+  can name a class that C# hasn't used yet. C code that looks a class up by name
+  before that (`g_type_from_name()`) needs `ObjectClass.RegisterManagedClasses()`
+  called first.
+
+## Constructors
+
+The generator writes the constructors: one without parameters, one with the
+class's `ConstructProperties` (a struct of its writable properties, to set at
+creation, as `new Counter(new() { Step = 5 })`), and the ones that the runtime
+uses. A constructor of your own chains to one of them, with `: this()` or
+`: this(new ConstructProperties { … })`: GLib creates the object there, and calls
+back into it to set its construct properties and `DoConstructed()`, before your
+constructor body runs. Field initializers run first.
+
+## Properties
+
+- `[GProperty]` on a property installs a GObject property, named after the C#
+  property (or the name given to it).
+- Declare it `partial` (C# 13 or later): the generator implements it, and its set
+  accessor emits `notify` when the value changes. A hand-written set accessor calls
+  `Notify("Name")` itself; GLib doesn't emit `notify` for a property of a C# class
+  on its own.
+- `[DefaultValue]` gives its default value, which GLib uses for a reset and
+  introspection, and sets a construct property to when it creates an object
+  without a value of it; a partial property starts as it.
+- The GObject property is writable if the C# property has a set accessor, of any
+  accessibility: C code and GtkBuilder can set `Count`, whose set accessor is
+  private.
+- `[Range(min, max)]` (of `System.ComponentModel.DataAnnotations`) gives a number
+  property's minimum and maximum. GLib and a partial property's set accessor clamp
+  a value outside them; a hand-written set accessor has to clamp it itself.
+- `Construct = GPropertyConstruct.Yes` (or `Only`) makes it a construct property,
+  which GLib sets while it creates the object, to the given value or its default.
+
+## Signals
+
+`[GSignal]` on an event installs a GObject signal, whose parameters and return
+value are those of the event's delegate. Handlers added to the event run when the
+signal is emitted, also from C. Emit it with
+`this.Emit(Signal.Lookup<Counter>("overflowed"), …)`: invoking the event's delegate
+from C# runs only the C# handlers. `When` gives the stage that the C# class
+handler runs at.
+
+## Virtual methods
+
+Override a virtual method of a parent (`DoConstructed()`, `DoDispose()`, a GTK
+widget's `DoMeasure()` …) as in C#; GLib calls the override. Where the C
+documentation says that an implementation must chain up, call the base method
+(GI1107 reports one that doesn't).
+
+## Diagnostics
+
+The analyzer's diagnostics (GI1xxx) say what is wrong and how to fix it. An error
+means that GLib would reject the class or member, or that it wouldn't work as
+written; fix those before running the program.

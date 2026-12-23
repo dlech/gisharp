@@ -968,11 +968,23 @@ namespace GISharp.Lib.GObject
         /// the values of the properties that were set
         /// </param>
         /// <remarks>
-        /// A class defined in C# (with <see cref="GTypeAttribute"/>) chains
-        /// to this one, e.g. <c>: base(PropertyValues.Empty)</c>: GLib calls
-        /// back into it while creating it (e.g. to set its properties, or
-        /// <see cref="DoConstructed"/>), and gets this C# object, whose field
-        /// initializers have run but whose constructor bodies run after.
+        /// <para>
+        /// A class defined in C# (with <see cref="GTypeAttribute"/>) doesn't
+        /// call it itself: the generator writes its constructors (one
+        /// without parameters, one with its <c>ConstructProperties</c>, and,
+        /// unless it is sealed, one with <see cref="PropertyValues"/> for
+        /// its subclasses), which chain to this one, and a constructor of
+        /// its own chains to one of them, as <c>: this()</c> or
+        /// <c>: this(new ConstructProperties { … })</c> (GI1102). Such a
+        /// class needs C# 9 or later, which the generator writes code for
+        /// (GI1007).
+        /// </para>
+        /// <para>
+        /// GLib calls back into the object while creating it (to set its
+        /// construct properties, or <see cref="DoConstructed"/>), and gets
+        /// this C# object, whose field initializers have run but whose
+        /// constructor bodies run after.
+        /// </para>
         /// </remarks>
         /// <exception cref="ArgumentException">
         /// A property doesn't exist, or its value is not of its type.

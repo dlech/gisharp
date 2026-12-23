@@ -11,8 +11,9 @@ namespace GISharp.Runtime
     /// </summary>
     /// <remarks>
     /// If <see cref="IsProxyForUnmanagedType"/> is true, then the type wraps an
-    /// unmanaged type. Otherwise, the type will be registered with the GObject
-    /// type system so that it can be used in unmanged code.
+    /// unmanaged type (a binding). Otherwise (the default), it is a type
+    /// defined in C#, which the runtime registers with the GObject type
+    /// system so that it can be used in unmanaged code.
     /// </remarks>
     [AttributeUsage(
         AttributeTargets.Class
@@ -28,12 +29,14 @@ namespace GISharp.Runtime
         public string? Name { get; }
 
         /// <summary>
-        /// Indicates if the type can be registered with the GObject type system.
+        /// Indicates if the type wraps a type implemented in unmanaged code,
+        /// rather than one that the runtime registers with the GObject type
+        /// system.
         /// </summary>
         /// <remarks>
-        /// If you are creating a new type in managed code, this should be set
-        /// to <c>true</c> (default). If you are binding a type implemented in
-        /// unmanged code, then this should be set to false.
+        /// If you are creating a new type in managed code, leave it
+        /// <c>false</c> (the default). If you are binding a type implemented
+        /// in unmanaged code, set it to <c>true</c>.
         /// </remarks>
         public bool IsProxyForUnmanagedType { get; init; }
 

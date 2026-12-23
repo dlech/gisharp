@@ -9,11 +9,48 @@ namespace GISharp.Runtime
     /// GObject property attribute.
     /// </summary>
     /// <remarks>
+    /// <para>
     /// This is used to mark properties for registration with the GObject type
-    /// system. If <see cref="Name"/> is specified, it will be used for the
-    /// property name, otherwise a name will be automatically generated.
-    /// When wrapping unmanged types, the <see cref="Name"/> value must be
-    /// set to the actual value assigned in unmanaged code.
+    /// system. Its name, with '_' as '-' (as GLib has it; "my-prop" of
+    /// <c>[GProperty("my_prop")]</c>), is <see cref="Name"/> if specified,
+    /// otherwise the property's C# name; of an override,
+    /// it is the name of the parent's property, and of an implementation
+    /// of an interface's property, that one's. When wrapping unmanaged
+    /// types, the <see cref="Name"/> value must be set to the actual value
+    /// assigned in unmanaged code.
+    /// </para>
+    /// <para>
+    /// <b>Notify.</b> The ParamSpec of a property of a class defined in C#
+    /// has <c>G_PARAM_EXPLICIT_NOTIFY</c>: GLib emits <c>notify</c> only
+    /// when the set accessor calls <c>Notify("name")</c>, also when C sets
+    /// the property (<c>g_object_set()</c>). A partial property (C# 13 or
+    /// later), which the generator implements, does when the value changes.
+    /// A hand-written set accessor calls it itself (GI1220 reports an auto
+    /// set accessor, which can't).
+    /// </para>
+    /// <para>
+    /// <b>Default value.</b> A
+    /// <see cref="System.ComponentModel.DefaultValueAttribute"/> of a
+    /// constant of the property's type gives the ParamSpec's default value
+    /// (else it is the default of the type). GLib takes it for a new
+    /// object's: <c>g_object_new()</c> sets a construct property that isn't
+    /// given to it, and a reset and introspection read it. A partial
+    /// property starts as it (the generator initializes its field); any
+    /// other starts as its initializer, or as the field that its getter
+    /// returns, which should be the same value (GI1222).
+    /// </para>
+    /// <para>
+    /// <b>Range.</b> A
+    /// <c>System.ComponentModel.DataAnnotations.RangeAttribute</c> of a
+    /// number property gives the ParamSpec's minimum and maximum, which
+    /// must contain the default value (GI1224). GLib's bounds are
+    /// inclusive: a [Range] with an exclusive bound has no effect (GI1223).
+    /// GLib clamps a value outside them that it sets
+    /// (<c>g_object_set()</c>), and the set accessor of a
+    /// partial property clamps one set from C#. A hand-written set accessor
+    /// must clamp (or reject) a value set from C# itself: GLib clamps only
+    /// its own sets.
+    /// </para>
     /// </remarks>
     [AttributeUsage(AttributeTargets.Property, Inherited = true)]
     public sealed class GPropertyAttribute : Attribute

@@ -2,3 +2,5 @@
   href: intro.md
 - name: GValues in GISharp
   href: gvalue.md
+- name: Defining a GObject class in C#
+  href: define-a-class.md
