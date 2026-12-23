@@ -8250,15 +8250,34 @@ namespace GISharp.Test.Analyzers
         // code in DoConstructed(), which builds, without GI1102)
         [TestCase(
             "public Cls() : base(PropertyValues.Empty) { Count = 1; }",
+            "Cls()",
             "the constructor without parameters, which creates the object",
             "put its code in an override of DoConstructed() that calls base.DoConstructed() first, which runs for each object of 'Cls' (also one that GLib creates), or in member initializers"
         )]
         [TestCase(
             "public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { Count = 1; }",
+            "Cls(IntPtr handle, Transfer ownership)",
             "the constructor for a handle, by which GLib makes the proxies of objects of 'Cls'",
             "put any code of it in member initializers, which run in it"
         )]
-        public void TestCopyOfGeneratedConstructor(string constructor, string copy, string fix)
+        [TestCase(
+            "protected Cls(PropertyValues properties) : base(properties) { Count = 1; }",
+            "Cls(PropertyValues properties)",
+            "the constructor with PropertyValues, by which subclasses create objects",
+            "put its code in an override of DoConstructed() that calls base.DoConstructed() first, which runs for each object of 'Cls' (also one that GLib creates), or in member initializers"
+        )]
+        [TestCase(
+            "public Cls(ConstructProperties p) : base(p.GetValues()) { Count = 1; }",
+            "Cls(ConstructProperties properties)",
+            "the constructor with ConstructProperties, which creates the object",
+            "put its code in an override of DoConstructed() that calls base.DoConstructed() first, which runs for each object of 'Cls' (also one that GLib creates), or in member initializers"
+        )]
+        public void TestCopyOfGeneratedConstructor(
+            string constructor,
+            string signature,
+            string copy,
+            string fix
+        )
         {
             var diagnostics = Run(
                 Usings
@@ -8280,7 +8299,7 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(
                     new[]
                     {
-                        $"GI1102: This constructor of 'Cls' has the parameters of {copy}, which the generator writes for 'Cls': remove it, and {fix}",
+                        $"GI1102: The generator already writes '{signature}', {copy}: remove this constructor and {fix}",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -8336,7 +8355,7 @@ namespace GISharp.Test.Analyzers
                 )
                 .Select(x =>
                     x.StartsWith("CS", StringComparison.Ordinal) ? x[..6]
-                    : x.Contains("which the generator writes for", StringComparison.Ordinal)
+                    : x.StartsWith("GI1102: The generator already writes", StringComparison.Ordinal)
                         ? "GI1102: copy"
                     : x.Contains("which wraps the handle", StringComparison.Ordinal)
                         ? "GI1102: handle"
@@ -8417,7 +8436,7 @@ namespace GISharp.Test.Analyzers
                 )
                 .Select(x =>
                     x.StartsWith("CS", StringComparison.Ordinal) ? x[..6]
-                    : x.Contains("which the generator writes for", StringComparison.Ordinal)
+                    : x.StartsWith("GI1102: The generator already writes", StringComparison.Ordinal)
                         ? "GI1102: copy"
                     : x
                 );

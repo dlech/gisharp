@@ -111,7 +111,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor CopyOfGeneratedConstructor = new(
             "GI1102",
             "A class whose constructors are generated must not declare one of theirs",
-            "This constructor of '{0}' has the parameters of {1}, which the generator writes for '{0}': remove it, and {2}",
+            "The generator already writes '{0}', {1}: remove this constructor and {2}",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -2111,27 +2111,40 @@ namespace GISharp.Analyzers
                 return;
             }
             // (one of the parameters of one that the generator writes, which
-            // it then doesn't)
+            // it then doesn't: its signature as the generator writes it, and
+            // what it is)
             var copy =
-                !GTypeClassGenerator.IsByValue(constructor) ? null
+                !GTypeClassGenerator.IsByValue(constructor) ? default
                 : constructor.Parameters.Length == 0
-                    ? "the constructor without parameters, which creates the object"
+                    ? (
+                        $"{type.Name}()",
+                        "the constructor without parameters, which creates the object"
+                    )
                 : GTypeClassGenerator.IsHandleConstructor(constructor)
-                    ? $"the constructor for a handle, by which GLib makes the proxies of objects of '{type.Name}'"
+                    ? (
+                        $"{type.Name}(IntPtr handle, Transfer ownership)",
+                        $"the constructor for a handle, by which GLib makes the proxies of objects of '{type.Name}'"
+                    )
                 : GTypeClassGenerator.IsValuesConstructor(constructor) && !type.IsSealed
-                    ? "the constructor with PropertyValues, by which subclasses create objects"
+                    ? (
+                        $"{type.Name}(PropertyValues properties)",
+                        "the constructor with PropertyValues, by which subclasses create objects"
+                    )
                 : GTypeClassGenerator.IsStructConstructor(constructor)
                 && !GTypeClassGenerator.HasOwnStruct(type)
-                    ? "the constructor with ConstructProperties, which creates the object"
-                : null;
-            if (copy is not null)
+                    ? (
+                        $"{type.Name}(ConstructProperties properties)",
+                        "the constructor with ConstructProperties, which creates the object"
+                    )
+                : default((string Signature, string What)?);
+            if (copy is ({ } signature, { } what))
             {
                 ctx.ReportDiagnostic(
                     Diagnostic.Create(
                         CopyOfGeneratedConstructor,
                         constructor.Locations[0],
-                        type.Name,
-                        copy,
+                        signature,
+                        what,
                         GTypeClassGenerator.IsHandleConstructor(constructor)
                             ? "put any code of it in member initializers, which run in it"
                             : $"put its code in an override of DoConstructed() that calls base.DoConstructed() first, which runs for each object of '{type.Name}' (also one that GLib creates), or in member initializers"
