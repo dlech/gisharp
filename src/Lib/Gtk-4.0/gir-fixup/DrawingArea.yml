@@ -1,0 +1,11 @@
+# DrawingArea
+
+# (written by hand: it disposes the context after each call)
+- !set-attribute
+  name: gs:access-modifiers
+  value: private
+  xpath: gi:repository/gi:namespace/gi:class[@name='DrawingArea']/gi:method[@name='set_draw_func']
+- !set-attribute
+  name: name
+  value: set_draw_func_core
+  xpath: gi:repository/gi:namespace/gi:class[@name='DrawingArea']/gi:method[@name='set_draw_func']

@@ -3,3 +3,12 @@
 # added here.
 - !generate
   names:
+    - Antialias
+    - Context
+    - FillRule
+    - FontSlant
+    - FontWeight
+    - LineCap
+    - LineJoin
+    - Operator
+    - Status

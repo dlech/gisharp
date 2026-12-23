@@ -127,6 +127,9 @@
     - disable_setlocale
     - DragSource
     - DragSourceClass
+    - DrawingArea
+    - DrawingAreaClass
+    - DrawingAreaDrawFunc
     - DropDown
     - DropDownClass
     - DropTarget

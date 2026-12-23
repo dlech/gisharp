@@ -1,0 +1,19 @@
+# Context
+
+# (a reference counted type: copied and freed by its GType)
+- !set-attribute
+  name: opaque
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Context']
+
+# (Dispose() is written by hand, without the exception of another callback)
+- !set-attribute
+  name: gs:custom-dispose
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Context']
+
+# (its functions, which the GIR doesn't have, are written by hand)
+- !set-attribute
+  name: shared-library
+  value: libcairo-gobject.so.2,libcairo.so.2
+  xpath: gi:repository/gi:namespace
