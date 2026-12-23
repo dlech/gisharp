@@ -3807,6 +3807,7 @@ namespace GISharp.Test.Analyzers
         // | enum E, [GType("gboolean")]                        | E (proxy)   | the same, also a proxy's of a reference (which is reported) |
         // | enum E, [GType("GTypePlugin")]                     | E (GLib)    | a subtype's of a fundamental type, which GLib registers then |
         // | class C, [GType("GValueArray")]                    | C (GLib)    | the same, of a class |
+        // | class C, [GType("GTypeModule")]                    | C (GLib)    | GObject's, registered when first used (no proxy) |
         // | enum E, [GType("GValueArray")]                     | E (GLib)    | the same, of an enum |
         // | enum E, [GType("GParamInt")]                       | E (proxy)   | the same, also a proxy's of a reference |
         // | enum E, [GType("GType")]                           | E (proxy)   | the same, also a proxy's of a reference |
@@ -3854,6 +3855,26 @@ namespace GISharp.Test.Analyzers
                 new[] { "C (GLib)" },
             ],
             ["GLibValueArray", "[GType(\"GValueArray\")] enum E { X }", new[] { "E (GLib)" }],
+            [
+                "GLibRegex",
+                "[GType(\"GRegex\")] sealed partial class C : Object { }",
+                new[] { "C (GLib)" },
+            ],
+            [
+                "GLibUri",
+                "[GType(\"GUri\")] sealed partial class C : Object { }",
+                new[] { "C (GLib)" },
+            ],
+            [
+                "GLibDate",
+                "[GType(\"GDate\")] sealed partial class C : Object { }",
+                new[] { "C (GLib)" },
+            ],
+            [
+                "GLibTypeModule",
+                "[GType(\"GTypeModule\")] sealed partial class C : Object { }",
+                new[] { "C (GLib)" },
+            ],
             ["GLibParamInt", "[GType(\"GParamInt\")] enum E { X }", new[] { "E (proxy)" }],
             ["GLibGType", "[GType(\"GType\")] enum E { X }", new[] { "E (proxy)" }],
             [
@@ -3948,12 +3969,12 @@ namespace GISharp.Test.Analyzers
                     var args = message.Split('\'');
                     // (of the type, e.g. Ns.G<T> or Ns.O.E)
                     Assert.That(args[3], Does.StartWith("Ns.").And.Contain(type), row);
-                    if (message.Contains("when it loads", StringComparison.Ordinal))
+                    if (message.Contains("a type of GLib,", StringComparison.Ordinal))
                     {
                         Assert.That(
                             message,
                             Is.EqualTo(
-                                $"The GType name '{args[1]}' of '{args[3]}' is the name of a type that GLib registers when it loads: GLib registers a name only once"
+                                $"The GType name '{args[1]}' of '{args[3]}' is the name of a type of GLib, which registers a name only once: give '{args[3]}' another name, such as [GType(\"My{args[1]}\")]"
                             ),
                             row
                         );

@@ -125,11 +125,12 @@ namespace GISharp.Analyzers
             customTags: WellKnownDiagnosticTags.CompilationEnd
         );
 
-        // (of a name that GLib registers when it loads)
+        // (of a name of a type of GLib's, which it registers when it loads
+        // or when first used)
         internal static readonly DiagnosticDescriptor DuplicateGLibName = new(
             "GI1104",
             "A GType name must be unique",
-            "The GType name '{0}' of '{1}' is the name of a type that GLib registers when it loads: GLib registers a name only once",
+            "The GType name '{0}' of '{1}' is the name of a type of GLib, which registers a name only once: give '{1}' another name, such as [GType(\"My{0}\")]",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true,
@@ -162,6 +163,29 @@ namespace GISharp.Analyzers
             "GType",
             "GBoxed",
             "GValueArray",
+            // (of GObject, registered when first used, by
+            // g_type_module_get_type(), e.g. when GIO loads its modules; it
+            // has no proxy)
+            "GTypeModule",
+            // (boxed types of GLib that libgobject registers when first
+            // used, by their g_*_get_type(), which have no proxy)
+            "GBookmarkFile",
+            "GChecksum",
+            "GDate",
+            "GDir",
+            "GHmac",
+            "GIOChannel",
+            "GMappedFile",
+            "GMarkupParseContext",
+            "GMatchInfo",
+            "GPatternSpec",
+            "GRand",
+            "GRegex",
+            "GString",
+            "GStrvBuilder",
+            "GThread",
+            "GTree",
+            "GUri",
             "GParam",
             "GParamChar",
             "GParamUChar",
