@@ -21,6 +21,11 @@
   `test/AotSmoke` (not in the solution) with NativeAOT and runs its self-test; it fails on
   any IL2xxx/IL3xxx warning (`--allow-warnings` only prints them) and, with `--time`,
   prints the startup of the normal and the native build and the native size.
+- NuGet packages: `dotnet pack GISharp.slnx -o <folder>` makes one of each library (their
+  metadata and version are in `src/Directory.Build.props`);
+  `test/package-smoke.sh [--cc gcc] [--worktree] [--keep]` packs a clean clone (of the last
+  commit) and builds, runs and publishes a new project with the packages. It publishes
+  nothing.
 - Format: `dotnet tool restore`, then `dotnet csharpier format <files>` for the files you
   changed (generated files are skipped).
 
