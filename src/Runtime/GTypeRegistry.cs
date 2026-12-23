@@ -121,5 +121,55 @@ namespace GISharp.Runtime
         /// </summary>
         public static bool TryGet(Type type, [NotNullWhen(true)] out Entry? entry) =>
             byType.TryGetValue(type, out entry);
+
+        // a boxed default value of each struct with a GType (of a boxed
+        // type, e.g. GtkTextIter), by its generated code: what a copy of a
+        // boxed value is read into (not made by reflection, which NativeAOT
+        // can break); weakly of the type, which a collectible
+        // AssemblyLoadContext can unload
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
+            Type,
+            Func<object>
+        > structFactories = new();
+
+        /// <summary>
+        /// For generated code only: registers the function that makes a
+        /// boxed default value of a struct with a GType.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddStructFactory(Type type, Func<object> create)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            ArgumentNullException.ThrowIfNull(create);
+            if (!type.IsValueType)
+            {
+                throw new ArgumentException($"'{type}' is not a struct", nameof(type));
+            }
+            structFactories.AddOrUpdate(type, create);
+        }
+
+        /// <summary>
+        /// Gets a new boxed default value of a struct with a GType, of its
+        /// registration (see <see cref="AddStructFactory"/>; running, on a
+        /// miss, the module initializers of its assembly).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static bool TryNewStruct(Type type, [NotNullWhen(true)] out object? value)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            if (!structFactories.TryGetValue(type, out var create))
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(
+                    type.Module.ModuleHandle
+                );
+                if (!structFactories.TryGetValue(type, out create))
+                {
+                    value = null;
+                    return false;
+                }
+            }
+            value = create();
+            return true;
+        }
     }
 }

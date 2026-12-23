@@ -70,6 +70,14 @@ namespace GISharp.CodeGen.Syntax
 
                     yield return $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory});";
 
+                    // (of a struct, a boxed default value of it, which a
+                    // copy of a boxed value is read into: not made by
+                    // reflection, which NativeAOT can break)
+                    if (type is StructDeclarationSyntax)
+                    {
+                        yield return $"GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof({typeName}), static () => default({typeName}));";
+                    }
+
                     // (the names of the managed properties of its GObject
                     // properties, for PropertyChanged: not by reflection,
                     // which NativeAOT can break)

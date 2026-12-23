@@ -1964,10 +1964,21 @@ namespace GISharp.Test.CodeGen
 
                     [GISharp.Runtime.GTypeAttribute("NB")]
                     public partial class B { }
+
+                    [GISharp.Runtime.GTypeAttribute("NS")]
+                    public partial struct S { }
                 }
                 """
             );
             var registrations = unit.GetGTypeRegistrations().ToList();
+            // (of a struct, a boxed default value)
+            Assert.That(
+                registrations,
+                Does.Contain(
+                    "GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(N.S), static () => default(N.S));"
+                )
+            );
+            Assert.That(registrations.Count(x => x.Contains("AddStructFactory")), Is.EqualTo(1));
             Assert.That(
                 registrations,
                 Does.Contain(
