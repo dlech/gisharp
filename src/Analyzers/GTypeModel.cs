@@ -789,6 +789,57 @@ namespace GISharp.Analyzers
         internal static bool IsConstructAttribute(AttributeData attribute) =>
             ConstructOf(attribute) is 1 or 2;
 
+        /// <summary>
+        /// The ParamSpec that GLib takes of the GObject property name for
+        /// a subclass of <paramref name="from"/> (from it up, bound classes
+        /// too), as g_object_class_override_property() looks it up, the
+        /// parents' before the interfaces': of the nearest class that
+        /// installs it, or implements it by a GType interface's (that
+        /// one's); past an override of a parent's. Else <c>null</c>.
+        /// </summary>
+        internal static ParamSpecFlags? ParamSpecOfParents(INamedTypeSymbol? from, string name)
+        {
+            for (var t = from; t is not null; t = t.BaseType)
+            {
+                foreach (var property in t.GetMembers().OfType<IPropertySymbol>())
+                {
+                    if (property.IsStatic || Of(property) is not { } p || p.Name != name)
+                    {
+                        continue;
+                    }
+                    if (p.ImplementsInterfaceGProperty)
+                    {
+                        return FlagsOf(p.InterfaceProperty!);
+                    }
+                    if (p.Original is not null)
+                    {
+                        continue;
+                    }
+                    return FlagsOf(property);
+                }
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// The flags of the ParamSpec of a property with [GProperty] (of a
+        /// class or a GType interface) by its accessors and Construct; of a
+        /// binding, a construct-only property has no setter, but is
+        /// writable.
+        /// </summary>
+        internal static ParamSpecFlags FlagsOf(IPropertySymbol property)
+        {
+            var attribute = GTypeModel.GPropertyOf(property);
+            var constructOnly = attribute is not null && ConstructOf(attribute) == 2;
+            return new ParamSpecFlags(
+                property,
+                property.GetMethod is not null,
+                property.SetMethod is not null
+                    || constructOnly && !GTypeModel.IsDefinedInCSharp(property.ContainingType),
+                constructOnly
+            );
+        }
+
         // (one that the class can access: e.g. not a private one of the
         // property that it overrides)
         static IMethodSymbol? Accessor(IPropertySymbol property, bool set)
@@ -886,5 +937,37 @@ namespace GISharp.Analyzers
                     .Where(x => x is not null)
                     .Select(x => x!),
             ];
+    }
+}
+
+namespace GISharp.Analyzers
+{
+    /// <summary>The flags of the ParamSpec of a property.</summary>
+    sealed class ParamSpecFlags
+    {
+        public ParamSpecFlags(
+            IPropertySymbol property,
+            bool readable,
+            bool writable,
+            bool constructOnly
+        )
+        {
+            Property = property;
+            Readable = readable;
+            Writable = writable;
+            ConstructOnly = constructOnly;
+        }
+
+        /// <summary>The property (with [GProperty]) that makes it.</summary>
+        public IPropertySymbol Property { get; }
+
+        public bool Readable { get; }
+
+        public bool Writable { get; }
+
+        public bool ConstructOnly { get; }
+
+        /// <summary>Of a binding (not defined in C#).</summary>
+        public bool IsBound => !GTypeModel.IsDefinedInCSharp(Property.ContainingType);
     }
 }

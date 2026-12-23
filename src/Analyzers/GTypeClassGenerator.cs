@@ -1298,6 +1298,16 @@ namespace GISharp.Analyzers
                 """;
         }
 
+        // (one that implements a GType interface's property that GLib
+        // can't set, e.g. GAction:name: by the ParamSpec that GLib takes for
+        // it, a parent's of the name, else the interface's)
+        static bool IsUnsettableInterfaceProperty(GPropertyModel p) =>
+            p is { ImplementsInterfaceGProperty: true, InterfaceProperty: { } iface }
+            && !(
+                GPropertyModel.ParamSpecOfParents(p.Symbol.ContainingType.BaseType, p.Name)
+                ?? GPropertyModel.FlagsOf(iface)
+            ).Writable;
+
         static void AppendConstructProperties(
             StringBuilder sb,
             INamedTypeSymbol type,
@@ -1415,7 +1425,12 @@ namespace GISharp.Analyzers
                 var memberName = documented.Name;
                 var isNew = names.Add(memberName);
                 isNew &= gnames.Add(p.Name);
-                if (!isNew || p.SetMethod is null || IsStructMemberName(memberName))
+                if (
+                    !isNew
+                    || p.SetMethod is null
+                    || IsUnsettableInterfaceProperty(p)
+                    || IsStructMemberName(memberName)
+                )
                 {
                     return;
                 }

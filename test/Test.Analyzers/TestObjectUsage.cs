@@ -218,7 +218,15 @@ namespace GISharp.Test.Analyzers
 
                     bool IActionImplementation.DoGetEnabled() => true;
 
-                    GISharp.Lib.GLib.Utf8 IActionImplementation.DoGetName() => new("y");
+                    GISharp.Runtime.UnownedUtf8 IActionImplementation.DoGetName() => default;
+
+                    public bool Enabled => true;
+
+                    public GISharp.Lib.GLib.VariantType? ParameterType => null;
+
+                    public GISharp.Lib.GLib.Variant? State => null;
+
+                    public GISharp.Lib.GLib.VariantType? StateType => null;
 
                     GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetParameterType() => null;
 
@@ -228,6 +236,162 @@ namespace GISharp.Test.Analyzers
 
                     GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetStateType() => null;
                 }
+
+                [GType("TestByNameNamed")]
+                partial class Named : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("name")]
+                    public virtual string? Name { get; init; }
+                }
+
+                [GType("TestByNameTitled")]
+                partial class Titled : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("name")]
+                    public string? Title { get; init; }
+                }
+
+                [GType("TestByNameKid")]
+                sealed partial class Kid : Named, IAction, IActionImplementation
+                {
+                    public override string? Name { get; init; }
+
+                    public static Kid Make() => CreateInstance<Kid>("name", "y");
+
+                    void IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+
+                    void IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+
+                    bool IActionImplementation.DoGetEnabled() => true;
+
+                    GISharp.Runtime.UnownedUtf8 IActionImplementation.DoGetName() => default;
+
+                    public bool Enabled => true;
+
+                    public GISharp.Lib.GLib.VariantType? ParameterType => null;
+
+                    public GISharp.Lib.GLib.Variant? State => null;
+
+                    public GISharp.Lib.GLib.VariantType? StateType => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetParameterType() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetState() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetStateHint() => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetStateType() => null;
+                }
+
+                [GType("TestByNameKid2")]
+                sealed partial class Kid2 : Titled, IAction, IActionImplementation
+                {
+                    public string? Name { get; init; }
+
+                    public static Kid2 Make() => CreateInstance<Kid2>("name", "y");
+
+                    void IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+
+                    void IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+
+                    bool IActionImplementation.DoGetEnabled() => true;
+
+                    GISharp.Runtime.UnownedUtf8 IActionImplementation.DoGetName() => default;
+
+                    public bool Enabled => true;
+
+                    public GISharp.Lib.GLib.VariantType? ParameterType => null;
+
+                    public GISharp.Lib.GLib.Variant? State => null;
+
+                    public GISharp.Lib.GLib.VariantType? StateType => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetParameterType() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetState() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetStateHint() => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetStateType() => null;
+                }
+
+                [GType("TestByNameParImpl")]
+                partial class ParImpl : GISharp.Lib.GObject.Object, IAction, IActionImplementation
+                {
+                    public virtual string? Name { get; init; }
+
+                    public static ParImpl Make() => CreateInstance<ParImpl>("name", "y");
+
+                    void IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+
+                    void IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+
+                    bool IActionImplementation.DoGetEnabled() => true;
+
+                    GISharp.Runtime.UnownedUtf8 IActionImplementation.DoGetName() => default;
+
+                    public bool Enabled => true;
+
+                    public GISharp.Lib.GLib.VariantType? ParameterType => null;
+
+                    public GISharp.Lib.GLib.Variant? State => null;
+
+                    public GISharp.Lib.GLib.VariantType? StateType => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetParameterType() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetState() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetStateHint() => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetStateType() => null;
+                }
+
+                [GType("TestByNameReadOnly")]
+                partial class ReadOnlyNamed : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("name")]
+                    public string? Title { get; }
+                }
+
+                [GType("TestByNameKid3")]
+                sealed partial class Kid3 : ReadOnlyNamed, IAction, IActionImplementation
+                {
+                    public string? Name { get; init; }
+
+                    public static Kid3 Make() => CreateInstance<Kid3>("name", "y");
+
+                    void IActionImplementation.DoActivate(GISharp.Lib.GLib.Variant? parameter) { }
+
+                    void IActionImplementation.DoChangeState(GISharp.Lib.GLib.Variant value) { }
+
+                    bool IActionImplementation.DoGetEnabled() => true;
+
+                    GISharp.Runtime.UnownedUtf8 IActionImplementation.DoGetName() => default;
+
+                    public bool Enabled => true;
+
+                    public GISharp.Lib.GLib.VariantType? ParameterType => null;
+
+                    public GISharp.Lib.GLib.Variant? State => null;
+
+                    public GISharp.Lib.GLib.VariantType? StateType => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetParameterType() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetState() => null;
+
+                    GISharp.Lib.GLib.Variant? IActionImplementation.DoGetStateHint() => null;
+
+                    GISharp.Lib.GLib.VariantType? IActionImplementation.DoGetStateType() => null;
+                }
+
+                [GType("TestByNameKid4")]
+                sealed partial class Kid4 : ParImpl
+                {
+                    public override string? Name { get; init; }
+                }
+
                 """
             );
             Assert.That(
@@ -238,7 +402,6 @@ namespace GISharp.Test.Analyzers
                         "name Icon.ConstructProperties.Name",
                         "use-default-fallbacks Icon.ConstructProperties.UseDefaultFallbacks",
                         "foo S.ConstructProperties.Foo",
-                        "name Act.ConstructProperties.Name",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -246,6 +409,31 @@ namespace GISharp.Test.Analyzers
             Assert.That(
                 Typed(diagnostics),
                 Does.Not.Contain("t-foo S.ConstructProperties.Foo"),
+                string.Join("\n", diagnostics)
+            );
+            // (nor of a property that implements GAction:name, which GLib
+            // can't set: Act.ConstructProperties has no Name, which GLib
+            // would refuse; but of one whose parent has a property "name",
+            // which GLib takes for it, settable: Kid's and Kid2's)
+            Assert.That(
+                Typed(diagnostics),
+                Has.None.StartsWith("name Act."),
+                string.Join("\n", diagnostics)
+            );
+            // (nor of one whose parent's property "name", which GLib takes,
+            // is read-only, or is a read-only interface property's
+            // implementation: Kid3's, ParImpl's and Kid4's)
+            Assert.That(
+                Typed(diagnostics),
+                Has.None.StartsWith("name Kid3.")
+                    .And.None.StartsWith("name ParImpl.")
+                    .And.None.StartsWith("name Kid4."),
+                string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                Typed(diagnostics),
+                Does.Contain("name Kid.ConstructProperties.Name")
+                    .And.Contain("name Kid2.ConstructProperties.Name"),
                 string.Join("\n", diagnostics)
             );
         }
