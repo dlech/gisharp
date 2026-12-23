@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System;
+using System.Threading;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
 
@@ -13,6 +14,19 @@ namespace GISharp.Lib.Gio
         /// <c>Main(string[] args)</c> gets, which don't include the name of
         /// the program, as g_application_run() expects it (its argv[0]).
         /// </summary>
+        /// <remarks>
+        /// While it runs, the <see cref="SynchronizationContext"/> is that of
+        /// the default <see cref="MainContext"/>, which g_application_run()
+        /// iterates, as in <see cref="MainLoop.Run"/>: code after an
+        /// <c>await</c> in a handler or override continues on this thread.
+        /// An exception that such code throws (out of an <c>async void</c>
+        /// handler or override) is kept, as one of a handler, and the next
+        /// call of the bindings on this thread that returns from C throws it
+        /// as an <see cref="UnhandledException"/>. If that call is in another
+        /// callback, the exception is kept again, wrapped in another
+        /// <see cref="UnhandledException"/>. If no call comes, this method
+        /// throws it when the application stops.
+        /// </remarks>
         /// <param name="args">
         /// the command line arguments, without the name of the program
         /// </param>
@@ -30,7 +44,18 @@ namespace GISharp.Lib.Gio
                 program = program[..^4];
             }
             using var argv = new Strv<Filename>([program, .. args]);
-            return Run((UnownedCPtrArray<Filename>)argv);
+            var oldSyncContext = SynchronizationContext.Current;
+            try
+            {
+                SynchronizationContext.SetSynchronizationContext(
+                    MainContext.Default.SynchronizationContext
+                );
+                return Run((UnownedCPtrArray<Filename>)argv);
+            }
+            finally
+            {
+                SynchronizationContext.SetSynchronizationContext(oldSyncContext);
+            }
         }
     }
 }

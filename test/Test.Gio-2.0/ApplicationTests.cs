@@ -2,7 +2,9 @@
 
 using System;
 using System.Linq;
+using System.Threading;
 using GISharp.Lib.Gio;
+using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
 using NUnit.Framework;
@@ -73,6 +75,59 @@ namespace GISharp.Test.Gio
             // (an unknown option is an error, which g_application_run() prints)
             using var app2 = new Application((string?)null, ApplicationFlags.DefaultFlags);
             Assert.That(app2.Run("--not-an-option"), Is.Not.Zero);
+        }
+
+        [Test]
+        public void TestRunAwait()
+        {
+            // (code after an await in a handler continues on the thread of
+            // Run(), not on one of the thread pool)
+            using var app = new Application((string?)null, ApplicationFlags.DefaultFlags);
+            var thread = Environment.CurrentManagedThreadId;
+            var resumed = -1;
+            app.ActivateSignal += async a =>
+            {
+                a.Hold();
+                await System.Threading.Tasks.Task.Delay(1);
+                resumed = Environment.CurrentManagedThreadId;
+                Idle.Add(() =>
+                {
+                    a.Release();
+                    return false;
+                });
+            };
+            var before = SynchronizationContext.Current;
+            Assert.That(app.Run(), Is.Zero);
+            Assert.That(resumed, Is.EqualTo(thread));
+            Assert.That(SynchronizationContext.Current, Is.SameAs(before));
+        }
+
+        [Test]
+        public void TestRunAwaitException()
+        {
+            // (an exception after an await in an async void handler is
+            // kept, and comes out of Run() when the application stops, here
+            // by the Release() of an idle callback that runs before the
+            // exception is thrown again: the async method posts its throw to
+            // the synchronization context as an idle source of the same
+            // priority as Idle.Add()'s, which GLib runs after it, in the order
+            // they were added)
+            using var app = new Application((string?)null, ApplicationFlags.DefaultFlags);
+            app.ActivateSignal += async a =>
+            {
+                a.Hold();
+                await System.Threading.Tasks.Task.Delay(1);
+                Idle.Add(() =>
+                {
+                    a.Release();
+                    return false;
+                });
+                throw new InvalidOperationException("after await");
+            };
+            var before = SynchronizationContext.Current;
+            var ex = Assert.Throws<UnhandledException>(() => app.Run());
+            Assert.That(ex!.InnerException, Has.Message.EqualTo("after await"));
+            Assert.That(SynchronizationContext.Current, Is.SameAs(before));
         }
 
         [Test]
