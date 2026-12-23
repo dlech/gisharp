@@ -105,13 +105,18 @@ namespace GISharp.CodeGen.Syntax
                     // managed Take() method
                     var takeReturnType = ParseTypeName("System.IntPtr");
                     var paramType = method.Parameters.InstanceParameter.Type.GetUnmanagedType();
-                    var takeExpression = ParseExpression(
-                        $"({takeReturnType}){method.CIdentifier}(({paramType})UnsafeHandle)"
+                    // (the finalizer could release the last reference before
+                    // the call takes one)
+                    var takeBody = Block(
+                        ParseStatement(
+                            $"var ret = ({takeReturnType}){method.CIdentifier}(({paramType})UnsafeHandle);\n"
+                        ),
+                        ParseStatement("System.GC.KeepAlive(this);\n"),
+                        ParseStatement("return ret;\n")
                     );
                     var takeOverride = MethodDeclaration(takeReturnType, "Take")
                         .AddModifiers(Token(PublicKeyword), Token(OverrideKeyword))
-                        .WithExpressionBody(ArrowExpressionClause(takeExpression))
-                        .WithSemicolonToken(Token(SemicolonToken))
+                        .WithBody(takeBody)
                         .WithLeadingTrivia(
                             ParseLeadingTrivia(
                                 @"/// <summary>

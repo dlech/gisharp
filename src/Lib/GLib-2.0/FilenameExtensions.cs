@@ -62,6 +62,7 @@ namespace GISharp.Lib.GLib
             var error_ = default(Error.UnmanagedStruct*);
             var ret_ = g_filename_from_utf8(utf8string_, -1, null, null, &error_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(utf8string);
             if (error_ is not null)
             {
                 var error = new Error((IntPtr)error_, Transfer.Full);
@@ -89,6 +90,7 @@ namespace GISharp.Lib.GLib
             var error_ = default(Error.UnmanagedStruct*);
             var ret_ = g_filename_to_utf8(opsysstring_, -1, null, null, &error_);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(filename);
             if (error_ is not null)
             {
                 var error = new Error((IntPtr)error_, Transfer.Full);

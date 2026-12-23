@@ -870,6 +870,12 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <function name="load_bytes" c:identifier="test_loader_load_bytes">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="bytes" transfer-ownership="none"><array name="bytestring" c:type="const gchar*"><type name="guint8"/></array></parameter>
+                        </parameters>
+                      </function>
                       <method name="get_tags" c:identifier="test_loader_get_tags">
                         <return-value transfer-ownership="none"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></return-value>
                         <parameters>
@@ -1077,7 +1083,10 @@ namespace GISharp.Test.CodeGen
                         .Methods.Single(x => x.GirName == "ref")
                         .GetClassMembers()
                 );
-            Assert.That(members("Counted"), Does.Contain("public override System.IntPtr Take()"));
+            var take = members("Counted");
+            Assert.That(take, Does.Contain("public override System.IntPtr Take()"));
+            // (or the finalizer could release it before the call to ref)
+            Assert.That(take, Does.Contain("System.GC.KeepAlive(this);"));
             // (gs:custom-take, for a hand-written one)
             Assert.That(members("CustomCounted"), Does.Not.Contain("Take()"));
         }
@@ -2254,6 +2263,7 @@ namespace GISharp.Test.CodeGen
             var members = GetMembersOfLoader();
             Assert.That(members, Does.Contain("System.GC.KeepAlive(file);"));
             Assert.That(members, Does.Contain("System.GC.KeepAlive(ids.Owner);"));
+            Assert.That(members, Does.Contain("System.GC.KeepAlive(bytes);"));
         }
 
         [Test]
@@ -2328,10 +2338,10 @@ namespace GISharp.Test.CodeGen
                 "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>";
             const string Strv = "new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>";
             contains(
-                $"public string[] Tags {{ get => GISharp.Runtime.CPtrArrayExtensions.ToStringArray(GetTags()); set => SetTags({Strv}(value ?? throw new System.ArgumentNullException(nameof(value)))); }}"
+                $"public string[] Tags {{ get {{ var ret = GISharp.Runtime.CPtrArrayExtensions.ToStringArray(GetTags()); System.GC.KeepAlive(this); return ret; }} set => SetTags({Strv}(value ?? throw new System.ArgumentNullException(nameof(value)))); }}"
             );
             contains(
-                $"public string[]? Marks {{ get => GetMarks() is {{ UnsafeHandle: not 0 }} array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetMarks(value is null ? default : ({Unowned}){Strv}(value)); }}"
+                $"public string[]? Marks {{ get {{ var ret = GetMarks() is {{ UnsafeHandle: not 0 }} array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; System.GC.KeepAlive(this); return ret; }} set => SetMarks(value is null ? default : ({Unowned}){Strv}(value)); }}"
             );
             contains("a copy of the strings");
             // (one that can't be set)

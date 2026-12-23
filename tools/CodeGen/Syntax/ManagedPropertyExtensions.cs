@@ -72,9 +72,23 @@ namespace GISharp.CodeGen.Syntax
                 // (an extension method, whose namespace isn't imported)
                 : $"GISharp.Runtime.CPtrArrayExtensions.ToStringArray({getterCall})"
             );
-            var getAccessor = AccessorDeclaration(GetAccessorDeclaration)
-                .WithExpressionBody(ArrowExpressionClause(getterExpression))
-                .WithSemicolonToken(Token(SemicolonToken));
+            var getAccessor = AccessorDeclaration(GetAccessorDeclaration);
+            getAccessor =
+                // (an array that belongs to the object, which must not be
+                // finalized before the strings are copied)
+                isStringArray
+                && getter is not Function
+                && !arrayType.StartsWith("GISharp.Lib.GLib.Strv<", StringComparison.Ordinal)
+                    ? getAccessor.WithBody(
+                        Block(
+                            ParseStatement($"var ret = {getterExpression};\n"),
+                            ParseStatement($"System.GC.KeepAlive({receiver ?? "this"});\n"),
+                            ParseStatement("return ret;\n")
+                        )
+                    )
+                    : getAccessor
+                        .WithExpressionBody(ArrowExpressionClause(getterExpression))
+                        .WithSemicolonToken(Token(SemicolonToken));
             // (readonly, if its getter is, see IsReadOnlyStructMember())
             if (getter is Method getterMethod && getterMethod.IsReadOnlyStructMember())
             {

@@ -686,14 +686,21 @@ namespace GISharp.CodeGen.Syntax
             // the element wrappers.
             static bool IsWrapper(GIArg arg)
             {
+                // (a Filename, also a temporary one, converted from a string,
+                // and other strings that are objects)
+                if (
+                    arg.Type.GirName == "filename"
+                    || arg.GetSpecializedManagedType()
+                        is "GISharp.Runtime.ByteString"
+                            or "GISharp.Lib.GLib.DBusObjectPath"
+                            or "GISharp.Lib.GLib.DBusSignature"
+                )
+                {
+                    return true;
+                }
                 if (arg.Type is Gir.Array || arg.Type.IsValueType())
                 {
                     return false;
-                }
-                // (a Filename, also a temporary one, converted from a string)
-                if (arg.Type.GirName == "filename")
-                {
-                    return true;
                 }
                 if (arg.Type.Interface is not (Class or Interface or Record or Gir.Boxed or Union))
                 {

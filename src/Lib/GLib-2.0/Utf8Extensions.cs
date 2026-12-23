@@ -47,10 +47,19 @@ namespace GISharp.Lib.GLib
         }
 
         /// <inheritdoc cref="CaseFold(UnownedUtf8)"/>
-        public static Utf8 CaseFold(this Utf8 str) => str.AsUnownedUtf8().CaseFold();
+        public static Utf8 CaseFold(this Utf8 str)
+        {
+            var ret = str.AsUnownedUtf8().CaseFold();
+            GC.KeepAlive(str);
+            return ret;
+        }
 
         /// <inheritdoc cref="Substring(UnownedUtf8, System.Runtime.InteropServices.CLong, System.Runtime.InteropServices.CLong)"/>
-        public static Utf8 Substring(this Utf8 str, int startPos, int endPos) =>
-            str.AsUnownedUtf8().Substring(new(startPos), new(endPos));
+        public static Utf8 Substring(this Utf8 str, int startPos, int endPos)
+        {
+            var ret = str.AsUnownedUtf8().Substring(new(startPos), new(endPos));
+            GC.KeepAlive(str);
+            return ret;
+        }
     }
 }

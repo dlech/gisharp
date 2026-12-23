@@ -632,6 +632,7 @@ namespace GISharp.Lib.GLib
             var strv_ = (byte**)value.UnsafeHandle;
             var ret_ = g_variant_new_bytestring_array(strv_, -1);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(value.Owner);
             return ret_;
         }
 
@@ -678,6 +679,7 @@ namespace GISharp.Lib.GLib
             var strv_ = (byte**)strv.UnsafeHandle;
             var ret = g_variant_new_strv(strv_, -1);
             GMarshal.PopUnhandledException();
+            GC.KeepAlive(strv);
             return ret;
         }
 

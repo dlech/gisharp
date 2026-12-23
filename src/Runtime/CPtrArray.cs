@@ -399,7 +399,9 @@ namespace GISharp.Runtime
                 {
                     throw new ArgumentOutOfRangeException(nameof(index));
                 }
-                return Opaque.GetInstance<T>(Data[index], Transfer.None);
+                var ret = Opaque.GetInstance<T>(Data[index], Transfer.None);
+                GC.KeepAlive(Owner);
+                return ret;
             }
         }
 
@@ -481,6 +483,7 @@ namespace GISharp.Runtime
                 if (length < 0)
                 {
                     for (length = 0; handle[length] != IntPtr.Zero; length++) { }
+                    GC.KeepAlive(Owner);
                 }
                 return length;
             }
@@ -562,7 +565,15 @@ namespace GISharp.Runtime
             /// Implements the <c>Current</c> property for the <c>foreach</c>
             /// enumerator pattern.
             /// </summary>
-            public T Current => Opaque.GetInstance<T>(*current, Transfer.None);
+            public T Current
+            {
+                get
+                {
+                    var ret = Opaque.GetInstance<T>(*current, Transfer.None);
+                    GC.KeepAlive(array.Owner);
+                    return ret;
+                }
+            }
 
             /// <summary>
             /// Implements the <c>MoveNext</c> method for the <c>foreach</c>
@@ -579,7 +590,9 @@ namespace GISharp.Runtime
                     current++;
                 }
 
-                return *current != IntPtr.Zero;
+                var ret = *current != IntPtr.Zero;
+                GC.KeepAlive(array.Owner);
+                return ret;
             }
         }
 
