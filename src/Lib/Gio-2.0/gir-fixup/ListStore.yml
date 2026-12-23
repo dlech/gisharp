@@ -1,0 +1,14 @@
+### ListStore ###
+
+# their callbacks and arrays are of pointers: ListStore.cs has methods of
+# these names, of the type of the items
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='ListStore']/gi:method[@name='insert_sorted' or @name='sort' or @name='splice']
+
+# (its callback is of pointers too)
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='ListStore']/gi:method[@name='find_with_equal_func_full']

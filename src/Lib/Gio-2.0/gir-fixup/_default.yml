@@ -184,6 +184,8 @@
     - IOStreamSpliceFlags
     - ListModel
     - ListModelInterface
+    - ListStore
+    - ListStoreClass
     - LoadableIcon
     - LoadableIconIface
     - Menu

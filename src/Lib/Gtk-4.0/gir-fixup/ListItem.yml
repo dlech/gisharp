@@ -1,0 +1,19 @@
+# ListItem
+
+# NULL by default, and to unset them
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='ListItem']/gi:method[@name='get_accessible_label']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='ListItem']/gi:method[@name='set_accessible_label']/gi:parameters/gi:parameter[@name='label']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='ListItem']/gi:method[@name='get_accessible_description']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='ListItem']/gi:method[@name='set_accessible_description']/gi:parameters/gi:parameter[@name='description']

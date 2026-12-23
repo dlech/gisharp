@@ -40,6 +40,7 @@
     - AssistantPageType
     - BaselinePosition
     - BINARY_AGE
+    - Bitset
     - BorderStyle
     - Box
     - BoxClass
@@ -189,11 +190,20 @@
     - LevelBarMode
     - License
     - LinkButton
+    - ListBase
+    - ListBaseClass
     - ListBox
     - ListBoxRow
     - ListBoxRowClass
+    - ListItem
+    - ListItemClass
+    - ListItemFactory
+    - ListItemFactoryClass
     - ListStore
     - ListStoreClass
+    - ListTabBehavior
+    - ListView
+    - ListViewClass
     - LockButton
     - MAJOR_VERSION
     - MediaFile
@@ -208,10 +218,14 @@
     - MICRO_VERSION
     - MINOR_VERSION
     - MovementStep
+    - MultiSelection
+    - MultiSelectionClass
     - NamedAction
     - NamedActionClass
     - Native
     - NativeInterface
+    - NoSelection
+    - NoSelectionClass
     - Notebook
     - NotebookPage
     - NotebookTab
@@ -280,7 +294,11 @@
     - ScrollType
     - SearchBar
     - SearchEntry
+    - SectionModel
+    - SectionModelInterface
     - SelectionMode
+    - SelectionModel
+    - SelectionModelInterface
     - SensitivityType
     - Separator
     - set_debug_flags
@@ -298,6 +316,10 @@
     - ShortcutTrigger
     - ShortcutTriggerClass
     - ShortcutType
+    - SignalListItemFactory
+    - SignalListItemFactoryClass
+    - SingleSelection
+    - SingleSelectionClass
     - SizeGroup
     - SizeGroupMode
     - SizeRequestMode
