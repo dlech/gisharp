@@ -52,6 +52,7 @@ namespace GISharp.Lib.Gio
                 var ret_ = g_file_new_build_filenamev(args_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(args.Owner);
                 return ret;
             }
         }
@@ -99,6 +100,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_new_for_commandline_arg(arg_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(arg);
             return ret;
         }
 
@@ -152,6 +154,8 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_new_for_commandline_arg_and_cwd(arg_,cwd_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(arg);
+            System.GC.KeepAlive(cwd);
             return ret;
         }
 
@@ -185,6 +189,7 @@ namespace GISharp.Lib.Gio
             var ret_ = g_file_new_for_path(path_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(path);
             return ret;
         }
 
@@ -295,6 +300,7 @@ namespace GISharp.Lib.Gio
 
             iostream = GISharp.Lib.Gio.FileIOStream.GetInstance<GISharp.Lib.Gio.FileIOStream>((System.IntPtr)iostream_, GISharp.Runtime.Transfer.Full)!;
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(tmpl);
             return ret;
         }
 
@@ -360,6 +366,7 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_new_tmp_async(tmpl_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(tmpl);
             System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
@@ -426,6 +433,7 @@ namespace GISharp.Lib.Gio
             var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
             g_file_new_tmp_dir_async(tmpl_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(tmpl);
             System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
@@ -2621,6 +2629,7 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(file);
+            System.GC.KeepAlive(name);
             return ret;
         }
 
@@ -4062,6 +4071,7 @@ namespace GISharp.Lib.Gio
             }
 
             System.GC.KeepAlive(file);
+            System.GC.KeepAlive(symlinkValue);
             System.GC.KeepAlive(cancellable);
         }
 
@@ -4130,6 +4140,7 @@ namespace GISharp.Lib.Gio
             g_file_make_symbolic_link_async(file_, symlinkValue_, ioPriority_, cancellable_, callback_, userData_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(file);
+            System.GC.KeepAlive(symlinkValue);
             System.GC.KeepAlive(cancellable);
             return completionSource.Task;
         }
@@ -7179,6 +7190,7 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(file);
+            System.GC.KeepAlive(relativePath);
             return ret;
         }
 

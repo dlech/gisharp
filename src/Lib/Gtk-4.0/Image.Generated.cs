@@ -586,6 +586,7 @@ namespace GISharp.Lib.Gtk
             var filename_ = (byte*)filename.UnsafeHandle;
             var ret_ = gtk_image_new_from_file(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(filename);
             return ret_;
         }
 
@@ -1065,6 +1066,7 @@ namespace GISharp.Lib.Gtk
             gtk_image_set_from_file(image_, filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
         }
 
         /// <summary>

@@ -5471,6 +5471,7 @@ namespace GISharp.Lib.Gtk
                 gtk_widget_set_css_classes(widget_, classes_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(classes.Owner);
             }
         }
 

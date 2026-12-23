@@ -290,6 +290,7 @@ namespace GISharp.Lib.GLib
                 var ret_ = g_variant_type_new_tuple(items_,length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Lib.GLib.VariantType.GetInstance<GISharp.Lib.GLib.VariantType>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(items.Owner);
                 return ret;
             }
         }

@@ -82,6 +82,7 @@ namespace GISharp.Lib.Gdk
                 var nMimeTypes_ = (uint)mimeTypes.Length;
                 var ret_ = gdk_content_formats_new(mimeTypes_,nMimeTypes_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(mimeTypes.Owner);
                 return ret_;
             }
         }

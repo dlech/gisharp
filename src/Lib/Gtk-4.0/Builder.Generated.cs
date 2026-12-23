@@ -173,6 +173,7 @@ namespace GISharp.Lib.Gtk
             var filename_ = (byte*)filename.UnsafeHandle;
             var ret_ = gtk_builder_new_from_file(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(filename);
             return ret_;
         }
 
@@ -358,6 +359,7 @@ namespace GISharp.Lib.Gtk
             }
 
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
         }
 
         /// <summary>
@@ -598,6 +600,8 @@ namespace GISharp.Lib.Gtk
                 }
 
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(filename);
+                System.GC.KeepAlive(objectIds.Owner);
             }
         }
 
@@ -677,6 +681,7 @@ namespace GISharp.Lib.Gtk
                     }
 
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(objectIds.Owner);
                 }
                 finally
                 {
@@ -767,6 +772,7 @@ namespace GISharp.Lib.Gtk
                     }
 
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(objectIds.Owner);
                 }
                 finally
                 {

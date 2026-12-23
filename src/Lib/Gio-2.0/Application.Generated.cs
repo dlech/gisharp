@@ -1426,6 +1426,7 @@ namespace GISharp.Lib.Gio
                     g_application_open(application_, files_, nFiles_, hint_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(files.Owner);
                 }
                 finally
                 {
@@ -1735,6 +1736,7 @@ namespace GISharp.Lib.Gio
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = (int)ret_;
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(argv.Owner);
                 return ret;
             }
         }
@@ -2530,6 +2532,7 @@ namespace GISharp.Lib.Gio
                     __inherited(application_, files_, nFiles_, hint_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(files.Owner);
                 }
                 finally
                 {

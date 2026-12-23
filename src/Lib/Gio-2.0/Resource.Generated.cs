@@ -151,6 +151,7 @@ namespace GISharp.Lib.Gio
             }
 
             var ret = GISharp.Lib.Gio.Resource.GetInstance<GISharp.Lib.Gio.Resource>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(filename);
             return ret;
         }
 

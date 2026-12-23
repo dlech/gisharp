@@ -1338,6 +1338,7 @@ namespace GISharp.Lib.Gtk
             gtk_print_operation_set_export_filename(op_, filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
         }
 
         /// <summary>

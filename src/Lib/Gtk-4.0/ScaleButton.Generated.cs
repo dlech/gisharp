@@ -552,6 +552,7 @@ namespace GISharp.Lib.Gtk
                 var icons_ = (byte**)iconsData_;
                 var ret_ = gtk_scale_button_new(min_,max_,step_,icons_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(icons.Owner);
                 return ret_;
             }
         }
@@ -973,6 +974,7 @@ namespace GISharp.Lib.Gtk
                 gtk_scale_button_set_icons(button_, icons_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(icons.Owner);
             }
         }
 

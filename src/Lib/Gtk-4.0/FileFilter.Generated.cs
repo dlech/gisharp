@@ -279,6 +279,7 @@ namespace GISharp.Lib.Gtk
                 gtk_file_filter_add_mime_types(filter_, mimeTypes_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(mimeTypes.Owner);
             }
         }
 

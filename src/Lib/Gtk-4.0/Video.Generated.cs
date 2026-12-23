@@ -536,6 +536,7 @@ namespace GISharp.Lib.Gtk
             var filename_ = (byte*)(filename?.UnsafeHandle ?? System.IntPtr.Zero);
             var ret_ = gtk_video_new_for_filename(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(filename);
             return ret_;
         }
 
@@ -842,6 +843,7 @@ namespace GISharp.Lib.Gtk
             gtk_video_set_filename(self_, filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
         }
 
         /// <summary>

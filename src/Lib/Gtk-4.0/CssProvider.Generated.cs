@@ -364,6 +364,7 @@ namespace GISharp.Lib.Gtk
             gtk_css_provider_load_from_path(cssProvider_, path_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(path);
         }
 
         /// <summary>

@@ -182,6 +182,7 @@ namespace GISharp.Lib.GLib
                 var ret_ = g_variant_new_array(childType_,children_,nChildren_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(childType);
+                System.GC.KeepAlive(children.Owner);
                 return ret_;
             }
         }
@@ -351,6 +352,7 @@ namespace GISharp.Lib.GLib
                 var length_ = (nint)strv.Length;
                 var ret_ = g_variant_new_bytestring_array(strv_,length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(strv.Owner);
                 return ret_;
             }
         }
@@ -958,6 +960,7 @@ namespace GISharp.Lib.GLib
                 var length_ = (nint)strv.Length;
                 var ret_ = g_variant_new_objv(strv_,length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(strv.Owner);
                 return ret_;
             }
         }
@@ -1100,6 +1103,7 @@ namespace GISharp.Lib.GLib
                 var length_ = (nint)strv.Length;
                 var ret_ = g_variant_new_strv(strv_,length_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(strv.Owner);
                 return ret_;
             }
         }
@@ -1158,6 +1162,7 @@ namespace GISharp.Lib.GLib
                 var nChildren_ = (nuint)children.Length;
                 var ret_ = g_variant_new_tuple(children_,nChildren_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(children.Owner);
                 return ret_;
             }
         }

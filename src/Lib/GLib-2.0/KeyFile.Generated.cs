@@ -1949,6 +1949,7 @@ namespace GISharp.Lib.GLib
 
             fullPath = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)fullPath_, GISharp.Runtime.Transfer.Full)!;
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(file);
         }
 
         /// <summary>
@@ -2045,6 +2046,8 @@ namespace GISharp.Lib.GLib
 
                 fullPath = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)fullPath_, GISharp.Runtime.Transfer.Full)!;
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(file);
+                System.GC.KeepAlive(searchDirs.Owner);
             }
         }
 
@@ -2114,6 +2117,7 @@ namespace GISharp.Lib.GLib
             }
 
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(file);
         }
 
         /// <summary>
@@ -3233,6 +3237,7 @@ namespace GISharp.Lib.GLib
                     g_key_file_set_locale_string_list(keyFile_, groupName_, key_, locale_, list_, length_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(list.Owner);
                 }
                 finally
                 {
@@ -3389,6 +3394,7 @@ namespace GISharp.Lib.GLib
                     g_key_file_set_string_list(keyFile_, groupName_, key_, list_, length_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(list.Owner);
                 }
                 finally
                 {

@@ -285,6 +285,7 @@ namespace GISharp.Lib.Gdk
             }
 
             var ret = GISharp.Lib.Gdk.Texture.GetInstance<GISharp.Lib.Gdk.Texture>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(path);
             return ret;
         }
 
@@ -493,6 +494,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
             return ret;
         }
 
@@ -588,6 +590,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
             return ret;
         }
 

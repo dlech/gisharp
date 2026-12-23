@@ -251,6 +251,7 @@ byte* directory);
             var directory_ = (byte*)directory.UnsafeHandle;
             g_irepository_prepend_search_path(directory_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(directory);
         }
 
         [System.Runtime.InteropServices.DllImportAttribute("girepository-1.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]

@@ -990,6 +990,7 @@ namespace GISharp.Lib.Gtk
                     gtk_about_dialog_add_credit_section(about_, sectionName_, people_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(people.Owner);
                 }
                 finally
                 {
@@ -1514,6 +1515,7 @@ namespace GISharp.Lib.Gtk
                 gtk_about_dialog_set_artists(about_, artists_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(artists.Owner);
             }
         }
 
@@ -1551,6 +1553,7 @@ namespace GISharp.Lib.Gtk
                 gtk_about_dialog_set_authors(about_, authors_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(authors.Owner);
             }
         }
 
@@ -1679,6 +1682,7 @@ namespace GISharp.Lib.Gtk
                 gtk_about_dialog_set_documenters(about_, documenters_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(documenters.Owner);
             }
         }
 

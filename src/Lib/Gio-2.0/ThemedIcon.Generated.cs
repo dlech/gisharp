@@ -184,6 +184,7 @@ namespace GISharp.Lib.Gio
                 var len_ = (int)iconnames.Length;
                 var ret_ = g_themed_icon_new_from_names(iconnames_,len_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(iconnames.Owner);
                 return ret_;
             }
         }

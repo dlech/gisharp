@@ -52,6 +52,7 @@ namespace GISharp.Lib.GLib
                 var ret_ = g_build_filenamev(args_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(args.Owner);
                 return ret;
             }
         }
@@ -351,6 +352,8 @@ namespace GISharp.Lib.GLib
             var ret_ = g_canonicalize_filename(filename_,relativeTo_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Filename.GetInstance<GISharp.Runtime.Filename>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(filename);
+            System.GC.KeepAlive(relativeTo);
             return ret;
         }
 
@@ -404,6 +407,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_filename_display_basename(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+            System.GC.KeepAlive(filename);
             return ret;
         }
 
@@ -455,6 +459,7 @@ namespace GISharp.Lib.GLib
             var ret_ = g_filename_display_name(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+            System.GC.KeepAlive(filename);
             return ret;
         }
 
@@ -512,6 +517,7 @@ namespace GISharp.Lib.GLib
                 }
 
                 var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_)!;
+                System.GC.KeepAlive(filename);
                 return ret;
             }
             finally

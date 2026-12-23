@@ -937,6 +937,7 @@ namespace GISharp.Lib.Gtk
                     gtk_application_set_accels_for_action(application_, detailedActionName_, accels_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(accels.Owner);
                 }
                 finally
                 {

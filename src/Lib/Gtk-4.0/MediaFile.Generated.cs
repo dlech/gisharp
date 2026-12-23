@@ -198,6 +198,7 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_media_file_new_for_filename(filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gtk.MediaFile.GetInstance<GISharp.Lib.Gtk.MediaFile>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(filename);
             return ret;
         }
 
@@ -455,6 +456,7 @@ namespace GISharp.Lib.Gtk
             gtk_media_file_set_filename(self_, filename_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
         }
 
         /// <summary>

@@ -2156,6 +2156,7 @@ namespace GISharp.Lib.Gio
                 g_file_info_set_attribute_file_path(info_, attribute_, attrValue_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(attrValue);
             }
             finally
             {
@@ -2518,6 +2519,7 @@ namespace GISharp.Lib.Gio
                     g_file_info_set_attribute_stringv(info_, attribute_, attrValue_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(attrValue.Owner);
                 }
                 finally
                 {
@@ -3038,6 +3040,7 @@ namespace GISharp.Lib.Gio
             g_file_info_set_name(info_, name_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(name);
         }
 
         /// <summary>
@@ -3169,6 +3172,7 @@ namespace GISharp.Lib.Gio
             g_file_info_set_symlink_target(info_, symlinkTarget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+            System.GC.KeepAlive(symlinkTarget);
         }
 
         /// <summary>

@@ -611,6 +611,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* @object);
                 g_object_class_install_properties(oclass_, nPspecs_, pspecs_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 System.GC.KeepAlive(this);
+                System.GC.KeepAlive(pspecs.Owner);
             }
         }
 

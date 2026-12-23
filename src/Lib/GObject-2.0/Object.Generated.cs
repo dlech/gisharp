@@ -830,6 +830,7 @@ namespace GISharp.Lib.GObject
                     g_object_getv(@object_, nProperties_, names_, values_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
                     System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(names.Owner);
                 }
             }
         }
