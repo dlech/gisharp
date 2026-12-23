@@ -4980,8 +4980,8 @@ namespace GISharp.Test.Analyzers
         // |                            | (Type, string)                   | yes, converted   |
         // | of a float or double       | NaN (as any constant expression) | yes, NaN         |
         // |                            | an infinity, -0.0                | no               |
-        // | of CLong, CULong, Variant  | none, or null                    | no               |
-        // |                            | any constant (of no such type)   | yes, its type    |
+        // | of CLong, CULong, Variant  | any (the runtime gives 0, null:  | no (GI1215)      |
+        // |                            | TestNoEffect)                    |                  |
         // | of an enum                 | a value of the enum              | no               |
         // |                            | none, of an enum with 0          | no               |
         // |                            | none, of an enum without 0       | yes, not a value |
@@ -5030,31 +5030,16 @@ namespace GISharp.Test.Analyzers
             ["IntOfArray", "int", "DefaultValue(new[] { 1 })", "type int[] int"],
             ["Converted", "int", "DefaultValue(typeof(int), \"1\")", "converted int"],
             ["CLong", "System.Runtime.InteropServices.CLong", "", null!],
-            [
-                "CLongOfInt",
-                "System.Runtime.InteropServices.CLong",
-                "DefaultValue(1)",
-                "type int System.Runtime.InteropServices.CLong",
-            ],
-            [
-                "CLongOfEnum",
-                "System.Runtime.InteropServices.CLong",
-                "DefaultValue(E.A)",
-                "type Ns.E System.Runtime.InteropServices.CLong",
-            ],
+            ["CLongOfInt", "System.Runtime.InteropServices.CLong", "DefaultValue(1)", null!],
+            ["CLongOfEnum", "System.Runtime.InteropServices.CLong", "DefaultValue(E.A)", null!],
             [
                 "CULongOfType",
                 "System.Runtime.InteropServices.CULong",
                 "DefaultValue(typeof(int))",
-                "type System.Type System.Runtime.InteropServices.CULong",
+                null!,
             ],
             ["VariantOfNull", "GISharp.Lib.GLib.Variant?", "DefaultValue(null)", null!],
-            [
-                "VariantOfString",
-                "GISharp.Lib.GLib.Variant?",
-                "DefaultValue(\"x\")",
-                "type string GISharp.Lib.GLib.Variant",
-            ],
+            ["VariantOfString", "GISharp.Lib.GLib.Variant?", "DefaultValue(\"x\")", null!],
             ["Enum", "E", "", null!],
             ["EnumOfValue", "E", "DefaultValue(E.B)", null!],
             ["EnumOfInt", "E", "DefaultValue(1)", "type int Ns.E"],
@@ -6214,6 +6199,231 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1212's fixes: removing [GProperty] (and partial, of a partial
+        // property, which the generator would no longer implement), or of a
+        // parent of this compilation with [GType], giving its property
+        // [GProperty]; followed, they build
+        [Test]
+        public void TestOverrideNotGPropertyFix()
+        {
+            var lib = TestGTypeClassGenerator.Library(
+                Usings
+                    + """
+                    namespace Lib
+                    {
+                        [GType]
+                        public partial class LibA : GISharp.Lib.GObject.Object
+                        {
+                            public virtual int X { get; set; }
+                        }
+                    }
+                    """
+            );
+            const string before = """
+                [GType]
+                partial class ParA : GISharp.Lib.GObject.Object
+                {
+                    public virtual int X { get; set; }
+
+                    public virtual int Y { get; set; }
+                }
+
+                [GType]
+                sealed partial class KidB : ParA
+                {
+                    [GProperty]
+                    public override int X { get; set; }
+
+                    [GProperty]
+                    public override partial int Y { get; set; }
+                }
+
+                [GType]
+                sealed partial class KidC : Lib.LibA
+                {
+                    [GProperty]
+                    public override int X { get; set; }
+                }
+                """;
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(Usings + before, [lib])
+                .Diagnostics.Where(x => x.Id == "GI1212")
+                .Select(x => x.GetMessage(CultureInfo.InvariantCulture));
+            const string head =
+                "overrides or implements '{0}', which is not a GObject property (with [GProperty], of a parent or of an interface with [GType]): GLib overrides it by its name, and finds none: ";
+            Assert.That(
+                diagnostics,
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "'X' "
+                            + head.Replace("{0}", "ParA.X", StringComparison.Ordinal)
+                            + "remove [GProperty] from 'X', which then overrides it as a C# property only, or give 'ParA.X' [GProperty]",
+                        "'Y' "
+                            + head.Replace("{0}", "ParA.Y", StringComparison.Ordinal)
+                            + "remove [GProperty] and partial from 'Y', which then overrides it as a C# property only, or give 'ParA.Y' [GProperty]",
+                        "'X' "
+                            + head.Replace("{0}", "LibA.X", StringComparison.Ordinal)
+                            + "remove [GProperty] from 'X', which then overrides it as a C# property only",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            // (removed)
+            var removed = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + before
+                            .Replace(
+                                "[GProperty]\n    public override partial int Y",
+                                "public override int Y",
+                                StringComparison.Ordinal
+                            )
+                            .Replace("[GProperty]\n", "", StringComparison.Ordinal),
+                    [lib]
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning);
+            Assert.That(removed.Select(x => x.ToString()), Is.Empty);
+            // (given: the parent's properties, partial as GI1220 says)
+            var given = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + """
+                        [GType]
+                        partial class ParA : GISharp.Lib.GObject.Object
+                        {
+                            [GProperty]
+                            public virtual partial int X { get; set; }
+
+                            [GProperty]
+                            public virtual partial int Y { get; set; }
+                        }
+
+                        [GType]
+                        sealed partial class KidB : ParA
+                        {
+                            [GProperty]
+                            public override int X { get => field; set { field = value; ((GISharp.Lib.GObject.Object)this).Notify("x"); } }
+
+                            [GProperty]
+                            public override partial int Y { get; set; }
+                        }
+                        """
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning);
+            Assert.That(given.Select(x => x.ToString()), Is.Empty);
+        }
+
+        // (of GI1212: "and partial" only of one that the generator
+        // implements; of a grandparent's property, it, not the parent's
+        // override; no GI1220, whose fix GI1212's undoes)
+        [Test]
+        public void TestOverrideNotGPropertyOther()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class ParU : GISharp.Lib.GObject.Object
+                    {
+                        public virtual int X { get; set; }
+
+                        public virtual int Y { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class KidU : ParU
+                    {
+                        int x;
+
+                        [GProperty]
+                        public override partial int X { get; set; }
+
+                        public override partial int X
+                        {
+                            get => x;
+                            set
+                            {
+                                x = value;
+                                this.Notify("x");
+                            }
+                        }
+
+                        [GProperty]
+                        public override int Y { get; set; }
+                    }
+
+                    [GType]
+                    partial class GrandP : GISharp.Lib.GObject.Object
+                    {
+                        public virtual int Z { get; set; }
+                    }
+
+                    [GType]
+                    partial class MidP : GrandP
+                    {
+                        public override int Z { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class KidP : MidP
+                    {
+                        [GProperty]
+                        public override partial int Z { get; set; }
+                    }
+                    """
+            );
+            const string head =
+                "overrides or implements '{0}', which is not a GObject property (with [GProperty], of a parent or of an interface with [GType]): GLib overrides it by its name, and finds none: ";
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.StartsWith("GI1212", StringComparison.Ordinal)
+                    || x.StartsWith("GI1220", StringComparison.Ordinal)
+                ),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "GI1212: 'X' "
+                            + head.Replace("{0}", "ParU.X", StringComparison.Ordinal)
+                            + "remove [GProperty] from 'X', which then overrides it as a C# property only, or give 'ParU.X' [GProperty]",
+                        "GI1212: 'Y' "
+                            + head.Replace("{0}", "ParU.Y", StringComparison.Ordinal)
+                            + "remove [GProperty] from 'Y', which then overrides it as a C# property only, or give 'ParU.Y' [GProperty]",
+                        "GI1212: 'Z' "
+                            + head.Replace("{0}", "GrandP.Z", StringComparison.Ordinal)
+                            + "remove [GProperty] and partial from 'Z', which then overrides it as a C# property only, or give 'GrandP.Z' [GProperty]",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        // (GI1220 of an auto property of CLong, CULong or Variant with a
+        // [DefaultValue], GI1215, which doesn't hide it)
+        [Test]
+        public void TestAutoSetterOfDefaultValueFixed()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty, DefaultValue(1)]
+                        public System.Runtime.InteropServices.CLong A { get; set; }
+
+                        [GProperty, DefaultValue("x")]
+                        public GISharp.Lib.GLib.Variant? V { get; set; }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Select(x => x[..6] + " " + x.Split('\'')[1]),
+                Is.EquivalentTo(new[] { "GI1215 A", "GI1220 A", "GI1215 V", "GI1220 V" }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestOverrideOfInterfaceGProperty()
         {
@@ -7222,6 +7432,8 @@ namespace GISharp.Test.Analyzers
         // | [DefaultValue(null)] IntPtr                         | a pointer |
         // | [DefaultValue(null)] GType                          | a GType |
         // | [DefaultValue(null)] Object?                        | an object |
+        // | [DefaultValue(1)] CLong; (1u) CULong; ("x") Variant? | fixed: a C long, 0; a C unsigned long, 0; a Variant, null |
+        // | [DefaultValue(null)] Variant?; [DefaultValue(typeof(CLong), "1")] CLong | fixed |
         // | [DefaultValue(1)] int                               | none |
         // | int, no [DefaultValue]; IntPtr, no [DefaultValue]   | none |
         // | Construct = No / Yes / Only                         | none |
@@ -7243,6 +7455,31 @@ namespace GISharp.Test.Analyzers
                 "Object",
                 "[GProperty, DefaultValue((object?)null)] public GISharp.Lib.GObject.Object? V { get; set; }",
                 "DefaultValue an object",
+            ],
+            [
+                "CLong",
+                "[GProperty, DefaultValue(1)] public System.Runtime.InteropServices.CLong V { get; set; }",
+                "Fixed a C long 0",
+            ],
+            [
+                "CULong",
+                "[GProperty, DefaultValue(1u)] public System.Runtime.InteropServices.CULong V { get; set; }",
+                "Fixed a C unsigned long 0",
+            ],
+            [
+                "Variant",
+                "[GProperty, DefaultValue(\"x\")] public GISharp.Lib.GLib.Variant? V { get; set; }",
+                "Fixed a Variant null",
+            ],
+            [
+                "VariantOfNull",
+                "[GProperty, DefaultValue((object?)null)] public GISharp.Lib.GLib.Variant? V { get; set; }",
+                "Fixed a Variant null",
+            ],
+            [
+                "CLongConverted",
+                "[GProperty, DefaultValue(typeof(System.Runtime.InteropServices.CLong), \"1\")] public System.Runtime.InteropServices.CLong V { get; set; }",
+                "Fixed a C long 0",
             ],
             ["Int", "[GProperty, DefaultValue(1)] public int V { get; set; }", ""],
             [
@@ -7289,10 +7526,23 @@ namespace GISharp.Test.Analyzers
             var actual = diagnostics
                 .Where(x => x.StartsWith("GI1215:", StringComparison.Ordinal))
                 .Select(x =>
-                    x.StartsWith("GI1215: The [DefaultValue]", StringComparison.Ordinal)
+                    x.Contains("with the default value", StringComparison.Ordinal)
+                        ? "Fixed "
+                            + x.Split("the ParamSpec of ")[1].Split(" for it")[0]
+                            + " "
+                            + x.Split("with the default value ")[1].Split(',')[0]
+                    : x.StartsWith("GI1215: The [DefaultValue]", StringComparison.Ordinal)
                         ? "DefaultValue " + x.Split("the ParamSpec of ")[1].Split(',')[0]
-                        : "Construct " + x.Split('(', 2)[1].Split(") that")[0]
+                    : "Construct " + x.Split('(', 2)[1].Split(") that")[0]
                 );
+            // (the fix, the same for all)
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.StartsWith("GI1215: The [DefaultValue]", StringComparison.Ordinal)
+                    && !x.EndsWith(": remove it", StringComparison.Ordinal)
+                ),
+                Is.Empty
+            );
             Assert.That(
                 string.Join("; ", actual),
                 Is.EqualTo(expected),

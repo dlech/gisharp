@@ -85,6 +85,28 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (of one whose ParamSpec isn't its own: an override of a property
+        // that isn't a generated partial of source, or an implementation of
+        // an interface's property)
+        internal static readonly DiagnosticDescriptor PartialNotInitializedNotOwner = new(
+            "GI1006",
+            "A member of a class defined in C# with [GType] that can't be null should be initialized where it is declared",
+            "'{1}' of '{0}' is partial and can't be null, but it is null until it is set (as in an object that GLib creates), and its ParamSpec, of a default value, is that of '{2}', not its own: {3}",
+            "Usage",
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        // (of a type of no constants: an object, boxed type, Variant)
+        internal static readonly DiagnosticDescriptor PartialNotInitializedNoConstant = new(
+            "GI1006",
+            "A member of a class defined in C# with [GType] that can't be null should be initialized where it is declared",
+            "'{1}' of '{0}' is partial and can't be null, but it is null until it is set (as in an object that GLib creates), and no [DefaultValue] of its type exists: make it nullable",
+            "Usage",
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NotInitialized = new(
             "GI1006",
             "A member of a class defined in C# with [GType] that can't be null should be initialized where it is declared",
@@ -275,12 +297,32 @@ namespace GISharp.Analyzers
                         && memberName == PartialField(property);
                     if ((member.Name == memberName || partial) && reported.Add(member.Name))
                     {
+                        // (of one whose ParamSpec isn't its own, the property
+                        // whose it is, and what it overrides or implements)
+                        var notOwn = partial ? NotOwnParamSpec((IPropertySymbol)member) : null;
                         diagnostics.Add(
                             Diagnostic.Create(
-                                partial ? PartialNotInitialized : NotInitialized,
+                                !partial ? NotInitialized
+                                    : notOwn is not null ? PartialNotInitializedNotOwner
+                                    : GTypeModel.ParamKindOf(((IPropertySymbol)member).Type)
+                                    is ParamKind.String
+                                        ? PartialNotInitialized
+                                    : PartialNotInitializedNoConstant,
                                 location,
                                 type.Name,
-                                member.Name
+                                member.Name,
+                                notOwn?.Owner.ToDisplayString(
+                                    SymbolDisplayFormat.MinimallyQualifiedFormat.WithMemberOptions(
+                                        SymbolDisplayMemberOptions.IncludeContainingType
+                                    )
+                                ),
+                                notOwn is null
+                                    ? null
+                                    : NotOwnFix(
+                                        (IPropertySymbol)member,
+                                        notOwn.Value.Owner,
+                                        notOwn.Value.Base
+                                    )
                             )
                         );
                     }
@@ -990,14 +1032,13 @@ namespace GISharp.Analyzers
                 ParamKind.UChar => "System.Byte",
                 ParamKind.Int => "System.Int32",
                 ParamKind.UInt => "System.UInt32",
-                ParamKind.Long => "System.Runtime.InteropServices.CLong",
-                ParamKind.ULong => "System.Runtime.InteropServices.CULong",
+                // (not of CLong, CULong and Variant, of no constants, whose
+                // ParamSpec's default value the runtime gives always: GI1215)
                 ParamKind.Int64 => "System.Int64",
                 ParamKind.UInt64 => "System.UInt64",
                 ParamKind.Float => "System.Single",
                 ParamKind.Double => "System.Double",
                 ParamKind.String => "System.String",
-                ParamKind.Variant => "GISharp.Lib.GLib.Variant",
                 ParamKind.Enum or ParamKind.Flags => ClrName(p.Symbol.Type),
                 _ => null,
             };
@@ -1201,15 +1242,6 @@ namespace GISharp.Analyzers
         // the default value of a property as an expression of the type (its
         // [DefaultValue] of the property's type, as GI1214 has it, else the
         // type's default)
-        // (null! of a reference that isn't nullable, whose [DefaultValue] is
-        // null: as GLib's, not CS8625)
-        static string NonNull(string value, ITypeSymbol type) =>
-            type.IsReferenceType
-            && type.NullableAnnotation == NullableAnnotation.NotAnnotated
-            && (value == "null" || value.StartsWith("default(", System.StringComparison.Ordinal))
-                ? value + "!"
-                : value;
-
         static string DefaultOf(GPropertyModel p, string type, IPropertySymbol? of = null)
         {
             var fallback = type == "string" ? "null" : $"default({type})";
@@ -1225,6 +1257,15 @@ namespace GISharp.Analyzers
             if (argument.IsNull || argument.Kind == TypedConstantKind.Array)
             {
                 return fallback;
+            }
+            // (of Utf8 and Filename, a string, which converts to them)
+            if (
+                argument.Value is string text
+                && type != "string"
+                && GTypeModel.ParamKindOf(p.Symbol.Type) is ParamKind.String
+            )
+            {
+                return $"({type}){Literal(text)}";
             }
             var expected = p.Symbol.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated);
             var matches =
@@ -2028,7 +2069,8 @@ namespace GISharp.Analyzers
                     yield return (@event, syntax.Identifier.GetLocation());
                 }
             }
-            // (a generated partial property, of no [DefaultValue])
+            // (a generated partial property, of no [DefaultValue] that it is
+            // initialized to)
             foreach (var property in type.GetMembers().OfType<IPropertySymbol>())
             {
                 if (
@@ -2040,12 +2082,46 @@ namespace GISharp.Analyzers
                     || !IsGeneratedPartial(property)
                     || GTypeModel.AttributeOf(property, GTypeModel.GPropertyAttribute) is null
                         && GPropertyModel.Of(property) is null
-                    || GTypeModel.AttributeOf(
-                        ParamSpecOwner(property),
-                        "System.ComponentModel.DefaultValueAttribute"
-                    )
-                        is { ConstructorArguments.Length: 1 } defaultValue
-                        && !defaultValue.ConstructorArguments[0].IsNull
+                    // (an override of a generated partial of source that can't
+                    // be null, which has the GI1006 (or is initialized), of the
+                    // same ParamSpec)
+                    || property.OverriddenProperty is IPropertySymbol parent
+                        && IsGeneratedPartial(parent)
+                        && parent.Locations.Any(x => x.IsInSource)
+                        && parent.NullableAnnotation == NullableAnnotation.NotAnnotated
+                    // (of an override of a property that isn't a GObject
+                    // property, GI1212, whose fix decides whether it is one)
+                    || GPropertyModel.Of(property) is { ImplementsInterfaceGProperty: false }
+                        && property.OverriddenProperty is IPropertySymbol overridden
+                        && GPropertyModel.GObjectName(overridden) is null
+                    // (of the [DefaultValue] of its ParamSpec's property, not of
+                    // an implementation of an interface's property, whose
+                    // [DefaultValue] has no effect (GI1213), and that the
+                    // generator doesn't initialize it to)
+                    || GPropertyModel.Of(property) is not { ImplementsInterfaceGProperty: true }
+                        && ParamSpecOwner(property) is var owner
+                        && GTypeModel.AttributeOf(
+                            owner,
+                            "System.ComponentModel.DefaultValueAttribute"
+                        )
+                            is AttributeData defaultValue
+                        && GTypeModel.ParamKindOf(property.Type) is ParamKind.String
+                        && (
+                            // (a string, of a string: the one reference of a
+                            // constant, that the generator initializes it to)
+                            defaultValue.ConstructorArguments.Length == 1
+                                && defaultValue.ConstructorArguments[0]
+                                    is { Kind: not TypedConstantKind.Array, Value: string }
+                            // (of one that isn't, GI1214 of the property of
+                            // source that has it, whose fix first)
+                            || owner.Locations.Any(x => x.IsInSource)
+                                && (
+                                    defaultValue.ConstructorArguments.Length != 1
+                                    || defaultValue.ConstructorArguments[0]
+                                        is { Kind: TypedConstantKind.Array }
+                                            or { IsNull: false }
+                                )
+                        )
                 )
                 {
                     continue;
@@ -2054,7 +2130,9 @@ namespace GISharp.Analyzers
                     .DeclaringSyntaxReferences.Select(x => x.GetSyntax())
                     .OfType<PropertyDeclarationSyntax>()
                     .FirstOrDefault();
-                if (syntax is not null)
+                // (not of one with an initializer, CS8050, whose GI1221 says
+                // what to initialize it to)
+                if (syntax is { Initializer: null })
                 {
                     yield return (property, syntax.Identifier.GetLocation());
                 }
@@ -2230,12 +2308,32 @@ namespace GISharp.Analyzers
                 // (of the [DefaultValue] of the property whose ParamSpec GLib
                 // has, of an override, the parent's)
                 var owner = ParamSpecOwner(property);
-                var initializer =
+                var initializer = "";
+                // (not of an implementation of an interface's property, whose
+                // [DefaultValue] has no effect (GI1213))
+                if (
                     model is not null
+                    && !model.ImplementsInterfaceGProperty
                     && GTypeModel.AttributeOf(owner, "System.ComponentModel.DefaultValueAttribute")
-                        is not null
-                        ? " = " + NonNull(DefaultOf(model, propertyType, owner), property.Type)
-                        : "";
+                        is AttributeData defaultValue
+                )
+                {
+                    var value = DefaultOf(model, propertyType, owner);
+                    // (null! of [DefaultValue(null)], as GLib's; none of one
+                    // that isn't of the type (GI1214, GI1215), so GI1006 of a
+                    // reference left null)
+                    initializer =
+                        defaultValue.ConstructorArguments.Length == 1
+                        && defaultValue.ConstructorArguments[0].IsNull
+                            ? property.Type.IsReferenceType
+                            && property.Type.NullableAnnotation == NullableAnnotation.NotAnnotated
+                                ? ""
+                                : " = " + value
+                            : value
+                            == (propertyType == "string" ? "null" : $"default({propertyType})")
+                                ? ""
+                                : " = " + value;
+                }
                 var notify = model is null ? "" : $" this.Notify({Literal(model.Name)});";
                 // (to the [Range] of the ParamSpec, as GLib clamps a value
                 // that it sets)
@@ -2286,6 +2384,70 @@ namespace GISharp.Analyzers
                 owner = original;
             }
             return owner;
+        }
+
+        // (of a property whose ParamSpec isn't its own, the property whose
+        // it is, and the one that it overrides or implements, of whose
+        // nullability it is; null of its own)
+        internal static (IPropertySymbol Owner, IPropertySymbol Base)? NotOwnParamSpec(
+            IPropertySymbol property
+        )
+        {
+            // (of an implementation of an interface's property, or an
+            // override of one: the interface's, and what it overrides, if
+            // it does, else the interface's)
+            if (
+                GPropertyModel.Of(property) is
+                { ImplementsInterfaceGProperty: true, InterfaceProperty: { } implemented }
+            )
+            {
+                return (implemented, property.OverriddenProperty ?? implemented);
+            }
+            var owner = ParamSpecOwner(property);
+            return
+                !SymbolEqualityComparer.Default.Equals(owner, property)
+                && property.OverriddenProperty is IPropertySymbol overridden
+                ? (owner, overridden)
+                : null;
+        }
+
+        // (the fix of GI1006 of a property whose ParamSpec isn't its own, by
+        // the properties that C# checks it against: what it overrides, and
+        // of the class's own implementation of an interface's property, that
+        // too. Of one that can't be null, implementing it, as nullable is
+        // CS8764 or CS8766; of nullable ones, of a set or init accessor of
+        // its own and theirs, making it nullable, as implementing it not
+        // nullable is CS8765 or CS8767; else either)
+        static string NotOwnFix(
+            IPropertySymbol property,
+            IPropertySymbol owner,
+            IPropertySymbol @base
+        )
+        {
+            var checkedAgainst = new List<IPropertySymbol> { @base };
+            if (
+                owner.ContainingType.TypeKind == TypeKind.Interface
+                && !SymbolEqualityComparer.Default.Equals(owner, @base)
+                && SymbolEqualityComparer.Default.Equals(
+                    property.ContainingType.FindImplementationForInterfaceMember(owner),
+                    property
+                )
+            )
+            {
+                checkedAgainst.Add(owner);
+            }
+            var implement =
+                "implement it yourself, not as partial, of a field initialized to a value"
+                + (
+                    property.SetMethod is { IsInitOnly: false }
+                        ? " (and a set accessor that calls Notify)"
+                        : ""
+                );
+            return checkedAgainst.Any(x => x.NullableAnnotation == NullableAnnotation.NotAnnotated)
+                    ? implement
+                : property.SetMethod is not null && checkedAgainst.Any(x => x.SetMethod is not null)
+                    ? "make it nullable"
+                : "make it nullable, or " + implement;
         }
 
         // (the field of a generated partial property)

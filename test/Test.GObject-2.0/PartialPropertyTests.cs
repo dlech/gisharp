@@ -30,6 +30,28 @@ namespace GISharp.Test.GObject
             public partial string Label { get; set; }
         }
 
+        // (of Utf8 and Filename, the string of [DefaultValue], converted)
+        [GType]
+        sealed partial class Strings : Object
+        {
+            [GProperty]
+            [DefaultValue("x")]
+            public partial Utf8 U { get; set; }
+
+            [GProperty]
+            [DefaultValue("y")]
+            public partial Filename F { get; set; }
+        }
+
+        [Test]
+        public void TestUtf8AndFilename()
+        {
+            using var obj = new Strings();
+            Assert.That((string)obj.U, Is.EqualTo("x"));
+            Assert.That(obj.F.ToString(), Is.EqualTo("y"));
+            Assert.That(obj.GetProperty("U")?.ToString(), Is.EqualTo("x"));
+        }
+
         [GType]
         partial class PartialParent : Object
         {

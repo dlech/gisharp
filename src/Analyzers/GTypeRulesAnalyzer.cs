@@ -527,7 +527,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor OverrideNotGProperty = new(
             "GI1212",
             "A property with [GProperty] can only override a GObject property",
-            "'{0}' overrides or implements '{1}', which is not a GObject property (with [GProperty], of a parent or of an interface with [GType]): GLib overrides it by its name, and finds none",
+            "'{0}' overrides or implements '{1}', which is not a GObject property (with [GProperty], of a parent or of an interface with [GType]): GLib overrides it by its name, and finds none: {2}",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -608,7 +608,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor DefaultValueNoEffect = new(
             "GI1215",
             "A [DefaultValue] or Construct that the runtime doesn't take has no effect",
-            "The [DefaultValue] of '{0}' has no effect: the ParamSpec of {1}, which the runtime makes for it, has no default value",
+            "The [DefaultValue] of '{0}' has no effect: the ParamSpec of {1}, which the runtime makes for it, has no default value: remove it",
             Category,
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -618,6 +618,17 @@ namespace GISharp.Analyzers
             "GI1215",
             "A [DefaultValue] or Construct that the runtime doesn't take has no effect",
             "The Construct ({1}) that the [GProperty] of '{0}' gives has no effect: the runtime makes a construct property of GPropertyConstruct.Yes or Only only",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        // (GI1215 of a ParamSpec whose default value the runtime gives
+        // always)
+        internal static readonly DiagnosticDescriptor DefaultValueFixed = new(
+            "GI1215",
+            "A [DefaultValue] or Construct that the runtime doesn't take has no effect",
+            "The [DefaultValue] of '{0}' has no effect: the runtime makes the ParamSpec of {1} for it with the default value {2}, always: remove it",
             Category,
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -723,6 +734,7 @@ namespace GISharp.Analyzers
             OverrideConstruct,
             OverrideDefaultValue,
             DefaultValueNoEffect,
+            DefaultValueFixed,
             ConstructNoEffect,
             ImplementsPlainInterface,
             ExplicitlyImplementsPlainInterface,
@@ -2428,6 +2440,11 @@ namespace GISharp.Analyzers
                 || IsInGeneric(property.ContainingType)
                 || property.IsAbstract
                 || !property.ExplicitInterfaceImplementations.IsEmpty
+                // (of an override of a property that isn't a GObject
+                // property, GI1212, whose fix decides whether it is one)
+                || !p.ImplementsInterfaceGProperty
+                    && property.OverriddenProperty is IPropertySymbol overridden
+                    && GPropertyModel.GObjectName(overridden) is null
                 || property
                     .DeclaringSyntaxReferences.Select(x => x.GetSyntax(ctx.CancellationToken))
                     .OfType<PropertyDeclarationSyntax>()
@@ -2716,7 +2733,15 @@ namespace GISharp.Analyzers
             value = null;
             text = null;
             var attribute = Context.Attribute(property, c.DefaultValue);
-            if (attribute is null)
+            // (of CLong, CULong and Variant, whose ParamSpec's default value
+            // the runtime gives always, GI1215: none)
+            if (
+                attribute is null
+                || GTypeModel.ParamKindOf(property.Type)
+                    is ParamKind.Long
+                        or ParamKind.ULong
+                        or ParamKind.Variant
+            )
             {
                 return true;
             }
@@ -3319,6 +3344,17 @@ namespace GISharp.Analyzers
                     && GPropertyModel.GObjectName(overridden) is null
                         ? overridden
                         : null;
+                // (the property that declares it, of a parent's override:
+                // giving the override [GProperty] would be GI1212 of it)
+                while (notGProperty?.OverriddenProperty is IPropertySymbol root)
+                {
+                    notGProperty = root;
+                }
+                // (of a partial property that the generator implements, not
+                // one whose implementing part the user wrote)
+                var andPartial = GTypeClassGenerator.IsGeneratedPartial(property)
+                    ? " and partial"
+                    : "";
                 if (notGProperty is not null)
                 {
                     ctx.ReportDiagnostic(
@@ -3326,7 +3362,18 @@ namespace GISharp.Analyzers
                             OverrideNotGProperty,
                             property.Locations[0],
                             property.Name,
-                            notGProperty.ContainingType.Name + "." + notGProperty.Name
+                            notGProperty.ContainingType.Name + "." + notGProperty.Name,
+                            // (a parent of this compilation, with [GType], can
+                            // give it [GProperty]; a binding's or another
+                            // assembly's can't)
+                            notGProperty.Locations.Any(x => x.IsInSource)
+                            && GTypeModel.AttributeOf(
+                                notGProperty.ContainingType,
+                                "GISharp.Runtime.GTypeAttribute"
+                            )
+                                is not null
+                                ? $"remove [GProperty]{andPartial} from '{property.Name}', which then overrides it as a C# property only, or give '{notGProperty.ContainingType.Name}.{notGProperty.Name}' [GProperty]"
+                                : $"remove [GProperty]{andPartial} from '{property.Name}', which then overrides it as a C# property only"
                         )
                     );
                 }
@@ -3516,6 +3563,32 @@ namespace GISharp.Analyzers
                                 ParamKind.Boxed => "a boxed type",
                                 _ => "an object",
                             }
+                        )
+                    );
+                }
+                return;
+            }
+            if (kind is ParamKind.Long or ParamKind.ULong or ParamKind.Variant)
+            {
+                // (GI1215: of these, the runtime gives 0 or null, of no
+                // constant of the property's type that C# has)
+                if (
+                    GTypeModel.AttributeOf(property, "System.ComponentModel.DefaultValueAttribute")
+                    is AttributeData ignored
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            DefaultValueFixed,
+                            LocationOf(ignored, property, ctx.CancellationToken),
+                            property.Name,
+                            kind switch
+                            {
+                                ParamKind.Long => "a C long",
+                                ParamKind.ULong => "a C unsigned long",
+                                _ => "a Variant",
+                            },
+                            kind is ParamKind.Variant ? "null" : "0"
                         )
                     );
                 }

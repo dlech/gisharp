@@ -32,7 +32,8 @@ namespace GISharp.Runtime
     /// <b>Default value.</b> A
     /// <see cref="System.ComponentModel.DefaultValueAttribute"/> of a
     /// constant of the property's type gives the ParamSpec's default value
-    /// (else it is the default of the type). GLib takes it for a new
+    /// (else it is the default of the type; of a CLong, CULong or Variant,
+    /// which have no constants, it is always 0 or null). GLib takes it for a new
     /// object's: <c>g_object_new()</c> sets a construct property that isn't
     /// given to it, and a reset and introspection read it. A partial
     /// property starts as it (the generator initializes its field); any
