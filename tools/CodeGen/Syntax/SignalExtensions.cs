@@ -288,14 +288,15 @@ namespace GISharp.CodeGen.Syntax
 
         /// <summary>
         /// Generates, of a signal that failed to generate, an event that
-        /// can't be used, with its <c>[GSignal]</c>, so that the analyzer
+        /// can't be used (an error of the compiler, and an exception if a
+        /// handler is added by reflection), with its <c>[GSignal]</c>, so that the analyzer
         /// knows the signal's name (GI1210: GLib refuses a subclass's signal
         /// of the name):
         /// <code>
         /// [Obsolete("...", true)]
         /// [EditorBrowsable(EditorBrowsableState.Never)]
         /// [GSignal("some-thing", When = ...)]
-        /// public event System.Action? SomeThingSignal { add { } remove { } }
+        /// public event System.Action? SomeThingSignal { add => throw ...; remove { } }
         /// </code>
         /// </summary>
         static EventDeclarationSyntax GetUnboundEventDeclaration(this Signal signal)
@@ -305,7 +306,7 @@ namespace GISharp.CodeGen.Syntax
                     $$"""
                     [System.Obsolete("GISharp doesn't bind the signal \"{{signal.GirName}}\"", true)]
                     [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
-                    public event System.Action? {{signal.ManagedName}} { add { } remove { } }
+                    public event System.Action? {{signal.ManagedName}} { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"{{signal.GirName}}\""); remove { } }
                     """
                 )!;
             return declaration

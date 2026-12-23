@@ -756,6 +756,10 @@ namespace GISharp.CodeGen
                 )
                 {
                     element.SetAttributeValue(gs + "failed-to-generate", "1");
+                    logger.LogWarning(
+                        "The signal {XPath} isn't introspectable: its event can't be used",
+                        element.GetXPath()
+                    );
                     continue;
                 }
                 element.Remove();

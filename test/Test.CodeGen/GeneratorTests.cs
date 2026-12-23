@@ -870,6 +870,12 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <glib:signal name="failed" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="reason" transfer-ownership="none"><type name="NotBound"/></parameter>
+                        </parameters>
+                      </glib:signal>
                       <glib:signal name="locate" when="last">
                         <return-value transfer-ownership="none"><type name="gboolean"/></return-value>
                         <parameters>
@@ -2207,6 +2213,25 @@ namespace GISharp.Test.CodeGen
             );
             Assert.That(members, Does.Match(@"\(loader,\s*out\s+var\s+point\s*\);"));
             Assert.That(members, Does.Contain("*point_ = point;"));
+        }
+
+        [Test]
+        public void TestSignalThatIsNotBound()
+        {
+            // (no event that takes a handler and never calls it)
+            var members = GetMembersOfLoader();
+            Assert.That(
+                members,
+                Does.Contain(
+                    "[System.Obsolete(\"GISharp doesn't bind the signal \\\"failed\\\"\", true)]"
+                )
+            );
+            Assert.That(
+                members,
+                Does.Match(
+                    @"event System\.Action\? FailedSignal\s*\{\s*add => throw new System\.NotSupportedException\("
+                )
+            );
         }
 
         [Test]
