@@ -3964,7 +3964,7 @@ namespace GISharp.Test.Analyzers
         // | Par's int "number"                                      | none |
         // | Kid : Box (which implements it), declares Orientation   | bound parent |
         // | the same, with new (no CS0108)                          | bound parent |
-        // | Kid : Box, declares none                                | bound parent |
+        // | Kid : Box, declares none                                | none (C# and GLib take Box's; InterfacePropertyOfParentTests) |
         // | Kid : Par : Box, Par declares Orientation, lists none   | bound parent, of Kid |
         // | Kid : Box, IBuildable (methods only)                    | none (GLib takes the class's; InterfacePropertyOfParentTests) |
         static readonly object[][] interfacePropertyOfParentCases =
@@ -4129,12 +4129,12 @@ namespace GISharp.Test.Analyzers
             [
                 "BoundParentImplementsNoneDeclared",
                 "[GType] sealed partial class Kid : Box, IOrientableImplementation { }",
-                new[] { BoundParent("Box") },
+                Array.Empty<string>(),
             ],
             [
                 "BoundGrandparentImplements",
                 "[GType] partial class Par : Box { public Orientation Orientation { get; set; } } [GType] sealed partial class Kid : Par, IOrientableImplementation { }",
-                new[] { BoundParent("Box") },
+                new[] { BoundParent("Box", "Par") },
             ],
             [
                 "BoundParentImplementsMethodsOnly",
@@ -4152,8 +4152,8 @@ namespace GISharp.Test.Analyzers
         static string ImplementingParent(string self, string fix) =>
             $"'{self}' implements 'IOrientable.Orientation', the GObject property 'orientation' of a GType interface, which its parent implements by 'Par.Orientation', but doesn't override 'Par.Orientation', so 'Par.Orientation' doesn't see what GLib and '{self}' set: {fix}";
 
-        static string BoundParent(string parent) =>
-            $"'Kid' implements 'IOrientable' again, which its bound parent '{parent}' implements, with the GObject properties 'orientation': a property of 'Kid' that implements one takes its place in GLib, so that '{parent}' doesn't see what is set: don't implement 'IOrientableImplementation' in 'Kid', and remove the properties of 'Kid' that implement those of 'IOrientable'";
+        static string BoundParent(string parent, string owner = "Kid") =>
+            $"'Kid' implements 'IOrientable' again, which its bound parent '{parent}' implements, with the GObject properties 'orientation': C# then takes a property of '{owner}' for the interface's, which '{parent}' doesn't see the value of: don't implement 'IOrientableImplementation' in 'Kid'{(owner == "Kid" ? ", and remove the properties of 'Kid' that implement those of 'IOrientable'" : "")}";
 
         [TestCaseSource(nameof(interfacePropertyOfParentCases))]
         public void TestInterfacePropertyOfParent(string row, string source, string[] expected)
@@ -4186,6 +4186,42 @@ namespace GISharp.Test.Analyzers
                     .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
                 Is.EquivalentTo(expected),
                 row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        // (one property of the interface is a C# parent's, another the class's)
+        [Test]
+        public void TestInterfacePropertiesOfBoundParentHiddenByTwo()
+        {
+            var messages = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + """
+                        using GISharp.Lib.Gtk;
+
+                        [GType]
+                        partial class Par : TextView
+                        {
+                            public new Adjustment? Hadjustment { get; set; }
+                        }
+
+                        [GType]
+                        sealed partial class Kid : Par, IScrollableImplementation
+                        {
+                            public new partial Adjustment? Vadjustment { get; set; }
+                        }
+                        """
+                )
+                .Diagnostics.Where(x => x.Id == "GI1219")
+                .Select(x => x.GetMessage(CultureInfo.InvariantCulture))
+                .ToList();
+            Assert.That(messages, Has.Count.EqualTo(1));
+            Assert.That(
+                messages[0],
+                Does.Contain("a property of 'Kid' for the interface's")
+                    .And.EndsWith(
+                        "and remove the properties of 'Kid' that implement those of 'IScrollable'"
+                    )
             );
         }
 

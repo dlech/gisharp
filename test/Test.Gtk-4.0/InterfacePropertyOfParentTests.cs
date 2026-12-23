@@ -138,6 +138,30 @@ namespace GISharp.Test.Gtk
             return names;
         }
 
+        // (no GI1219: C# and GLib take Box's property)
+        [GType]
+        sealed partial class ListingBox : Box, IOrientableImplementation { }
+
+        [Test]
+        public void TestListingBox()
+        {
+            using var obj = new ListingBox();
+            var notified = Notified(obj);
+            obj.Orientation = Orientation.Vertical;
+            Assert.That(((IOrientable)obj).GetOrientation(), Is.EqualTo(Orientation.Vertical));
+            Assert.That(obj.GetProperty("orientation"), Is.EqualTo(Orientation.Vertical));
+            ((IOrientable)obj).Orientation = Orientation.Horizontal;
+            Assert.That(obj.Orientation, Is.EqualTo(Orientation.Horizontal));
+            // (GtkBox sees it: it lays out its children by it)
+            obj.Append(new Label("a") { WidthRequest = 50 });
+            obj.Append(new Label("b") { WidthRequest = 50 });
+            obj.Measure(Orientation.Horizontal, -1, out var wide, out _, out _, out _);
+            obj.SetProperty("orientation", Orientation.Vertical);
+            obj.Measure(Orientation.Horizontal, -1, out var narrow, out _, out _, out _);
+            Assert.That((wide, narrow), Is.EqualTo((100, 50)));
+            Assert.That(notified.FindAll(x => x == "orientation"), Has.Count.EqualTo(3));
+        }
+
         [Test]
         public void TestNewChild()
         {

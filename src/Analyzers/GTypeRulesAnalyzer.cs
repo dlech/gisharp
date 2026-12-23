@@ -576,7 +576,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor InterfaceOfBoundParent = new(
             "GI1219",
             "A class must not implement a GType interface with GObject properties again that a bound parent implements",
-            "'{0}' implements '{1}' again, which its bound parent '{2}' implements, with the GObject properties {3}: a property of '{0}' that implements one takes its place in GLib, so that '{2}' doesn't see what is set: don't implement '{4}' in '{0}', and remove the properties of '{0}' that implement those of '{1}'",
+            "'{0}' implements '{1}' again, which its bound parent '{2}' implements, with the GObject properties {3}: C# then takes a property of '{5}' for the interface's, which '{2}' doesn't see the value of: don't implement '{4}' in '{0}'{6}",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -3917,8 +3917,9 @@ namespace GISharp.Analyzers
         // GI1219 of a GType interface that a class lists itself (not only
         // by a parent), one cause at a time:
         // - of one with GObject properties that a bound parent implements,
-        //   which it can't implement again (of one with methods only, none:
-        //   GLib takes the class's);
+        //   by a property of its own (or of a parent defined in C#); of none,
+        //   C# and GLib take the bound parent's, and of one with methods
+        //   only, the class's;
         // - of one that a parent defined in C# implements, of a property
         //   of the class that implements one of its GObject properties
         //   without overriding the parent's (with new, or explicitly): the
@@ -3974,6 +3975,23 @@ namespace GISharp.Analyzers
                 {
                     if (BoundParentImplementing(type.BaseType, iface) is { } bound)
                     {
+                        var owner = properties
+                            .Select(x =>
+                                type.FindImplementationForInterfaceMember(
+                                    x.Property
+                                )?.ContainingType
+                            )
+                            .Where(x =>
+                                x is { TypeKind: TypeKind.Class } && GTypeModel.IsDefinedInCSharp(x)
+                            )
+                            // (the class itself, if one is its own, which is
+                            // to be removed then)
+                            .OrderByDescending(x => SymbolEqualityComparer.Default.Equals(x, type))
+                            .FirstOrDefault();
+                        if (owner is null)
+                        {
+                            continue;
+                        }
                         ctx.ReportDiagnostic(
                             Diagnostic.Create(
                                 InterfaceOfBoundParent,
@@ -3982,7 +4000,11 @@ namespace GISharp.Analyzers
                                 iface.Name,
                                 bound.Name,
                                 string.Join(", ", properties.Select(x => $"'{x.Name}'")),
-                                listed.Name
+                                listed.Name,
+                                owner.Name,
+                                SymbolEqualityComparer.Default.Equals(owner, type)
+                                    ? $", and remove the properties of '{type.Name}' that implement those of '{iface.Name}'"
+                                    : ""
                             )
                         );
                         continue;
