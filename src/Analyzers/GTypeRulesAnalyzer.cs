@@ -279,9 +279,10 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
-        // (GI1216 and GI1218: {3} is how to replace it, by the types)
+        // (GI1216 and GI1218: one fix, which builds however the class uses
+        // the event; {3} is the replaced event's name)
         const string ReplacedSignalMessage =
-            "'{0}' replaces '{1}', whose signal '{2}' GLib emits by raising '{1}', so the handlers added to '{0}' don't run when GLib emits '{2}': {3} (for a signal of its own, declare another public field-like event, of another name, with [GSignal])";
+            "'{0}' replaces '{1}', whose signal '{2}' GLib emits by raising '{1}', so the handlers added to '{0}' don't run when GLib emits '{2}': rename '{0}' as an event of its own, without override, sealed or new (virtual, if events override it and it isn't abstract), and not with [GSignal(\"{2}\")], rename the events that override or hide it to match (keeping their override or new), and add the handlers that are to run when GLib emits '{2}' to the inherited '{3}' ({3} += …)";
 
         internal static readonly DiagnosticDescriptor HidesSignal = new(
             "GI1218",
@@ -2133,135 +2134,16 @@ namespace GISharp.Analyzers
             {
                 return;
             }
-            var type = @event.ContainingType;
-            var self = $"{type.Name}.{@event.Name}";
-            // (accessors that call base of another delegate type don't
-            // build; nor, without virtual, its subclasses' overrides, which
-            // removing it breaks)
-            var sameType = SymbolEqualityComparer.Default.Equals(@event.Type, replaced.Type);
-            var virtualNew =
-                @event is { IsOverride: false } and ({ IsAbstract: true } or { IsVirtual: true });
-            var accessors =
-                $"a non-abstract {(virtualNew && !type.IsSealed ? "virtual " : "")}event without [GSignal] whose add and remove accessors call base.{@event.Name}";
-            var (raised, byOther) = RaisesOf(@event, ctx.CancellationToken);
-            var fix =
-                // (a raise of another delegate type builds only of an event
-                // of its own: renamed)
-                !sameType && raised
-                    ? $"rename '{self}'{(virtualNew ? " and its overrides" : "")}"
-                : virtualNew
-                    ? (
-                        sameType
-                            ? $"make it {accessors}"
-                            : $"remove or rename '{self}' and its overrides"
-                    )
-                : sameType ? $"remove '{self}', or make it {accessors}"
-                : $"remove or rename '{self}'";
-            // (raising it, which no longer builds then: emitting the signal,
-            // of its parameters and return type)
-            if (
-                raised
-                && sameType
-                && replaced.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
-            )
-            {
-                var arguments =
-                    invoke.Parameters.Length > 0
-                        ? ", default, <the arguments that it raises it with>"
-                        : "";
-                var returns = invoke.ReturnsVoid ? "" : $"<{invoke.ReturnType.ToDisplayString()}>";
-                var target = byOther ? "<the object that it raises it on>" : "this";
-                fix +=
-                    $", and where '{type.Name}' raises it, emit the signal instead: {target}.Emit{returns}(Signal.Lookup<{type.Name}>(\"{name}\"){arguments})";
-            }
             ctx.ReportDiagnostic(
                 Diagnostic.Create(
                     @event.IsOverride ? OverrideOfSignal : HidesSignal,
                     @event.Locations[0],
-                    self,
+                    $"{@event.ContainingType.Name}.{@event.Name}",
                     $"{replaced.ContainingType.Name}.{replaced.Name}",
                     name,
-                    fix
+                    replaced.Name
                 )
             );
-        }
-
-        // (the raises of an event by its class: E(...), E.Invoke(...) or
-        // E?.Invoke(...), also of this.E or of another object's, in the
-        // class's own declarations, not a nested type's nor the
-        // generator's; by another object: in a static member, or of one)
-        static (bool Raised, bool ByOther) RaisesOf(
-            IEventSymbol @event,
-            System.Threading.CancellationToken cancellationToken
-        )
-        {
-            var raised = false;
-            var byOther = false;
-            foreach (var reference in @event.ContainingType.DeclaringSyntaxReferences)
-            {
-                if (GTypeClassGenerator.IsGenerated(reference))
-                {
-                    continue;
-                }
-                var declaration = reference.GetSyntax(cancellationToken);
-                foreach (var name in declaration.DescendantNodes().OfType<IdentifierNameSyntax>())
-                {
-                    if (
-                        name.Identifier.ValueText != @event.Name
-                        || name.Ancestors().OfType<BaseTypeDeclarationSyntax>().FirstOrDefault()
-                            != declaration
-                    )
-                    {
-                        continue;
-                    }
-                    ExpressionSyntax expression = name;
-                    if (name.Parent is MemberAccessExpressionSyntax access && access.Name == name)
-                    {
-                        if (access.Expression is BaseExpressionSyntax)
-                        {
-                            continue;
-                        }
-                        expression = access;
-                    }
-                    var raise = expression.Parent switch
-                    {
-                        InvocationExpressionSyntax invocation => invocation.Expression
-                            == expression,
-                        MemberAccessExpressionSyntax
-                        {
-                            Name.Identifier.ValueText: "Invoke",
-                            Parent: InvocationExpressionSyntax
-                        } invoke => invoke.Expression == expression,
-                        ConditionalAccessExpressionSyntax
-                        {
-                            WhenNotNull: InvocationExpressionSyntax
-                            {
-                                Expression: MemberBindingExpressionSyntax
-                                {
-                                    Name.Identifier.ValueText: "Invoke"
-                                },
-                            },
-                        } conditional => conditional.Expression == expression,
-                        _ => false,
-                    };
-                    if (!raise)
-                    {
-                        continue;
-                    }
-                    raised = true;
-                    if (
-                        expression
-                            is MemberAccessExpressionSyntax { Expression: not ThisExpressionSyntax }
-                        || name.Ancestors().OfType<MemberDeclarationSyntax>().FirstOrDefault()
-                            is { } member
-                            && member.Modifiers.Any(x => x.IsKind(SyntaxKind.StaticKeyword))
-                    )
-                    {
-                        byOther = true;
-                    }
-                }
-            }
-            return (raised, byOther);
         }
 
         /// <summary>
@@ -2287,10 +2169,6 @@ namespace GISharp.Analyzers
                     GTypeModel.AttributeOf(@event, GTypeModel.GSignalAttribute) is not null
                     && (@event.IsAbstract || !@event.IsOverride)
                 )
-                // (a private one that its class raises is an event of its
-                // own: no one else adds handlers to it)
-                || @event is { IsOverride: false, DeclaredAccessibility: Accessibility.Private }
-                    && RaisesOf(@event, cancellationToken).Raised
             )
             {
                 return null;
@@ -2370,11 +2248,22 @@ namespace GISharp.Analyzers
                 GTypeModel.IsDefinedInCSharp(@event.ContainingType)
                     ? IsInstalled(signal, cancellationToken)
                     // (of a binding, of metadata: not a proxy class in
-                    // source, whose signal nothing installs)
-                    : @event.DeclaringSyntaxReferences.IsEmpty
+                    // source, whose signal nothing installs; nor an event
+                    // that can't be used, [Obsolete(..., true)], of a signal
+                    // that GISharp doesn't bind, which nothing raises)
+                    : @event.DeclaringSyntaxReferences.IsEmpty && !IsObsoleteError(@event)
             )
                 ? signal.Name
                 : null;
+
+        static bool IsObsoleteError(ISymbol symbol) =>
+            symbol
+                .GetAttributes()
+                .Any(x =>
+                    x.AttributeClass?.ToDisplayString() == "System.ObsoleteAttribute"
+                    && x.ConstructorArguments.Length == 2
+                    && x.ConstructorArguments[1].Value is true
+                );
 
         // (a signal that the generated class init installs, of its event;
         // of a referenced assembly, whose analyzers checked its shape, of
