@@ -184,6 +184,62 @@ After `Stop()`, both can be. Remove a handler (`-=`) when it is no longer
 needed; a handler that a widget connects to its own signal keeps the
 widget alive the same way.
 
+### Windows and rows
+
+So does a handler of a **child** that is a method of the widget (or a lambda
+that uses the widget), which is how most windows are written. The window is
+then never collected, with all that it references, after it is destroyed: GTK
+releases a window's children only when the window itself is freed. Remove
+the handlers when the window is destroyed:
+
+```csharp
+[GType("MyAppCounterWindow")]
+public sealed partial class CounterWindow : Window
+{
+    readonly Button button = new();
+
+    public int Clicks { get; private set; }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        Child = button;
+    }
+
+    void OnClicked(Button sender) => Clicks++;
+
+    // (when the window is shown for the first time)
+    protected override void DoRealize()
+    {
+        base.DoRealize();
+        button.ClickedSignal += OnClicked;
+    }
+
+    // (when it is destroyed)
+    protected override void DoUnrealize()
+    {
+        button.ClickedSignal -= OnClicked;
+        base.DoUnrealize();
+    }
+}
+```
+
+GTK realizes a window before it shows it, and unrealizes it when it destroys
+it, by `Destroy()` as well as by the window's close button. (For the close
+button GTK doesn't call the `Destroy()` of C#, and for `Destroy()` it doesn't
+call `DoCloseRequest()`, so neither is the place for it.)
+
+Connect the handler in `DoRealize()`, not in `DoConstructed()`: GTK can realize
+a window again after it unrealized it, and never unrealizes one that was
+destroyed without being shown. Removing a handler that isn't connected throws.
+
+A `ListBoxRow`, or any other widget that you remove from its parent, leaks the
+same way if a handler of its child is its method. Remove the handler when
+you remove the row, for example in a method of the row that you call then.
+
+A handler of a signal that doesn't use the widget, as a static method, keeps
+nothing alive.
+
 ## DoMeasure() of a ListBoxRow
 
 GTK measures a widget by its layout manager if it has one, and calls the

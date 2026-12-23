@@ -65,8 +65,9 @@ full name.
 ## Names of properties
 
 A property has two names: the one in C#, `WaterLevel`, and its [GObject
-name](define-a-class.md#gobject-names), `water-level`. Methods that take the
-name of a property throw an `ArgumentException` for the C# name, which
+name](define-a-class.md#gobject-names), `water-level`. `GetProperty()`,
+`SetProperty()`, `Notify()`, `BindProperty()` and `Signal.Connect()` (of
+`notify::water-level`) throw an `ArgumentException` for the C# name, which
 `nameof()` gives. A comparison can't:
 
 - `pspec.Name == nameof(WaterLevel)`, in `DoNotify()` or a handler of

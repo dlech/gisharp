@@ -91,6 +91,36 @@ public sealed class ReadingWatcher
     public void Stop() => reading.NotifySignal -= OnNotify;
 }
 
+[GType("MyAppCounterWindow")]
+public sealed partial class CounterWindow : Window
+{
+    readonly Button button = new();
+
+    public int Clicks { get; private set; }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        Child = button;
+    }
+
+    void OnClicked(Button sender) => Clicks++;
+
+    // (when the window is shown for the first time)
+    protected override void DoRealize()
+    {
+        base.DoRealize();
+        button.ClickedSignal += OnClicked;
+    }
+
+    // (when it is destroyed)
+    protected override void DoUnrealize()
+    {
+        button.ClickedSignal -= OnClicked;
+        base.DoUnrealize();
+    }
+}
+
 [GType("MyAppMeasuredRow")]
 public sealed partial class MeasuredRow : ListBoxRow
 {

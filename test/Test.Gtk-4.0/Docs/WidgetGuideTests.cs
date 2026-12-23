@@ -2,6 +2,7 @@
 
 using System;
 using System.IO;
+using System.Runtime.CompilerServices;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
 using GISharp.Lib.Gtk;
@@ -140,6 +141,70 @@ public class WidgetGuideTests
         (reading, watcher) = Watch(stop: true);
         Collect();
         Assert.That((reading.IsAlive, watcher.IsAlive), Is.EqualTo((false, false)));
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference ShowAndClose(bool closeButton)
+    {
+        var window = new CounterWindow();
+        window.Present();
+        Signal.Emit(window.Child!, Signal.Lookup<Button>("clicked"));
+        Assert.That(window.Clicks, Is.EqualTo(1));
+        if (closeButton)
+        {
+            // (what the button does)
+            Assert.That(window.ActivateAction("window.close", null), Is.True);
+        }
+        else
+        {
+            window.Destroy();
+        }
+        Assert.That(window.Visible, Is.False);
+        return new(window);
+    }
+
+    [Test]
+    public void TestDestroyedWindow([Values] bool closeButton)
+    {
+        var window = ShowAndClose(closeButton);
+        for (var i = 0; i < 10 && window.IsAlive; i++)
+        {
+            Collect();
+        }
+        Assert.That(window.IsAlive, Is.False);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference DestroyUnshown()
+    {
+        var window = new CounterWindow();
+        window.Destroy();
+        return new(window);
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference ShowTwice()
+    {
+        var window = new CounterWindow();
+        window.Present();
+        window.Visible = false;
+        window.Unrealize();
+        window.Present();
+        Signal.Emit(window.Child!, Signal.Lookup<Button>("clicked"));
+        Assert.That(window.Clicks, Is.EqualTo(1));
+        window.Destroy();
+        return new(window);
+    }
+
+    [Test]
+    public void TestDestroyedWindowRealizedNeverOrTwice([Values] bool twice)
+    {
+        var window = twice ? ShowTwice() : DestroyUnshown();
+        for (var i = 0; i < 10 && window.IsAlive; i++)
+        {
+            Collect();
+        }
+        Assert.That(window.IsAlive, Is.False);
     }
 
     [Test]
