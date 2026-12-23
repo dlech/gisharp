@@ -862,79 +862,16 @@ namespace GISharp.Analyzers
             ConstructOf(attribute) is 1 or 2;
 
         /// <summary>
-        /// The ParamSpec that GLib takes of the GObject property name for
-        /// a subclass of <paramref name="from"/> (from it up, bound classes
-        /// too), as g_object_class_override_property() looks it up, the
-        /// parents' before the interfaces': of the nearest class that
-        /// installs it, or implements it by a GType interface's (that
-        /// one's); past an override of a parent's. Else <c>null</c>.
+        /// Whether the ParamSpec of a property with [GProperty] (of a class
+        /// or a GType interface) is writable, by its accessors and
+        /// Construct: of a binding, a construct-only property has no
+        /// setter, but is writable.
         /// </summary>
-        internal static ParamSpecFlags? ParamSpecOfParents(INamedTypeSymbol? from, string name)
-        {
-            for (var t = from; t is not null; t = t.BaseType)
-            {
-                foreach (var property in t.GetMembers().OfType<IPropertySymbol>())
-                {
-                    if (property.IsStatic || Of(property) is not { } p || p.Name != name)
-                    {
-                        continue;
-                    }
-                    // (of a class defined in C#, one that the runtime
-                    // installs, GI1201 and GI1202 else)
-                    if (
-                        GTypeModel.IsDefinedInCSharp(t)
-                        && !(p.IsRegistered && p.IsInstance && p.Kind is not null)
-                    )
-                    {
-                        continue;
-                    }
-                    // (one that implements a GType interface's: its
-                    // override redirects to a parent's of the name, if any,
-                    // else to the interface's)
-                    if (p.ImplementsInterfaceGProperty)
-                    {
-                        return ParamSpecOfParents(t.BaseType, name)
-                            ?? FlagsOf(p.InterfaceProperty!, property);
-                    }
-                    if (p.Original is not null)
-                    {
-                        continue;
-                    }
-                    return FlagsOf(property);
-                }
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// The flags of the ParamSpec of a property with [GProperty] (of a
-        /// class or a GType interface) by its accessors and Construct; of a
-        /// binding, a construct-only property has no setter, but is
-        /// writable; of a class of a referenced assembly, whose non-public
-        /// accessors aren't seen, writable by its ConstructProperties
-        /// member too. Named by <paramref name="by"/>, the property of a
-        /// class that implements an interface's.
-        /// </summary>
-        internal static ParamSpecFlags FlagsOf(IPropertySymbol property, IPropertySymbol? by = null)
-        {
-            var attribute = GTypeModel.GPropertyOf(property);
-            var constructOnly = attribute is not null && ConstructOf(attribute) == 2;
-            var type = property.ContainingType;
-            var writable =
-                property.SetMethod is not null
-                || constructOnly && !GTypeModel.IsDefinedInCSharp(type)
-                || property.DeclaringSyntaxReferences.IsEmpty
-                    && GTypeModel.IsDefinedInCSharp(type)
-                    && type.GetTypeMembers("ConstructProperties")
-                        .Any(x => !x.GetMembers(property.Name).IsEmpty);
-            return new ParamSpecFlags(
-                by ?? property,
-                property.Type,
-                property.GetMethod is not null,
-                writable,
-                constructOnly
-            );
-        }
+        internal static bool IsWritable(IPropertySymbol property) =>
+            property.SetMethod is not null
+            || GTypeModel.GPropertyOf(property) is AttributeData attribute
+                && ConstructOf(attribute) == 2
+                && !GTypeModel.IsDefinedInCSharp(property.ContainingType);
 
         // (one that the class can access: e.g. not a private one of the
         // property that it overrides)
@@ -1038,43 +975,6 @@ namespace GISharp.Analyzers
 
 namespace GISharp.Analyzers
 {
-    /// <summary>The flags of the ParamSpec of a property.</summary>
-    sealed class ParamSpecFlags
-    {
-        public ParamSpecFlags(
-            IPropertySymbol property,
-            ITypeSymbol valueType,
-            bool readable,
-            bool writable,
-            bool constructOnly
-        )
-        {
-            Property = property;
-            ValueType = valueType;
-            Readable = readable;
-            Writable = writable;
-            ConstructOnly = constructOnly;
-        }
-
-        /// <summary>
-        /// The property (with [GProperty]) of the class that makes it (of
-        /// one that implements an interface's, that one).
-        /// </summary>
-        public IPropertySymbol Property { get; }
-
-        /// <summary>The type of its value (of an interface's, that one's).</summary>
-        public ITypeSymbol ValueType { get; }
-
-        public bool Readable { get; }
-
-        public bool Writable { get; }
-
-        public bool ConstructOnly { get; }
-
-        /// <summary>Of a binding (not defined in C#).</summary>
-        public bool IsBound => !GTypeModel.IsDefinedInCSharp(Property.ContainingType);
-    }
-
     /// <summary>
     /// The <c>[Range]</c> of a property with <c>[GProperty]</c>, which the
     /// generator makes its ParamSpec's minimum and maximum (with

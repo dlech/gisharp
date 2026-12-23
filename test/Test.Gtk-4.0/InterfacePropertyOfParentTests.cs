@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 
+using System;
+using System.Collections.Generic;
 using GISharp.Lib.Gtk;
 using GISharp.Runtime;
 using NUnit.Framework;
@@ -7,21 +9,64 @@ using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.Gtk
 {
-    // a parent's property of the name of a GType interface's property that
-    // a class implements, which GLib takes for the interface's: one that
-    // fits it (of its type, writable, not construct-only) works, so GI1219
-    // doesn't report it
+    // GI1219's fixes, followed (TestGTypeRules has the code before them):
+    // a class that implements a GType interface's property, whose name a
+    // parent's property had, or that a parent implements, works from C# and
+    // GLib, with notify of each name
     public partial class InterfacePropertyOfParentTests
     {
+        // (GI1219 of [GProperty("orientation")], and of an override of
+        // "dir": another name, and new)
         [GType]
-        partial class FittingParent : Object
+        partial class RenamedParent : Object
         {
-            [GProperty("orientation")]
+            [GProperty("dir")]
+            public virtual partial Orientation Orientation { get; set; }
+        }
+
+        // (one property of each name)
+        [GType]
+        sealed partial class NewChild : RenamedParent, IOrientableImplementation
+        {
+            public new partial Orientation Orientation { get; set; }
+        }
+
+        // (GI1219 of the inherited Orientation, which isn't virtual)
+        [GType]
+        partial class PlainParent : Object
+        {
+            public Orientation Orientation { get; set; }
+        }
+
+        [GType]
+        sealed partial class PlainChild : PlainParent, IOrientableImplementation
+        {
+            public new partial Orientation Orientation { get; set; }
+        }
+
+        // (the same, of a virtual one without [GProperty])
+        [GType]
+        partial class VirtualParent : Object
+        {
+            public virtual Orientation Orientation { get; set; }
+        }
+
+        [GType]
+        sealed partial class VirtualChild : VirtualParent, IOrientableImplementation
+        {
+            public override partial Orientation Orientation { get; set; }
+        }
+
+        // (GI1219 of new: override, the parent's property being the
+        // interface's)
+        [GType]
+        partial class ImplementingParent : Object, IOrientableImplementation
+        {
             public virtual partial Orientation Orientation { get; set; }
         }
 
         [GType]
-        sealed partial class FittingChild : FittingParent, IOrientableImplementation
+        sealed partial class ImplementingChild : ImplementingParent, IOrientableImplementation
         {
             public int Set;
 
@@ -30,22 +75,148 @@ namespace GISharp.Test.Gtk
                 get => field;
                 set
                 {
-                    field = value;
-                    Set++;
+                    if (field != value)
+                    {
+                        field = value;
+                        Set++;
+                        ((Object)this).Notify("orientation");
+                    }
                 }
             }
         }
 
-        [Test]
-        public void TestFittingParentProperty()
+        // (no GI1219 of an interface with methods only that a bound parent
+        // implements: GLib takes the class's)
+        [GType("TestInterfacePropertyOfParentBuildableBox")]
+        sealed partial class BuildableBox : Box, IBuildableImplementation
         {
-            using var obj = new FittingChild();
+            public static int Added;
+
+            void IBuildableImplementation.DoAddChild(Builder builder, Object child, string? type) =>
+                Added++;
+
+            void IBuildableImplementation.DoCustomFinished(
+                Builder builder,
+                Object? child,
+                string tagname,
+                IntPtr data
+            ) { }
+
+            void IBuildableImplementation.DoCustomTagEnd(
+                Builder builder,
+                Object? child,
+                string tagname,
+                IntPtr data
+            ) { }
+
+            UnownedUtf8 IBuildableImplementation.DoGetId() => default;
+
+            Object? IBuildableImplementation.DoGetInternalChild(
+                Builder builder,
+                string childname
+            ) => null;
+
+            void IBuildableImplementation.DoParserFinished(Builder builder) { }
+
+            void IBuildableImplementation.DoSetBuildableProperty(
+                Builder builder,
+                string name,
+                in GISharp.Lib.GObject.Value value
+            ) { }
+
+            void IBuildableImplementation.DoSetId(string id) { }
+        }
+
+        [SetUp]
+        public void SetUp() => GtkDisplay.InitOrIgnore();
+
+        // (the names of the properties notified)
+        static List<string> Notified(Object obj)
+        {
+            var names = new List<string>();
+            obj.NotifySignal += (_, pspec) => names.Add(pspec.Name);
+            return names;
+        }
+
+        [Test]
+        public void TestNewChild()
+        {
+            using var obj = new NewChild();
+            var notified = Notified(obj);
             obj.SetProperty("orientation", Orientation.Vertical);
-            Assert.That(obj.Set, Is.EqualTo(1));
+            Assert.That(obj.Orientation, Is.EqualTo(Orientation.Vertical));
+            Assert.That(((IOrientable)obj).Orientation, Is.EqualTo(Orientation.Vertical));
+            Assert.That(((IOrientable)obj).GetOrientation(), Is.EqualTo(Orientation.Vertical));
+            Assert.That(notified, Is.EqualTo(new[] { "orientation" }));
+            // (the parent's is another)
+            Assert.That(obj.GetProperty("dir"), Is.EqualTo(Orientation.Horizontal));
+            Assert.That(((RenamedParent)obj).Orientation, Is.EqualTo(Orientation.Horizontal));
+            obj.SetProperty("dir", Orientation.Vertical);
+            Assert.That(((RenamedParent)obj).Orientation, Is.EqualTo(Orientation.Vertical));
+            Assert.That(notified, Is.EqualTo(new[] { "orientation", "dir" }));
+            ((RenamedParent)obj).Orientation = Orientation.Horizontal;
+            Assert.That(obj.GetProperty("dir"), Is.EqualTo(Orientation.Horizontal));
+            obj.Orientation = Orientation.Horizontal;
+            Assert.That(obj.GetProperty("orientation"), Is.EqualTo(Orientation.Horizontal));
+            Assert.That(notified, Is.EqualTo(new[] { "orientation", "dir", "dir", "orientation" }));
+        }
+
+        [Test]
+        public void TestPlainChild()
+        {
+            using var obj = new PlainChild();
+            var notified = Notified(obj);
+            obj.SetProperty("orientation", Orientation.Vertical);
             Assert.That(obj.Orientation, Is.EqualTo(Orientation.Vertical));
             Assert.That(((IOrientable)obj).Orientation, Is.EqualTo(Orientation.Vertical));
             ((IOrientable)obj).Orientation = Orientation.Horizontal;
-            Assert.That(obj.Set, Is.EqualTo(2));
+            Assert.That(obj.GetProperty("orientation"), Is.EqualTo(Orientation.Horizontal));
+            Assert.That(notified, Is.EqualTo(new[] { "orientation", "orientation" }));
+        }
+
+        [Test]
+        public void TestVirtualChild()
+        {
+            using var obj = new VirtualChild();
+            var notified = Notified(obj);
+            obj.SetProperty("orientation", Orientation.Vertical);
+            Assert.That(obj.Orientation, Is.EqualTo(Orientation.Vertical));
+            Assert.That(((VirtualParent)obj).Orientation, Is.EqualTo(Orientation.Vertical));
+            ((VirtualParent)obj).Orientation = Orientation.Horizontal;
+            Assert.That(obj.GetProperty("orientation"), Is.EqualTo(Orientation.Horizontal));
+            Assert.That(notified, Is.EqualTo(new[] { "orientation", "orientation" }));
+        }
+
+        [Test]
+        public void TestImplementingChild()
+        {
+            using var obj = new ImplementingChild();
+            var notified = Notified(obj);
+            obj.SetProperty("orientation", Orientation.Vertical);
+            Assert.That(obj.Set, Is.EqualTo(1));
+            Assert.That(obj.Orientation, Is.EqualTo(Orientation.Vertical));
+            Assert.That(((ImplementingParent)obj).Orientation, Is.EqualTo(Orientation.Vertical));
+            ((ImplementingParent)obj).Orientation = Orientation.Horizontal;
+            Assert.That(obj.GetProperty("orientation"), Is.EqualTo(Orientation.Horizontal));
+            Assert.That(((IOrientable)obj).GetOrientation(), Is.EqualTo(Orientation.Horizontal));
+            Assert.That(notified, Is.EqualTo(new[] { "orientation", "orientation" }));
+        }
+
+        [Test]
+        public void TestBuildableBox()
+        {
+            BuildableBox.Added = 0;
+            using var builder = Builder.NewFromString(
+                """
+                <interface>
+                  <object class="TestInterfacePropertyOfParentBuildableBox" id="box">
+                    <child><object class="GtkLabel"/></child>
+                  </object>
+                </interface>
+                """
+            );
+            Assert.That(builder.GetObject("box"), Is.InstanceOf<BuildableBox>());
+            Assert.That(BuildableBox.Added, Is.EqualTo(1));
         }
     }
 }

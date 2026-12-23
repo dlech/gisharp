@@ -533,19 +533,37 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
-        internal static readonly DiagnosticDescriptor InterfacePropertyOfParent = new(
+        internal static readonly DiagnosticDescriptor InterfaceOfBoundParent = new(
             "GI1219",
-            "A parent's property of the name of an implemented interface property must fit the interface's",
-            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, but GLib takes the parent's property '{3}' of that name for it, which {4}: {5}",
+            "A class must not implement a GType interface with GObject properties again that a bound parent implements",
+            "'{0}' implements '{1}' again, which its bound parent '{2}' implements, with the GObject properties {3}: of a property of '{0}' that implements one, '{2}' doesn't see what GLib sets, and of one that it doesn't, C# finds no implementation: don't implement '{4}' in '{0}', and remove the properties of '{0}' that implement those of '{1}'",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
-        internal static readonly DiagnosticDescriptor InterfacePropertyOfBoundParent = new(
+        internal static readonly DiagnosticDescriptor InterfacePropertyOfImplementingParent = new(
             "GI1219",
-            "A parent's property of the name of an implemented interface property must fit the interface's",
-            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, but GLib takes the property '{3}' of the bound parent '{4}' of that name for it, which {5}: don't implement {6} in a subclass of '{4}'",
+            "A class must override the property by which a parent implements a GType interface's property again",
+            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, which its parent implements by '{3}', but doesn't override '{3}', so '{3}' doesn't see what GLib and '{0}' set: {4}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor InterfacePropertyOfParent = new(
+            "GI1219",
+            "A class must not implement an interface's GObject property whose name a parent's property has",
+            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, but the parent's property '{3}' has that GObject name, and GLib takes it for '{1}' (C# and GLib then read and write different properties): {4}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor InterfacePropertyOverridesOther = new(
+            "GI1219",
+            "A property that implements an interface's GObject property must not override a parent's GObject property of another name",
+            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, and overrides '{3}', the GObject property '{4}', so that one C# property stands for both, and the generator notifies only '{2}' when it changes: declare it with new, not override",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -553,8 +571,8 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor InterfacePropertyNotFound = new(
             "GI1219",
-            "A class must have a GObject property of the name of each interface property that it implements",
-            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, by the inherited '{3}', which isn't a GObject property of that name, so GLib finds none for '{0}' and refuses it: declare the property '{4}' in '{0}', with new and the accessors of '{1}', or give '{3}' [GProperty(\"{2}\")]",
+            "A class must declare the property that implements an interface's GObject property",
+            "'{0}' implements '{1}', the GObject property '{2}' of a GType interface, by the inherited '{3}', which the generator doesn't implement it by (only by a property that '{0}' declares), so GLib finds no property '{2}' for '{0}' and refuses it: {4}",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -689,8 +707,10 @@ namespace GISharp.Analyzers
             ConstructNoSetter,
             ConstructInitializer,
             DuplicatePropertyName,
+            InterfaceOfBoundParent,
+            InterfacePropertyOfImplementingParent,
             InterfacePropertyOfParent,
-            InterfacePropertyOfBoundParent,
+            InterfacePropertyOverridesOther,
             InterfacePropertyNotFound,
             SignalEvent,
             SignalName,
@@ -3643,37 +3663,130 @@ namespace GISharp.Analyzers
                 _ => SpecialType.None,
             };
 
-        // GI1219: g_object_class_override_property() of a GType interface's
-        // property (of one that the class implements, not its parent) takes
-        // a parent's property of its name, if any, before the interface's
-        // (also a binding's), and GLib then checks it against the
-        // interface's: of the same type (of a subtype, if the interface's
-        // isn't writable), writable and not construct-only if the
-        // interface's is writable, readable if it's readable. Of the
-        // property that implements it, declared in the class or inherited.
+        // GI1219 of a GType interface that a class lists itself (not only
+        // by a parent), one cause at a time:
+        // - of one with GObject properties that a bound parent implements,
+        //   which it can't implement again (of one with methods only, none:
+        //   GLib takes the class's);
+        // - of one that a parent defined in C# implements, of a property
+        //   of the class that implements one of its GObject properties
+        //   without overriding the parent's (with new, or explicitly): the
+        //   parent's doesn't see what GLib sets;
+        // - else, for each GObject property of it, of a parent's property
+        //   of its name (bound or C#, not an override: the one that
+        //   declares the name), which g_object_class_override_property()
+        //   takes before the interface's, so that C# and GLib read
+        //   different properties;
+        // - else of one that implements it and overrides a parent's GObject
+        //   property of another name: one C# property of two GObject
+        //   properties, of which the generator notifies one;
+        // - else of one that it implements by an inherited property, which
+        //   the generator doesn't override (GLib finds none).
         static void AnalyzeInterfacePropertiesOfParents(SymbolAnalysisContext ctx, GTypeModel model)
         {
             var type = model.Type;
             var inherited = type.BaseType?.AllInterfaces ?? ImmutableArray<INamedTypeSymbol>.Empty;
-            foreach (
-                var iface in model.Interfaces.Where(x =>
-                    !inherited.Contains(x, SymbolEqualityComparer.Default)
-                )
-            )
+            foreach (var iface in model.Interfaces)
             {
-                foreach (var property in iface.GetMembers().OfType<IPropertySymbol>())
+                // (the interface that the class lists, of which iface is,
+                // as written)
+                var listed = type.Interfaces.FirstOrDefault(x =>
+                    SymbolEqualityComparer.Default.Equals(x, iface)
+                    || x.AllInterfaces.Contains(iface, SymbolEqualityComparer.Default)
+                );
+                if (listed is null)
                 {
-                    if (
-                        property.IsStatic
-                        || GTypeModel.GPropertyOf(property) is not AttributeData attribute
+                    continue;
+                }
+                var properties = iface
+                    .GetMembers()
+                    .OfType<IPropertySymbol>()
+                    .Select(x =>
+                        (Property: x, Attribute: x.IsStatic ? null : GTypeModel.GPropertyOf(x))
                     )
+                    .Where(x => x.Attribute is not null)
+                    .Select(x =>
+                        (
+                            x.Property,
+                            Name: (GPropertyModel.NameOf(x.Attribute!) ?? x.Property.Name).Replace(
+                                '_',
+                                '-'
+                            )
+                        )
+                    )
+                    .ToList();
+                if (properties.Count == 0)
+                {
+                    continue;
+                }
+                if (inherited.Contains(iface, SymbolEqualityComparer.Default))
+                {
+                    if (BoundParentImplementing(type.BaseType, iface) is { } bound)
                     {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                InterfaceOfBoundParent,
+                                type.Locations[0],
+                                type.Name,
+                                iface.Name,
+                                bound.Name,
+                                string.Join(", ", properties.Select(x => $"'{x.Name}'")),
+                                listed.Name
+                            )
+                        );
                         continue;
                     }
-                    var name = (GPropertyModel.NameOf(attribute) ?? property.Name).Replace(
-                        '_',
-                        '-'
-                    );
+                    foreach (var (property, name) in properties)
+                    {
+                        if (
+                            type.FindImplementationForInterfaceMember(property)
+                                is not IPropertySymbol implementation
+                            || !SymbolEqualityComparer.Default.Equals(
+                                implementation.ContainingType,
+                                type
+                            )
+                            || type.BaseType?.FindImplementationForInterfaceMember(property)
+                                is not IPropertySymbol parent
+                        )
+                        {
+                            continue;
+                        }
+                        var overrides = false;
+                        for (
+                            var o = implementation.OverriddenProperty;
+                            o is not null;
+                            o = o.OverriddenProperty
+                        )
+                        {
+                            overrides |= SymbolEqualityComparer.Default.Equals(o, parent);
+                        }
+                        if (overrides)
+                        {
+                            continue;
+                        }
+                        var parentName = parent.ExplicitInterfaceImplementations.IsEmpty
+                            ? $"{parent.ContainingType.Name}.{parent.Name}"
+                            : $"{parent.ContainingType.Name}.{iface.Name}.{property.Name}";
+                        var self = Self(type, iface, property, implementation);
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                InterfacePropertyOfImplementingParent,
+                                implementation.Locations[0],
+                                self,
+                                InterfacePropertyName(property),
+                                name,
+                                parentName,
+                                (parent.IsVirtual || parent.IsAbstract || parent.IsOverride)
+                                && !parent.IsSealed
+                                    ? $"declare it 'public override', of '{parentName}'"
+                                    : $"don't implement '{listed.Name}' in '{type.Name}', and remove '{self}': '{type.Name}' then has the implementation of '{parentName}'"
+                            )
+                        );
+                    }
+                    continue;
+                }
+                foreach (var (property, name) in properties)
+                {
                     // (of the property of the class that implements it, if
                     // it declares one, else of the class; none of a CS
                     // error, CS0535 or CS0738)
@@ -3688,124 +3801,160 @@ namespace GISharp.Analyzers
                         implementation.ContainingType,
                         type
                     );
-                    var self =
-                        !declared ? type.Name
-                        : implementation.ExplicitInterfaceImplementations.IsEmpty
-                            ? $"{type.Name}.{implementation.Name}"
-                        : $"{type.Name}.{iface.Name}.{property.Name}";
+                    var self = declared ? Self(type, iface, property, implementation) : type.Name;
                     var location = declared ? implementation.Locations[0] : type.Locations[0];
-                    if (
-                        GPropertyModel.ParamSpecOfParents(type.BaseType, name)
-                        is not ParamSpecFlags parent
-                    )
+                    // (of a property that overrides a parent's GObject
+                    // property, of its name or another)
+                    var overridden =
+                        declared
+                        && implementation.OverriddenProperty is { } o
+                        && GPropertyModel.Of(o) is { IsRegistered: true, IsInstance: true }
+                            ? o
+                            : null;
+                    if (ParentPropertyOfName(type.BaseType, name) is var (parent, owner))
                     {
-                        // (by an inherited property of a class, which the
-                        // generator doesn't override, of no GObject property
-                        // of the name: GLib finds none)
-                        if (!declared && implementation.ContainingType.TypeKind == TypeKind.Class)
-                        {
-                            ctx.ReportDiagnostic(
-                                Diagnostic.Create(
-                                    InterfacePropertyNotFound,
-                                    location,
-                                    type.Name,
-                                    InterfacePropertyName(property),
-                                    name,
-                                    $"{implementation.ContainingType.Name}.{implementation.Name}",
-                                    property.Name
-                                )
-                            );
-                        }
-                        continue;
-                    }
-                    var own = GPropertyModel.FlagsOf(property);
-                    var parentType = parent.ValueType;
-                    var problems = new List<string>();
-                    var fixes = new List<string>();
-                    if (
-                        !IsSameGType(parentType, property.Type)
-                        && (own.Writable || !IsSubtype(parentType, property.Type))
-                    )
-                    {
-                        problems.Add(
-                            $"has the type '{parentType.ToDisplayString()}', not '{property.Type.ToDisplayString()}'"
-                        );
-                        fixes.Add($"be of the type '{property.Type.ToDisplayString()}'");
-                    }
-                    if (own.Writable && !parent.Writable)
-                    {
-                        problems.Add("isn't writable");
-                        fixes.Add("have a setter");
-                    }
-                    else if (own.Writable && !own.ConstructOnly && parent.ConstructOnly)
-                    {
-                        problems.Add("is construct-only");
-                        fixes.Add(
-                            "not be construct-only (remove Construct = GPropertyConstruct.Only)"
-                        );
-                    }
-                    if (own.Readable && !parent.Readable)
-                    {
-                        problems.Add("isn't readable");
-                        fixes.Add("have a getter");
-                    }
-                    if (problems.Count == 0)
-                    {
-                        continue;
-                    }
-                    var parentName =
-                        $"{parent.Property.ContainingType.Name}.{parent.Property.Name}";
-                    // (another name of the parent's, if the class declares
-                    // its own: of an inherited one, it's then
-                    // InterfacePropertyNotFound)
-                    var fix =
-                        $"change '{parentName}' to {string.Join(" and ", fixes)}"
-                        + (declared ? ", or give it another name by its [GProperty]" : "");
-                    ctx.ReportDiagnostic(
-                        parent.IsBound
-                            ? Diagnostic.Create(
-                                InterfacePropertyOfBoundParent,
-                                location,
-                                self,
-                                InterfacePropertyName(property),
-                                name,
-                                parentName,
-                                parent.Property.ContainingType.Name,
-                                string.Join(" and ", problems),
-                                iface.Name
-                            )
-                            : Diagnostic.Create(
+                        var parentName = $"{owner.Name}.{parent.Name}";
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
                                 InterfacePropertyOfParent,
                                 location,
                                 self,
                                 InterfacePropertyName(property),
                                 name,
                                 parentName,
-                                string.Join(" and ", problems),
-                                fix
+                                !SymbolEqualityComparer.Default.Equals(
+                                        owner.ContainingAssembly,
+                                        type.ContainingAssembly
+                                    )
+                                        ? $"don't implement '{listed.Name}' in a subclass of '{owner.Name}'"
+                                    : overridden is not null
+                                        ? $"give '{parentName}' another GObject name, by its [GProperty], and declare '{self}' with new, not override"
+                                    : $"give '{parentName}' another GObject name, by its [GProperty]"
                             )
-                    );
+                        );
+                        continue;
+                    }
+                    if (overridden is not null)
+                    {
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                InterfacePropertyOverridesOther,
+                                location,
+                                self,
+                                InterfacePropertyName(property),
+                                name,
+                                $"{overridden.ContainingType.Name}.{overridden.Name}",
+                                GPropertyModel.Of(overridden)!.Name
+                            )
+                        );
+                        continue;
+                    }
+                    // (by an inherited property of a class, which the
+                    // generator doesn't override, of no GObject property of
+                    // the name: GLib finds none; of a GObject property of
+                    // another name, not by an override, as above)
+                    if (!declared && implementation.ContainingType.TypeKind == TypeKind.Class)
+                    {
+                        var overridable =
+                            (
+                                implementation.IsVirtual
+                                || implementation.IsAbstract
+                                || implementation.IsOverride
+                            )
+                            && !implementation.IsSealed
+                            && GPropertyModel.Of(implementation) is not { IsRegistered: true };
+                        ctx.ReportDiagnostic(
+                            Diagnostic.Create(
+                                InterfacePropertyNotFound,
+                                location,
+                                type.Name,
+                                InterfacePropertyName(property),
+                                name,
+                                $"{implementation.ContainingType.Name}.{implementation.Name}",
+                                overridable
+                                    ? $"override '{implementation.Name}' in '{type.Name}'"
+                                    : $"declare the property '{property.Name}' in '{type.Name}', with new and the accessors of '{InterfacePropertyName(property)}'"
+                            )
+                        );
+                    }
                 }
             }
         }
 
-        // (of the same GType: of the same type, or both strings, as
-        // string, Utf8 and Filename are G_TYPE_STRING)
-        static bool IsSameGType(ITypeSymbol type, ITypeSymbol other) =>
-            SymbolEqualityComparer.Default.Equals(type, other)
-            || GTypeModel.ParamKindOf(type) is ParamKind.String
-                && GTypeModel.ParamKindOf(other) is ParamKind.String;
+        // (a property of the class that implements an interface's, as
+        // written)
+        static string Self(
+            INamedTypeSymbol type,
+            INamedTypeSymbol iface,
+            IPropertySymbol property,
+            IPropertySymbol implementation
+        ) =>
+            implementation.ExplicitInterfaceImplementations.IsEmpty
+                ? $"{type.Name}.{implementation.Name}"
+                : $"{type.Name}.{iface.Name}.{property.Name}";
 
-        static bool IsSubtype(ITypeSymbol type, ITypeSymbol of)
+        // (the nearest bound class, from from up, that implements iface)
+        static INamedTypeSymbol? BoundParentImplementing(
+            INamedTypeSymbol? from,
+            INamedTypeSymbol iface
+        )
         {
-            for (var t = type; t is not null; t = t.BaseType)
+            for (var t = from; t is not null; t = t.BaseType)
             {
-                if (SymbolEqualityComparer.Default.Equals(t, of))
+                if (
+                    !GTypeModel.IsDefinedInCSharp(t)
+                    && t.AllInterfaces.Contains(iface, SymbolEqualityComparer.Default)
+                )
                 {
-                    return true;
+                    return t;
                 }
             }
-            return type.AllInterfaces.Any(x => SymbolEqualityComparer.Default.Equals(x, of));
+            return null;
+        }
+
+        // (a parent's GObject property of the name, from from up, bound
+        // classes too: its own, not an override (the one that declares the
+        // name), or of a GType interface that it lists; of a class defined
+        // in C#, one that the runtime installs, GI1201 and GI1202 else;
+        // with the class that has it)
+        static (IPropertySymbol Property, INamedTypeSymbol Owner)? ParentPropertyOfName(
+            INamedTypeSymbol? from,
+            string name
+        )
+        {
+            for (var t = from; t is not null; t = t.BaseType)
+            {
+                var csharp = GTypeModel.IsDefinedInCSharp(t);
+                foreach (var property in t.GetMembers().OfType<IPropertySymbol>())
+                {
+                    if (
+                        !property.IsStatic
+                        && GPropertyModel.Of(property) is { Original: null } p
+                        && p.Name == name
+                        && (!csharp || p.IsRegistered && p.IsInstance && p.Kind is not null)
+                    )
+                    {
+                        return (property, t);
+                    }
+                }
+                foreach (var iface in t.Interfaces.SelectMany(x => x.AllInterfaces.Add(x)))
+                {
+                    foreach (var property in iface.GetMembers().OfType<IPropertySymbol>())
+                    {
+                        if (
+                            !property.IsStatic
+                            && GTypeModel.GPropertyOf(property) is AttributeData attribute
+                            && GPropertyModel.IsGTypeInterface(iface)
+                            && (GPropertyModel.NameOf(attribute) ?? property.Name).Replace('_', '-')
+                                == name
+                        )
+                        {
+                            return (property, t);
+                        }
+                    }
+                }
+            }
+            return null;
         }
 
         // the GObject names of the properties that a class has from its
