@@ -5,6 +5,10 @@
 Returns the names of the artists which are displayed
 in the credits page.
 </summary>
+<value>
+a copy of the strings: changing an element of the array has no
+effect until the array is assigned to the property
+</value>
 </member>
 
 <member name='AboutDialog.Authors'>
@@ -12,6 +16,10 @@ in the credits page.
 Returns the names of the authors which are displayed
 in the credits page.
 </summary>
+<value>
+a copy of the strings: changing an element of the array has no
+effect until the array is assigned to the property
+</value>
 </member>
 
 <member name='AboutDialog.Comments'>
@@ -31,6 +39,10 @@ Returns the copyright string.
 Returns the name of the documenters which are displayed
 in the credits page.
 </summary>
+<value>
+a copy of the strings: changing an element of the array has no
+effect until the array is assigned to the property
+</value>
 </member>
 
 <member name='AboutDialog.License'>

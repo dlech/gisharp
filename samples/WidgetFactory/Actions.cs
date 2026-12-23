@@ -373,10 +373,8 @@ namespace GISharp.Samples.WidgetFactory
                 Logo = new IconPaintable(logoFile, 64, 1),
                 Title = "About GTK Widget Factory",
             };
-            using var authors = new Strv<Utf8>("Andrea Cimitan", "Cosimo Cecchi");
-            dialog.Authors = authors;
-            using var maintainers = new Strv<Utf8>("The GTK Team");
-            dialog.AddCreditSection("Maintained by", maintainers);
+            dialog.Authors = ["Andrea Cimitan", "Cosimo Cecchi"];
+            dialog.AddCreditSection("Maintained by", ["The GTK Team"]);
             dialog.Present();
         }
 

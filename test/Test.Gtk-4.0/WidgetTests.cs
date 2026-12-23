@@ -180,6 +180,17 @@ namespace GISharp.Test.Gtk
             var label = new Label(null);
             label.SetProperty("css-classes", new[] { "a", "b" });
             Assert.That(label.GetProperty("css-classes"), Is.EqualTo(new[] { "a", "b" }));
+
+            label.CssClasses = ["ü"];
+            Assert.That(label.CssClasses, Is.EqualTo(new[] { "ü" }));
+            label.CssClasses = [.. label.CssClasses, "d"];
+            Assert.That(label.HasCssClass("d"), Is.True);
+            // (a copy)
+            label.CssClasses[0] = "e";
+            Assert.That(label.HasCssClass("e"), Is.False);
+            label.CssClasses = [];
+            Assert.That(label.CssClasses, Is.Empty);
+            Assert.That(() => label.CssClasses = null!, Throws.ArgumentNullException);
         }
 
         [Test]

@@ -120,7 +120,7 @@ class `.aboutdialog`.</doc>
         <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1557">Returns the names of the artists which are displayed
 in the credits page.</doc>
         <source-position filename="gtk/gtkaboutdialog.h" line="167" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1564">A
   `NULL`-terminated string array containing the artists</doc>
           <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
@@ -139,7 +139,7 @@ in the credits page.</doc>
         <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1557">Returns the names of the artists which are displayed
 in the credits page.</doc>
         <source-position filename="gtk/gtkaboutdialog.h" line="167" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1564">A
   `NULL`-terminated string array containing the artists</doc>
           <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
@@ -158,7 +158,7 @@ in the credits page.</doc>
         <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1470">Returns the names of the authors which are displayed
 in the credits page.</doc>
         <source-position filename="gtk/gtkaboutdialog.h" line="157" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1477">A
   `NULL`-terminated string array containing the authors</doc>
           <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
@@ -177,7 +177,7 @@ in the credits page.</doc>
         <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1470">Returns the names of the authors which are displayed
 in the credits page.</doc>
         <source-position filename="gtk/gtkaboutdialog.h" line="157" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1477">A
   `NULL`-terminated string array containing the authors</doc>
           <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
@@ -256,7 +256,7 @@ in the credits page.</doc>
         <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1513">Returns the name of the documenters which are displayed
 in the credits page.</doc>
         <source-position filename="gtk/gtkaboutdialog.h" line="162" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1520">A
   `NULL`-terminated string array containing the documenters</doc>
           <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
@@ -275,7 +275,7 @@ in the credits page.</doc>
         <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1513">Returns the name of the documenters which are displayed
 in the credits page.</doc>
         <source-position filename="gtk/gtkaboutdialog.h" line="162" />
-        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
           <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1520">A
   `NULL`-terminated string array containing the documenters</doc>
           <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
@@ -642,7 +642,7 @@ in the "Credits" page.</doc>
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1577">an about dialog</doc>
             <type name="AboutDialog" c:type="GtkAboutDialog*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="artists" transfer-ownership="none" gs:managed-name="artists" direction="in">
+          <parameter name="artists" transfer-ownership="none" nullable="1" gs:managed-name="artists" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1578">the authors of the artwork
   of the application</doc>
             <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
@@ -651,7 +651,7 @@ in the "Credits" page.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="artists" transfer-ownership="none" gs:managed-name="artists" direction="in">
+          <parameter name="artists" transfer-ownership="none" nullable="1" gs:managed-name="artists" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1578">the authors of the artwork
   of the application</doc>
             <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
@@ -672,7 +672,7 @@ in the "Credits" page of the about dialog.</doc>
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1490">an about dialog</doc>
             <type name="AboutDialog" c:type="GtkAboutDialog*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="authors" transfer-ownership="none" gs:managed-name="authors" direction="in">
+          <parameter name="authors" transfer-ownership="none" nullable="1" gs:managed-name="authors" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1491">the authors of the application</doc>
             <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
               <type name="utf8" c:type="char*" gs:is-pointer="1" />
@@ -680,7 +680,7 @@ in the "Credits" page of the about dialog.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="authors" transfer-ownership="none" gs:managed-name="authors" direction="in">
+          <parameter name="authors" transfer-ownership="none" nullable="1" gs:managed-name="authors" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1491">the authors of the application</doc>
             <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
               <type name="utf8" c:type="char*" gs:is-pointer="1" />
@@ -750,7 +750,7 @@ in the "Credits" page.</doc>
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1533">an about dialog</doc>
             <type name="AboutDialog" c:type="GtkAboutDialog*" gs:is-pointer="1" />
           </instance-parameter>
-          <parameter name="documenters" transfer-ownership="none" gs:managed-name="documenters" direction="in">
+          <parameter name="documenters" transfer-ownership="none" nullable="1" gs:managed-name="documenters" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1534">the authors of the documentation
   of the application</doc>
             <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
@@ -759,7 +759,7 @@ in the "Credits" page.</doc>
           </parameter>
         </parameters>
         <gs:managed-parameters>
-          <parameter name="documenters" transfer-ownership="none" gs:managed-name="documenters" direction="in">
+          <parameter name="documenters" transfer-ownership="none" nullable="1" gs:managed-name="documenters" direction="in">
             <doc xml:space="preserve" filename="gtk/gtkaboutdialog.c" line="1534">the authors of the documentation
   of the application</doc>
             <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">

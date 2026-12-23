@@ -19,11 +19,11 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Artists']/*" />
         [GISharp.Runtime.GPropertyAttribute("artists")]
-        public GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> Artists { get => GetArtists(); set => SetArtists(value); }
+        public string[]? Artists { get => GetArtists() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetArtists(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value)); }
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Authors']/*" />
         [GISharp.Runtime.GPropertyAttribute("authors")]
-        public GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> Authors { get => GetAuthors(); set => SetAuthors(value); }
+        public string[]? Authors { get => GetAuthors() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetAuthors(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value)); }
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Comments']/*" />
         [GISharp.Runtime.GPropertyAttribute("comments")]
@@ -35,7 +35,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Documenters']/*" />
         [GISharp.Runtime.GPropertyAttribute("documenters")]
-        public GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> Documenters { get => GetDocumenters(); set => SetDocumenters(value); }
+        public string[]? Documenters { get => GetDocumenters() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetDocumenters(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value)); }
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.License']/*" />
         [GISharp.Runtime.GPropertyAttribute("license")]
@@ -1021,7 +1021,7 @@ namespace GISharp.Lib.Gtk
         /* <array type="const char* const*" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern byte** gtk_about_dialog_get_artists(
         /* <type name="AboutDialog" type="GtkAboutDialog*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1054,7 +1054,7 @@ namespace GISharp.Lib.Gtk
         /* <array type="const char* const*" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern byte** gtk_about_dialog_get_authors(
         /* <type name="AboutDialog" type="GtkAboutDialog*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1145,7 +1145,7 @@ namespace GISharp.Lib.Gtk
         /* <array type="const char* const*" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern byte** gtk_about_dialog_get_documenters(
         /* <type name="AboutDialog" type="GtkAboutDialog*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1508,7 +1508,7 @@ namespace GISharp.Lib.Gtk
         /* <array type="const char**" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" type="char*" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         byte** artists);
         partial void CheckSetArtistsArgs(GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> artists);
 
@@ -1546,7 +1546,7 @@ namespace GISharp.Lib.Gtk
         /* <array type="const char**" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" type="char*" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         byte** authors);
         partial void CheckSetAuthorsArgs(GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> authors);
 
@@ -1675,7 +1675,7 @@ namespace GISharp.Lib.Gtk
         /* <array type="const char**" zero-terminated="1" is-pointer="1">
 *   <type name="utf8" type="char*" is-pointer="1" />
 * </array> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         byte** documenters);
         partial void CheckSetDocumentersArgs(GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> documenters);
 

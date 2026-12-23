@@ -71,7 +71,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.CssClasses']/*" />
         [GISharp.Runtime.GPropertyAttribute("css-classes")]
-        public GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8> CssClasses { get => GetCssClasses(); set => SetCssClasses(value); }
+        public string[] CssClasses { get => GetCssClasses().ToStringArray(); set => SetCssClasses(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value ?? throw new System.ArgumentNullException(nameof(value)))); }
 
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.CssName']/*" />
         [GISharp.Runtime.GPropertyAttribute("css-name", Construct = GISharp.Runtime.GPropertyConstruct.Only)]

@@ -157,6 +157,10 @@ realized yet.
 <summary>
 Returns the list of style classes applied to the widget.
 </summary>
+<value>
+a copy of the strings: changing an element of the array has no
+effect until the array is assigned to the property
+</value>
 </member>
 
 <member name='Widget.CssName'>
