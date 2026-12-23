@@ -803,9 +803,14 @@ namespace GISharp.Lib.GObject
                 return null;
             }
             // the class of the parent's proxy if the parent is wrapped by an
-            // interface proxy itself
+            // interface proxy itself (by its registration, not by
+            // reflection, which NativeAOT can break)
             var parentClass = parentType.IsInterface
-                ? parentType.GetNestedType("Proxy", NonPublic)?.BaseType ?? typeof(Object)
+                ? (
+                    GTypeRegistry.TryGet(parentType, out var parentEntry)
+                        ? parentEntry.ProxyBase
+                        : null
+                ) ?? typeof(Object)
                 : parentType;
 
             var candidates = new System.Collections.Generic.List<Type>();
@@ -831,14 +836,12 @@ namespace GISharp.Lib.GObject
                     }
                     // the generated proxy derives from the interface's
                     // prerequisite class, which must not be less than the
-                    // parent
-                    var proxyBase = interfaceType.GetNestedType("Proxy", NonPublic)?.BaseType;
-                    if (proxyBase is null || !parentClass.IsAssignableFrom(proxyBase))
-                    {
-                        continue;
-                    }
+                    // parent (by its registration)
                     if (
-                        !GTypeRegistry.TryGet(interfaceType, out var entry) || entry.Factory is null
+                        !GTypeRegistry.TryGet(interfaceType, out var entry)
+                        || entry.Factory is null
+                        || entry.ProxyBase is not Type proxyBase
+                        || !parentClass.IsAssignableFrom(proxyBase)
                     )
                     {
                         continue;
