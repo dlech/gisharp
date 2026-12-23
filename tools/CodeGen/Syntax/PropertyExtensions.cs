@@ -225,11 +225,11 @@ namespace GISharp.CodeGen.Syntax
                 .WithLeadingTrivia(trivia);
         }
 
-        // a zero-terminated array of strings (a GStrv)
         // (that of any reference type, unless a fixup says that it never is)
         static bool IsNullable(this Property property) =>
             (property.IsStrv() || !property.Type.IsValueType()) && !property.IsNeverNull;
 
+        // a zero-terminated array of strings (a GStrv)
         static bool IsStrv(this Property property) =>
             property.Type is Gir.Array { IsZeroTerminated: true } array
             && array.TypeParameters.Single().GirName is "utf8" or "filename";

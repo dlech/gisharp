@@ -77,6 +77,46 @@ namespace GISharp.Test.Gio
             Assert.That(app2.Run("--not-an-option"), Is.Not.Zero);
         }
 
+        [System.Runtime.InteropServices.DllImport("libc")]
+        static extern int setenv(byte[] name, byte[] value, int overwrite);
+
+        [System.Runtime.InteropServices.DllImport("libc")]
+        static extern int unsetenv(byte[] name);
+
+        [Test]
+        [Platform("Linux")]
+        public void TestRunWithEncodingOfFileNames()
+        {
+            // (an argument that isn't a file name can have other characters)
+            Assume.That(Environment.GetEnvironmentVariable("G_FILENAME_ENCODING"), Is.Null);
+            var variable = "G_FILENAME_ENCODING\0"u8.ToArray();
+            Exception? exception = null;
+            // (GLib reads the variable once in each thread)
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    using var app = new Application(null, ApplicationFlags.NonUnique);
+                    app.Run("--name=€");
+                }
+                catch (Exception ex)
+                {
+                    exception = ex;
+                }
+            });
+            _ = setenv(variable, "ISO-8859-1\0"u8.ToArray(), 1);
+            try
+            {
+                thread.Start();
+                thread.Join();
+            }
+            finally
+            {
+                _ = unsetenv(variable);
+            }
+            Assert.That(exception, Is.Null);
+        }
+
         [Test]
         public void TestRunAwait()
         {

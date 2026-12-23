@@ -537,8 +537,8 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         /// <remarks>
         /// They have a lower priority than the declaration itself, so that a
-        /// call that compiles without them (e.g. with <c>default</c>, or with
-        /// a Strv, which converts to both) is of the declaration as before.
+        /// call that compiles without them (e.g. with <c>default</c>) is of the
+        /// declaration as before.
         /// </remarks>
         internal static IEnumerable<T> WithStringArrayOverload<T>(
             this GICallable callable,

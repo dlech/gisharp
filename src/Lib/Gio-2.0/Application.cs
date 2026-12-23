@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 
 using System;
+using System.Linq;
 using System.Threading;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
@@ -43,7 +44,11 @@ namespace GISharp.Lib.Gio
             {
                 program = program[..^4];
             }
-            using var argv = new Strv<Filename>([program, .. args]);
+            // (.NET decoded them as UTF-8, whatever the encoding of file names
+            // is, and not every one is a file name)
+            using var argv = new Strv<Filename>(
+                new[] { program }.Concat(args).Select(System.Text.Encoding.UTF8.GetBytes).ToArray()
+            );
             var oldSyncContext = SynchronizationContext.Current;
             try
             {

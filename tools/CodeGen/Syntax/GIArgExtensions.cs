@@ -856,14 +856,16 @@ namespace GISharp.CodeGen.Syntax
         /// <summary>
         /// Tests if an argument of an unmanaged callback is a struct that the
         /// caller allocates and the managed callback fills in, e.g. the
-        /// GdkRectangle of GtkOverlay::get-child-position.
+        /// GdkRectangle of GtkOverlay::get-child-position; not a GValue, which
+        /// the caller may have initialized to the type that it is to hold.
         /// </summary>
         static bool IsCallbackOutStruct(this GIArg arg) =>
             arg.Direction == "out"
             && arg.IsCallerAllocates
             && arg.Type is not Gir.Array
             && arg.Type.IsValueType()
-            && arg.Type.Interface is Record;
+            && arg.Type.Interface is Record
+            && arg.Type.GetManagedType() != "GISharp.Lib.GObject.Value";
 
         /// <summary>
         /// Gets the statements of an unmanaged callback that marshal an
@@ -881,6 +883,14 @@ namespace GISharp.CodeGen.Syntax
                 // virtual methods are written back otherwise, which don't get
                 // here)
                 throw new NotSupportedException($"{arg.Type.GirName} passed by reference");
+            }
+            if (
+                arg.Direction == "out"
+                && arg.IsCallerAllocates
+                && arg.Type.GetManagedType() == "GISharp.Lib.GObject.Value"
+            )
+            {
+                throw new NotSupportedException("a GValue that a callback fills in");
             }
             if (arg.IsCallbackOutStruct())
             {

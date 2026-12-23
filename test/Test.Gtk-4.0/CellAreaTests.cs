@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using System.Reflection;
 using GISharp.Lib.Gtk;
 using NUnit.Framework;
 using Rectangle = GISharp.Lib.Gdk.Rectangle;
@@ -27,6 +28,12 @@ namespace GISharp.Test.Gtk
                 out _
             );
             Assert.That(cell, Is.Null);
+            // (and is declared so)
+            var method = typeof(CellArea).GetMethod(nameof(CellArea.GetCellAtPosition))!;
+            Assert.That(
+                new NullabilityInfoContext().Create(method.ReturnParameter).ReadState,
+                Is.EqualTo(NullabilityState.Nullable)
+            );
         }
     }
 #pragma warning restore CS0612, CS0618

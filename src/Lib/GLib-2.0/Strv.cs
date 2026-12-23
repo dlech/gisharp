@@ -143,20 +143,26 @@ namespace GISharp.Lib.GLib
             {
                 throw new ArgumentException("All array elements must be non-null.", nameof(value));
             }
+            // (each before the array is allocated: one may not be a file name)
+            var strings = value.Select(NewElement).ToArray();
             var strv_ = (IntPtr*)GMarshal.Alloc((value.Length + 1) * IntPtr.Size);
             for (int i = 0; i < value.Length; i++)
             {
-                strv_[i] = new Utf8(value[i]).Take();
+                strv_[i] = strings[i].Take();
             }
             strv_[value.Length] = IntPtr.Zero;
             return strv_;
         }
 
+        static ByteString NewElement(string value) =>
+            typeof(T) == typeof(Filename) ? new Filename(value) : new Utf8(value);
+
         /// <summary>
         /// Creates a new unmanaged string array.
         /// </summary>
         /// <remarks>
-        /// Strings will be converted to UTF-8 regardless of the type parameter.
+        /// Strings will be converted to the encoding of file names if the type
+        /// parameter is <see cref="Filename"/>, and to UTF-8 otherwise.
         /// </remarks>
         public Strv(params string[] value)
             : this((IntPtr)NewFromManaged(value), value.Length, Transfer.Full) { }
@@ -169,7 +175,16 @@ namespace GISharp.Lib.GLib
             var strings = new string[Length];
             for (var i = 0; i < strings.Length; i++)
             {
-                strings[i] = Marshal.PtrToStringUTF8(((IntPtr*)UnsafeHandle)[i])!;
+                var string_ = ((IntPtr*)UnsafeHandle)[i];
+                if (typeof(T) == typeof(Filename))
+                {
+                    using var filename = new Filename(string_, Transfer.None);
+                    strings[i] = filename.ToString();
+                }
+                else
+                {
+                    strings[i] = Marshal.PtrToStringUTF8(string_)!;
+                }
             }
             GC.KeepAlive(this);
             return strings;

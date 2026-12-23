@@ -2418,6 +2418,15 @@ namespace GISharp.Test.CodeGen
                       <property name="busy" transfer-ownership="none"><type name="gboolean"/></property>
                     </class>
                     <record name="ThingClass" c:type="GThingClass" glib:is-gtype-struct-for="Thing"/>
+                    <record name="Value" c:type="GValue"><field name="g_type" readable="0" private="1"><type name="gint"/></field></record>
+                    <class name="Filled" parent="Object" c:type="GFilled" glib:type-name="GFilled" glib:get-type="g_filled_get_type">
+                      <glib:signal name="fill" when="last">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="value" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Value" c:type="GValue*"/></parameter>
+                        </parameters>
+                      </glib:signal>
+                    </class>
                     <class name="SubThing" parent="Thing" c:type="GSubThing" glib:type-name="GSubThing" glib:get-type="g_sub_thing_get_type">
                       <property name="label" writable="1" transfer-ownership="none"><type name="utf8"/></property>
                     </class>
@@ -2472,6 +2481,12 @@ namespace GISharp.Test.CodeGen
                     )
                 )
             );
+
+            // (the caller may have initialized the GValue)
+            var filled = members("Filled");
+            Assert.That(filled, Does.Contain("FillSignal"));
+            Assert.That(filled, Does.Not.Contain("outvarvalue"));
+            Assert.That(filled, Does.Contain("ObsoleteAttribute").Or.Contain("Obsolete("));
 
             var sub = members("SubThing");
             // (hides the parent's; has the parent's properties, its own label
