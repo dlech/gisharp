@@ -64,6 +64,9 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.CharsInLine']/*" />
         public readonly int CharsInLine { get => GetCharsInLine(); }
 
+        /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.ChildAnchor']/*" />
+        public readonly GISharp.Lib.Gtk.TextChildAnchor? ChildAnchor { get => GetChildAnchor(); }
+
         /// <include file="TextIter.xmldoc" path="declaration/member[@name='TextIter.Line']/*" />
         public int Line { readonly get => GetLine(); set => SetLine(value); }
 
@@ -2454,6 +2457,44 @@ namespace GISharp.Lib.Gtk
                 var ret_ = gtk_text_iter_get_chars_in_line(iter_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
                 var ret = (int)ret_;
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// If the location at @iter contains a child anchor, the
+        /// anchor is returned.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Otherwise, %NULL is returned.
+        /// </para>
+        /// </remarks>
+        /// <param name="iter">
+        /// an iterator
+        /// </param>
+        /// <returns>
+        /// the anchor at @iter
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TextChildAnchor" type="GtkTextChildAnchor*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* gtk_text_iter_get_child_anchor(
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* iter);
+        readonly partial void CheckGetChildAnchorArgs();
+
+        private readonly GISharp.Lib.Gtk.TextChildAnchor? GetChildAnchor()
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* this_ = &this)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in this, "this");
+                CheckGetChildAnchorArgs();
+                var iter_ = this_;
+                var ret_ = gtk_text_iter_get_child_anchor(iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gtk.TextChildAnchor.GetInstance<GISharp.Lib.Gtk.TextChildAnchor>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
                 return ret;
             }
         }

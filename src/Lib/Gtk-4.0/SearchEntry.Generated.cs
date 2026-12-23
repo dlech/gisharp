@@ -167,7 +167,7 @@ namespace GISharp.Lib.Gtk
             /// The contents of the entry.
             /// </summary>
             [GISharp.Runtime.GProperty("text")]
-            public string? Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
+            public string Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
 
             /// <summary>
             /// Number of characters to leave space for in the entry.
@@ -751,7 +751,7 @@ namespace GISharp.Lib.Gtk
 
         /// <inheritdoc />
         [GISharp.Runtime.GPropertyAttribute("text")]
-        public string? Text { get => (string?)GetProperty("text")!; set => SetProperty("text", value); }
+        public string Text { get => (string)GetProperty("text")!; set => SetProperty("text", value); }
 
         /// <inheritdoc />
         [GISharp.Runtime.GPropertyAttribute("width-chars")]

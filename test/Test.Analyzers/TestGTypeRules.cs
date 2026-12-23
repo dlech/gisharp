@@ -7252,18 +7252,18 @@ namespace GISharp.Test.Analyzers
                 Usings
                     + """
                     [GType]
-                    sealed partial class Anchored : GISharp.Lib.Gtk.TextBuffer
+                    sealed partial class Paged : GISharp.Lib.Gtk.PrintOperation
                     {
-                        [GSignal("insert-child-anchor")]
-                        public event Action? Anchor;
+                        [GSignal("request-page-setup")]
+                        public event Action? PageSetup;
 
-                        void Raise() => Anchor?.Invoke();
+                        void Raise() => PageSetup?.Invoke();
                     }
                     """
             );
             Assert.That(
                 Of(diagnostics, "GI1210"),
-                Is.EqualTo(new[] { "Anchor: GI1210" }),
+                Is.EqualTo(new[] { "PageSetup: GI1210" }),
                 string.Join("\n", diagnostics)
             );
         }
@@ -7304,11 +7304,11 @@ namespace GISharp.Test.Analyzers
                 Usings
                     + """
                     [GType]
-                    sealed partial class Hider : GISharp.Lib.Gtk.TextBuffer
+                    sealed partial class Hider : GISharp.Lib.Gtk.PrintOperation
                     {
-                        public new event Action? InsertChildAnchorSignal;
+                        public new event Action? RequestPageSetupSignal;
 
-                        void Raise() => InsertChildAnchorSignal?.Invoke();
+                        void Raise() => RequestPageSetupSignal?.Invoke();
                     }
                     """
             );

@@ -288,6 +288,71 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.GType gtk_cell_renderer_get_type();
 
         /// <summary>
+        /// Gets the aligned area used by @cell inside @cell_area. Used for finding
+        /// the appropriate edit and focus rectangle.
+        /// </summary>
+        /// <param name="cell">
+        /// a `GtkCellRenderer` instance
+        /// </param>
+        /// <param name="widget">
+        /// the `GtkWidget` this cell will be rendering to
+        /// </param>
+        /// <param name="flags">
+        /// render flags
+        /// </param>
+        /// <param name="cellArea">
+        /// cell area which would be passed to gtk_cell_renderer_render()
+        /// </param>
+        /// <param name="alignedArea">
+        /// the return location for the space inside @cell_area
+        ///                that would actually be used to render.
+        /// </param>
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_cell_renderer_get_aligned_area(
+        /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+        /* <type name="CellRendererState" type="GtkCellRendererState" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.CellRendererState flags,
+        /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Rectangle* cellArea,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* alignedArea);
+        partial void CheckGetAlignedAreaArgs(GISharp.Lib.Gtk.Widget widget, GISharp.Lib.Gtk.CellRendererState flags, in GISharp.Lib.Gdk.Rectangle cellArea);
+
+        /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.GetAlignedArea(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.CellRendererState,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)']/*" />
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void GetAlignedArea(GISharp.Lib.Gtk.Widget widget, GISharp.Lib.Gtk.CellRendererState flags, in GISharp.Lib.Gdk.Rectangle cellArea, out GISharp.Lib.Gdk.Rectangle alignedArea)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* alignedArea_ = &alignedArea)
+            {
+                fixed (GISharp.Lib.Gdk.Rectangle* cellArea_ = &cellArea)
+                {
+                    CheckGetAlignedAreaArgs(widget, flags, cellArea);
+                    var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
+                    var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
+                    var flags_ = (GISharp.Lib.Gtk.CellRendererState)flags;
+                    System.Runtime.CompilerServices.Unsafe.SkipInit(out alignedArea);
+                    gtk_cell_renderer_get_aligned_area(cell_, widget_, flags_, cellArea_, alignedArea_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(widget);
+                }
+            }
+        }
+
+        /// <summary>
         /// Fills in @xalign and @yalign with the appropriate values of @cell.
         /// </summary>
         /// <param name="cell">
@@ -1170,6 +1235,83 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Invokes the virtual render function of the `GtkCellRenderer`. The three
+        /// passed-in rectangles are areas in @cr. Most renderers will draw within
+        /// @cell_area; the xalign, yalign, xpad, and ypad fields of the `GtkCellRenderer`
+        /// should be honored with respect to @cell_area. @background_area includes the
+        /// blank space around the cell, and also the area containing the tree expander;
+        /// so the @background_area rectangles for all cells tile to cover the entire
+        /// @window.
+        /// </summary>
+        /// <param name="cell">
+        /// a `GtkCellRenderer`
+        /// </param>
+        /// <param name="snapshot">
+        /// a `GtkSnapshot` to draw to
+        /// </param>
+        /// <param name="widget">
+        /// the widget owning @window
+        /// </param>
+        /// <param name="backgroundArea">
+        /// entire cell area (including tree expanders and maybe
+        ///    padding on the sides)
+        /// </param>
+        /// <param name="cellArea">
+        /// area normally rendered by a cell renderer
+        /// </param>
+        /// <param name="flags">
+        /// flags that affect rendering
+        /// </param>
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_cell_renderer_snapshot(
+        /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
+        /* <type name="Snapshot" type="GtkSnapshot*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot,
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+        /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Rectangle* backgroundArea,
+        /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Rectangle* cellArea,
+        /* <type name="CellRendererState" type="GtkCellRendererState" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.CellRendererState flags);
+        partial void CheckSnapshotArgs(GISharp.Lib.Gtk.Snapshot snapshot, GISharp.Lib.Gtk.Widget widget, in GISharp.Lib.Gdk.Rectangle backgroundArea, in GISharp.Lib.Gdk.Rectangle cellArea, GISharp.Lib.Gtk.CellRendererState flags);
+
+        /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.Snapshot(GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState)']/*" />
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void Snapshot(GISharp.Lib.Gtk.Snapshot snapshot, GISharp.Lib.Gtk.Widget widget, in GISharp.Lib.Gdk.Rectangle backgroundArea, in GISharp.Lib.Gdk.Rectangle cellArea, GISharp.Lib.Gtk.CellRendererState flags)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* cellArea_ = &cellArea)
+            {
+                fixed (GISharp.Lib.Gdk.Rectangle* backgroundArea_ = &backgroundArea)
+                {
+                    CheckSnapshotArgs(snapshot, widget, backgroundArea, cellArea, flags);
+                    var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
+                    var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
+                    var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
+                    var flags_ = (GISharp.Lib.Gtk.CellRendererState)flags;
+                    gtk_cell_renderer_snapshot(cell_, snapshot_, widget_, backgroundArea_, cellArea_, flags_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(snapshot);
+                    System.GC.KeepAlive(widget);
+                }
+            }
+        }
+
+        /// <summary>
         /// Informs the cell renderer that the editing is stopped.
         /// If @canceled is %TRUE, the cell renderer will emit the
         /// `GtkCellRenderer`::editing-canceled signal.
@@ -1341,6 +1483,29 @@ namespace GISharp.Lib.Gtk
             var ret = (GISharp.Lib.Gtk.SizeRequestMode)ret_;
             System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <include file="CellRenderer.xmldoc" path="declaration/member[@name='CellRenderer.DoSnapshot(GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState)']/*" />
+        [System.ObsoleteAttribute]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(CellRendererClass.UnmanagedSnapshot), Marshal = typeof(CellRendererClass.SnapshotMarshal))]
+        protected internal virtual void DoSnapshot(GISharp.Lib.Gtk.Snapshot snapshot, GISharp.Lib.Gtk.Widget widget, in GISharp.Lib.Gdk.Rectangle backgroundArea, in GISharp.Lib.Gdk.Rectangle cellArea, GISharp.Lib.Gtk.CellRendererState flags)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* cellArea_ = &cellArea)
+            {
+                fixed (GISharp.Lib.Gdk.Rectangle* backgroundArea_ = &backgroundArea)
+                {
+                    var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)UnsafeHandle;
+                    var snapshot_ = (GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*)snapshot.UnsafeHandle;
+                    var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
+                    var flags_ = (GISharp.Lib.Gtk.CellRendererState)flags;
+                    GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellRendererClass.UnmanagedSnapshot>(UnsafeHandle)(cell_, snapshot_, widget_, backgroundArea_, cellArea_, flags_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                    System.GC.KeepAlive(snapshot);
+                    System.GC.KeepAlive(widget);
+                }
+            }
         }
 
         /// <summary>

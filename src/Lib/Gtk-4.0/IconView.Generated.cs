@@ -1258,6 +1258,72 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Fills the bounding rectangle in widget coordinates for the cell specified by
+        /// @path and @cell. If @cell is %NULL the main cell area is used.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is only valid if @icon_view is realized.
+        /// </para>
+        /// </remarks>
+        /// <param name="iconView">
+        /// a `GtkIconView`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath`
+        /// </param>
+        /// <param name="cell">
+        /// a `GtkCellRenderer`
+        /// </param>
+        /// <param name="rect">
+        /// rectangle to fill with cell rect
+        /// </param>
+        /// <returns>
+        /// %FALSE if there is no such item, %TRUE otherwise
+        /// </returns>
+        [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_icon_view_get_cell_rect(
+        /* <type name="IconView" type="GtkIconView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
+        /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckTryGetCellRectArgs(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.CellRenderer? cell);
+
+        /// <include file="IconView.xmldoc" path="declaration/member[@name='IconView.TryGetCellRect(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.CellRenderer?,GISharp.Lib.Gdk.Rectangle)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.GridView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public bool TryGetCellRect(GISharp.Lib.Gtk.TreePath path, GISharp.Lib.Gtk.CellRenderer? cell, out GISharp.Lib.Gdk.Rectangle rect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rect_ = &rect)
+            {
+                CheckTryGetCellRectArgs(path, cell);
+                var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)path.UnsafeHandle;
+                var cell_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)(cell?.UnsafeHandle ?? System.IntPtr.Zero);
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out rect);
+                var ret_ = gtk_icon_view_get_cell_rect(iconView_,path_,cell_,rect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+                System.GC.KeepAlive(cell);
+                return ret;
+            }
+        }
+
+        /// <summary>
         /// Returns the value of the ::column-spacing property.
         /// </summary>
         /// <param name="iconView">

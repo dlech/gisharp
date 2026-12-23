@@ -478,6 +478,30 @@ the bitmask of possible actions for a drag from this
 </param>
 </member>
 
+<member name='IconView.TryGetCellRect(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.CellRenderer?,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Fills the bounding rectangle in widget coordinates for the cell specified by
+<paramref name="path"/> and <paramref name="cell"/>. If <paramref name="cell"/> is <c>null</c> the main cell area is used.
+</summary>
+<remarks>
+<para>
+This function is only valid if this instance is realized.
+</para>
+</remarks>
+<param name="path">
+a `GtkTreePath`
+</param>
+<param name="cell">
+a `GtkCellRenderer`
+</param>
+<param name="rect">
+rectangle to fill with cell rect
+</param>
+<returns>
+<c>false</c> if there is no such item, <c>true</c> otherwise
+</returns>
+</member>
+
 <member name='IconView.TryGetCursor(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.CellRenderer?)'>
 <summary>
 Fills in <paramref name="path"/> and <paramref name="cell"/> with the current cursor path and cell.
@@ -784,7 +808,7 @@ Specifies where to drop, relative to the item
 <member name='IconView.SetTooltipCell(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.CellRenderer?)'>
 <summary>
 Sets the tip area of <paramref name="tooltip"/> to the area which <paramref name="cell"/> occupies in
-the item pointed to by <paramref name="path"/>. See also gtk_tooltip_set_tip_area().
+the item pointed to by <paramref name="path"/>. See also <see cref="Tooltip.SetTipArea(in GISharp.Lib.Gdk.Rectangle)"/>.
 </summary>
 <remarks>
 <para>
@@ -806,7 +830,7 @@ a `GtkCellRenderer`
 <summary>
 Sets the tip area of <paramref name="tooltip"/> to be the area covered by the item at <paramref name="path"/>.
 See also <see cref="IconView.TooltipColumn"/> for a simpler alternative.
-See also gtk_tooltip_set_tip_area().
+See also <see cref="Tooltip.SetTipArea(in GISharp.Lib.Gdk.Rectangle)"/>.
 </summary>
 <param name="tooltip">
 a `GtkTooltip`

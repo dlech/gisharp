@@ -2016,6 +2016,132 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Fills the bounding rectangle in bin_window coordinates for the cell at the
+        /// row specified by @path and the column specified by @column.  If @path is
+        /// %NULL, or points to a node not found in the tree, the @y and @height fields of
+        /// the rectangle will be filled with 0. If @column is %NULL, the @x and @width
+        /// fields will be filled with 0.  The returned rectangle is equivalent to the
+        /// @background_area passed to gtk_cell_renderer_render().  These background
+        /// areas tile to cover the entire bin window.  Contrast with the @cell_area,
+        /// returned by gtk_tree_view_get_cell_area(), which returns only the cell
+        /// itself, excluding surrounding borders and the tree expander area.
+        /// </summary>
+        /// <param name="treeView">
+        /// a `GtkTreeView`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath` for the row, or %NULL to get only horizontal coordinates
+        /// </param>
+        /// <param name="column">
+        /// a `GtkTreeViewColumn` for the column, or %NULL to get only vertical coordinates
+        /// </param>
+        /// <param name="rect">
+        /// rectangle to fill with cell background rect
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_tree_view_get_background_area(
+        /* <type name="TreeView" type="GtkTreeView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
+        /* <type name="TreeViewColumn" type="GtkTreeViewColumn*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckGetBackgroundAreaArgs(GISharp.Lib.Gtk.TreePath? path, GISharp.Lib.Gtk.TreeViewColumn? column);
+
+        /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.GetBackgroundArea(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gdk.Rectangle)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void GetBackgroundArea(GISharp.Lib.Gtk.TreePath? path, GISharp.Lib.Gtk.TreeViewColumn? column, out GISharp.Lib.Gdk.Rectangle rect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rect_ = &rect)
+            {
+                CheckGetBackgroundAreaArgs(path, column);
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)(path?.UnsafeHandle ?? System.IntPtr.Zero);
+                var column_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)(column?.UnsafeHandle ?? System.IntPtr.Zero);
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out rect);
+                gtk_tree_view_get_background_area(treeView_, path_, column_, rect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+                System.GC.KeepAlive(column);
+            }
+        }
+
+        /// <summary>
+        /// Fills the bounding rectangle in bin_window coordinates for the cell at the
+        /// row specified by @path and the column specified by @column.  If @path is
+        /// %NULL, or points to a path not currently displayed, the @y and @height fields
+        /// of the rectangle will be filled with 0. If @column is %NULL, the @x and @width
+        /// fields will be filled with 0.  The sum of all cell rects does not cover the
+        /// entire tree; there are extra pixels in between rows, for example. The
+        /// returned rectangle is equivalent to the @cell_area passed to
+        /// gtk_cell_renderer_render().  This function is only valid if @tree_view is
+        /// realized.
+        /// </summary>
+        /// <param name="treeView">
+        /// a `GtkTreeView`
+        /// </param>
+        /// <param name="path">
+        /// a `GtkTreePath` for the row, or %NULL to get only horizontal coordinates
+        /// </param>
+        /// <param name="column">
+        /// a `GtkTreeViewColumn` for the column, or %NULL to get only vertical coordinates
+        /// </param>
+        /// <param name="rect">
+        /// rectangle to fill with cell rect
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_tree_view_get_cell_area(
+        /* <type name="TreeView" type="GtkTreeView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
+        /* <type name="TreePath" type="GtkTreePath*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path,
+        /* <type name="TreeViewColumn" type="GtkTreeViewColumn*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckGetCellAreaArgs(GISharp.Lib.Gtk.TreePath? path, GISharp.Lib.Gtk.TreeViewColumn? column);
+
+        /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.GetCellArea(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gdk.Rectangle)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void GetCellArea(GISharp.Lib.Gtk.TreePath? path, GISharp.Lib.Gtk.TreeViewColumn? column, out GISharp.Lib.Gdk.Rectangle rect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rect_ = &rect)
+            {
+                CheckGetCellAreaArgs(path, column);
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                var path_ = (GISharp.Lib.Gtk.TreePath.UnmanagedStruct*)(path?.UnsafeHandle ?? System.IntPtr.Zero);
+                var column_ = (GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*)(column?.UnsafeHandle ?? System.IntPtr.Zero);
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out rect);
+                gtk_tree_view_get_cell_area(treeView_, path_, column_, rect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(path);
+                System.GC.KeepAlive(column);
+            }
+        }
+
+        /// <summary>
         /// Gets the `GtkTreeViewColumn` at the given position in the #tree_view.
         /// </summary>
         /// <param name="treeView">
@@ -3157,6 +3283,49 @@ namespace GISharp.Lib.Gtk
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Fills @visible_rect with the currently-visible region of the
+        /// buffer, in tree coordinates. Convert to bin_window coordinates with
+        /// gtk_tree_view_convert_tree_to_bin_window_coords().
+        /// Tree coordinates start at 0,0 for row 0 of the tree, and cover the entire
+        /// scrollable area of the tree.
+        /// </summary>
+        /// <param name="treeView">
+        /// a `GtkTreeView`
+        /// </param>
+        /// <param name="visibleRect">
+        /// rectangle to fill
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_tree_view_get_visible_rect(
+        /* <type name="TreeView" type="GtkTreeView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* visibleRect);
+        partial void CheckGetVisibleRectArgs();
+
+        /// <include file="TreeView.xmldoc" path="declaration/member[@name='TreeView.GetVisibleRect(GISharp.Lib.Gdk.Rectangle)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.ListView] or [class@Gtk.ColumnView] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public void GetVisibleRect(out GISharp.Lib.Gdk.Rectangle visibleRect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* visibleRect_ = &visibleRect)
+            {
+                CheckGetVisibleRectArgs();
+                var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out visibleRect);
+                gtk_tree_view_get_visible_rect(treeView_, visibleRect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>

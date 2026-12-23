@@ -45,6 +45,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("row-spacing")]
         public uint RowSpacing { get => GetRowSpacing(); set => SetRowSpacing(value); }
 
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.SelectedChildren']/*" />
+        public GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild> SelectedChildren { get => GetSelectedChildren(); }
+
         /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.SelectionMode']/*" />
         [GISharp.Runtime.GPropertyAttribute("selection-mode")]
         public GISharp.Lib.Gtk.SelectionMode SelectionMode { get => GetSelectionMode(); set => SetSelectionMode(value); }
@@ -567,11 +570,29 @@ namespace GISharp.Lib.Gtk
             }
         }
 
-        /// <summary>The signal "child-activated", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"child-activated\"", true)]
-        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='ChildActivatedSignalHandler']/*" />
+        public delegate void ChildActivatedSignalHandler(GISharp.Lib.Gtk.FlowBox flowBox, GISharp.Lib.Gtk.FlowBoxChild child);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.ChildActivatedSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("child-activated", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? ChildActivatedSignal { add { } remove { } }
+        public event ChildActivatedSignalHandler ChildActivatedSignal { add => AddEventSignalHandler("child-activated", value); remove => RemoveEventSignalHandler("child-activated", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedChildActivatedSignalHandler(GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* flowBox_, GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* child_, System.IntPtr userData_)
+        {
+            try
+            {
+                var flowBox = GISharp.Lib.Gtk.FlowBox.GetInstance<GISharp.Lib.Gtk.FlowBox>((System.IntPtr)flowBox_, GISharp.Runtime.Transfer.None)!;
+                var child = GISharp.Lib.Gtk.FlowBoxChild.GetInstance<GISharp.Lib.Gtk.FlowBoxChild>((System.IntPtr)child_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((ChildActivatedSignalHandler)userData.Callback)(flowBox, child);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
 
         /// <include file="FlowBox.xmldoc" path="declaration/member[@name='MoveCursorSignalHandler']/*" />
         public delegate bool MoveCursorSignalHandler(GISharp.Lib.Gtk.FlowBox flowBox, GISharp.Lib.Gtk.MovementStep step, int count, bool extend, bool modify);
@@ -700,6 +721,7 @@ namespace GISharp.Lib.Gtk
         internal static void __RegisterFlowBoxSignalCallbacks()
         {
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateCursorChildSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateCursorChildSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChildActivatedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, System.IntPtr, void>)&ManagedChildActivatedSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMoveCursorSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectAllSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectedChildrenChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectedChildrenChangedSignalHandler);
@@ -786,6 +808,96 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_flow_box_get_activate_on_single_click(box_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the nth child in the @box.
+        /// </summary>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <param name="idx">
+        /// the position of the child
+        /// </param>
+        /// <returns>
+        /// the child widget, which will
+        ///   always be a `GtkFlowBoxChild` or %NULL in case no child widget
+        ///   with the given index exists.
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FlowBoxChild" type="GtkFlowBoxChild*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* gtk_flow_box_get_child_at_index(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box,
+        /* <type name="gint" type="int" /> */
+        /* transfer-ownership:none direction:in */
+        int idx);
+        partial void CheckGetChildAtIndexArgs(int idx);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.GetChildAtIndex(int)']/*" />
+        public GISharp.Lib.Gtk.FlowBoxChild? GetChildAtIndex(int idx)
+        {
+            CheckGetChildAtIndexArgs(idx);
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var idx_ = (int)idx;
+            var ret_ = gtk_flow_box_get_child_at_index(box_,idx_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gtk.FlowBoxChild.GetInstance<GISharp.Lib.Gtk.FlowBoxChild>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the child in the (@x, @y) position.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Both @x and @y are assumed to be relative to the origin of @box.
+        /// </para>
+        /// </remarks>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <param name="x">
+        /// the x coordinate of the child
+        /// </param>
+        /// <param name="y">
+        /// the y coordinate of the child
+        /// </param>
+        /// <returns>
+        /// the child widget, which will
+        ///   always be a `GtkFlowBoxChild` or %NULL in case no child widget
+        ///   exists for the given x and y coordinates.
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FlowBoxChild" type="GtkFlowBoxChild*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* gtk_flow_box_get_child_at_pos(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box,
+        /* <type name="gint" type="int" /> */
+        /* transfer-ownership:none direction:in */
+        int x,
+        /* <type name="gint" type="int" /> */
+        /* transfer-ownership:none direction:in */
+        int y);
+        partial void CheckGetChildAtPosArgs(int x, int y);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.GetChildAtPos(int,int)']/*" />
+        public GISharp.Lib.Gtk.FlowBoxChild? GetChildAtPos(int x, int y)
+        {
+            CheckGetChildAtPosArgs(x, y);
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var x_ = (int)x;
+            var y_ = (int)y;
+            var ret_ = gtk_flow_box_get_child_at_pos(box_,x_,y_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gtk.FlowBoxChild.GetInstance<GISharp.Lib.Gtk.FlowBoxChild>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -931,6 +1043,39 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_flow_box_get_row_spacing(box_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Creates a list of all selected children.
+        /// </summary>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <returns>
+        /// 
+        ///   A `GList` containing the `GtkWidget` for each selected child.
+        ///   Free with g_list_free() when done.
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="GLib.List" type="GList*" is-pointer="1">
+*   <type name="FlowBoxChild" />
+* </type> */
+        /* transfer-ownership:container direction:in */
+        private static extern GISharp.Lib.GLib.List.UnmanagedStruct* gtk_flow_box_get_selected_children(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box);
+        partial void CheckGetSelectedChildrenArgs();
+
+        private GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild> GetSelectedChildren()
+        {
+            CheckGetSelectedChildrenArgs();
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_flow_box_get_selected_children(box_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -1212,6 +1357,40 @@ namespace GISharp.Lib.Gtk
             gtk_flow_box_select_all(box_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Selects a single child of @box, if the selection
+        /// mode allows it.
+        /// </summary>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <param name="child">
+        /// a child of @box
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_flow_box_select_child(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box,
+        /* <type name="FlowBoxChild" type="GtkFlowBoxChild*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* child);
+        partial void CheckSelectChildArgs(GISharp.Lib.Gtk.FlowBoxChild child);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.SelectChild(GISharp.Lib.Gtk.FlowBoxChild)']/*" />
+        public void SelectChild(GISharp.Lib.Gtk.FlowBoxChild child)
+        {
+            CheckSelectChildArgs(child);
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var child_ = (GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*)child.UnsafeHandle;
+            gtk_flow_box_select_child(box_, child_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(child);
         }
 
         /// <summary>
@@ -1563,6 +1742,40 @@ namespace GISharp.Lib.Gtk
             gtk_flow_box_unselect_all(box_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Unselects a single child of @box, if the selection
+        /// mode allows it.
+        /// </summary>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <param name="child">
+        /// a child of @box
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_flow_box_unselect_child(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box,
+        /* <type name="FlowBoxChild" type="GtkFlowBoxChild*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* child);
+        partial void CheckUnselectChildArgs(GISharp.Lib.Gtk.FlowBoxChild child);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.UnselectChild(GISharp.Lib.Gtk.FlowBoxChild)']/*" />
+        public void UnselectChild(GISharp.Lib.Gtk.FlowBoxChild child)
+        {
+            CheckUnselectChildArgs(child);
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var child_ = (GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*)child.UnsafeHandle;
+            gtk_flow_box_unselect_child(box_, child_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(child);
         }
     }
 }

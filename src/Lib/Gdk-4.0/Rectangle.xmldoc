@@ -1,0 +1,128 @@
+<declaration>
+
+<member name='Rectangle.x'>
+<summary>
+the x coordinate of the top left corner
+</summary>
+</member>
+
+<member name='Rectangle.y'>
+<summary>
+the y coordinate of the top left corner
+</summary>
+</member>
+
+<member name='Rectangle.width'>
+<summary>
+the width of the rectangle
+</summary>
+</member>
+
+<member name='Rectangle.height'>
+<summary>
+the height of the rectangle
+</summary>
+</member>
+
+<member name='Rectangle.ContainsPoint(int,int)'>
+<summary>
+Returns <c>true</c> if this instance contains the point described by <paramref name="x"/> and <paramref name="y"/>.
+</summary>
+<param name="x">
+X coordinate
+</param>
+<param name="y">
+Y coordinate
+</param>
+<returns>
+<c>true</c> if this instance contains the point
+</returns>
+</member>
+
+<member name='Rectangle.Equals(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Checks if the two given rectangles are equal.
+</summary>
+<param name="rect2">
+a `GdkRectangle`
+</param>
+<returns>
+<c>true</c> if the rectangles are equal.
+</returns>
+</member>
+
+<member name='Rectangle.TryIntersect(GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Calculates the intersection of two rectangles.
+</summary>
+<remarks>
+<para>
+It is allowed for <paramref name="dest"/> to be the same as either this instance or <paramref name="src2"/>.
+If the rectangles do not intersect, <paramref name="dest"/>’s width and height is set
+to 0 and its x and y values are undefined. If you are only interested
+in whether the rectangles intersect, but not in the intersecting area
+itself, pass <c>null</c> for <paramref name="dest"/>.
+</para>
+</remarks>
+<param name="src2">
+a `GdkRectangle`
+</param>
+<param name="dest">
+return location for the
+  intersection of this instance and <paramref name="src2"/>
+</param>
+<returns>
+<c>true</c> if the rectangles intersect.
+</returns>
+</member>
+
+<member name='Rectangle.Union(GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Calculates the union of two rectangles.
+</summary>
+<remarks>
+<para>
+The union of rectangles this instance and <paramref name="src2"/> is the smallest rectangle which
+includes both this instance and <paramref name="src2"/> within it. It is allowed for <paramref name="dest"/> to be
+the same as either this instance or <paramref name="src2"/>.
+</para>
+<para>
+Note that this function does not ignore 'empty' rectangles (ie. with
+zero width or height).
+</para>
+</remarks>
+<param name="src2">
+a `GdkRectangle`
+</param>
+<param name="dest">
+return location for the union of this instance and <paramref name="src2"/>
+</param>
+</member>
+
+<member name='Rectangle'>
+<summary>
+Represents a rectangle.
+</summary>
+<remarks>
+<para>
+`GdkRectangle` is identical to `cairo_rectangle_t`. Together with Cairo’s
+`cairo_region_t` data type, these are the central types for representing
+sets of pixels.
+</para>
+<para>
+The intersection of two rectangles can be computed with
+<see cref="Rectangle.TryIntersect(in GISharp.Lib.Gdk.Rectangle,out GISharp.Lib.Gdk.Rectangle)"/>; to find the union of two rectangles use
+<see cref="Rectangle.Union(in GISharp.Lib.Gdk.Rectangle,out GISharp.Lib.Gdk.Rectangle)"/>.
+</para>
+<para>
+The `cairo_region_t` type provided by Cairo is usually used for managing
+non-rectangular clipping of graphical operations.
+</para>
+<para>
+The Graphene library has a number of other data types for regions and
+volumes in 2D and 3D.
+</para>
+</remarks>
+</member>
+
+</declaration>

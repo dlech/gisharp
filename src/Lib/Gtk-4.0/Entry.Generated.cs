@@ -623,7 +623,7 @@ namespace GISharp.Lib.Gtk
             /// The contents of the entry.
             /// </summary>
             [GISharp.Runtime.GProperty("text")]
-            public string? Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
+            public string Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
 
             /// <summary>
             /// Number of characters to leave space for in the entry.
@@ -1147,7 +1147,7 @@ namespace GISharp.Lib.Gtk
 
         /// <inheritdoc />
         [GISharp.Runtime.GPropertyAttribute("text")]
-        public string? Text { get => (string?)GetProperty("text")!; set => SetProperty("text", value); }
+        public string Text { get => (string)GetProperty("text")!; set => SetProperty("text", value); }
 
         /// <inheritdoc />
         [GISharp.Runtime.GPropertyAttribute("width-chars")]
@@ -1380,6 +1380,60 @@ namespace GISharp.Lib.Gtk
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
             System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Gets the area where entry’s icon at @icon_pos is drawn.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is useful when drawing something to the
+        /// entry in a draw callback.
+        /// </para>
+        /// <para>
+        /// If the entry is not realized or has no icon at the given
+        /// position, @icon_area is filled with zeros. Otherwise,
+        /// @icon_area will be filled with the icon's allocation,
+        /// relative to @entry's allocation.
+        /// </para>
+        /// </remarks>
+        /// <param name="entry">
+        /// A `GtkEntry`
+        /// </param>
+        /// <param name="iconPos">
+        /// Icon position
+        /// </param>
+        /// <param name="iconArea">
+        /// Return location for the icon’s area
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_entry_get_icon_area(
+        /* <type name="Entry" type="GtkEntry*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry,
+        /* <type name="EntryIconPosition" type="GtkEntryIconPosition" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.EntryIconPosition iconPos,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* iconArea);
+        partial void CheckGetIconAreaArgs(GISharp.Lib.Gtk.EntryIconPosition iconPos);
+
+        /// <include file="Entry.xmldoc" path="declaration/member[@name='Entry.GetIconArea(GISharp.Lib.Gtk.EntryIconPosition,GISharp.Lib.Gdk.Rectangle)']/*" />
+        public void GetIconArea(GISharp.Lib.Gtk.EntryIconPosition iconPos, out GISharp.Lib.Gdk.Rectangle iconArea)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* iconArea_ = &iconArea)
+            {
+                CheckGetIconAreaArgs(iconPos);
+                var entry_ = (GISharp.Lib.Gtk.Entry.UnmanagedStruct*)UnsafeHandle;
+                var iconPos_ = (GISharp.Lib.Gtk.EntryIconPosition)iconPos;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iconArea);
+                gtk_entry_get_icon_area(entry_, iconPos_, iconArea_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>

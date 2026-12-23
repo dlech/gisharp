@@ -753,6 +753,47 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// This function returns the area that contains the range’s trough,
+        /// in coordinates relative to @range's origin.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is useful mainly for `GtkRange` subclasses.
+        /// </para>
+        /// </remarks>
+        /// <param name="range">
+        /// a `GtkRange`
+        /// </param>
+        /// <param name="rangeRect">
+        /// return location for the range rectangle
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_range_get_range_rect(
+        /* <type name="Range" type="GtkRange*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Range.UnmanagedStruct* range,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* rangeRect);
+        partial void CheckGetRangeRectArgs();
+
+        /// <include file="Range.xmldoc" path="declaration/member[@name='Range.GetRangeRect(GISharp.Lib.Gdk.Rectangle)']/*" />
+        public void GetRangeRect(out GISharp.Lib.Gdk.Rectangle rangeRect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rangeRect_ = &rangeRect)
+            {
+                CheckGetRangeRectArgs();
+                var range_ = (GISharp.Lib.Gtk.Range.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out rangeRect);
+                gtk_range_get_range_rect(range_, rangeRect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+        }
+
+        /// <summary>
         /// Gets whether the range is restricted to the fill level.
         /// </summary>
         /// <param name="range">

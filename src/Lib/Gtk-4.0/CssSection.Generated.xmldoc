@@ -1,0 +1,108 @@
+<declaration>
+
+<member name='CssSection.Bytes'>
+<summary>
+Gets the bytes that this instance was parsed from.
+</summary>
+</member>
+
+<member name='CssSection.EndLocation'>
+<summary>
+Returns the location in the CSS document where this section ends.
+</summary>
+</member>
+
+<member name='CssSection.File'>
+<summary>
+Gets the file that this instance was parsed from.
+</summary>
+<remarks>
+<para>
+If no such file exists, for example because the CSS was loaded via
+<see cref="CssProvider.LoadFromData(System.ReadOnlySpan{byte})"/>, then `NULL` is returned.
+</para>
+</remarks>
+</member>
+
+<member name='CssSection.Parent'>
+<summary>
+Gets the parent section for the given `section`.
+</summary>
+<remarks>
+<para>
+The parent section is the section that contains this `section`. A special
+case are sections of  type `GTK_CSS_SECTION_DOCUMENT`. Their parent will
+either be `NULL` if they are the original CSS document that was loaded by
+<see cref="CssProvider.LoadFromFile(GISharp.Lib.Gio.IFile)"/> or a section of type
+`GTK_CSS_SECTION_IMPORT` if it was loaded with an `<c>import</c>` rule from
+a different file.
+</para>
+</remarks>
+</member>
+
+<member name='CssSection.StartLocation'>
+<summary>
+Returns the location in the CSS document where this section starts.
+</summary>
+</member>
+
+<member name='CssSection.CssSection(GISharp.Lib.Gio.IFile?,GISharp.Lib.Gtk.CssLocation,GISharp.Lib.Gtk.CssLocation)'>
+<summary>
+Creates a new `GtkCssSection` referring to the section
+in the given `file` from the `start` location to the
+`end` location.
+</summary>
+<param name="file">
+The file this section refers to
+</param>
+<param name="start">
+The start location
+</param>
+<param name="end">
+The end location
+</param>
+</member>
+
+<member name='CssSection.CssSection(GISharp.Lib.Gio.IFile?,GISharp.Lib.GLib.Bytes?,GISharp.Lib.Gtk.CssLocation,GISharp.Lib.Gtk.CssLocation)'>
+<summary>
+Creates a new `GtkCssSection` referring to the section
+in the given `file` or the given `bytes` from the `start` location to the
+`end` location.
+</summary>
+<param name="file">
+The file this section refers to
+</param>
+<param name="bytes">
+The bytes this sections refers to
+</param>
+<param name="start">
+The start location
+</param>
+<param name="end">
+The end location
+</param>
+</member>
+
+<member name='CssSection.ToString()'>
+<summary>
+Prints the section into a human-readable text form using
+<c>Gtk.CssSection.print</c>.
+</summary>
+<returns>
+A new string.
+</returns>
+</member>
+
+<member name='CssSection'>
+<summary>
+Defines a part of a CSS document.
+</summary>
+<remarks>
+<para>
+Because sections are nested into one another, you can use
+<see cref="CssSection.Parent"/> to get the containing region.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -2388,41 +2388,32 @@ namespace GISharp.Lib.GLib
         /* <type name="KeyFile" type="GKeyFile*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         GISharp.Lib.GLib.KeyFile.UnmanagedStruct* keyFile,
-        /* <type name="utf8" type="const gchar*" is-pointer="1" /> */
+        /* <type name="filename" type="const gchar*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
         byte* filename,
         /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
         /* direction:inout transfer-ownership:full */
         GISharp.Lib.GLib.Error.UnmanagedStruct** error);
-        partial void CheckSaveToFileArgs(string filename);
+        partial void CheckSaveToFileArgs(GISharp.Runtime.Filename filename);
 
-        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SaveToFile(string)']/*" />
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SaveToFile(GISharp.Runtime.Filename)']/*" />
         [GISharp.Runtime.SinceAttribute("2.40")]
-        public void SaveToFile(string filename)
+        public void SaveToFile(GISharp.Runtime.Filename filename)
         {
-            System.ArgumentNullException.ThrowIfNull(filename, nameof(filename));
             CheckSaveToFileArgs(filename);
             var keyFile_ = (GISharp.Lib.GLib.KeyFile.UnmanagedStruct*)UnsafeHandle;
-            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn filenameMarshaller_ = new();
-            filenameMarshaller_.FromManaged(filename, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
-            var filename_ = (byte*)filenameMarshaller_.ToUnmanaged();
-            try
+            var filename_ = (byte*)filename.UnsafeHandle;
+            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+            g_key_file_save_to_file(keyFile_, filename_, &error_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            if (error_ is not null)
             {
-                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
-                g_key_file_save_to_file(keyFile_, filename_, &error_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                if (error_ is not null)
-                {
-                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
-                    throw new GISharp.Lib.GLib.Error.Exception(error);
-                }
+                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                throw new GISharp.Lib.GLib.Error.Exception(error);
+            }
 
-                System.GC.KeepAlive(this);
-            }
-            finally
-            {
-                filenameMarshaller_.Free();
-            }
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(filename);
         }
 
         /// <summary>

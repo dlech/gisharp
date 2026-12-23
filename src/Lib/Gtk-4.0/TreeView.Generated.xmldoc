@@ -696,6 +696,52 @@ path to a row.
 </param>
 </member>
 
+<member name='TreeView.GetBackgroundArea(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Fills the bounding rectangle in bin_window coordinates for the cell at the
+row specified by <paramref name="path"/> and the column specified by <paramref name="column"/>.  If <paramref name="path"/> is
+<c>null</c>, or points to a node not found in the tree, the <c>y</c> and <c>height</c> fields of
+the rectangle will be filled with 0. If <paramref name="column"/> is <c>null</c>, the <c>x</c> and <c>width</c>
+fields will be filled with 0.  The returned rectangle is equivalent to the
+<c>backgroundArea</c> passed to gtk_cell_renderer_render().  These background
+areas tile to cover the entire bin window.  Contrast with the <c>cellArea</c>,
+returned by <see cref="TreeView.GetCellArea(GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn,out GISharp.Lib.Gdk.Rectangle)"/>, which returns only the cell
+itself, excluding surrounding borders and the tree expander area.
+</summary>
+<param name="path">
+a `GtkTreePath` for the row, or <c>null</c> to get only horizontal coordinates
+</param>
+<param name="column">
+a `GtkTreeViewColumn` for the column, or <c>null</c> to get only vertical coordinates
+</param>
+<param name="rect">
+rectangle to fill with cell background rect
+</param>
+</member>
+
+<member name='TreeView.GetCellArea(GISharp.Lib.Gtk.TreePath?,GISharp.Lib.Gtk.TreeViewColumn?,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Fills the bounding rectangle in bin_window coordinates for the cell at the
+row specified by <paramref name="path"/> and the column specified by <paramref name="column"/>.  If <paramref name="path"/> is
+<c>null</c>, or points to a path not currently displayed, the <c>y</c> and <c>height</c> fields
+of the rectangle will be filled with 0. If <paramref name="column"/> is <c>null</c>, the <c>x</c> and <c>width</c>
+fields will be filled with 0.  The sum of all cell rects does not cover the
+entire tree; there are extra pixels in between rows, for example. The
+returned rectangle is equivalent to the <c>cellArea</c> passed to
+gtk_cell_renderer_render().  This function is only valid if this instance is
+realized.
+</summary>
+<param name="path">
+a `GtkTreePath` for the row, or <c>null</c> to get only horizontal coordinates
+</param>
+<param name="column">
+a `GtkTreeViewColumn` for the column, or <c>null</c> to get only vertical coordinates
+</param>
+<param name="rect">
+rectangle to fill with cell rect
+</param>
+</member>
+
 <member name='TreeView.GetColumn(int)'>
 <summary>
 Gets the `GtkTreeViewColumn` at the given position in the #tree_view.
@@ -879,6 +925,19 @@ Return location for end of region
 <returns>
 <c>true</c>, if valid paths were placed in <paramref name="startPath"/> and <paramref name="endPath"/>.
 </returns>
+</member>
+
+<member name='TreeView.GetVisibleRect(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Fills <paramref name="visibleRect"/> with the currently-visible region of the
+buffer, in tree coordinates. Convert to bin_window coordinates with
+<see cref="TreeView.ConvertTreeToBinWindowCoords(int,int,out int,out int)"/>.
+Tree coordinates start at 0,0 for row 0 of the tree, and cover the entire
+scrollable area of the tree.
+</summary>
+<param name="visibleRect">
+rectangle to fill
+</param>
 </member>
 
 <member name='TreeView.InsertColumn(GISharp.Lib.Gtk.TreeViewColumn,int)'>
@@ -1216,7 +1275,7 @@ the compare function to use during the search
 Sets the tip area of <paramref name="tooltip"/> to the area <paramref name="path"/>, <paramref name="column"/> and <paramref name="cell"/> have
 in common.  For example if <paramref name="path"/> is <c>null</c> and <paramref name="column"/> is set, the tip
 area will be set to the full area covered by <paramref name="column"/>.  See also
-gtk_tooltip_set_tip_area().
+<see cref="Tooltip.SetTipArea(in GISharp.Lib.Gdk.Rectangle)"/>.
 </summary>
 <remarks>
 <para>
@@ -1247,7 +1306,7 @@ a `GtkCellRenderer`
 <summary>
 Sets the tip area of <paramref name="tooltip"/> to be the area covered by the row at <paramref name="path"/>.
 See also <see cref="TreeView.TooltipColumn"/> for a simpler alternative.
-See also gtk_tooltip_set_tip_area().
+See also <see cref="Tooltip.SetTipArea(in GISharp.Lib.Gdk.Rectangle)"/>.
 </summary>
 <param name="tooltip">
 a `GtkTooltip`

@@ -40,6 +40,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.FileDialog), new string[] { "accept-label", "default-filter", "filters", "initial-file", "initial-folder", "initial-name", "modal", "title" }, new string[] { "AcceptLabel", "DefaultFilter", "Filters", "InitialFile", "InitialFolder", "InitialName", "Modal", "Title" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.FileFilter), new string[] { "name" }, new string[] { "Name" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.FlowBox), new string[] { "accept-unpaired-release", "activate-on-single-click", "column-spacing", "homogeneous", "max-children-per-line", "min-children-per-line", "row-spacing", "selection-mode", "orientation" }, new string[] { "AcceptUnpairedRelease", "ActivateOnSingleClick", "ColumnSpacing", "Homogeneous", "MaxChildrenPerLine", "MinChildrenPerLine", "RowSpacing", "SelectionMode", "Orientation" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.FlowBoxChild), new string[] { "child" }, new string[] { "Child" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.FontButton), new string[] { "modal", "title", "use-font", "use-size", "font", "font-features", "language", "level", "preview-text", "show-preview-entry" }, new string[] { "Modal", "Title", "UseFont", "UseSize", "Font", "FontFeatures", "Language", "Level", "PreviewText", "ShowPreviewEntry" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Frame), new string[] { "child", "label", "label-xalign", "label-widget" }, new string[] { "Child", "Label", "LabelAlign", "LabelWidget" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Gesture), new string[] { "n-points" }, new string[] { "NPoints" });
@@ -81,7 +82,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Paned), new string[] { "max-position", "min-position", "position-set", "end-child", "position", "resize-end-child", "resize-start-child", "shrink-end-child", "shrink-start-child", "start-child", "wide-handle", "orientation" }, new string[] { "MaxPosition", "MinPosition", "PositionSet", "EndChild", "Position", "ResizeEndChild", "ResizeStartChild", "ShrinkEndChild", "ShrinkStartChild", "StartChild", "WideHandle", "Orientation" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.PasswordEntry), new string[] { "activates-default", "placeholder-text", "extra-menu", "show-peek-icon", "editable", "enable-undo", "max-width-chars", "selection-bound", "text", "width-chars" }, new string[] { "ActivatesDefault", "PlaceholderText", "ExtraMenu", "ShowPeekIcon", "Editable", "EnableUndo", "MaxWidthChars", "SelectionBound", "Text", "WidthChars" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Picture), new string[] { "alternative-text", "can-shrink", "content-fit", "file", "isolate-contents", "keep-aspect-ratio", "paintable" }, new string[] { "AlternativeText", "CanShrink", "ContentFit", "File", "IsolateContents", "KeepAspectRatio", "Paintable" });
-            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Popover), new string[] { "default-widget", "autohide", "cascade-popdown", "child", "has-arrow", "mnemonics-visible", "position" }, new string[] { "DefaultWidget", "Autohide", "CascadePopdown", "Child", "HasArrow", "MnemonicsVisible", "Position" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Popover), new string[] { "default-widget", "pointing-to", "autohide", "cascade-popdown", "child", "has-arrow", "mnemonics-visible", "position" }, new string[] { "DefaultWidget", "PointingTo", "Autohide", "CascadePopdown", "Child", "HasArrow", "MnemonicsVisible", "Position" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.PopoverMenu), new string[] { "visible-submenu", "flags", "menu-model" }, new string[] { "VisibleSubmenu", "Flags", "MenuModel" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.PopoverMenuBar), new string[] { "menu-model" }, new string[] { "MenuModel" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.PrintOperation), new string[] { "allow-async", "current-page", "custom-tab-label", "export-filename", "job-name", "n-pages", "show-progress", "track-print-status", "unit", "use-full-page", "embed-page-setup", "has-selection", "n-pages-to-print", "status", "status-string", "support-selection" }, new string[] { "AllowAsync", "CurrentPage", "CustomTabLabel", "ExportFilename", "JobName", "NPages", "ShowProgress", "TrackPrintStatus", "Unit", "UseFullPage", "EmbedPageSetup", "HasSelection", "NPagesToPrint", "Status", "StatusString", "SupportSelection" });
@@ -133,6 +134,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.Gtk.CheckButton.__RegisterCheckButtonSignalCallbacks();
             GISharp.Lib.Gtk.ColorButton.__RegisterColorButtonSignalCallbacks();
             GISharp.Lib.Gtk.ComboBox.__RegisterComboBoxSignalCallbacks();
+            GISharp.Lib.Gtk.CssProvider.__RegisterCssProviderSignalCallbacks();
             GISharp.Lib.Gtk.Dialog.__RegisterDialogSignalCallbacks();
             GISharp.Lib.Gtk.DragSource.__RegisterDragSourceSignalCallbacks();
             GISharp.Lib.Gtk.DropTarget.__RegisterDropTargetSignalCallbacks();
@@ -141,6 +143,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.Gtk.Expander.__RegisterExpanderSignalCallbacks();
             GISharp.Lib.Gtk.Filter.__RegisterFilterSignalCallbacks();
             GISharp.Lib.Gtk.FlowBox.__RegisterFlowBoxSignalCallbacks();
+            GISharp.Lib.Gtk.FlowBoxChild.__RegisterFlowBoxChildSignalCallbacks();
             GISharp.Lib.Gtk.FontButton.__RegisterFontButtonSignalCallbacks();
             GISharp.Lib.Gtk.Gesture.__RegisterGestureSignalCallbacks();
             GISharp.Lib.Gtk.GestureClick.__RegisterGestureClickSignalCallbacks();
@@ -164,6 +167,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.Gtk.ListView.__RegisterListViewSignalCallbacks();
             GISharp.Lib.Gtk.MenuButton.__RegisterMenuButtonSignalCallbacks();
             GISharp.Lib.Gtk.Notebook.__RegisterNotebookSignalCallbacks();
+            GISharp.Lib.Gtk.Overlay.__RegisterOverlaySignalCallbacks();
             GISharp.Lib.Gtk.Paned.__RegisterPanedSignalCallbacks();
             GISharp.Lib.Gtk.PasswordEntry.__RegisterPasswordEntrySignalCallbacks();
             GISharp.Lib.Gtk.Popover.__RegisterPopoverSignalCallbacks();
@@ -249,6 +253,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkContentFit", typeof(GISharp.Lib.Gtk.ContentFit), static () => GISharp.Lib.Gtk.ContentFitExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkCornerType", typeof(GISharp.Lib.Gtk.CornerType), static () => GISharp.Lib.Gtk.CornerTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkCssProvider", typeof(GISharp.Lib.Gtk.CssProvider), static () => GISharp.Lib.Gtk.CssProvider._GType, static (handle, ownership) => new GISharp.Lib.Gtk.CssProvider(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkCssSection", typeof(GISharp.Lib.Gtk.CssSection), static () => GISharp.Lib.Gtk.CssSection._GType, static (handle, ownership) => new GISharp.Lib.Gtk.CssSection(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkDebugFlags", typeof(GISharp.Lib.Gtk.DebugFlags), static () => GISharp.Lib.Gtk.DebugFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkDeleteType", typeof(GISharp.Lib.Gtk.DeleteType), static () => GISharp.Lib.Gtk.DeleteTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkDialog", typeof(GISharp.Lib.Gtk.Dialog), static () => GISharp.Lib.Gtk.Dialog._GType, static (handle, ownership) => new GISharp.Lib.Gtk.Dialog(handle, ownership));
@@ -274,6 +279,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkFilterChange", typeof(GISharp.Lib.Gtk.FilterChange), static () => GISharp.Lib.Gtk.FilterChangeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkFilterMatch", typeof(GISharp.Lib.Gtk.FilterMatch), static () => GISharp.Lib.Gtk.FilterMatchExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkFlowBox", typeof(GISharp.Lib.Gtk.FlowBox), static () => GISharp.Lib.Gtk.FlowBox._GType, static (handle, ownership) => new GISharp.Lib.Gtk.FlowBox(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkFlowBoxChild", typeof(GISharp.Lib.Gtk.FlowBoxChild), static () => GISharp.Lib.Gtk.FlowBoxChild._GType, static (handle, ownership) => new GISharp.Lib.Gtk.FlowBoxChild(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkFontButton", typeof(GISharp.Lib.Gtk.FontButton), static () => GISharp.Lib.Gtk.FontButton._GType, static (handle, ownership) => new GISharp.Lib.Gtk.FontButton(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkFontChooser", typeof(GISharp.Lib.Gtk.IFontChooser), static () => GISharp.Lib.Gtk.IFontChooser._GType, static (handle, ownership) => new GISharp.Lib.Gtk.IFontChooser.Proxy(handle, ownership), typeof(GISharp.Lib.GObject.Object));
             GISharp.Runtime.GTypeRegistry.Register("GtkFontChooserLevel", typeof(GISharp.Lib.Gtk.FontChooserLevel), static () => GISharp.Lib.Gtk.FontChooserLevelExtensions._GType, null);
@@ -420,6 +426,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkSymbolicPaintable", typeof(GISharp.Lib.Gtk.ISymbolicPaintable), static () => GISharp.Lib.Gtk.ISymbolicPaintable._GType, static (handle, ownership) => new GISharp.Lib.Gtk.ISymbolicPaintable.Proxy(handle, ownership), typeof(GISharp.Lib.GObject.Object));
             GISharp.Runtime.GTypeRegistry.Register("GtkSystemSetting", typeof(GISharp.Lib.Gtk.SystemSetting), static () => GISharp.Lib.Gtk.SystemSettingExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextBuffer", typeof(GISharp.Lib.Gtk.TextBuffer), static () => GISharp.Lib.Gtk.TextBuffer._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextBuffer(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkTextChildAnchor", typeof(GISharp.Lib.Gtk.TextChildAnchor), static () => GISharp.Lib.Gtk.TextChildAnchor._GType, static (handle, ownership) => new GISharp.Lib.Gtk.TextChildAnchor(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkTextDirection", typeof(GISharp.Lib.Gtk.TextDirection), static () => GISharp.Lib.Gtk.TextDirectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextExtendSelection", typeof(GISharp.Lib.Gtk.TextExtendSelection), static () => GISharp.Lib.Gtk.TextExtendSelectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkTextIter", typeof(GISharp.Lib.Gtk.TextIter), static () => GISharp.Lib.Gtk.TextIter._GType, null);
@@ -457,6 +464,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.ListBoxRow>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.ListBoxRow>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.TreeViewColumn>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.TreeViewColumn>(handle, ownership));
@@ -496,6 +504,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.EventControllerClass), static (handle, ownership) => new GISharp.Lib.Gtk.EventControllerClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.FileDialogClass), static (handle, ownership) => new GISharp.Lib.Gtk.FileDialogClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.FilterClass), static (handle, ownership) => new GISharp.Lib.Gtk.FilterClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.FlowBoxChildClass), static (handle, ownership) => new GISharp.Lib.Gtk.FlowBoxChildClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.FontChooserIface), static (handle, ownership) => new GISharp.Lib.Gtk.FontChooserIface(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.FrameClass), static (handle, ownership) => new GISharp.Lib.Gtk.FrameClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.GestureClass), static (handle, ownership) => new GISharp.Lib.Gtk.GestureClass(handle, ownership));
@@ -542,6 +551,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.SvgClass), static (handle, ownership) => new GISharp.Lib.Gtk.SvgClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.SymbolicPaintableInterface), static (handle, ownership) => new GISharp.Lib.Gtk.SymbolicPaintableInterface(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.TextBufferClass), static (handle, ownership) => new GISharp.Lib.Gtk.TextBufferClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.TextChildAnchorClass), static (handle, ownership) => new GISharp.Lib.Gtk.TextChildAnchorClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.TextMarkClass), static (handle, ownership) => new GISharp.Lib.Gtk.TextMarkClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.TextTagClass), static (handle, ownership) => new GISharp.Lib.Gtk.TextTagClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.TextViewClass), static (handle, ownership) => new GISharp.Lib.Gtk.TextViewClass(handle, ownership));

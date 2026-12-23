@@ -1,0 +1,24 @@
+<declaration>
+
+<member name='CssLocation.bytes'>
+</member>
+
+<member name='CssLocation.chars'>
+</member>
+
+<member name='CssLocation.lines'>
+</member>
+
+<member name='CssLocation.lineBytes'>
+</member>
+
+<member name='CssLocation.lineChars'>
+</member>
+
+<member name='CssLocation'>
+<summary>
+Points at a location inside a CSS stream.
+</summary>
+</member>
+
+</declaration>

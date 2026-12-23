@@ -314,6 +314,39 @@ the instance on which the signal was invoked
 <seealso cref="EndUserActionSignalHandler"/>
 </member>
 
+<member name='InsertChildAnchorSignalHandler'>
+<summary>
+Emitted to insert a `GtkTextChildAnchor` in a `GtkTextBuffer`.
+</summary>
+<remarks>
+<para>
+Insertion actually occurs in the default handler.
+</para>
+<para>
+Note that if your handler runs before the default handler
+it must not invalidate the <paramref name="location"/> iter (or has to
+revalidate it). The default signal handler revalidates
+it to be placed after the inserted <paramref name="anchor"/>.
+</para>
+<para>
+See also: <see cref="TextBuffer.InsertChildAnchor(ref GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)"/>.
+</para>
+</remarks>
+<param name="textBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="location">
+position to insert <paramref name="anchor"/> in <c>textbuffer</c>
+</param>
+<param name="anchor">
+the `GtkTextChildAnchor` to be inserted
+</param>
+</member>
+
+<member name='TextBuffer.InsertChildAnchorSignal'>
+<seealso cref="InsertChildAnchorSignalHandler"/>
+</member>
+
 <member name='InsertPaintableSignalHandler'>
 <summary>
 Emitted to insert a `GdkPaintable` in a `GtkTextBuffer`.
@@ -706,6 +739,29 @@ the `GdkClipboard` object to copy to
 </param>
 </member>
 
+<member name='TextBuffer.CreateChildAnchor(GISharp.Lib.Gtk.TextIter)'>
+<summary>
+Creates and inserts a child anchor.
+</summary>
+<remarks>
+<para>
+This is a convenience function which simply creates a child anchor
+with <see cref="TextChildAnchor.TextChildAnchor()"/> and inserts it into the buffer
+with <see cref="TextBuffer.InsertChildAnchor(ref GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)"/>.
+</para>
+<para>
+The new anchor is owned by the buffer; no reference count is
+returned to the caller of this function.
+</para>
+</remarks>
+<param name="iter">
+location in the buffer
+</param>
+<returns>
+the created child anchor
+</returns>
+</member>
+
 <member name='TextBuffer.CreateMark(string?,GISharp.Lib.Gtk.TextIter,bool)'>
 <summary>
 Creates a mark at position <paramref name="where"/>.
@@ -934,6 +990,18 @@ character position 0) to the end iterator.
 </remarks>
 <param name="iter">
 iterator to initialize
+</param>
+</member>
+
+<member name='TextBuffer.GetIterAtChildAnchor(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)'>
+<summary>
+Obtains the location of <paramref name="anchor"/> within this instance.
+</summary>
+<param name="iter">
+an iterator to be initialized
+</param>
+<param name="anchor">
+a child anchor that appears in this instance
 </param>
 </member>
 
@@ -1227,6 +1295,34 @@ using the current cursor position as the insertion point.
 </remarks>
 <param name="text">
 text in UTF-8 format
+</param>
+</member>
+
+<member name='TextBuffer.InsertChildAnchor(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)'>
+<summary>
+Inserts a child widget anchor into the text buffer at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The anchor will be counted as one character in character counts, and
+when obtaining the buffer contents as a string, will be represented
+by the Unicode “object replacement character” 0xFFFC. Note that the
+“slice” variants for obtaining portions of the buffer as a string
+include this character for child anchors, but the “text” variants do
+not. E.g. see <see cref="TextBuffer.GetSlice(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> and
+<see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>.
+</para>
+<para>
+Consider <see cref="TextBuffer.CreateChildAnchor(ref GISharp.Lib.Gtk.TextIter)"/> as a more
+convenient alternative to this function. The buffer will add a
+reference to the anchor, so you can unref it after insertion.
+</para>
+</remarks>
+<param name="iter">
+location to insert the anchor
+</param>
+<param name="anchor">
+a `GtkTextChildAnchor`
 </param>
 </member>
 
@@ -1783,6 +1879,34 @@ Should be paired with a call to
 See that function for a full explanation.
 </para>
 </remarks>
+</member>
+
+<member name='TextBuffer.DoInsertChildAnchor(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)'>
+<summary>
+Inserts a child widget anchor into the text buffer at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The anchor will be counted as one character in character counts, and
+when obtaining the buffer contents as a string, will be represented
+by the Unicode “object replacement character” 0xFFFC. Note that the
+“slice” variants for obtaining portions of the buffer as a string
+include this character for child anchors, but the “text” variants do
+not. E.g. see <see cref="TextBuffer.GetSlice(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/> and
+<see cref="TextBuffer.GetText(in GISharp.Lib.Gtk.TextIter,in GISharp.Lib.Gtk.TextIter,bool)"/>.
+</para>
+<para>
+Consider <see cref="TextBuffer.CreateChildAnchor(ref GISharp.Lib.Gtk.TextIter)"/> as a more
+convenient alternative to this function. The buffer will add a
+reference to the anchor, so you can unref it after insertion.
+</para>
+</remarks>
+<param name="iter">
+location to insert the anchor
+</param>
+<param name="anchor">
+a `GtkTextChildAnchor`
+</param>
 </member>
 
 <member name='TextBuffer.DoInsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)'>

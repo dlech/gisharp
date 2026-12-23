@@ -26,6 +26,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("default-widget")]
         public GISharp.Lib.Gtk.Widget? DefaultWidget { get => (GISharp.Lib.Gtk.Widget?)GetProperty("default-widget")!; set => SetProperty("default-widget", value); }
 
+        /// <include file="Popover.xmldoc" path="declaration/member[@name='Popover.PointingTo']/*" />
+        [GISharp.Runtime.GPropertyAttribute("pointing-to")]
+        public GISharp.Lib.Gdk.Rectangle PointingTo { get => (GISharp.Lib.Gdk.Rectangle)GetProperty("pointing-to")!; set => SetProperty("pointing-to", value); }
+
         /// <include file="Popover.xmldoc" path="declaration/member[@name='Popover.Autohide']/*" />
         [GISharp.Runtime.GPropertyAttribute("autohide")]
         public bool Autohide { get => GetAutohide(); set => SetAutohide(value); }
@@ -117,6 +121,12 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("mnemonics-visible")]
             public bool MnemonicsVisible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mnemonics-visible", value); }
+
+            /// <summary>
+            /// Rectangle in the parent widget that the popover points to.
+            /// </summary>
+            [GISharp.Runtime.GProperty("pointing-to")]
+            public GISharp.Lib.Gdk.Rectangle PointingTo { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pointing-to", value); }
 
             /// <summary>
             /// How to place the popover, relative to its parent.
@@ -780,6 +790,54 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Gets the rectangle that the popover points to.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If a rectangle to point to has been set, this function will
+        /// return %TRUE and fill in @rect with such rectangle, otherwise
+        /// it will return %FALSE and fill in @rect with the parent
+        /// widget coordinates.
+        /// </para>
+        /// </remarks>
+        /// <param name="popover">
+        /// a `GtkPopover`
+        /// </param>
+        /// <param name="rect">
+        /// location to store the rectangle
+        /// </param>
+        /// <returns>
+        /// %TRUE if a rectangle to point to was set.
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_popover_get_pointing_to(
+        /* <type name="Popover" type="GtkPopover*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckTryGetPointingToArgs();
+
+        /// <include file="Popover.xmldoc" path="declaration/member[@name='Popover.TryGetPointingTo(GISharp.Lib.Gdk.Rectangle)']/*" />
+        public bool TryGetPointingTo(out GISharp.Lib.Gdk.Rectangle rect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rect_ = &rect)
+            {
+                CheckTryGetPointingToArgs();
+                var popover_ = (GISharp.Lib.Gtk.Popover.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out rect);
+                var ret_ = gtk_popover_get_pointing_to(popover_,rect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+        }
+
+        /// <summary>
         /// Returns the preferred position of @popover.
         /// </summary>
         /// <param name="popover">
@@ -1157,6 +1215,44 @@ namespace GISharp.Lib.Gtk
             var xOffset_ = (int)xOffset;
             var yOffset_ = (int)yOffset;
             gtk_popover_set_offset(popover_, xOffset_, yOffset_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the rectangle that @popover points to.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is in the coordinate space of the @popover parent.
+        /// </para>
+        /// </remarks>
+        /// <param name="popover">
+        /// a `GtkPopover`
+        /// </param>
+        /// <param name="rect">
+        /// rectangle to point to
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_popover_set_pointing_to(
+        /* <type name="Popover" type="GtkPopover*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover,
+        /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckSetPointingToArgs(GISharp.Lib.Gdk.Rectangle? rect);
+
+        /// <include file="Popover.xmldoc" path="declaration/member[@name='Popover.SetPointingTo(GISharp.Lib.Gdk.Rectangle?)']/*" />
+        public void SetPointingTo(GISharp.Lib.Gdk.Rectangle? rect)
+        {
+            CheckSetPointingToArgs(rect);
+            var popover_ = (GISharp.Lib.Gtk.Popover.UnmanagedStruct*)UnsafeHandle;
+            var rectValue_ = rect.GetValueOrDefault();
+            var rect_ = rect.HasValue ? &rectValue_ : null;
+            gtk_popover_set_pointing_to(popover_, rect_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

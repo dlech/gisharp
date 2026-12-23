@@ -1213,6 +1213,47 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.GType gtk_text_view_get_type();
 
         /// <summary>
+        /// Adds a child widget in the text buffer, at the given @anchor.
+        /// </summary>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="child">
+        /// a `GtkWidget`
+        /// </param>
+        /// <param name="anchor">
+        /// a `GtkTextChildAnchor` in the `GtkTextBuffer` for @text_view
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_add_child_at_anchor(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* child,
+        /* <type name="TextChildAnchor" type="GtkTextChildAnchor*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* anchor);
+        partial void CheckAddChildAtAnchorArgs(GISharp.Lib.Gtk.Widget child, GISharp.Lib.Gtk.TextChildAnchor anchor);
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.AddChildAtAnchor(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.TextChildAnchor)']/*" />
+        public void AddChildAtAnchor(GISharp.Lib.Gtk.Widget child, GISharp.Lib.Gtk.TextChildAnchor anchor)
+        {
+            CheckAddChildAtAnchorArgs(child, anchor);
+            var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+            var child_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)child.UnsafeHandle;
+            var anchor_ = (GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*)anchor.UnsafeHandle;
+            gtk_text_view_add_child_at_anchor(textView_, child_, anchor_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(child);
+            System.GC.KeepAlive(anchor);
+        }
+
+        /// <summary>
         /// Adds @child at a fixed coordinate in the `GtkTextView`'s text window.
         /// </summary>
         /// <remarks>
@@ -1639,6 +1680,85 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Determine the positions of the strong and weak cursors if the
+        /// insertion point is at @iter.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The position of each cursor is stored as a zero-width rectangle.
+        /// The strong cursor location is the location where characters of
+        /// the directionality equal to the base direction of the paragraph
+        /// are inserted. The weak cursor location is the location where
+        /// characters of the directionality opposite to the base direction
+        /// of the paragraph are inserted.
+        /// </para>
+        /// <para>
+        /// If @iter is %NULL, the actual cursor position is used.
+        /// </para>
+        /// <para>
+        /// Note that if @iter happens to be the actual cursor position, and
+        /// there is currently an IM preedit sequence being entered, the
+        /// returned locations will be adjusted to account for the preedit
+        /// cursor’s offset within the preedit sequence.
+        /// </para>
+        /// <para>
+        /// The rectangle position is in buffer coordinates; use
+        /// [method@Gtk.TextView.buffer_to_window_coords] to convert these
+        /// coordinates to coordinates for one of the windows in the text view.
+        /// </para>
+        /// </remarks>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="iter">
+        /// a `GtkTextIter`
+        /// </param>
+        /// <param name="strong">
+        /// location to store the strong cursor position
+        /// </param>
+        /// <param name="weak">
+        /// location to store the weak cursor position
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_get_cursor_locations(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.TextIter* iter,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
+        GISharp.Lib.Gdk.Rectangle* strong,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none optional:1 allow-none:1 */
+        GISharp.Lib.Gdk.Rectangle* weak);
+        partial void CheckGetCursorLocationsArgs(GISharp.Lib.Gtk.TextIter? iter);
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.GetCursorLocations(GISharp.Lib.Gtk.TextIter?,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)']/*" />
+        public void GetCursorLocations(GISharp.Lib.Gtk.TextIter? iter, out GISharp.Lib.Gdk.Rectangle strong, out GISharp.Lib.Gdk.Rectangle weak)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* weak_ = &weak)
+            {
+                fixed (GISharp.Lib.Gdk.Rectangle* strong_ = &strong)
+                {
+                    if (iter.HasValue) { GISharp.Lib.Gtk.TextIter.CheckValid(iter.Value, nameof(iter)); }
+                    CheckGetCursorLocationsArgs(iter);
+                    var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+                    var iterValue_ = iter.GetValueOrDefault();
+                    var iter_ = iter.HasValue ? &iterValue_ : null;
+                    System.Runtime.CompilerServices.Unsafe.SkipInit(out strong);
+                    System.Runtime.CompilerServices.Unsafe.SkipInit(out weak);
+                    gtk_text_view_get_cursor_locations(textView_, iter_, strong_, weak_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
+            }
+        }
+
+        /// <summary>
         /// Find out whether the cursor should be displayed.
         /// </summary>
         /// <param name="textView">
@@ -2007,6 +2127,58 @@ namespace GISharp.Lib.Gtk
                 var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
                 System.GC.KeepAlive(this);
                 return ret;
+            }
+        }
+
+        /// <summary>
+        /// Gets a rectangle which roughly contains the character at @iter.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The rectangle position is in buffer coordinates; use
+        /// [method@Gtk.TextView.buffer_to_window_coords] to convert these
+        /// coordinates to coordinates for one of the windows in the text view.
+        /// </para>
+        /// </remarks>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="iter">
+        /// a `GtkTextIter`
+        /// </param>
+        /// <param name="location">
+        /// bounds of the character at @iter
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_get_iter_location(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="TextIter" type="const GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* iter,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* location);
+        partial void CheckGetIterLocationArgs(in GISharp.Lib.Gtk.TextIter iter);
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.GetIterLocation(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.Rectangle)']/*" />
+        public void GetIterLocation(in GISharp.Lib.Gtk.TextIter iter, out GISharp.Lib.Gdk.Rectangle location)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* location_ = &location)
+            {
+                fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
+                {
+                    GISharp.Lib.Gtk.TextIter.CheckValid(in iter, nameof(iter));
+                    CheckGetIterLocationArgs(iter);
+                    var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+                    System.Runtime.CompilerServices.Unsafe.SkipInit(out location);
+                    gtk_text_view_get_iter_location(textView_, iter_, location_);
+                    GISharp.Runtime.GMarshal.PopUnhandledException();
+                    System.GC.KeepAlive(this);
+                }
             }
         }
 
@@ -2469,6 +2641,48 @@ namespace GISharp.Lib.Gtk
             xOffset = (double)xOffset_;
             yOffset = (double)yOffset_;
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Fills @visible_rect with the currently-visible
+        /// region of the buffer, in buffer coordinates.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Convert to window coordinates with
+        /// [method@Gtk.TextView.buffer_to_window_coords].
+        /// </para>
+        /// </remarks>
+        /// <param name="textView">
+        /// a `GtkTextView`
+        /// </param>
+        /// <param name="visibleRect">
+        /// rectangle to fill
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_view_get_visible_rect(
+        /* <type name="TextView" type="GtkTextView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* visibleRect);
+        partial void CheckGetVisibleRectArgs();
+
+        /// <include file="TextView.xmldoc" path="declaration/member[@name='TextView.GetVisibleRect(GISharp.Lib.Gdk.Rectangle)']/*" />
+        public void GetVisibleRect(out GISharp.Lib.Gdk.Rectangle visibleRect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* visibleRect_ = &visibleRect)
+            {
+                CheckGetVisibleRectArgs();
+                var textView_ = (GISharp.Lib.Gtk.TextView.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out visibleRect);
+                gtk_text_view_get_visible_rect(textView_, visibleRect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
         }
 
         /// <summary>

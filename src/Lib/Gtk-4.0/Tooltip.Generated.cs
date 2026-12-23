@@ -314,5 +314,49 @@ namespace GISharp.Lib.Gtk
                 textMarshaller_.Free();
             }
         }
+
+        /// <summary>
+        /// Sets the area of the widget, where the contents of this tooltip apply,
+        /// to be @rect (in widget coordinates).  This is especially useful for
+        /// properly setting tooltips on `GtkTreeView` rows and cells, `GtkIconViews`,
+        /// etc.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// For setting tooltips on `GtkTreeView`, please refer to the convenience
+        /// functions for this: gtk_tree_view_set_tooltip_row() and
+        /// gtk_tree_view_set_tooltip_cell().
+        /// </para>
+        /// </remarks>
+        /// <param name="tooltip">
+        /// a `GtkTooltip`
+        /// </param>
+        /// <param name="rect">
+        /// a `GdkRectangle`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_tooltip_set_tip_area(
+        /* <type name="Tooltip" type="GtkTooltip*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Tooltip.UnmanagedStruct* tooltip,
+        /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckSetTipAreaArgs(in GISharp.Lib.Gdk.Rectangle rect);
+
+        /// <include file="Tooltip.xmldoc" path="declaration/member[@name='Tooltip.SetTipArea(GISharp.Lib.Gdk.Rectangle)']/*" />
+        public void SetTipArea(in GISharp.Lib.Gdk.Rectangle rect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rect_ = &rect)
+            {
+                CheckSetTipAreaArgs(rect);
+                var tooltip_ = (GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*)UnsafeHandle;
+                gtk_tooltip_set_tip_area(tooltip_, rect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+            }
+        }
     }
 }

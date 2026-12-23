@@ -1,0 +1,76 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Segment'>
+</member>
+
+<member name='TextChildAnchor.Deleted'>
+<summary>
+Determines whether a child anchor has been deleted from
+the buffer.
+</summary>
+<remarks>
+<para>
+Keep in mind that the child anchor will be unreferenced
+when removed from the buffer, so you need to hold your own
+reference (with g_object_ref()) if you plan to use this
+function — otherwise all deleted child anchors will also
+be finalized.
+</para>
+</remarks>
+</member>
+
+<member name='TextChildAnchor.Widgets'>
+<summary>
+Gets a list of all widgets anchored at this child anchor.
+</summary>
+<remarks>
+<para>
+The order in which the widgets are returned is not defined.
+</para>
+</remarks>
+</member>
+
+<member name='TextChildAnchor.TextChildAnchor()'>
+<summary>
+Creates a new `GtkTextChildAnchor`.
+</summary>
+<remarks>
+<para>
+Usually you would then insert it into a `GtkTextBuffer` with
+<see cref="TextBuffer.InsertChildAnchor(ref GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)"/>. To perform the
+creation and insertion in one step, use the convenience
+function <see cref="TextBuffer.CreateChildAnchor(ref GISharp.Lib.Gtk.TextIter)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='TextChildAnchor.TextChildAnchor(string)'>
+<summary>
+Creates a new `GtkTextChildAnchor` with the given replacement character.
+</summary>
+<remarks>
+<para>
+Usually you would then insert it into a `GtkTextBuffer` with
+<see cref="TextBuffer.InsertChildAnchor(ref GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)"/>.
+</para>
+</remarks>
+<param name="character">
+a replacement character
+</param>
+</member>
+
+<member name='TextChildAnchor'>
+<summary>
+Marks a spot in a `GtkTextBuffer` where child widgets can be “anchored”.
+</summary>
+<remarks>
+<para>
+The anchor can have multiple widgets anchored, to allow for multiple views.
+</para>
+</remarks>
+</member>
+
+</declaration>

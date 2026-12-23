@@ -30,7 +30,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditable.Text']/*" />
         [GISharp.Runtime.GPropertyAttribute("text")]
-        string? Text { get => (string?)((GISharp.Lib.GObject.Object)this).GetProperty("text"); set => ((GISharp.Lib.GObject.Object)this).SetProperty("text", value); }
+        string Text { get => (string)((GISharp.Lib.GObject.Object)this).GetProperty("text")!; set => ((GISharp.Lib.GObject.Object)this).SetProperty("text", value); }
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditable.WidthChars']/*" />
         [GISharp.Runtime.GPropertyAttribute("width-chars")]
@@ -329,7 +329,7 @@ namespace GISharp.Lib.Gtk
         abstract bool GISharp.Lib.Gtk.IEditable.EnableUndo { get; set; }
         abstract int GISharp.Lib.Gtk.IEditable.MaxWidthChars { get; set; }
         abstract int GISharp.Lib.Gtk.IEditable.SelectionBound { get; }
-        abstract string? GISharp.Lib.Gtk.IEditable.Text { get; set; }
+        abstract string GISharp.Lib.Gtk.IEditable.Text { get; set; }
         abstract int GISharp.Lib.Gtk.IEditable.WidthChars { get; set; }
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='IEditableImplementation.DoChanged()']/*" />

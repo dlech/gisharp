@@ -955,7 +955,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.SaveToFile(string)'>
+<member name='KeyFile.SaveToFile(GISharp.Runtime.Filename)'>
 <summary>
 Writes the contents of this instance to <paramref name="filename"/> using
 <c>GLib.file_set_contents</c>.

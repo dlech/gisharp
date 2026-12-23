@@ -7788,7 +7788,7 @@ This function can fail for any of the reasons that
           </instance-parameter>
           <parameter name="filename" transfer-ownership="none" gs:managed-name="filename" direction="in">
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="4849">the name of the file to write to</doc>
-            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+            <type name="filename" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
           <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
             <doc>return location for a #GError</doc>
@@ -7798,7 +7798,7 @@ This function can fail for any of the reasons that
         <gs:managed-parameters>
           <parameter name="filename" transfer-ownership="none" gs:managed-name="filename" direction="in">
             <doc xml:space="preserve" filename="glib/gkeyfile.c" line="4849">the name of the file to write to</doc>
-            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+            <type name="filename" c:type="const gchar*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>

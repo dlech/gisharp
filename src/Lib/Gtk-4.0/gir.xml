@@ -12397,7 +12397,7 @@ This property gets initially set to the current year.</doc>
         <gs:managed-parameters />
       </function>
     </class>
-    <callback name="CellAllocCallback" c:type="GtkCellAllocCallback" deprecated="1" deprecated-version="4.20" gs:dll-name="gtk-4" gs:managed-name="CellAllocCallback" gs:failed-to-generate="1">
+    <callback name="CellAllocCallback" c:type="GtkCellAllocCallback" deprecated="1" deprecated-version="4.20" gs:dll-name="gtk-4" gs:managed-name="CellAllocCallback">
       <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.h" line="75">The type of the callback functions used for iterating over the
 cell renderers and their allocated areas inside a `GtkCellArea`,
 see gtk_cell_area_foreach_alloc().</doc>
@@ -12763,7 +12763,7 @@ the value of a cell property, use [method@Gtk.CellArea.cell_get_property]
       <source-position filename="gtk/deprecated/gtkcellarea.h" line="271" />
       <implements name="Buildable" gs:managed-name="Buildable" />
       <implements name="CellLayout" gs:managed-name="CellLayout" />
-      <virtual-method name="activate" invoker="activate" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="DoActivate" gs:failed-to-generate="1">
+      <virtual-method name="activate" invoker="activate" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="DoActivate">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2885">Activates @area, usually by activating the currently focused
 cell, however some subclasses which embed widgets in the area
 can also activate a widget if it currently has the focus.</doc>
@@ -13063,7 +13063,7 @@ to how it lays out cells.</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <virtual-method name="foreach_alloc" invoker="foreach_alloc" gs:dll-name="gtk-4" gs:managed-name="DoForeachAlloc" gs:failed-to-generate="1">
+      <virtual-method name="foreach_alloc" invoker="foreach_alloc" gs:dll-name="gtk-4" gs:managed-name="DoForeachAlloc">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="1707">Calls @callback for every `GtkCellRenderer` in @area with the
 allocated rectangle inside @cell_area.</doc>
         <source-position filename="gtk/deprecated/gtkcellarea.h" line="190" />
@@ -13499,7 +13499,7 @@ after applying new attributes to @area.</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <virtual-method name="snapshot" invoker="snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="DoSnapshot" gs:failed-to-generate="1">
+      <virtual-method name="snapshot" invoker="snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="DoSnapshot">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="1781">Snapshots @area’s cells according to @area’s layout onto at
 the given coordinates.</doc>
         <source-position filename="gtk/deprecated/gtkcellarea.h" line="203" />
@@ -13571,7 +13571,7 @@ the given coordinates.</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
-      <method name="activate" c:identifier="gtk_cell_area_activate" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Activate" gs:failed-to-generate="1">
+      <method name="activate" c:identifier="gtk_cell_area_activate" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Activate">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="2885">Activates @area, usually by activating the currently focused
 cell, however some subclasses which embed widgets in the area
 can also activate a widget if it currently has the focus.</doc>
@@ -14152,7 +14152,7 @@ to how it lays out cells.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="foreach_alloc" c:identifier="gtk_cell_area_foreach_alloc" gs:dll-name="gtk-4" gs:managed-name="ForeachAlloc" gs:failed-to-generate="1">
+      <method name="foreach_alloc" c:identifier="gtk_cell_area_foreach_alloc" gs:dll-name="gtk-4" gs:managed-name="ForeachAlloc">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="1707">Calls @callback for every `GtkCellRenderer` in @area with the
 allocated rectangle inside @cell_area.</doc>
         <source-position filename="gtk/deprecated/gtkcellarea.h" line="291" />
@@ -14212,7 +14212,7 @@ allocated rectangle inside @cell_area.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_cell_allocation" c:identifier="gtk_cell_area_get_cell_allocation" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCellAllocation" gs:failed-to-generate="1">
+      <method name="get_cell_allocation" c:identifier="gtk_cell_area_get_cell_allocation" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCellAllocation">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="1837">Derives the allocation of @renderer inside @area if @area
 were to be rendered in @cell_area.</doc>
         <source-position filename="gtk/deprecated/gtkcellarea.h" line="316" />
@@ -14270,7 +14270,7 @@ were to be rendered in @cell_area.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_cell_at_position" c:identifier="gtk_cell_area_get_cell_at_position" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCellAtPosition" gs:failed-to-generate="1">
+      <method name="get_cell_at_position" c:identifier="gtk_cell_area_get_cell_at_position" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCellAtPosition">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="1891">Gets the `GtkCellRenderer` at @x and @y coordinates inside @area and optionally
 returns the full cell allocation for it inside @cell_area.</doc>
         <source-position filename="gtk/deprecated/gtkcellarea.h" line="323" />
@@ -14831,7 +14831,7 @@ or a width-for-height layout.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="inner_cell_area" c:identifier="gtk_cell_area_inner_cell_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="InnerCellArea" gs:failed-to-generate="1">
+      <method name="inner_cell_area" c:identifier="gtk_cell_area_inner_cell_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="InnerCellArea">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="3476">This is a convenience function for `GtkCellArea` implementations
 to get the inner area where a given `GtkCellRenderer` will be
 rendered. It removes any padding previously added by gtk_cell_area_request_renderer().</doc>
@@ -15091,7 +15091,7 @@ as gtk_tree_view_set_cursor_on_cell().</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="snapshot" c:identifier="gtk_cell_area_snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Snapshot" gs:failed-to-generate="1">
+      <method name="snapshot" c:identifier="gtk_cell_area_snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Snapshot">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="1781">Snapshots @area’s cells according to @area’s layout onto at
 the given coordinates.</doc>
         <source-position filename="gtk/deprecated/gtkcellarea.h" line="306" />
@@ -15214,7 +15214,7 @@ a result of a call gtk_cell_area_activate_cell().</doc>
       <field name="parent_instance" readable="0" private="1" gs:managed-name="ParentInstance">
         <type name="GObject.InitiallyUnowned" c:type="GInitiallyUnowned" />
       </field>
-      <glib:signal name="add-editable" when="first" gs:dll-name="gtk-4" gs:managed-name="AddEditableSignal" gs:failed-to-generate="1">
+      <glib:signal name="add-editable" when="first" gs:dll-name="gtk-4" gs:managed-name="AddEditableSignal">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="700">Indicates that editing has started on @renderer and that @editable
 should be added to the owning cell-layouting widget at @cell_area.</doc>
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -15233,7 +15233,7 @@ should be added to the owning cell-layouting widget at @cell_area.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="704">the `GtkCellEditable` widget to add</doc>
             <type name="CellEditable" gs:is-pointer="1" />
           </parameter>
-          <parameter name="cell_area" transfer-ownership="none" gs:managed-name="cellArea" direction="in">
+          <parameter name="area" transfer-ownership="none" gs:managed-name="area" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="705">the `GtkWidget` relative `GdkRectangle` coordinates
             where @editable should be added</doc>
             <type name="Gdk.Rectangle" gs:is-pointer="1" />
@@ -15259,7 +15259,7 @@ should be added to the owning cell-layouting widget at @cell_area.</doc>
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="704">the `GtkCellEditable` widget to add</doc>
             <type name="CellEditable" gs:is-pointer="1" />
           </parameter>
-          <parameter name="cell_area" transfer-ownership="none" gs:managed-name="cellArea" direction="in">
+          <parameter name="area" transfer-ownership="none" gs:managed-name="area" direction="in">
             <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.c" line="705">the `GtkWidget` relative `GdkRectangle` coordinates
             where @editable should be added</doc>
             <type name="Gdk.Rectangle" gs:is-pointer="1" />
@@ -15510,7 +15510,7 @@ should be removed from the owning cell-layouting widget.</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="foreach_alloc" gs:managed-name="ForeachAlloc" gs:failed-to-generate="1">
+      <field name="foreach_alloc" gs:managed-name="ForeachAlloc">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.h" line="111">Calls the `GtkCellAllocCallback` function on every
   `GtkCellRenderer` in the area with the allocated area for the cell
   and the provided user data until the callback returns %TRUE.</doc>
@@ -15641,7 +15641,7 @@ should be removed from the owning cell-layouting widget.</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="snapshot" gs:managed-name="Snapshot" gs:failed-to-generate="1">
+      <field name="snapshot" gs:managed-name="Snapshot">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.h" line="117">Actually snapshot the area’s cells to the specified rectangle,
   @background_area should be correctly distributed to the cells
   corresponding background areas.</doc>
@@ -16255,7 +16255,7 @@ should be removed from the owning cell-layouting widget.</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="activate" gs:managed-name="Activate" gs:failed-to-generate="1">
+      <field name="activate" gs:managed-name="Activate">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellarea.h" line="172">This is called when the layouting widget rendering the
   `GtkCellArea` activates the focus cell (see gtk_cell_area_get_focus_cell()).</doc>
         <callback name="activate" gs:dll-name="gtk-4" gs:managed-name="Activate">
@@ -19068,7 +19068,7 @@ or a width-for-height layout.</doc>
         </parameters>
         <gs:managed-parameters />
       </virtual-method>
-      <virtual-method name="snapshot" invoker="snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="DoSnapshot" gs:failed-to-generate="1">
+      <virtual-method name="snapshot" invoker="snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="DoSnapshot">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellrenderer.c" line="630">Invokes the virtual render function of the `GtkCellRenderer`. The three
 passed-in rectangles are areas in @cr. Most renderers will draw within
 @cell_area; the xalign, yalign, xpad, and ypad fields of the `GtkCellRenderer`
@@ -19267,7 +19267,7 @@ toggles when it gets a mouse click.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_aligned_area" c:identifier="gtk_cell_renderer_get_aligned_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetAlignedArea" gs:failed-to-generate="1">
+      <method name="get_aligned_area" c:identifier="gtk_cell_renderer_get_aligned_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetAlignedArea">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellrenderer.c" line="1626">Gets the aligned area used by @cell inside @cell_area. Used for finding
 the appropriate edit and focus rectangle.</doc>
         <source-position filename="gtk/deprecated/gtkcellrenderer.h" line="207" />
@@ -20025,7 +20025,7 @@ the given `GtkCellRenderer`State.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="snapshot" c:identifier="gtk_cell_renderer_snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Snapshot" gs:failed-to-generate="1">
+      <method name="snapshot" c:identifier="gtk_cell_renderer_snapshot" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="Snapshot">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellrenderer.c" line="630">Invokes the virtual render function of the `GtkCellRenderer`. The three
 passed-in rectangles are areas in @cr. Most renderers will draw within
 @cell_area; the xalign, yalign, xpad, and ypad fields of the `GtkCellRenderer`
@@ -20632,7 +20632,7 @@ text_editing_started (GtkCellRenderer *cell,
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="snapshot" gs:managed-name="Snapshot" gs:failed-to-generate="1">
+      <field name="snapshot" gs:managed-name="Snapshot">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellrenderer.h" line="105">Called to snapshot the content of the `GtkCellRenderer`.</doc>
         <callback name="snapshot" gs:dll-name="gtk-4" gs:managed-name="Snapshot">
           <source-position filename="gtk/deprecated/gtkcellrenderer.h" line="143" />
@@ -25068,6 +25068,25 @@ This is effectively the opposite of where the scroll bars are placed.</doc>
         <gs:managed-parameters />
       </function>
     </enumeration>
+    <record name="CssLocation" c:type="GtkCssLocation" gs:managed-name="CssLocation">
+      <doc xml:space="preserve" filename="gtk/css/gtkcsslocation.h" line="30">Points at a location inside a CSS stream.</doc>
+      <source-position filename="gtk/css/gtkcsslocation.h" line="42" />
+      <field name="bytes" writable="1" gs:managed-name="Bytes">
+        <type name="gsize" c:type="gsize" />
+      </field>
+      <field name="chars" writable="1" gs:managed-name="Chars">
+        <type name="gsize" c:type="gsize" />
+      </field>
+      <field name="lines" writable="1" gs:managed-name="Lines">
+        <type name="gsize" c:type="gsize" />
+      </field>
+      <field name="line_bytes" writable="1" gs:managed-name="LineBytes">
+        <type name="gsize" c:type="gsize" />
+      </field>
+      <field name="line_chars" writable="1" gs:managed-name="LineChars">
+        <type name="gsize" c:type="gsize" />
+      </field>
+    </record>
     <enumeration name="CssParserError" c:type="GtkCssParserError" glib:error-domain="gtk-css-parser-error-quark" gs:managed-name="CssParserError">
       <doc xml:space="preserve" filename="gtk/css/gtkcssenums.h" line="34">Errors that can occur while parsing CSS.
 
@@ -25431,7 +25450,7 @@ Changing this setting will reload the style sheet.</doc>
       <field name="parent_instance" gs:managed-name="ParentInstance">
         <type name="GObject.Object" c:type="GObject" />
       </field>
-      <glib:signal name="parsing-error" when="last" gs:dll-name="gtk-4" gs:managed-name="ParsingErrorSignal" gs:failed-to-generate="1">
+      <glib:signal name="parsing-error" when="last" gs:dll-name="gtk-4" gs:managed-name="ParsingErrorSignal">
         <doc xml:space="preserve" filename="gtk/gtkcssprovider.c" line="257">Signals that a parsing error occurred.
 
 The expected error values are in the [error@Gtk.CssParserError]
@@ -25497,6 +25516,354 @@ than when a loading function was called.</doc>
     <record name="CssProviderClass" c:type="GtkCssProviderClass" disguised="1" opaque="1" glib:is-gtype-struct-for="CssProvider" gs:managed-name="CssProviderClass">
       <source-position filename="gtk/gtkcssprovider.h" line="30" />
     </record>
+    <glib:boxed name="CssSection" c:type="GtkCssSection" opaque="1" glib:type-name="GtkCssSection" glib:get-type="gtk_css_section_get_type" c:symbol-prefix="css_section" gs:managed-name="CssSection">
+      <doc xml:space="preserve" filename="gtk/css/gtkcsssection.h" line="32">Defines a part of a CSS document.
+
+Because sections are nested into one another, you can use
+[method@CssSection.get_parent] to get the containing region.</doc>
+      <source-position filename="gtk/css/gtkcsssection.h" line="40" />
+      <constructor name="new" c:identifier="gtk_css_section_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="36">Creates a new `GtkCssSection` referring to the section
+in the given `file` from the `start` location to the
+`end` location.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="46" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="46">a new `GtkCssSection`</doc>
+          <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="38">The file this section refers to</doc>
+            <type name="Gio.File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="39">The start location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="40">The end location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="38">The file this section refers to</doc>
+            <type name="Gio.File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="39">The start location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="40">The end location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <constructor name="new_with_bytes" c:identifier="gtk_css_section_new_with_bytes" version="4.16" gs:dll-name="gtk-4" gs:managed-name="NewWithBytes">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="56">Creates a new `GtkCssSection` referring to the section
+in the given `file` or the given `bytes` from the `start` location to the
+`end` location.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="50" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="67">a new `GtkCssSection`</doc>
+          <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="58">The file this section refers to</doc>
+            <type name="Gio.File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="bytes" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="bytes" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="59">The bytes this sections refers to</doc>
+            <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="60">The start location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="61">The end location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="58">The file this section refers to</doc>
+            <type name="Gio.File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="bytes" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="bytes" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="59">The bytes this sections refers to</doc>
+            <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="start" transfer-ownership="none" gs:managed-name="start" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="60">The start location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="end" transfer-ownership="none" gs:managed-name="end" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="61">The end location</doc>
+            <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <gs:managed-property name="get_bytes" version="4.16" gs:dll-name="gtk-4" gs:managed-name="Bytes">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="183">Gets the bytes that @section was parsed from.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="70" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="189">the `GBytes` from which the `section`
+  was parsed</doc>
+          <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="185">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_bytes" c:identifier="gtk_css_section_get_bytes" version="4.16" gs:dll-name="gtk-4" gs:managed-name="GetBytes" gs:property-getter-for="Bytes" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="183">Gets the bytes that @section was parsed from.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="70" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="189">the `GBytes` from which the `section`
+  was parsed</doc>
+          <type name="GLib.Bytes" c:type="GBytes*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="185">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_end_location" gs:dll-name="gtk-4" gs:managed-name="EndLocation">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="219">Returns the location in the CSS document where this section ends.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="76" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="225">The end location of
+  this section</doc>
+          <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="221">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_end_location" c:identifier="gtk_css_section_get_end_location" gs:dll-name="gtk-4" gs:managed-name="GetEndLocation" gs:property-getter-for="EndLocation" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="219">Returns the location in the CSS document where this section ends.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="76" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="225">The end location of
+  this section</doc>
+          <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="221">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_file" gs:dll-name="gtk-4" gs:managed-name="File">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="163">Gets the file that @section was parsed from.
+
+If no such file exists, for example because the CSS was loaded via
+[method@Gtk.CssProvider.load_from_data], then `NULL` is returned.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="68" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="172">the `GFile` from which the `section`
+  was parsed</doc>
+          <type name="Gio.File" c:type="GFile*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="165">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_file" c:identifier="gtk_css_section_get_file" gs:dll-name="gtk-4" gs:managed-name="GetFile" gs:property-getter-for="File" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="163">Gets the file that @section was parsed from.
+
+If no such file exists, for example because the CSS was loaded via
+[method@Gtk.CssProvider.load_from_data], then `NULL` is returned.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="68" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="172">the `GFile` from which the `section`
+  was parsed</doc>
+          <type name="Gio.File" c:type="GFile*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="165">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_parent" gs:dll-name="gtk-4" gs:managed-name="Parent">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="140">Gets the parent section for the given `section`.
+
+The parent section is the section that contains this `section`. A special
+case are sections of  type `GTK_CSS_SECTION_DOCUMENT`. Their parent will
+either be `NULL` if they are the original CSS document that was loaded by
+[method@Gtk.CssProvider.load_from_file] or a section of type
+`GTK_CSS_SECTION_IMPORT` if it was loaded with an `@import` rule from
+a different file.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="66" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="153">the parent section</doc>
+          <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="142">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_parent" c:identifier="gtk_css_section_get_parent" gs:dll-name="gtk-4" gs:managed-name="GetParent" gs:property-getter-for="Parent" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="140">Gets the parent section for the given `section`.
+
+The parent section is the section that contains this `section`. A special
+case are sections of  type `GTK_CSS_SECTION_DOCUMENT`. Their parent will
+either be `NULL` if they are the original CSS document that was loaded by
+[method@Gtk.CssProvider.load_from_file] or a section of type
+`GTK_CSS_SECTION_IMPORT` if it was loaded with an `@import` rule from
+a different file.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="66" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="153">the parent section</doc>
+          <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="142">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_start_location" gs:dll-name="gtk-4" gs:managed-name="StartLocation">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="202">Returns the location in the CSS document where this section starts.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="73" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="208">The start location of
+  this section</doc>
+          <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="204">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_start_location" c:identifier="gtk_css_section_get_start_location" gs:dll-name="gtk-4" gs:managed-name="GetStartLocation" gs:property-getter-for="StartLocation" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="202">Returns the location in the CSS document where this section starts.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="73" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="208">The start location of
+  this section</doc>
+          <type name="CssLocation" c:type="const GtkCssLocation*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="204">the section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="print" c:identifier="gtk_css_section_print" gs:dll-name="gtk-4" gs:managed-name="Print" gs:failed-to-generate="1">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="236">Prints the `section` into `string` in a human-readable form.
+
+This is a form like `gtk.css:32:1-23` to denote line 32, characters
+1 to 23 in the file `gtk.css`.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="60" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="238">a section</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="string" transfer-ownership="none" gs:managed-name="@string" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="239">a `GString` to print to</doc>
+            <type name="GLib.String" c:type="GString*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="string" transfer-ownership="none" gs:managed-name="@string" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="239">a `GString` to print to</doc>
+            <type name="GLib.String" c:type="GString*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="ref" c:identifier="gtk_css_section_ref" gs:dll-name="gtk-4" gs:managed-name="Ref" gs:special-func="ref" gs:pinvoke-only="1">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="96">Increments the reference count on `section`.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="55" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="102">the CSS section itself.</doc>
+          <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="98">a `GtkCssSection`</doc>
+            <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="to_string" c:identifier="gtk_css_section_to_string" gs:dll-name="gtk-4" gs:managed-name="ToString" gs:to-string="1">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="284">Prints the section into a human-readable text form using
+[method@Gtk.CssSection.print].</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="63" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="291">A new string.</doc>
+          <type name="utf8" c:type="char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="none" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="286">a `GtkCssSection`</doc>
+            <type name="CssSection" c:type="const GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="unref" c:identifier="gtk_css_section_unref" gs:dll-name="gtk-4" gs:managed-name="Unref" gs:special-func="unref" gs:pinvoke-only="1">
+        <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="114">Decrements the reference count on `section`, freeing the
+structure if the reference count reaches 0.</doc>
+        <source-position filename="gtk/css/gtkcsssection.h" line="57" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="section" transfer-ownership="full" gs:managed-name="section" direction="in">
+            <doc xml:space="preserve" filename="gtk/css/gtkcsssection.c" line="116">a `GtkCssSection`</doc>
+            <type name="CssSection" c:type="GtkCssSection*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_css_section_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </glib:boxed>
     <bitfield name="DebugFlags" glib:type-name="GtkDebugFlags" glib:get-type="gtk_debug_flags_get_type" c:type="GtkDebugFlags" gs:managed-name="DebugFlags">
       <doc xml:space="preserve" filename="gtk/gtkdebug.h" line="36">Flags to use with gtk_set_debug_flags().
 
@@ -28970,7 +29337,7 @@ If @n_chars is -1, the size reverts to the default size.</doc>
         <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="407">The position of the opposite end of the selection from the cursor in chars.</doc>
         <type name="gint" c:type="gint" />
       </property>
-      <property name="text" writable="1" transfer-ownership="none" setter="set_text" getter="get_text" gs:managed-name="Text">
+      <property name="text" writable="1" transfer-ownership="none" setter="set_text" getter="get_text" nullable="0" gs:managed-name="Text">
         <doc xml:space="preserve" filename="gtk/gtkeditable.c" line="376">The contents of the entry.</doc>
         <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
       </property>
@@ -29874,7 +30241,7 @@ current  DND operation, or -1.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_icon_area" c:identifier="gtk_entry_get_icon_area" gs:dll-name="gtk-4" gs:managed-name="GetIconArea" gs:failed-to-generate="1">
+      <method name="get_icon_area" c:identifier="gtk_entry_get_icon_area" gs:dll-name="gtk-4" gs:managed-name="GetIconArea">
         <doc xml:space="preserve" filename="gtk/gtkentry.c" line="3036">Gets the area where entry’s icon at @icon_pos is drawn.
 
 This function is useful when drawing something to the
@@ -36120,7 +36487,7 @@ should be implemented by the model.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_child_at_index" c:identifier="gtk_flow_box_get_child_at_index" gs:dll-name="gtk-4" gs:managed-name="GetChildAtIndex" gs:failed-to-generate="1">
+      <method name="get_child_at_index" c:identifier="gtk_flow_box_get_child_at_index" gs:dll-name="gtk-4" gs:managed-name="GetChildAtIndex">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4255">Gets the nth child in the @box.</doc>
         <source-position filename="gtk/gtkflowbox.h" line="166" />
         <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
@@ -36146,7 +36513,7 @@ should be implemented by the model.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_child_at_pos" c:identifier="gtk_flow_box_get_child_at_pos" gs:dll-name="gtk-4" gs:managed-name="GetChildAtPos" gs:failed-to-generate="1">
+      <method name="get_child_at_pos" c:identifier="gtk_flow_box_get_child_at_pos" gs:dll-name="gtk-4" gs:managed-name="GetChildAtPos">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4281">Gets the child in the (@x, @y) position.
 
 Both @x and @y are assumed to be relative to the origin of @box.</doc>
@@ -36332,7 +36699,7 @@ Both @x and @y are assumed to be relative to the origin of @box.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_selected_children" gs:dll-name="gtk-4" gs:managed-name="SelectedChildren" gs:failed-to-generate="1">
+      <gs:managed-property name="get_selected_children" gs:dll-name="gtk-4" gs:managed-name="SelectedChildren">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4709">Creates a list of all selected children.</doc>
         <source-position filename="gtk/gtkflowbox.h" line="183" />
         <return-value transfer-ownership="container" gs:managed-name="ret" direction="in">
@@ -36351,7 +36718,7 @@ Both @x and @y are assumed to be relative to the origin of @box.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_selected_children" c:identifier="gtk_flow_box_get_selected_children" gs:dll-name="gtk-4" gs:managed-name="GetSelectedChildren" gs:property-getter-for="SelectedChildren" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_selected_children" c:identifier="gtk_flow_box_get_selected_children" gs:dll-name="gtk-4" gs:managed-name="GetSelectedChildren" gs:property-getter-for="SelectedChildren" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4709">Creates a list of all selected children.</doc>
         <source-position filename="gtk/gtkflowbox.h" line="183" />
         <return-value transfer-ownership="container" gs:managed-name="ret" direction="in">
@@ -36556,7 +36923,7 @@ mode allows it.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="select_child" c:identifier="gtk_flow_box_select_child" gs:dll-name="gtk-4" gs:managed-name="SelectChild" gs:failed-to-generate="1">
+      <method name="select_child" c:identifier="gtk_flow_box_select_child" gs:dll-name="gtk-4" gs:managed-name="SelectChild">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4740">Selects a single child of @box, if the selection
 mode allows it.</doc>
         <source-position filename="gtk/gtkflowbox.h" line="185" />
@@ -36952,7 +37319,7 @@ mode allows it.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="unselect_child" c:identifier="gtk_flow_box_unselect_child" gs:dll-name="gtk-4" gs:managed-name="UnselectChild" gs:failed-to-generate="1">
+      <method name="unselect_child" c:identifier="gtk_flow_box_unselect_child" gs:dll-name="gtk-4" gs:managed-name="UnselectChild">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4758">Unselects a single child of @box, if the selection
 mode allows it.</doc>
         <source-position filename="gtk/gtkflowbox.h" line="188" />
@@ -37039,7 +37406,7 @@ This is a [keybinding signal](class.SignalAction.html).</doc>
           </instance-parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="child-activated" when="last" gs:dll-name="gtk-4" gs:managed-name="ChildActivatedSignal" gs:failed-to-generate="1">
+      <glib:signal name="child-activated" when="last" gs:dll-name="gtk-4" gs:managed-name="ChildActivatedSignal">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="3791">Emitted when a child has been activated by the user.</doc>
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
           <type name="none" c:type="void" />
@@ -37248,6 +37615,280 @@ The default bindings for this signal is &lt;kbd&gt;Ctrl&lt;/kbd&gt;-&lt;kbd&gt;S
         <gs:managed-parameters />
       </function>
     </class>
+    <class name="FlowBoxChild" c:symbol-prefix="flow_box_child" c:type="GtkFlowBoxChild" parent="Widget" glib:type-name="GtkFlowBoxChild" glib:get-type="gtk_flow_box_child_get_type" glib:type-struct="FlowBoxChildClass" gs:managed-name="FlowBoxChild">
+      <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="91">The kind of widget that can be added to a `GtkFlowBox`.
+
+[class@Gtk.FlowBox] will automatically wrap its children in a `GtkFlowBoxChild`
+when necessary.</doc>
+      <source-position filename="gtk/gtkflowbox.h" line="67" />
+      <implements name="Accessible" gs:managed-name="Accessible" />
+      <implements name="Buildable" gs:managed-name="Buildable" />
+      <implements name="ConstraintTarget" gs:managed-name="ConstraintTarget" />
+      <constructor name="new" c:identifier="gtk_flow_box_child_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="582">Creates a new `GtkFlowBoxChild`.
+
+This should only be used as a child of a `GtkFlowBox`.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="86" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="589">a new `GtkFlowBoxChild`</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <virtual-method name="activate" gs:dll-name="gtk-4" gs:managed-name="DoActivate">
+        <source-position filename="gtk/gtkflowbox.h" line="63" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </virtual-method>
+      <method name="changed" c:identifier="gtk_flow_box_child_changed" gs:dll-name="gtk-4" gs:managed-name="Changed">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="681">Marks @child as changed, causing any state that depends on this
+to be updated.
+
+This affects sorting and filtering.
+
+Note that calls to this method must be in sync with the data
+used for the sorting and filtering functions. For instance, if
+the list is mirroring some external data set, and *two* children
+changed in the external data set when you call
+gtk_flow_box_child_changed() on the first child, the sort function
+must only read the new data for the first of the two changed
+children, otherwise the resorting of the children will be wrong.
+
+This generally means that if you don’t fully control the data
+model, you have to duplicate the data that affects the sorting
+and filtering functions into the widgets themselves.
+
+Another alternative is to call [method@Gtk.FlowBox.invalidate_sort]
+on any model change, but that is more expensive.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="99" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="683">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_child" glib:get-property="child" gs:dll-name="gtk-4" gs:managed-name="Child" gs:gobject-property="child">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="624">Gets the child widget of @self.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="92" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="630">the child widget of @self</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="626">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_child" c:identifier="gtk_flow_box_child_get_child" glib:get-property="child" gs:dll-name="gtk-4" gs:managed-name="GetChild" gs:property-getter-for="Child" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="624">Gets the child widget of @self.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="92" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="630">the child widget of @self</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="626">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_index" gs:dll-name="gtk-4" gs:managed-name="Index">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="640">Gets the current index of the @child in its `GtkFlowBox` container.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="95" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="646">the index of the @child, or -1 if the @child is not
+  in a flow box</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="642">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_index" c:identifier="gtk_flow_box_child_get_index" gs:dll-name="gtk-4" gs:managed-name="GetIndex" gs:property-getter-for="Index" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="640">Gets the current index of the @child in its `GtkFlowBox` container.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="95" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="646">the index of the @child, or -1 if the @child is not
+  in a flow box</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="642">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="is_selected" gs:dll-name="gtk-4" gs:managed-name="IsSelected">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="664">Returns whether the @child is currently selected in its
+`GtkFlowBox` container.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="97" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="671">%TRUE if @child is selected</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="666">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="is_selected" c:identifier="gtk_flow_box_child_is_selected" gs:dll-name="gtk-4" gs:managed-name="GetIsSelected" gs:property-getter-for="IsSelected" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="664">Returns whether the @child is currently selected in its
+`GtkFlowBox` container.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="97" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="671">%TRUE if @child is selected</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="666">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_child" c:identifier="gtk_flow_box_child_set_child" glib:set-property="child" gs:dll-name="gtk-4" gs:managed-name="SetChild" gs:property-setter-for="Child" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="597">Sets the child widget of @self.</doc>
+        <source-position filename="gtk/gtkflowbox.h" line="89" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="599">a `GtkFlowBoxChild`</doc>
+            <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="child" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="600">the child widget</doc>
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="child" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="600">the child widget</doc>
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="child" writable="1" transfer-ownership="none" setter="set_child" getter="get_child" gs:managed-name="Child" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="534">The child widget.</doc>
+        <type name="Widget" />
+      </property>
+      <field name="parent_instance" readable="0" private="1" gs:managed-name="ParentInstance">
+        <type name="Widget" c:type="GtkWidget" />
+      </field>
+      <glib:signal name="activate" when="first" action="1" gs:dll-name="gtk-4" gs:managed-name="ActivateSignal">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="545">Emitted when the user activates a child widget in a `GtkFlowBox`.
+
+This can happen either by clicking or double-clicking,
+or via a keybinding.
+
+This is a [keybinding signal](class.SignalAction.html),
+but it can be used by applications for their own purposes.
+
+The default bindings are &lt;kbd&gt;Space&lt;/kbd&gt; and &lt;kbd&gt;Enter&lt;/kbd&gt;.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="flow_box_child" transfer-ownership="none" gs:managed-name="flowBoxChild" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="FlowBoxChild" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="flow_box_child" transfer-ownership="none" gs:managed-name="flowBoxChild" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="FlowBoxChild" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_flow_box_child_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="FlowBoxChildClass" c:type="GtkFlowBoxChildClass" glib:is-gtype-struct-for="FlowBoxChild" gs:managed-name="FlowBoxChildClass">
+      <source-position filename="gtk/gtkflowbox.h" line="67" />
+      <field name="parent_class" readable="0" private="1" gs:managed-name="ParentClass">
+        <type name="WidgetClass" c:type="GtkWidgetClass" />
+      </field>
+      <field name="activate" gs:managed-name="Activate">
+        <callback name="activate" gs:dll-name="gtk-4" gs:managed-name="Activate">
+          <source-position filename="gtk/gtkflowbox.h" line="63" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+            <type name="none" c:type="void" />
+          </return-value>
+          <parameters>
+            <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+              <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+            </parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+              <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="padding0" readable="0" private="1" gs:managed-name="Padding0">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding1" readable="0" private="1" gs:managed-name="Padding1">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding2" readable="0" private="1" gs:managed-name="Padding2">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding3" readable="0" private="1" gs:managed-name="Padding3">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding4" readable="0" private="1" gs:managed-name="Padding4">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding5" readable="0" private="1" gs:managed-name="Padding5">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding6" readable="0" private="1" gs:managed-name="Padding6">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding7" readable="0" private="1" gs:managed-name="Padding7">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+    </record>
     <class name="FontButton" c:symbol-prefix="font_button" c:type="GtkFontButton" deprecated="1" deprecated-version="4.10" parent="Widget" glib:type-name="GtkFontButton" glib:get-type="gtk_font_button_get_type" gs:managed-name="FontButton">
       <doc xml:space="preserve" filename="gtk/deprecated/gtkfontbutton.c" line="50">The `GtkFontButton` allows to open a font chooser dialog to change
 the font.
@@ -39301,7 +39942,7 @@ do to enable this support are:
 - If the gesture has %GTK_PHASE_NONE, ensuring events of type
   %GDK_TOUCHPAD_SWIPE and %GDK_TOUCHPAD_PINCH are handled by the `GtkGesture`</doc>
       <source-position filename="gtk/gtkgesture.h" line="38" />
-      <method name="get_bounding_box" c:identifier="gtk_gesture_get_bounding_box" gs:dll-name="gtk-4" gs:managed-name="TryGetBoundingBox" gs:failed-to-generate="1">
+      <method name="get_bounding_box" c:identifier="gtk_gesture_get_bounding_box" gs:dll-name="gtk-4" gs:managed-name="TryGetBoundingBox">
         <doc xml:space="preserve" filename="gtk/gtkgesture.c" line="1332">If there are touch sequences being currently handled by @gesture,
 returns %TRUE and fills in @rect with the bounding box containing
 all active touches.
@@ -42462,7 +43103,7 @@ method sets `GtkIconView`:reorderable to %FALSE.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_cell_rect" c:identifier="gtk_icon_view_get_cell_rect" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="TryGetCellRect" gs:failed-to-generate="1">
+      <method name="get_cell_rect" c:identifier="gtk_icon_view_get_cell_rect" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="TryGetCellRect">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkiconview.c" line="4175">Fills the bounding rectangle in widget coordinates for the cell specified by
 @path and @cell. If @cell is %NULL the main cell area is used.
 
@@ -59480,7 +60121,7 @@ be drawn outside of @overlay's allocation if they are too large.</doc>
         <doc xml:space="preserve" filename="gtk/gtkoverlay.c" line="323">The main child widget.</doc>
         <type name="Widget" />
       </property>
-      <glib:signal name="get-child-position" when="last" gs:dll-name="gtk-4" gs:managed-name="GetChildPositionSignal" gs:failed-to-generate="1">
+      <glib:signal name="get-child-position" when="last" gs:dll-name="gtk-4" gs:managed-name="GetChildPositionSignal">
         <doc xml:space="preserve" filename="gtk/gtkoverlay.c" line="334">Emitted to determine the position and size of any overlay
 child widgets.
 
@@ -61787,7 +62428,7 @@ pointing at the widget that it is relative to.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_pointing_to" c:identifier="gtk_popover_get_pointing_to" glib:get-property="pointing-to" gs:dll-name="gtk-4" gs:managed-name="TryGetPointingTo" gs:failed-to-generate="1">
+      <method name="get_pointing_to" c:identifier="gtk_popover_get_pointing_to" glib:get-property="pointing-to" gs:dll-name="gtk-4" gs:managed-name="TryGetPointingTo">
         <doc xml:space="preserve" filename="gtk/gtkpopover.c" line="2250">Gets the rectangle that the popover points to.
 
 If a rectangle to point to has been set, this function will
@@ -62088,7 +62729,7 @@ for positioning the popover.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_pointing_to" c:identifier="gtk_popover_set_pointing_to" glib:set-property="pointing-to" gs:dll-name="gtk-4" gs:managed-name="SetPointingTo" gs:failed-to-generate="1">
+      <method name="set_pointing_to" c:identifier="gtk_popover_set_pointing_to" glib:set-property="pointing-to" gs:dll-name="gtk-4" gs:managed-name="SetPointingTo">
         <doc xml:space="preserve" filename="gtk/gtkpopover.c" line="2217">Sets the rectangle that @popover points to.
 
 This is in the coordinate space of the @popover parent.</doc>
@@ -62169,7 +62810,7 @@ This is used to implement the expected behavior of submenus.</doc>
         <doc xml:space="preserve" filename="gtk/gtkpopover.c" line="1982">Whether mnemonics are currently visible in this popover.</doc>
         <type name="gboolean" c:type="gboolean" />
       </property>
-      <property name="pointing-to" writable="1" transfer-ownership="none" setter="set_pointing_to" getter="get_pointing_to" gs:managed-name="PointingTo" gs:failed-to-generate="1">
+      <property name="pointing-to" writable="1" transfer-ownership="none" setter="set_pointing_to" getter="get_pointing_to" gs:managed-name="PointingTo">
         <doc xml:space="preserve" filename="gtk/gtkpopover.c" line="1932">Rectangle in the parent widget that the popover points to.</doc>
         <type name="Gdk.Rectangle" />
       </property>
@@ -67057,7 +67698,7 @@ See [method@Gtk.Range.set_inverted].</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_range_rect" c:identifier="gtk_range_get_range_rect" gs:dll-name="gtk-4" gs:managed-name="GetRangeRect" gs:failed-to-generate="1">
+      <method name="get_range_rect" c:identifier="gtk_range_get_range_rect" gs:dll-name="gtk-4" gs:managed-name="GetRangeRect">
         <doc xml:space="preserve" filename="gtk/gtkrange.c" line="978">This function returns the area that contains the range’s trough,
 in coordinates relative to @range's origin.
 
@@ -84442,7 +85083,7 @@ See that function for a full explanation.</doc>
         </parameters>
         <gs:managed-parameters />
       </virtual-method>
-      <virtual-method name="insert_child_anchor" invoker="insert_child_anchor" gs:dll-name="gtk-4" gs:managed-name="DoInsertChildAnchor" gs:failed-to-generate="1">
+      <virtual-method name="insert_child_anchor" invoker="insert_child_anchor" gs:dll-name="gtk-4" gs:managed-name="DoInsertChildAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2422">Inserts a child widget anchor into the text buffer at @iter.
 
 The anchor will be counted as one character in character counts, and
@@ -85035,7 +85676,7 @@ solely of a single call to one of those functions.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="create_child_anchor" c:identifier="gtk_text_buffer_create_child_anchor" gs:dll-name="gtk-4" gs:managed-name="CreateChildAnchor" gs:failed-to-generate="1">
+      <method name="create_child_anchor" c:identifier="gtk_text_buffer_create_child_anchor" gs:dll-name="gtk-4" gs:managed-name="CreateChildAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2456">Creates and inserts a child anchor.
 
 This is a convenience function which simply creates a child anchor
@@ -85650,7 +86291,7 @@ efficient, and involves less typing.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_iter_at_child_anchor" c:identifier="gtk_text_buffer_get_iter_at_child_anchor" gs:dll-name="gtk-4" gs:managed-name="GetIterAtChildAnchor" gs:failed-to-generate="1">
+      <method name="get_iter_at_child_anchor" c:identifier="gtk_text_buffer_get_iter_at_child_anchor" gs:dll-name="gtk-4" gs:managed-name="GetIterAtChildAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2863">Obtains the location of @anchor within @buffer.</doc>
         <source-position filename="gtk/gtktextbuffer.h" line="430" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -86369,7 +87010,7 @@ using the current cursor position as the insertion point.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="insert_child_anchor" c:identifier="gtk_text_buffer_insert_child_anchor" gs:dll-name="gtk-4" gs:managed-name="InsertChildAnchor" gs:failed-to-generate="1">
+      <method name="insert_child_anchor" c:identifier="gtk_text_buffer_insert_child_anchor" gs:dll-name="gtk-4" gs:managed-name="InsertChildAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="2422">Inserts a child widget anchor into the text buffer at @iter.
 
 The anchor will be counted as one character in character counts, and
@@ -87246,7 +87887,7 @@ It is useful for getting notified when the cursor moves.</doc>
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="523">The GtkTextTagTable for the buffer.</doc>
         <type name="TextTagTable" />
       </property>
-      <property name="text" writable="1" transfer-ownership="none" setter="set_text" getter="get_text" gs:managed-name="Text">
+      <property name="text" writable="1" transfer-ownership="none" setter="set_text" getter="get_text" nullable="0" gs:managed-name="Text">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="535">The text content of the buffer.
 
 Without child widgets and images,
@@ -87444,7 +88085,7 @@ See also:
           </instance-parameter>
         </gs:managed-parameters>
       </glib:signal>
-      <glib:signal name="insert-child-anchor" when="last" gs:dll-name="gtk-4" gs:managed-name="InsertChildAnchorSignal" gs:failed-to-generate="1">
+      <glib:signal name="insert-child-anchor" when="last" gs:dll-name="gtk-4" gs:managed-name="InsertChildAnchorSignal">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.c" line="671">Emitted to insert a `GtkTextChildAnchor` in a `GtkTextBuffer`.
 
 Insertion actually occurs in the default handler.
@@ -87900,7 +88541,7 @@ been grouped together.</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="insert_child_anchor" gs:managed-name="InsertChildAnchor" gs:failed-to-generate="1">
+      <field name="insert_child_anchor" gs:managed-name="InsertChildAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextbuffer.h" line="110">The class handler for the `GtkTextBuffer::insert-child-anchor` signal.</doc>
         <callback name="insert_child_anchor" gs:dll-name="gtk-4" gs:managed-name="InsertChildAnchor">
           <source-position filename="gtk/gtktextbuffer.h" line="139" />
@@ -88260,6 +88901,173 @@ been grouped together.</doc>
             </parameter>
           </gs:managed-parameters>
         </callback>
+      </field>
+      <field name="_gtk_reserved1" introspectable="1" gs:managed-name="GtkReserved1">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_gtk_reserved2" introspectable="1" gs:managed-name="GtkReserved2">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_gtk_reserved3" introspectable="1" gs:managed-name="GtkReserved3">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_gtk_reserved4" introspectable="1" gs:managed-name="GtkReserved4">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+    </record>
+    <class name="TextChildAnchor" c:symbol-prefix="text_child_anchor" c:type="GtkTextChildAnchor" parent="GObject.Object" glib:type-name="GtkTextChildAnchor" glib:get-type="gtk_text_child_anchor_get_type" glib:type-struct="TextChildAnchorClass" gs:managed-name="TextChildAnchor">
+      <doc xml:space="preserve" filename="gtk/gtktextchild.h" line="38">Marks a spot in a `GtkTextBuffer` where child widgets can be “anchored”.
+
+The anchor can have multiple widgets anchored, to allow for multiple views.</doc>
+      <source-position filename="gtk/gtktextchild.h" line="72" />
+      <constructor name="new" c:identifier="gtk_text_child_anchor_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="411">Creates a new `GtkTextChildAnchor`.
+
+Usually you would then insert it into a `GtkTextBuffer` with
+[method@Gtk.TextBuffer.insert_child_anchor]. To perform the
+creation and insertion in one step, use the convenience
+function [method@Gtk.TextBuffer.create_child_anchor].</doc>
+        <source-position filename="gtk/gtktextchild.h" line="78" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="421">a new `GtkTextChildAnchor`</doc>
+          <type name="TextChildAnchor" c:type="GtkTextChildAnchor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <constructor name="new_with_replacement" c:identifier="gtk_text_child_anchor_new_with_replacement" version="4.6" gs:dll-name="gtk-4" gs:managed-name="NewWithReplacement">
+        <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="429">Creates a new `GtkTextChildAnchor` with the given replacement character.
+
+Usually you would then insert it into a `GtkTextBuffer` with
+[method@Gtk.TextBuffer.insert_child_anchor].</doc>
+        <source-position filename="gtk/gtktextchild.h" line="81" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="438">a new `GtkTextChildAnchor`</doc>
+          <type name="TextChildAnchor" c:type="GtkTextChildAnchor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="character" transfer-ownership="none" gs:managed-name="character" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="431">a replacement character</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="character" transfer-ownership="none" gs:managed-name="character" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="431">a replacement character</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </constructor>
+      <gs:managed-property name="get_deleted" gs:dll-name="gtk-4" gs:managed-name="Deleted">
+        <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="535">Determines whether a child anchor has been deleted from
+the buffer.
+
+Keep in mind that the child anchor will be unreferenced
+when removed from the buffer, so you need to hold your own
+reference (with g_object_ref()) if you plan to use this
+function — otherwise all deleted child anchors will also
+be finalized.</doc>
+        <source-position filename="gtk/gtktextchild.h" line="87" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="548">%TRUE if the child anchor has been deleted from its buffer</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="anchor" transfer-ownership="none" gs:managed-name="anchor" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="537">a `GtkTextChildAnchor`</doc>
+            <type name="TextChildAnchor" c:type="GtkTextChildAnchor*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_deleted" c:identifier="gtk_text_child_anchor_get_deleted" gs:dll-name="gtk-4" gs:managed-name="GetDeleted" gs:property-getter-for="Deleted" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="535">Determines whether a child anchor has been deleted from
+the buffer.
+
+Keep in mind that the child anchor will be unreferenced
+when removed from the buffer, so you need to hold your own
+reference (with g_object_ref()) if you plan to use this
+function — otherwise all deleted child anchors will also
+be finalized.</doc>
+        <source-position filename="gtk/gtktextchild.h" line="87" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="548">%TRUE if the child anchor has been deleted from its buffer</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="anchor" transfer-ownership="none" gs:managed-name="anchor" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="537">a `GtkTextChildAnchor`</doc>
+            <type name="TextChildAnchor" c:type="GtkTextChildAnchor*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_widgets" gs:dll-name="gtk-4" gs:managed-name="Widgets">
+        <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="487">Gets a list of all widgets anchored at this child anchor.
+
+The order in which the widgets are returned is not defined.</doc>
+        <source-position filename="gtk/gtktextchild.h" line="84" />
+        <return-value transfer-ownership="container" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="496">an
+  array of widgets anchored at @anchor</doc>
+          <array length="0" zero-terminated="0" c:type="GtkWidget**" gs:is-pointer="1">
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="anchor" transfer-ownership="none" gs:managed-name="anchor" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="489">a `GtkTextChildAnchor`</doc>
+            <type name="TextChildAnchor" c:type="GtkTextChildAnchor*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="out_len" direction="out" caller-allocates="0" transfer-ownership="full" gs:managed-name="outLen">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="490">return location for the length of the array</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_widgets" c:identifier="gtk_text_child_anchor_get_widgets" gs:dll-name="gtk-4" gs:managed-name="GetWidgets" gs:property-getter-for="Widgets" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="487">Gets a list of all widgets anchored at this child anchor.
+
+The order in which the widgets are returned is not defined.</doc>
+        <source-position filename="gtk/gtktextchild.h" line="84" />
+        <return-value transfer-ownership="container" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="496">an
+  array of widgets anchored at @anchor</doc>
+          <array length="0" zero-terminated="0" c:type="GtkWidget**" gs:is-pointer="1">
+            <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="anchor" transfer-ownership="none" gs:managed-name="anchor" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="489">a `GtkTextChildAnchor`</doc>
+            <type name="TextChildAnchor" c:type="GtkTextChildAnchor*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="out_len" direction="out" caller-allocates="0" transfer-ownership="full" gs:managed-name="outLen">
+            <doc xml:space="preserve" filename="gtk/gtktextchild.c" line="490">return location for the length of the array</doc>
+            <type name="guint" c:type="guint*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <field name="parent_instance" gs:managed-name="ParentInstance">
+        <type name="GObject.Object" c:type="GObject" />
+      </field>
+      <field name="segment" readable="0" private="1" gs:managed-name="Segment">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_text_child_anchor_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="TextChildAnchorClass" c:type="GtkTextChildAnchorClass" glib:is-gtype-struct-for="TextChildAnchor" gs:managed-name="TextChildAnchorClass">
+      <source-position filename="gtk/gtktextchild.h" line="72" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="GObject.ObjectClass" c:type="GObjectClass" />
       </field>
       <field name="_gtk_reserved1" introspectable="1" gs:managed-name="GtkReserved1">
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
@@ -89811,7 +90619,7 @@ including the paragraph delimiters.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_child_anchor" gs:dll-name="gtk-4" gs:managed-name="ChildAnchor" gs:failed-to-generate="1">
+      <gs:managed-property name="get_child_anchor" gs:dll-name="gtk-4" gs:managed-name="ChildAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="1045">If the location at @iter contains a child anchor, the
 anchor is returned.
 
@@ -89829,7 +90637,7 @@ Otherwise, %NULL is returned.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_child_anchor" c:identifier="gtk_text_iter_get_child_anchor" gs:dll-name="gtk-4" gs:managed-name="GetChildAnchor" gs:property-getter-for="ChildAnchor" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_child_anchor" c:identifier="gtk_text_iter_get_child_anchor" gs:dll-name="gtk-4" gs:managed-name="GetChildAnchor" gs:property-getter-for="ChildAnchor" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtktextiter.c" line="1045">If the location at @iter contains a child anchor, the
 anchor is returned.
 
@@ -92501,7 +93309,7 @@ to the buffer; it does not take over an existing reference.</doc>
         </parameters>
         <gs:managed-parameters />
       </virtual-method>
-      <method name="add_child_at_anchor" c:identifier="gtk_text_view_add_child_at_anchor" gs:dll-name="gtk-4" gs:managed-name="AddChildAtAnchor" gs:failed-to-generate="1">
+      <method name="add_child_at_anchor" c:identifier="gtk_text_view_add_child_at_anchor" gs:dll-name="gtk-4" gs:managed-name="AddChildAtAnchor">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="10031">Adds a child widget in the text buffer, at the given @anchor.</doc>
         <source-position filename="gtk/gtktextview.h" line="317" />
         <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
@@ -92865,7 +93673,7 @@ of this function won’t own a new reference.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_cursor_locations" c:identifier="gtk_text_view_get_cursor_locations" gs:dll-name="gtk-4" gs:managed-name="GetCursorLocations" gs:failed-to-generate="1">
+      <method name="get_cursor_locations" c:identifier="gtk_text_view_get_cursor_locations" gs:dll-name="gtk-4" gs:managed-name="GetCursorLocations">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="2478">Determine the positions of the strong and weak cursors if the
 insertion point is at @iter.
 
@@ -93252,7 +94060,7 @@ which returns cursor locations, i.e. positions between characters.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_iter_location" c:identifier="gtk_text_view_get_iter_location" gs:dll-name="gtk-4" gs:managed-name="GetIterLocation" gs:failed-to-generate="1">
+      <method name="get_iter_location" c:identifier="gtk_text_view_get_iter_location" gs:dll-name="gtk-4" gs:managed-name="GetIterLocation">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="2599">Gets a rectangle which roughly contains the character at @iter.
 
 The rectangle position is in buffer coordinates; use
@@ -93824,7 +94632,7 @@ device pixels of the textview contents such as line numbers.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_visible_rect" c:identifier="gtk_text_view_get_visible_rect" gs:dll-name="gtk-4" gs:managed-name="GetVisibleRect" gs:failed-to-generate="1">
+      <method name="get_visible_rect" c:identifier="gtk_text_view_get_visible_rect" gs:dll-name="gtk-4" gs:managed-name="GetVisibleRect">
         <doc xml:space="preserve" filename="gtk/gtktextview.c" line="3323">Fills @visible_rect with the currently-visible
 region of the buffer, in buffer coordinates.
 
@@ -96533,7 +97341,7 @@ See also [method@Gtk.Tooltip.set_markup].</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_tip_area" c:identifier="gtk_tooltip_set_tip_area" gs:dll-name="gtk-4" gs:managed-name="SetTipArea" gs:failed-to-generate="1">
+      <method name="set_tip_area" c:identifier="gtk_tooltip_set_tip_area" gs:dll-name="gtk-4" gs:managed-name="SetTipArea">
         <doc xml:space="preserve" filename="gtk/gtktooltip.c" line="324">Sets the area of the widget, where the contents of this tooltip apply,
 to be @rect (in widget coordinates).  This is especially useful for
 properly setting tooltips on `GtkTreeView` rows and cells, `GtkIconViews`,
@@ -103515,7 +104323,7 @@ method sets `GtkTreeView`:reorderable to %FALSE.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="get_background_area" c:identifier="gtk_tree_view_get_background_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetBackgroundArea" gs:failed-to-generate="1">
+      <method name="get_background_area" c:identifier="gtk_tree_view_get_background_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetBackgroundArea">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="12452">Fills the bounding rectangle in bin_window coordinates for the cell at the
 row specified by @path and the column specified by @column.  If @path is
 %NULL, or points to a node not found in the tree, the @y and @height fields of
@@ -103563,7 +104371,7 @@ itself, excluding surrounding borders and the tree expander area.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_cell_area" c:identifier="gtk_tree_view_get_cell_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCellArea" gs:failed-to-generate="1">
+      <method name="get_cell_area" c:identifier="gtk_tree_view_get_cell_area" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCellArea">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="12324">Fills the bounding rectangle in bin_window coordinates for the cell at the
 row specified by @path and the column specified by @column.  If @path is
 %NULL, or points to a path not currently displayed, the @y and @height fields
@@ -104646,7 +105454,7 @@ The paths should be freed with gtk_tree_path_free() after use.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="get_visible_rect" c:identifier="gtk_tree_view_get_visible_rect" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetVisibleRect" gs:failed-to-generate="1">
+      <method name="get_visible_rect" c:identifier="gtk_tree_view_get_visible_rect" deprecated="1" deprecated-version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetVisibleRect">
         <doc xml:space="preserve" filename="gtk/deprecated/gtktreeview.c" line="12510">Fills @visible_rect with the currently-visible region of the
 buffer, in tree coordinates. Convert to bin_window coordinates with
 gtk_tree_view_convert_tree_to_bin_window_coords().

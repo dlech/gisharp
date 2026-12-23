@@ -104,13 +104,13 @@ namespace GISharp.Lib.Gdk
         [System.Obsolete("GISharp doesn't bind the signal \"enter-monitor\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("enter-monitor", When = GISharp.Runtime.EmissionStage.First)]
-        public event System.Action? EnterMonitorSignal { add { } remove { } }
+        public event System.Action? EnterMonitorSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"enter-monitor\""); remove { } }
 
         /// <summary>The signal "event", which GISharp doesn't bind (its name only).</summary>
         [System.Obsolete("GISharp doesn't bind the signal \"event\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("event", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? EventSignal { add { } remove { } }
+        public event System.Action? EventSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"event\""); remove { } }
 
         /// <include file="Surface.xmldoc" path="declaration/member[@name='LayoutSignalHandler']/*" />
         public delegate void LayoutSignalHandler(GISharp.Lib.Gdk.Surface surface, int width, int height);
@@ -141,13 +141,13 @@ namespace GISharp.Lib.Gdk
         [System.Obsolete("GISharp doesn't bind the signal \"leave-monitor\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("leave-monitor", When = GISharp.Runtime.EmissionStage.First)]
-        public event System.Action? LeaveMonitorSignal { add { } remove { } }
+        public event System.Action? LeaveMonitorSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"leave-monitor\""); remove { } }
 
         /// <summary>The signal "render", which GISharp doesn't bind (its name only).</summary>
         [System.Obsolete("GISharp doesn't bind the signal \"render\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("render", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? RenderSignal { add { } remove { } }
+        public event System.Action? RenderSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"render\""); remove { } }
 
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         internal static void __RegisterSurfaceSignalCallbacks()

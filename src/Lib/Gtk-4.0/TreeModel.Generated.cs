@@ -117,7 +117,7 @@ namespace GISharp.Lib.Gtk
         [System.Obsolete("GISharp doesn't bind the signal \"rows-reordered\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("rows-reordered", When = GISharp.Runtime.EmissionStage.First)]
-        public event System.Action? RowsReorderedSignal { add { } remove { } }
+        public event System.Action? RowsReorderedSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"rows-reordered\""); remove { } }
 
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         internal static void __RegisterITreeModelSignalCallbacks()

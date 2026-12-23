@@ -31,7 +31,7 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.Text']/*" />
         [GISharp.Runtime.GPropertyAttribute("text")]
-        public string? Text { get => (string?)GetProperty("text")!; set => SetProperty("text", value); }
+        public string Text { get => (string)GetProperty("text")!; set => SetProperty("text", value); }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.CanRedo']/*" />
         [GISharp.Runtime.GPropertyAttribute("can-redo")]
@@ -118,7 +118,7 @@ namespace GISharp.Lib.Gtk
             /// </para>
             /// </remarks>
             [GISharp.Runtime.GProperty("text")]
-            public string? Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
+            public string Text { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "text", value); }
 
             /// <summary>
             /// Gets the values of the members that were set, for the
@@ -306,11 +306,30 @@ namespace GISharp.Lib.Gtk
             }
         }
 
-        /// <summary>The signal "insert-child-anchor", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"insert-child-anchor\"", true)]
-        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='InsertChildAnchorSignalHandler']/*" />
+        public delegate void InsertChildAnchorSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer, ref GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gtk.TextChildAnchor anchor);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertChildAnchorSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("insert-child-anchor", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? InsertChildAnchorSignal { add { } remove { } }
+        public event InsertChildAnchorSignalHandler InsertChildAnchorSignal { add => AddEventSignalHandler("insert-child-anchor", value); remove => RemoveEventSignalHandler("insert-child-anchor", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedInsertChildAnchorSignalHandler(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* textBuffer_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* anchor_, System.IntPtr userData_)
+        {
+            try
+            {
+                var textBuffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)textBuffer_, GISharp.Runtime.Transfer.None)!;
+                ref var location = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(location_);
+                var anchor = GISharp.Lib.Gtk.TextChildAnchor.GetInstance<GISharp.Lib.Gtk.TextChildAnchor>((System.IntPtr)anchor_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((InsertChildAnchorSignalHandler)userData.Callback)(textBuffer, ref location, anchor);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='InsertPaintableSignalHandler']/*" />
         public delegate void InsertPaintableSignalHandler(GISharp.Lib.Gtk.TextBuffer textBuffer, ref GISharp.Lib.Gtk.TextIter location, GISharp.Lib.Gdk.IPaintable paintable);
@@ -538,6 +557,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedChangedSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DeleteRangeSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, System.IntPtr, void>)&ManagedDeleteRangeSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EndUserActionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedEndUserActionSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertChildAnchorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*, System.IntPtr, void>)&ManagedInsertChildAnchorSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertPaintableSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, System.IntPtr, void>)&ManagedInsertPaintableSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertTextSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, byte*, int, System.IntPtr, void>)&ManagedInsertTextSignalHandler);
             GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MarkDeletedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, System.IntPtr, void>)&ManagedMarkDeletedSignalHandler);
@@ -962,6 +982,57 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
             System.GC.KeepAlive(clipboard);
+        }
+
+        /// <summary>
+        /// Creates and inserts a child anchor.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This is a convenience function which simply creates a child anchor
+        /// with [ctor@Gtk.TextChildAnchor.new] and inserts it into the buffer
+        /// with [method@Gtk.TextBuffer.insert_child_anchor].
+        /// </para>
+        /// <para>
+        /// The new anchor is owned by the buffer; no reference count is
+        /// returned to the caller of this function.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="iter">
+        /// location in the buffer
+        /// </param>
+        /// <returns>
+        /// the created child anchor
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="TextChildAnchor" type="GtkTextChildAnchor*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* gtk_text_buffer_create_child_anchor(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* iter);
+        partial void CheckCreateChildAnchorArgs(ref GISharp.Lib.Gtk.TextIter iter);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.CreateChildAnchor(GISharp.Lib.Gtk.TextIter)']/*" />
+        public GISharp.Lib.Gtk.TextChildAnchor CreateChildAnchor(ref GISharp.Lib.Gtk.TextIter iter)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in iter, nameof(iter));
+                CheckCreateChildAnchorArgs(ref iter);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var ret_ = gtk_text_buffer_create_child_anchor(buffer_,iter_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Lib.Gtk.TextChildAnchor.GetInstance<GISharp.Lib.Gtk.TextChildAnchor>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
         }
 
         /// <summary>
@@ -1720,6 +1791,49 @@ namespace GISharp.Lib.Gtk
             var ret = GISharp.Lib.Gtk.TextMark.GetInstance<GISharp.Lib.Gtk.TextMark>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Obtains the location of @anchor within @buffer.
+        /// </summary>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="iter">
+        /// an iterator to be initialized
+        /// </param>
+        /// <param name="anchor">
+        /// a child anchor that appears in @buffer
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_buffer_get_iter_at_child_anchor(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextIter" type="GtkTextIter*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gtk.TextIter* iter,
+        /* <type name="TextChildAnchor" type="GtkTextChildAnchor*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* anchor);
+        partial void CheckGetIterAtChildAnchorArgs(GISharp.Lib.Gtk.TextChildAnchor anchor);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.GetIterAtChildAnchor(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)']/*" />
+        public void GetIterAtChildAnchor(out GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gtk.TextChildAnchor anchor)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
+            {
+                CheckGetIterAtChildAnchorArgs(anchor);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out iter);
+                var anchor_ = (GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*)anchor.UnsafeHandle;
+                gtk_text_buffer_get_iter_at_child_anchor(buffer_, iter_, anchor_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(anchor);
+            }
         }
 
         /// <summary>
@@ -2629,6 +2743,65 @@ namespace GISharp.Lib.Gtk
         public void InsertAtCursor(string text)
         {
             InsertAtCursor(System.Text.Encoding.UTF8.GetBytes(text ?? throw new System.ArgumentNullException(nameof(text))));
+        }
+
+        /// <summary>
+        /// Inserts a child widget anchor into the text buffer at @iter.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The anchor will be counted as one character in character counts, and
+        /// when obtaining the buffer contents as a string, will be represented
+        /// by the Unicode “object replacement character” 0xFFFC. Note that the
+        /// “slice” variants for obtaining portions of the buffer as a string
+        /// include this character for child anchors, but the “text” variants do
+        /// not. E.g. see [method@Gtk.TextBuffer.get_slice] and
+        /// [method@Gtk.TextBuffer.get_text].
+        /// </para>
+        /// <para>
+        /// Consider [method@Gtk.TextBuffer.create_child_anchor] as a more
+        /// convenient alternative to this function. The buffer will add a
+        /// reference to the anchor, so you can unref it after insertion.
+        /// </para>
+        /// </remarks>
+        /// <param name="buffer">
+        /// a `GtkTextBuffer`
+        /// </param>
+        /// <param name="iter">
+        /// location to insert the anchor
+        /// </param>
+        /// <param name="anchor">
+        /// a `GtkTextChildAnchor`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_text_buffer_insert_child_anchor(
+        /* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+        /* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextIter* iter,
+        /* <type name="TextChildAnchor" type="GtkTextChildAnchor*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* anchor);
+        partial void CheckInsertChildAnchorArgs(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gtk.TextChildAnchor anchor);
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.InsertChildAnchor(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)']/*" />
+        public void InsertChildAnchor(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gtk.TextChildAnchor anchor)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in iter, nameof(iter));
+                CheckInsertChildAnchorArgs(ref iter, anchor);
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var anchor_ = (GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*)anchor.UnsafeHandle;
+                gtk_text_buffer_insert_child_anchor(buffer_, iter_, anchor_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(anchor);
+            }
         }
 
         /// <summary>
@@ -3918,6 +4091,22 @@ namespace GISharp.Lib.Gtk
             __inherited(buffer_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoInsertChildAnchor(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gtk.TextChildAnchor)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(TextBufferClass.UnmanagedInsertChildAnchor), Marshal = typeof(TextBufferClass.InsertChildAnchorMarshal))]
+        protected internal virtual void DoInsertChildAnchor(ref GISharp.Lib.Gtk.TextIter iter, GISharp.Lib.Gtk.TextChildAnchor anchor)
+        {
+            fixed (GISharp.Lib.Gtk.TextIter* iter_ = &iter)
+            {
+                GISharp.Lib.Gtk.TextIter.CheckValid(in iter, nameof(iter));
+                var buffer_ = (GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*)UnsafeHandle;
+                var anchor_ = (GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*)anchor.UnsafeHandle;
+                GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<TextBufferClass.UnmanagedInsertChildAnchor>(UnsafeHandle)(buffer_, iter_, anchor_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(this);
+                System.GC.KeepAlive(anchor);
+            }
         }
 
         /// <include file="TextBuffer.xmldoc" path="declaration/member[@name='TextBuffer.DoInsertPaintable(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.IPaintable)']/*" />

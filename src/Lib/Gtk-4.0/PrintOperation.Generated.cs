@@ -560,7 +560,7 @@ namespace GISharp.Lib.Gtk
         [System.Obsolete("GISharp doesn't bind the signal \"request-page-setup\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("request-page-setup", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? RequestPageSetupSignal { add { } remove { } }
+        public event System.Action? RequestPageSetupSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"request-page-setup\""); remove { } }
 
         /// <include file="PrintOperation.xmldoc" path="declaration/member[@name='StatusChangedSignalHandler']/*" />
         public delegate void StatusChangedSignalHandler(GISharp.Lib.Gtk.PrintOperation printOperation);
@@ -589,7 +589,7 @@ namespace GISharp.Lib.Gtk
         [System.Obsolete("GISharp doesn't bind the signal \"update-custom-widget\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("update-custom-widget", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? UpdateCustomWidgetSignal { add { } remove { } }
+        public event System.Action? UpdateCustomWidgetSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"update-custom-widget\""); remove { } }
 
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         internal static void __RegisterPrintOperationSignalCallbacks()

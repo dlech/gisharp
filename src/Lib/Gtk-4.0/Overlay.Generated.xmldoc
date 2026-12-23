@@ -12,6 +12,46 @@ Creates a new `GtkOverlay`.
 </summary>
 </member>
 
+<member name='GetChildPositionSignalHandler'>
+<summary>
+Emitted to determine the position and size of any overlay
+child widgets.
+</summary>
+<remarks>
+<para>
+A handler for this signal should fill <paramref name="allocation"/> with
+the desired position and size for <paramref name="widget"/>, relative to
+the 'main' child of this instance.
+</para>
+<para>
+The default handler for this signal uses the <paramref name="widget"/>'s
+halign and valign properties to determine the position
+and gives the widget its natural size (except that an
+alignment of <see cref="Align.Fill"/> will cause the overlay to
+be full-width/height). If the main child is a
+`GtkScrolledWindow`, the overlays are placed relative
+to its contents.
+</para>
+</remarks>
+<param name="overlay">
+the instance on which the signal was invoked
+</param>
+<param name="widget">
+the child widget to position
+</param>
+<param name="allocation">
+return
+  location for the allocation
+</param>
+<returns>
+<c>true</c> if the <paramref name="allocation"/> has been filled
+</returns>
+</member>
+
+<member name='Overlay.GetChildPositionSignal'>
+<seealso cref="GetChildPositionSignalHandler"/>
+</member>
+
 <member name='Overlay.AddOverlay(GISharp.Lib.Gtk.Widget)'>
 <summary>
 Adds <paramref name="widget"/> to this instance.
@@ -120,7 +160,7 @@ properties of the child to non-zero values.
 </para>
 <para>
 More complicated placement of overlays is possible by connecting
-to the <c>Gtk.Overlay::get-child-position</c> signal.
+to the <see cref="Overlay.GetChildPositionSignal"/> signal.
 </para>
 <para>
 An overlay’s minimum and natural sizes are those of its main child.

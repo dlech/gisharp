@@ -164,6 +164,26 @@ the path identifying the edited cell
 <seealso cref="EditingStartedSignalHandler"/>
 </member>
 
+<member name='CellRenderer.GetAlignedArea(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.CellRendererState,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Gets the aligned area used by this instance inside <paramref name="cellArea"/>. Used for finding
+the appropriate edit and focus rectangle.
+</summary>
+<param name="widget">
+the `GtkWidget` this cell will be rendering to
+</param>
+<param name="flags">
+render flags
+</param>
+<param name="cellArea">
+cell area which would be passed to gtk_cell_renderer_render()
+</param>
+<param name="alignedArea">
+the return location for the space inside <paramref name="cellArea"/>
+               that would actually be used to render.
+</param>
+</member>
+
 <member name='CellRenderer.GetAlignment(float,float)'>
 <summary>
 Fills in <paramref name="xalign"/> and <paramref name="yalign"/> with the appropriate values of this instance.
@@ -321,6 +341,34 @@ the y padding of the cell renderer
 </param>
 </member>
 
+<member name='CellRenderer.Snapshot(GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState)'>
+<summary>
+Invokes the virtual render function of the `GtkCellRenderer`. The three
+passed-in rectangles are areas in <c>cr</c>. Most renderers will draw within
+<paramref name="cellArea"/>; the xalign, yalign, xpad, and ypad fields of the `GtkCellRenderer`
+should be honored with respect to <paramref name="cellArea"/>. <paramref name="backgroundArea"/> includes the
+blank space around the cell, and also the area containing the tree expander;
+so the <paramref name="backgroundArea"/> rectangles for all cells tile to cover the entire
+<c>window</c>.
+</summary>
+<param name="snapshot">
+a `GtkSnapshot` to draw to
+</param>
+<param name="widget">
+the widget owning <c>window</c>
+</param>
+<param name="backgroundArea">
+entire cell area (including tree expanders and maybe
+   padding on the sides)
+</param>
+<param name="cellArea">
+area normally rendered by a cell renderer
+</param>
+<param name="flags">
+flags that affect rendering
+</param>
+</member>
+
 <member name='CellRenderer.StopEditing(bool)'>
 <summary>
 Informs the cell renderer that the editing is stopped.
@@ -429,6 +477,34 @@ The `GtkSizeRequestMode` preferred by this renderer.
 </returns>
 </member>
 
+<member name='CellRenderer.DoSnapshot(GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState)'>
+<summary>
+Invokes the virtual render function of the `GtkCellRenderer`. The three
+passed-in rectangles are areas in <c>cr</c>. Most renderers will draw within
+<paramref name="cellArea"/>; the xalign, yalign, xpad, and ypad fields of the `GtkCellRenderer`
+should be honored with respect to <paramref name="cellArea"/>. <paramref name="backgroundArea"/> includes the
+blank space around the cell, and also the area containing the tree expander;
+so the <paramref name="backgroundArea"/> rectangles for all cells tile to cover the entire
+<c>window</c>.
+</summary>
+<param name="snapshot">
+a `GtkSnapshot` to draw to
+</param>
+<param name="widget">
+the widget owning <c>window</c>
+</param>
+<param name="backgroundArea">
+entire cell area (including tree expanders and maybe
+   padding on the sides)
+</param>
+<param name="cellArea">
+area normally rendered by a cell renderer
+</param>
+<param name="flags">
+flags that affect rendering
+</param>
+</member>
+
 <member name='CellRenderer'>
 <summary>
 An object for rendering a single cell
@@ -448,7 +524,7 @@ draw many cells on the screen.  To this extent, it isn’t expected that a
 CellRenderer keep any permanent state around.  Instead, any state is set
 just prior to use using `GObject`s property system.  Then, the
 cell is measured using gtk_cell_renderer_get_preferred_size(). Finally, the cell
-is rendered in the correct location using gtk_cell_renderer_snapshot().
+is rendered in the correct location using <see cref="CellRenderer.Snapshot(GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gtk.Widget,in GISharp.Lib.Gdk.Rectangle,in GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState)"/>.
 </para>
 <para>
 There are a number of rules that must be followed when writing a new

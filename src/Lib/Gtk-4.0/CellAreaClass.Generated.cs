@@ -26,13 +26,13 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, void> Foreach;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ForeachAlloc']/*" />
-            public readonly System.IntPtr ForeachAlloc;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, void> ForeachAlloc;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Event']/*" />
             public readonly System.IntPtr Event;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Snapshot']/*" />
-            public readonly System.IntPtr Snapshot;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gtk.CellRendererState, GISharp.Runtime.Boolean, void> Snapshot;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.ApplyAttributes']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, void> ApplyAttributes;
@@ -71,7 +71,7 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Runtime.Boolean> IsActivatable;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Activate']/*" />
-            public readonly System.IntPtr Activate;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gtk.CellRendererState, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean> Activate;
 
             /// <include file="CellAreaClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Padding0']/*" />
             internal readonly System.IntPtr Padding0;
@@ -108,6 +108,10 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod<UnmanagedRemove>(removeOffset);
             int @foreachOffset = (int)((byte*)&layout.Foreach - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedForeach>(@foreachOffset);
+            int foreachAllocOffset = (int)((byte*)&layout.ForeachAlloc - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedForeachAlloc>(foreachAllocOffset);
+            int snapshotOffset = (int)((byte*)&layout.Snapshot - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedSnapshot>(snapshotOffset);
             int applyAttributesOffset = (int)((byte*)&layout.ApplyAttributes - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedApplyAttributes>(applyAttributesOffset);
             int createContextOffset = (int)((byte*)&layout.CreateContext - (byte*)&layout);
@@ -132,6 +136,8 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod<UnmanagedFocus>(focusOffset);
             int isActivatableOffset = (int)((byte*)&layout.IsActivatable - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedIsActivatable>(isActivatableOffset);
+            int activateOffset = (int)((byte*)&layout.Activate - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedActivate>(activateOffset);
         }
 
         /// <summary>
@@ -272,6 +278,141 @@ System.IntPtr callbackData);
             public static void Override(System.IntPtr struct_)
             {
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->Foreach = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedForeachAlloc(
+/* <type name="CellArea" type="GtkCellArea*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area,
+/* <type name="CellAreaContext" type="GtkCellAreaContext*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct* context,
+/* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* cellArea,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* backgroundArea,
+/* <type name="CellAllocCallback" type="GtkCellAllocCallback" /> */
+/* transfer-ownership:none scope:call closure:6 direction:in */
+delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean> callback,
+/* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+System.IntPtr callbackData);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedForeachAlloc"/> methods.
+        /// </summary>
+        public static unsafe class ForeachAllocMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area_, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct* context_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gdk.Rectangle* cellArea_, GISharp.Lib.Gdk.Rectangle* backgroundArea_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr callbackData_)
+            {
+                try
+                {
+                    var area = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)area_, GISharp.Runtime.Transfer.None)!;
+                    var context = GISharp.Lib.Gtk.CellAreaContext.GetInstance<GISharp.Lib.Gtk.CellAreaContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    ref var cellArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(cellArea_);
+                    ref var backgroundArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(backgroundArea_);
+                    var callback = GISharp.Lib.Gtk.CellAllocCallbackMarshal.FromPointer(callback_, callbackData_);
+                    area!.DoForeachAlloc(context, widget, cellArea, backgroundArea, callback);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoForeachAlloc</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean>, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->ForeachAlloc = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedSnapshot(
+/* <type name="CellArea" type="GtkCellArea*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area,
+/* <type name="CellAreaContext" type="GtkCellAreaContext*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct* context,
+/* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+/* <type name="Snapshot" type="GtkSnapshot*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* backgroundArea,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* cellArea,
+/* <type name="CellRendererState" type="GtkCellRendererState" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellRendererState flags,
+/* <type name="gboolean" type="gboolean" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Runtime.Boolean paintFocus);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedSnapshot"/> methods.
+        /// </summary>
+        public static unsafe class SnapshotMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area_, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct* context_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_, GISharp.Lib.Gdk.Rectangle* backgroundArea_, GISharp.Lib.Gdk.Rectangle* cellArea_, GISharp.Lib.Gtk.CellRendererState flags_, GISharp.Runtime.Boolean paintFocus_)
+            {
+                try
+                {
+                    var area = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)area_, GISharp.Runtime.Transfer.None)!;
+                    var context = GISharp.Lib.Gtk.CellAreaContext.GetInstance<GISharp.Lib.Gtk.CellAreaContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                    ref var backgroundArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(backgroundArea_);
+                    ref var cellArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(cellArea_);
+                    var flags = (GISharp.Lib.Gtk.CellRendererState)flags_;
+                    var paintFocus = GISharp.Runtime.BooleanExtensions.IsTrue(paintFocus_);
+                    area!.DoSnapshot(context, widget, snapshot, backgroundArea, cellArea, flags, paintFocus);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSnapshot</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gtk.CellRendererState, GISharp.Runtime.Boolean, void>*)&((UnmanagedStruct*)struct_)->Snapshot = &Callback;
             }
         }
 
@@ -952,6 +1093,72 @@ GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area);
             public static void Override(System.IntPtr struct_)
             {
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->IsActivatable = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate GISharp.Runtime.Boolean UnmanagedActivate(
+/* <type name="CellArea" type="GtkCellArea*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area,
+/* <type name="CellAreaContext" type="GtkCellAreaContext*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct* context,
+/* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* cellArea,
+/* <type name="CellRendererState" type="GtkCellRendererState" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellRendererState flags,
+/* <type name="gboolean" type="gboolean" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Runtime.Boolean editOnly);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedActivate"/> methods.
+        /// </summary>
+        public static unsafe class ActivateMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* area_, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct* context_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gdk.Rectangle* cellArea_, GISharp.Lib.Gtk.CellRendererState flags_, GISharp.Runtime.Boolean editOnly_)
+            {
+                try
+                {
+                    var area = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)area_, GISharp.Runtime.Transfer.None)!;
+                    var context = GISharp.Lib.Gtk.CellAreaContext.GetInstance<GISharp.Lib.Gtk.CellAreaContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    ref var cellArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(cellArea_);
+                    var flags = (GISharp.Lib.Gtk.CellRendererState)flags_;
+                    var editOnly = GISharp.Runtime.BooleanExtensions.IsTrue(editOnly_);
+                    var ret = area!.DoActivate(context, widget, cellArea, flags, editOnly);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+
+                return default(GISharp.Runtime.Boolean);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoActivate</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gtk.CellRendererState, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->Activate = &Callback;
             }
         }
 

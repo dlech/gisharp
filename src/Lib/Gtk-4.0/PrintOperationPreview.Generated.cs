@@ -16,7 +16,7 @@ namespace GISharp.Lib.Gtk
         [System.Obsolete("GISharp doesn't bind the signal \"got-page-size\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("got-page-size", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? GotPageSizeSignal { add { } remove { } }
+        public event System.Action? GotPageSizeSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"got-page-size\""); remove { } }
 
         /// <include file="PrintOperationPreview.xmldoc" path="declaration/member[@name='ReadySignalHandler']/*" />
         public delegate void ReadySignalHandler(GISharp.Lib.Gtk.IPrintOperationPreview printOperationPreview, GISharp.Lib.Gtk.PrintContext context);

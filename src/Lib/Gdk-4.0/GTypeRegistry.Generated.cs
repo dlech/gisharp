@@ -24,6 +24,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Lib.Gdk.Drag.__RegisterDragSignalCallbacks();
             GISharp.Lib.Gdk.IPaintable.__RegisterIPaintableSignalCallbacks();
             GISharp.Lib.Gdk.Surface.__RegisterSurfaceSignalCallbacks();
+            GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(GISharp.Lib.Gdk.Rectangle), static () => default(GISharp.Lib.Gdk.Rectangle));
             GISharp.Runtime.GTypeRegistry.Register("GdkAnchorHints", typeof(GISharp.Lib.Gdk.AnchorHints), static () => GISharp.Lib.Gdk.AnchorHintsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkAxisFlags", typeof(GISharp.Lib.Gdk.AxisFlags), static () => GISharp.Lib.Gdk.AxisFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkAxisUse", typeof(GISharp.Lib.Gdk.AxisUse), static () => GISharp.Lib.Gdk.AxisUseExtensions._GType, null);
@@ -58,6 +59,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkPaintable", typeof(GISharp.Lib.Gdk.IPaintable), static () => GISharp.Lib.Gdk.IPaintable._GType, static (handle, ownership) => new GISharp.Lib.Gdk.IPaintable.Proxy(handle, ownership), typeof(GISharp.Lib.GObject.Object));
             GISharp.Runtime.GTypeRegistry.Register("GdkPaintableFlags", typeof(GISharp.Lib.Gdk.PaintableFlags), static () => GISharp.Lib.Gdk.PaintableFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkRGBA", typeof(GISharp.Lib.Gdk.Rgba), static () => GISharp.Lib.Gdk.Rgba._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Rgba(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GdkRectangle", typeof(GISharp.Lib.Gdk.Rectangle), static () => GISharp.Lib.Gdk.Rectangle._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkScrollDirection", typeof(GISharp.Lib.Gdk.ScrollDirection), static () => GISharp.Lib.Gdk.ScrollDirectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkScrollRelativeDirection", typeof(GISharp.Lib.Gdk.ScrollRelativeDirection), static () => GISharp.Lib.Gdk.ScrollRelativeDirectionExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkScrollUnit", typeof(GISharp.Lib.Gdk.ScrollUnit), static () => GISharp.Lib.Gdk.ScrollUnitExtensions._GType, null);

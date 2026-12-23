@@ -23,7 +23,7 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, void> InsertPaintable;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.InsertChildAnchor']/*" />
-            public readonly System.IntPtr InsertChildAnchor;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*, void> InsertChildAnchor;
 
             /// <include file="TextBufferClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.DeleteRange']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, void> DeleteRange;
@@ -82,6 +82,8 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod<UnmanagedInsertText>(insertTextOffset);
             int insertPaintableOffset = (int)((byte*)&layout.InsertPaintable - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedInsertPaintable>(insertPaintableOffset);
+            int insertChildAnchorOffset = (int)((byte*)&layout.InsertChildAnchor - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedInsertChildAnchor>(insertChildAnchorOffset);
             int deleteRangeOffset = (int)((byte*)&layout.DeleteRange - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedDeleteRange>(deleteRangeOffset);
             int changedOffset = (int)((byte*)&layout.Changed - (byte*)&layout);
@@ -208,6 +210,56 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             public static void Override(System.IntPtr struct_)
             {
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->InsertPaintable = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedInsertChildAnchor(
+/* <type name="TextBuffer" type="GtkTextBuffer*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer,
+/* <type name="TextIter" type="GtkTextIter*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextIter* iter,
+/* <type name="TextChildAnchor" type="GtkTextChildAnchor*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* anchor);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedInsertChildAnchor"/> methods.
+        /// </summary>
+        public static unsafe class InsertChildAnchorMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct* buffer_, GISharp.Lib.Gtk.TextIter* iter_, GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct* anchor_)
+            {
+                try
+                {
+                    var buffer = GISharp.Lib.Gtk.TextBuffer.GetInstance<GISharp.Lib.Gtk.TextBuffer>((System.IntPtr)buffer_, GISharp.Runtime.Transfer.None)!;
+                    ref var iter = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gtk.TextIter>(iter_);
+                    var anchor = GISharp.Lib.Gtk.TextChildAnchor.GetInstance<GISharp.Lib.Gtk.TextChildAnchor>((System.IntPtr)anchor_, GISharp.Runtime.Transfer.None)!;
+                    buffer!.DoInsertChildAnchor(ref iter, anchor);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoInsertChildAnchor</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextChildAnchor.UnmanagedStruct*, void>*)&((UnmanagedStruct*)struct_)->InsertChildAnchor = &Callback;
             }
         }
 

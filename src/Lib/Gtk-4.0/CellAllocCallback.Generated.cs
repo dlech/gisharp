@@ -4,4 +4,99 @@
 #pragma warning disable CS0612, CS0618 // (wrapping obsolete API is not using it)
 namespace GISharp.Lib.Gtk
 {
+    /// <summary>
+    /// The type of the callback functions used for iterating over the
+    /// cell renderers and their allocated areas inside a `GtkCellArea`,
+    /// see gtk_cell_area_foreach_alloc().
+    /// </summary>
+    [System.ObsoleteAttribute("There is no replacement")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+    [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+    [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+    /* <type name="gboolean" type="gboolean" /> */
+    /* transfer-ownership:none direction:in */
+    public unsafe delegate GISharp.Runtime.Boolean UnmanagedCellAllocCallback(
+    /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+    /* transfer-ownership:none direction:in */
+    GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* renderer,
+    /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+    /* transfer-ownership:none direction:in */
+    GISharp.Lib.Gdk.Rectangle* cellArea,
+    /* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+    /* transfer-ownership:none direction:in */
+    GISharp.Lib.Gdk.Rectangle* cellBackground,
+    /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+    /* transfer-ownership:none nullable:1 allow-none:1 closure:3 direction:in */
+    System.IntPtr data);
+
+    /// <include file="CellAllocCallback.xmldoc" path="declaration/member[@name='CellAllocCallback']/*" />
+    [System.ObsoleteAttribute("There is no replacement")]
+    [GISharp.Runtime.DeprecatedSinceAttribute("4.20")]
+    public delegate bool CellAllocCallback(GISharp.Lib.Gtk.CellRenderer renderer, in GISharp.Lib.Gdk.Rectangle cellArea, in GISharp.Lib.Gdk.Rectangle cellBackground);
+
+    /// <summary>
+    /// Class for marshalling <see cref="CellAllocCallback"/> methods.
+    /// </summary>
+    public static unsafe class CellAllocCallbackMarshal
+    {
+        /// <summary>
+        /// Marshals an unmanaged pointer to a <see cref="CellAllocCallback"/>.
+        /// </summary>
+        public static GISharp.Lib.Gtk.CellAllocCallback FromPointer(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean> callback_, System.IntPtr userData_)
+        {
+            var data_ = userData_;
+            bool managedCallback(GISharp.Lib.Gtk.CellRenderer renderer, in GISharp.Lib.Gdk.Rectangle cellArea, in GISharp.Lib.Gdk.Rectangle cellBackground)
+            {
+                fixed (GISharp.Lib.Gdk.Rectangle* cellBackground_ = &cellBackground)
+                {
+                    fixed (GISharp.Lib.Gdk.Rectangle* cellArea_ = &cellArea)
+                    {
+                        var renderer_ = (GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*)renderer.UnsafeHandle;
+                        var ret_ = callback_(renderer_,cellArea_,cellBackground_,data_);
+                        GISharp.Runtime.GMarshal.PopUnhandledException();
+                        var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                        System.GC.KeepAlive(renderer);
+                        return ret;
+                    }
+                }
+            }
+
+            return managedCallback;
+        }
+
+        /// <summary>
+        /// For runtime use only.
+        /// </summary>
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        public static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* renderer_, GISharp.Lib.Gdk.Rectangle* cellArea_, GISharp.Lib.Gdk.Rectangle* cellBackground_, System.IntPtr data_)
+        {
+            try
+            {
+                var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
+                var (data, dataScope) = ((CellAllocCallback, GISharp.Runtime.CallbackScope))dataHandle.Target!;
+                try
+                {
+                    var renderer = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)renderer_, GISharp.Runtime.Transfer.None)!;
+                    ref var cellArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(cellArea_);
+                    ref var cellBackground = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(cellBackground_);
+                    var ret = data.Invoke(renderer, cellArea, cellBackground);
+                    var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                    return ret_;
+                }
+                finally
+                {
+                    if (dataScope == GISharp.Runtime.CallbackScope.Async)
+                    {
+                        dataHandle.Free();
+                    }
+                }
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
+        }
+    }
 }

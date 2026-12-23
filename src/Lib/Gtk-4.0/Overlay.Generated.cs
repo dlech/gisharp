@@ -442,11 +442,44 @@ namespace GISharp.Lib.Gtk
         {
         }
 
-        /// <summary>The signal "get-child-position", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"get-child-position\"", true)]
-        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        /// <include file="Overlay.xmldoc" path="declaration/member[@name='GetChildPositionSignalHandler']/*" />
+        public delegate bool GetChildPositionSignalHandler(GISharp.Lib.Gtk.Overlay overlay, GISharp.Lib.Gtk.Widget widget, out GISharp.Lib.Gdk.Rectangle allocation);
+
+        /// <include file="Overlay.xmldoc" path="declaration/member[@name='Overlay.GetChildPositionSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("get-child-position", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? GetChildPositionSignal { add { } remove { } }
+        public event GetChildPositionSignalHandler GetChildPositionSignal { add => AddEventSignalHandler("get-child-position", value); remove => RemoveEventSignalHandler("get-child-position", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static GISharp.Runtime.Boolean ManagedGetChildPositionSignalHandler(GISharp.Lib.Gtk.Overlay.UnmanagedStruct* overlay_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gdk.Rectangle* allocation_, System.IntPtr userData_)
+        {
+            try
+            {
+                var overlay = GISharp.Lib.Gtk.Overlay.GetInstance<GISharp.Lib.Gtk.Overlay>((System.IntPtr)overlay_, GISharp.Runtime.Transfer.None)!;
+                var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                var ret = ((GetChildPositionSignalHandler)userData.Callback)(overlay, widget,out var allocation);
+                if (allocation_ is not null)
+                {
+                    *allocation_ = allocation;
+                }
+
+                var ret_ = GISharp.Runtime.BooleanExtensions.ToBoolean(ret);
+                return ret_;
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+
+            return default(GISharp.Runtime.Boolean);
+        }
+
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterOverlaySignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(GetChildPositionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Overlay.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedGetChildPositionSignalHandler);
+        }
 
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */

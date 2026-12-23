@@ -1,0 +1,107 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='FlowBoxChild.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='FlowBoxChild.Index'>
+<summary>
+Gets the current index of this instance in its `GtkFlowBox` container.
+</summary>
+</member>
+
+<member name='FlowBoxChild.IsSelected'>
+<summary>
+Returns whether this instance is currently selected in its
+`GtkFlowBox` container.
+</summary>
+</member>
+
+<member name='FlowBoxChild.FlowBoxChild()'>
+<summary>
+Creates a new `GtkFlowBoxChild`.
+</summary>
+<remarks>
+<para>
+This should only be used as a child of a `GtkFlowBox`.
+</para>
+</remarks>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when the user activates a child widget in a `GtkFlowBox`.
+</summary>
+<remarks>
+<para>
+This can happen either by clicking or double-clicking,
+or via a keybinding.
+</para>
+<para>
+This is a [keybinding signal](class.SignalAction.html),
+but it can be used by applications for their own purposes.
+</para>
+<para>
+The default bindings are &lt;kbd&gt;Space&lt;/kbd&gt; and &lt;kbd&gt;Enter&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="flowBoxChild">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FlowBoxChild.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='FlowBoxChild.Changed()'>
+<summary>
+Marks this instance as changed, causing any state that depends on this
+to be updated.
+</summary>
+<remarks>
+<para>
+This affects sorting and filtering.
+</para>
+<para>
+Note that calls to this method must be in sync with the data
+used for the sorting and filtering functions. For instance, if
+the list is mirroring some external data set, and *two* children
+changed in the external data set when you call
+<see cref="FlowBoxChild.Changed()"/> on the first child, the sort function
+must only read the new data for the first of the two changed
+children, otherwise the resorting of the children will be wrong.
+</para>
+<para>
+This generally means that if you don’t fully control the data
+model, you have to duplicate the data that affects the sorting
+and filtering functions into the widgets themselves.
+</para>
+<para>
+Another alternative is to call <see cref="FlowBox.InvalidateSort()"/>
+on any model change, but that is more expensive.
+</para>
+</remarks>
+</member>
+
+<member name='FlowBoxChild.DoActivate()'>
+</member>
+
+<member name='FlowBoxChild'>
+<summary>
+The kind of widget that can be added to a `GtkFlowBox`.
+</summary>
+<remarks>
+<para>
+<see cref="FlowBox"/> will automatically wrap its children in a `GtkFlowBoxChild`
+when necessary.
+</para>
+</remarks>
+</member>
+
+</declaration>

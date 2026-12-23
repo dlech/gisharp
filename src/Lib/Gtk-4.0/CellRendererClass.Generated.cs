@@ -32,10 +32,10 @@ namespace GISharp.Lib.Gtk
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int, int*, int*, void> GetPreferredWidthForHeight;
 
             /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.GetAlignedArea']/*" />
-            public readonly System.IntPtr GetAlignedArea;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.CellRendererState, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, void> GetAlignedArea;
 
             /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Snapshot']/*" />
-            public readonly System.IntPtr Snapshot;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gtk.CellRendererState, void> Snapshot;
 
             /// <include file="CellRendererClass.xmldoc" path="declaration/member[@name='UnmanagedStruct.Activate']/*" />
             public readonly System.IntPtr Activate;
@@ -88,6 +88,8 @@ namespace GISharp.Lib.Gtk
             RegisterVirtualMethod<UnmanagedGetPreferredHeight>(getPreferredHeightOffset);
             int getPreferredWidthForHeightOffset = (int)((byte*)&layout.GetPreferredWidthForHeight - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedGetPreferredWidthForHeight>(getPreferredWidthForHeightOffset);
+            int snapshotOffset = (int)((byte*)&layout.Snapshot - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedSnapshot>(snapshotOffset);
             int editingCanceledOffset = (int)((byte*)&layout.EditingCanceled - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedEditingCanceled>(editingCanceledOffset);
             int editingStartedOffset = (int)((byte*)&layout.EditingStarted - (byte*)&layout);
@@ -389,6 +391,68 @@ int* naturalWidth);
             public static void Override(System.IntPtr struct_)
             {
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int, int*, int*, void>*)&((UnmanagedStruct*)struct_)->GetPreferredWidthForHeight = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        public unsafe delegate void UnmanagedSnapshot(
+/* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell,
+/* <type name="Snapshot" type="GtkSnapshot*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot,
+/* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* backgroundArea,
+/* <type name="Gdk.Rectangle" type="const GdkRectangle*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gdk.Rectangle* cellArea,
+/* <type name="CellRendererState" type="GtkCellRendererState" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gtk.CellRendererState flags);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedSnapshot"/> methods.
+        /// </summary>
+        public static unsafe class SnapshotMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static void Callback(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cell_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_, GISharp.Lib.Gdk.Rectangle* backgroundArea_, GISharp.Lib.Gdk.Rectangle* cellArea_, GISharp.Lib.Gtk.CellRendererState flags_)
+            {
+                try
+                {
+                    var cell = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cell_, GISharp.Runtime.Transfer.None)!;
+                    var snapshot = GISharp.Lib.Gtk.Snapshot.GetInstance<GISharp.Lib.Gtk.Snapshot>((System.IntPtr)snapshot_, GISharp.Runtime.Transfer.None)!;
+                    var widget = GISharp.Lib.Gtk.Widget.GetInstance<GISharp.Lib.Gtk.Widget>((System.IntPtr)widget_, GISharp.Runtime.Transfer.None)!;
+                    ref var backgroundArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(backgroundArea_);
+                    ref var cellArea = ref System.Runtime.CompilerServices.Unsafe.AsRef<GISharp.Lib.Gdk.Rectangle>(cellArea_);
+                    var flags = (GISharp.Lib.Gtk.CellRendererState)flags_;
+                    cell!.DoSnapshot(snapshot, widget, backgroundArea, cellArea, flags);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoSnapshot</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gtk.CellRendererState, void>*)&((UnmanagedStruct*)struct_)->Snapshot = &Callback;
             }
         }
 

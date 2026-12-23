@@ -138,6 +138,12 @@ namespace GISharp.Lib.Gtk
             public bool MnemonicsVisible { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "mnemonics-visible", value); }
 
             /// <summary>
+            /// Rectangle in the parent widget that the popover points to.
+            /// </summary>
+            [GISharp.Runtime.GProperty("pointing-to")]
+            public GISharp.Lib.Gdk.Rectangle PointingTo { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "pointing-to", value); }
+
+            /// <summary>
             /// How to place the popover, relative to its parent.
             /// </summary>
             /// <remarks>

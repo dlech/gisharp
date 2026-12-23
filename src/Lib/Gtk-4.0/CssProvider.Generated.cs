@@ -171,11 +171,36 @@ namespace GISharp.Lib.Gtk
         {
         }
 
-        /// <summary>The signal "parsing-error", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"parsing-error\"", true)]
-        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='ParsingErrorSignalHandler']/*" />
+        public delegate void ParsingErrorSignalHandler(GISharp.Lib.Gtk.CssProvider cssProvider, GISharp.Lib.Gtk.CssSection section, GISharp.Lib.GLib.Error error);
+
+        /// <include file="CssProvider.xmldoc" path="declaration/member[@name='CssProvider.ParsingErrorSignal']/*" />
         [GISharp.Runtime.GSignalAttribute("parsing-error", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? ParsingErrorSignal { add { } remove { } }
+        public event ParsingErrorSignalHandler ParsingErrorSignal { add => AddEventSignalHandler("parsing-error", value); remove => RemoveEventSignalHandler("parsing-error", value); }
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void ManagedParsingErrorSignalHandler(GISharp.Lib.Gtk.CssProvider.UnmanagedStruct* cssProvider_, GISharp.Lib.Gtk.CssSection.UnmanagedStruct* section_, GISharp.Lib.GLib.Error.UnmanagedStruct* error_, System.IntPtr userData_)
+        {
+            try
+            {
+                var cssProvider = GISharp.Lib.Gtk.CssProvider.GetInstance<GISharp.Lib.Gtk.CssProvider>((System.IntPtr)cssProvider_, GISharp.Runtime.Transfer.None)!;
+                var section = GISharp.Lib.Gtk.CssSection.GetInstance<GISharp.Lib.Gtk.CssSection>((System.IntPtr)section_, GISharp.Runtime.Transfer.None)!;
+                var error = GISharp.Lib.GLib.Error.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.None)!;
+                var gcHandle = (System.Runtime.InteropServices.GCHandle)userData_;
+                var userData = (GISharp.Runtime.CClosureData)gcHandle.Target!;
+                ((ParsingErrorSignalHandler)userData.Callback)(cssProvider, section, error);
+            }
+            catch (System.Exception ex)
+            {
+                GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+        }
+
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterCssProviderSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ParsingErrorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CssProvider.UnmanagedStruct*, GISharp.Lib.Gtk.CssSection.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct*, System.IntPtr, void>)&ManagedParsingErrorSignalHandler);
+        }
 
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IStyleProvider.GtkPrivateChangedSignalHandler GtkPrivateChangedSignal { add => AddEventSignalHandler("gtk-private-changed", value); remove => RemoveEventSignalHandler("gtk-private-changed", value); }

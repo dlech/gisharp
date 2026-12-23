@@ -1,3 +1,11 @@
 <declaration>
 
+<member name='CellAllocCallback'>
+<summary>
+The type of the callback functions used for iterating over the
+cell renderers and their allocated areas inside a `GtkCellArea`,
+see <see cref="CellArea.ForeachAlloc(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,in GISharp.Lib.Gdk.Rectangle,in GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellAllocCallback)"/>.
+</summary>
+</member>
+
 </declaration>

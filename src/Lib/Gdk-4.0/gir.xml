@@ -7424,6 +7424,181 @@ this is a concern, you should use a different representation.</doc>
         <gs:managed-parameters />
       </function>
     </glib:boxed>
+    <record name="Rectangle" c:type="GdkRectangle" glib:type-name="GdkRectangle" glib:get-type="gdk_rectangle_get_type" c:symbol-prefix="rectangle" gs:managed-name="Rectangle">
+      <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="31">Represents a rectangle.
+
+`GdkRectangle` is identical to `cairo_rectangle_t`. Together with Cairo’s
+`cairo_region_t` data type, these are the central types for representing
+sets of pixels.
+
+The intersection of two rectangles can be computed with
+[method@Gdk.Rectangle.intersect]; to find the union of two rectangles use
+[method@Gdk.Rectangle.union].
+
+The `cairo_region_t` type provided by Cairo is usually used for managing
+non-rectangular clipping of graphical operations.
+
+The Graphene library has a number of other data types for regions and
+volumes in 2D and 3D.</doc>
+      <source-position filename="gdk/gdktypes.h" line="69" />
+      <field name="x" writable="1" gs:managed-name="X">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="33">the x coordinate of the top left corner</doc>
+        <type name="gint" c:type="int" />
+      </field>
+      <field name="y" writable="1" gs:managed-name="Y">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="34">the y coordinate of the top left corner</doc>
+        <type name="gint" c:type="int" />
+      </field>
+      <field name="width" writable="1" gs:managed-name="Width">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="35">the width of the rectangle</doc>
+        <type name="gint" c:type="int" />
+      </field>
+      <field name="height" writable="1" gs:managed-name="Height">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="36">the height of the rectangle</doc>
+        <type name="gint" c:type="int" />
+      </field>
+      <method name="contains_point" c:identifier="gdk_rectangle_contains_point" gs:dll-name="gtk-4" gs:managed-name="ContainsPoint">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="146">Returns %TRUE if @rect contains the point described by @x and @y.</doc>
+        <source-position filename="gdk/gdkrectangle.h" line="51" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="154">%TRUE if @rect contains the point</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="rect" transfer-ownership="none" gs:managed-name="rect" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="148">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="149">X coordinate</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="150">Y coordinate</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="x" transfer-ownership="none" gs:managed-name="x" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="149">X coordinate</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="y" transfer-ownership="none" gs:managed-name="y" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="150">Y coordinate</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="equal" c:identifier="gdk_rectangle_equal" gs:dll-name="gtk-4" gs:managed-name="Equals" gs:equal="1">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="169">Checks if the two given rectangles are equal.</doc>
+        <source-position filename="gdk/gdkrectangle.h" line="47" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="176">%TRUE if the rectangles are equal.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="rect1" transfer-ownership="none" gs:managed-name="rect1" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="171">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="rect2" transfer-ownership="none" gs:managed-name="rect2" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="172">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="rect2" transfer-ownership="none" gs:managed-name="rect2" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="172">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="intersect" c:identifier="gdk_rectangle_intersect" gs:dll-name="gtk-4" gs:managed-name="TryIntersect">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="90">Calculates the intersection of two rectangles.
+
+It is allowed for @dest to be the same as either @src1 or @src2.
+If the rectangles do not intersect, @dest’s width and height is set
+to 0 and its x and y values are undefined. If you are only interested
+in whether the rectangles intersect, but not in the intersecting area
+itself, pass %NULL for @dest.</doc>
+        <source-position filename="gdk/gdkrectangle.h" line="38" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="105">%TRUE if the rectangles intersect.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="src1" transfer-ownership="none" gs:managed-name="src1" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="92">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="src2" transfer-ownership="none" gs:managed-name="src2" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="93">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="dest" direction="out" caller-allocates="1" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="dest">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="94">return location for the
+  intersection of @src1 and @src2</doc>
+            <type name="Rectangle" c:type="GdkRectangle*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="src2" transfer-ownership="none" gs:managed-name="src2" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="93">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="dest" direction="out" caller-allocates="1" transfer-ownership="none" optional="1" allow-none="1" gs:managed-name="dest">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="94">return location for the
+  intersection of @src1 and @src2</doc>
+            <type name="Rectangle" c:type="GdkRectangle*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="union" c:identifier="gdk_rectangle_union" gs:dll-name="gtk-4" gs:managed-name="Union">
+        <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="56">Calculates the union of two rectangles.
+
+The union of rectangles @src1 and @src2 is the smallest rectangle which
+includes both @src1 and @src2 within it. It is allowed for @dest to be
+the same as either @src1 or @src2.
+
+Note that this function does not ignore 'empty' rectangles (ie. with
+zero width or height).</doc>
+        <source-position filename="gdk/gdkrectangle.h" line="42" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="src1" transfer-ownership="none" gs:managed-name="src1" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="58">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="src2" transfer-ownership="none" gs:managed-name="src2" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="59">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="dest" direction="out" caller-allocates="1" transfer-ownership="none" gs:managed-name="dest">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="60">return location for the union of @src1 and @src2</doc>
+            <type name="Rectangle" c:type="GdkRectangle*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="src2" transfer-ownership="none" gs:managed-name="src2" direction="in">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="59">a `GdkRectangle`</doc>
+            <type name="Rectangle" c:type="const GdkRectangle*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="dest" direction="out" caller-allocates="1" transfer-ownership="none" gs:managed-name="dest">
+            <doc xml:space="preserve" filename="gdk/gdkrectangle.c" line="60">return location for the union of @src1 and @src2</doc>
+            <type name="Rectangle" c:type="GdkRectangle*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gdk_rectangle_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </record>
     <enumeration name="ScrollDirection" glib:type-name="GdkScrollDirection" glib:get-type="gdk_scroll_direction_get_type" c:type="GdkScrollDirection" gs:managed-name="ScrollDirection">
       <doc xml:space="preserve" filename="gdk/gdkevents.h" line="252">Specifies the direction for scroll events.</doc>
       <member name="up" value="0" c:identifier="GDK_SCROLL_UP" glib:nick="up" glib:name="GDK_SCROLL_UP" gs:managed-name="Up">

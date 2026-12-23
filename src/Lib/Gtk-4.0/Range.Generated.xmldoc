@@ -180,6 +180,21 @@ the instance on which the signal was invoked
 <seealso cref="ValueChangedSignalHandler"/>
 </member>
 
+<member name='Range.GetRangeRect(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+This function returns the area that contains the range’s trough,
+in coordinates relative to this instance's origin.
+</summary>
+<remarks>
+<para>
+This function is useful mainly for `GtkRange` subclasses.
+</para>
+</remarks>
+<param name="rangeRect">
+return location for the range rectangle
+</param>
+</member>
+
 <member name='Range.GetSliderRange(int,int)'>
 <summary>
 This function returns sliders range along the long dimension,

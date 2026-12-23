@@ -157,13 +157,13 @@ namespace GISharp.Lib.Gdk
         [System.Obsolete("GISharp doesn't bind the signal \"seat-added\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("seat-added", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? SeatAddedSignal { add { } remove { } }
+        public event System.Action? SeatAddedSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"seat-added\""); remove { } }
 
         /// <summary>The signal "seat-removed", which GISharp doesn't bind (its name only).</summary>
         [System.Obsolete("GISharp doesn't bind the signal \"seat-removed\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("seat-removed", When = GISharp.Runtime.EmissionStage.Last)]
-        public event System.Action? SeatRemovedSignal { add { } remove { } }
+        public event System.Action? SeatRemovedSignal { add => throw new System.NotSupportedException("GISharp doesn't bind the signal \"seat-removed\""); remove { } }
 
         /// <include file="Display.xmldoc" path="declaration/member[@name='SettingChangedSignalHandler']/*" />
         public delegate void SettingChangedSignalHandler(GISharp.Lib.Gdk.Display display, string setting);

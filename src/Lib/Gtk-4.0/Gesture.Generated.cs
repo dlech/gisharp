@@ -253,6 +253,60 @@ namespace GISharp.Lib.Gtk
 
         /// <summary>
         /// If there are touch sequences being currently handled by @gesture,
+        /// returns %TRUE and fills in @rect with the bounding box containing
+        /// all active touches.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Otherwise, %FALSE will be returned.
+        /// </para>
+        /// <para>
+        /// Note: This function will yield unexpected results on touchpad
+        /// gestures. Since there is no correlation between physical and
+        /// pixel distances, these will look as if constrained in an
+        /// infinitely small area, @rect width and height will thus be 0
+        /// regardless of the number of touchpoints.
+        /// </para>
+        /// </remarks>
+        /// <param name="gesture">
+        /// a `GtkGesture`
+        /// </param>
+        /// <param name="rect">
+        /// bounding box containing all active touches.
+        /// </param>
+        /// <returns>
+        /// %TRUE if there are active touches, %FALSE otherwise
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="gboolean" type="gboolean" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Runtime.Boolean gtk_gesture_get_bounding_box(
+        /* <type name="Gesture" type="GtkGesture*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture,
+        /* <type name="Gdk.Rectangle" type="GdkRectangle*" /> */
+        /* direction:out caller-allocates:1 transfer-ownership:none */
+        GISharp.Lib.Gdk.Rectangle* rect);
+        partial void CheckTryGetBoundingBoxArgs();
+
+        /// <include file="Gesture.xmldoc" path="declaration/member[@name='Gesture.TryGetBoundingBox(GISharp.Lib.Gdk.Rectangle)']/*" />
+        public bool TryGetBoundingBox(out GISharp.Lib.Gdk.Rectangle rect)
+        {
+            fixed (GISharp.Lib.Gdk.Rectangle* rect_ = &rect)
+            {
+                CheckTryGetBoundingBoxArgs();
+                var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
+                System.Runtime.CompilerServices.Unsafe.SkipInit(out rect);
+                var ret_ = gtk_gesture_get_bounding_box(gesture_,rect_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+        }
+
+        /// <summary>
+        /// If there are touch sequences being currently handled by @gesture,
         /// returns %TRUE and fills in @x and @y with the center of the bounding
         /// box containing all active touches.
         /// </summary>
