@@ -9,6 +9,16 @@ namespace GISharp.Lib.GLib
 {
     partial class DBusObjectPath
     {
+        // (its factory: its constructor isn't registered by the generated
+        // code, as it has no GType)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [System.Runtime.CompilerServices.ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterDBusObjectPathFactory() =>
+            Opaque.AddFactory(typeof(DBusObjectPath), static (handle, ownership) =>
+                new DBusObjectPath(handle, ownership)
+            );
+
         private static IntPtr Validate(string path)
         {
             ArgumentNullException.ThrowIfNull(path);

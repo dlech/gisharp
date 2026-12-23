@@ -15,6 +15,35 @@ namespace GISharp.Test.GLib
         public PtrArrayTests()
             : base(GetItemAt, 0, 1, 2, 3, 4) { }
 
+        // (the factories of closed generic containers, by their static
+        // constructors, and of the hand-written types, by their module
+        // initializers: not by reflection)
+        [NUnit.Framework.Test]
+        public void TestFactories()
+        {
+            foreach (
+                var type in new[]
+                {
+                    typeof(PtrArray<Utf8>),
+                    typeof(Array<int>),
+                    typeof(Strv<Utf8>),
+                    typeof(List<Utf8>),
+                    typeof(WeakList<Utf8>),
+                    typeof(SList<Utf8>),
+                    typeof(WeakSList<Utf8>),
+                    typeof(HashTable<Utf8, Utf8>),
+                    typeof(WeakHashTable<Utf8, Utf8>),
+                    typeof(Variant),
+                    typeof(DBusObjectPath),
+                    typeof(DBusSignature),
+                }
+            )
+            {
+                Assert.That(Opaque.TryGetFactory(type, out var factory), Is.True, type.ToString());
+            }
+            Assert.That(Strv.FromStrings(typeof(Strv<Utf8>), ["a", "b"]), Is.TypeOf<Strv<Utf8>>());
+        }
+
         static OpaqueInt GetItemAt(PtrArray<OpaqueInt> array, int index)
         {
             var dataPtr = Marshal.ReadIntPtr(array.UnsafeHandle);

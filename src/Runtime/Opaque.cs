@@ -170,7 +170,85 @@ namespace GISharp.Runtime
                 return entry.Factory(handle, ownership);
             }
 
-            return (IOpaque)Activator.CreateInstance(type, handle, ownership)!;
+            // (not by reflection, which NativeAOT can break)
+            if (TryGetFactory(type, out var factory))
+            {
+                return factory(handle, ownership);
+            }
+            throw NoFactory(type);
+        }
+
+        // the functions that wrap a handle in a new instance of a type, of
+        // the types that GTypeRegistry has none of (e.g. a type with no
+        // GType, or a closed generic type); weakly of the type, which a
+        // collectible AssemblyLoadContext can unload
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
+            Type,
+            Func<IntPtr, Transfer, IOpaque>
+        > factories = new();
+
+        /// <summary>
+        /// Registers the function that wraps a handle in a new instance of
+        /// <paramref name="type"/> (by its constructor of
+        /// <c>(IntPtr handle, Transfer ownership)</c>), for a type that the
+        /// generated code doesn't register: e.g. a hand-written proxy, or a
+        /// closed generic type (which its static constructor registers).
+        /// </summary>
+        /// <example>
+        /// <code>Opaque.AddFactory(typeof(MyProxy), static (handle, ownership) => new MyProxy(handle, ownership));</code>
+        /// </example>
+        public static void AddFactory(Type type, Func<IntPtr, Transfer, IOpaque> factory)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            ArgumentNullException.ThrowIfNull(factory);
+            factories.AddOrUpdate(type, factory);
+        }
+
+        /// <summary>
+        /// Gets the function that wraps a handle in a new instance of
+        /// <paramref name="type"/>, which <see cref="AddFactory"/> registered
+        /// (of a generic type, which its static constructor does, it runs
+        /// that first; of a type defined in another assembly, that
+        /// assembly's module initializers).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static bool TryGetFactory(
+            Type type,
+            [System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+                out Func<IntPtr, Transfer, IOpaque>? factory
+        )
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            if (factories.TryGetValue(type, out factory))
+            {
+                return true;
+            }
+            if (!type.ContainsGenericParameters)
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(
+                    type.Module.ModuleHandle
+                );
+                System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+            }
+            return factories.TryGetValue(type, out factory);
+        }
+
+        /// <summary>
+        /// The error of a type that has no factory (see
+        /// <see cref="AddFactory"/>).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static NotSupportedException NoFactory(Type type)
+        {
+            // (as C#, e.g. "WeakList<Gesture>")
+            static string Name(Type t) =>
+                t.IsGenericType
+                    ? $"{t.Name.Split('`')[0]}<{string.Join(", ", t.GetGenericArguments().Select(Name))}>"
+                    : t.Name;
+            var name = Name(type);
+            return new NotSupportedException(
+                $"GISharp can't wrap a handle in a '{type}': it has no registered factory. Call Opaque.AddFactory(typeof({name}), static (handle, ownership) => new {name}(handle, ownership)) once before (the generated code registers the bindings' types and the classes defined in C# with [GType])"
+            );
         }
 
         private static readonly Dictionary<Type, Func<IntPtr, Transfer, IOpaque?>> typeResolvers =

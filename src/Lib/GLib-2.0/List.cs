@@ -413,6 +413,15 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class WeakList<T> : List, IEnumerable<T>
         where T : Opaque?
     {
+        static WeakList()
+        {
+            // (its factory, of each T: a closed generic type can't be
+            // registered by the generated code)
+            Opaque.AddFactory(typeof(WeakList<T>), static (handle, ownership) =>
+                new WeakList<T>(handle, ownership)
+            );
+        }
+
         /// <summary>
         /// Creates a new empty list.
         /// </summary>
@@ -686,6 +695,11 @@ namespace GISharp.Lib.GLib
 
         static List()
         {
+            // (its factory, of each T: a closed generic type can't be
+            // registered by the generated code)
+            Opaque.AddFactory(typeof(List<T>), static (handle, ownership) =>
+                new List<T>(handle, ownership)
+            );
             // (copy: optional, only needed for adding elements)
             if (
                 !GMarshal.TryGetElementFunctions(typeof(T), out copyFunc, out freeFunc)

@@ -47,6 +47,15 @@ namespace GISharp.Lib.GLib
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void FreeElement(IntPtr value) => Free((UnmanagedStruct*)value);
 
+        // (its factory: its constructor isn't generated)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterVariantFactory() =>
+            Opaque.AddFactory(typeof(Variant), static (handle, ownership) =>
+                new Variant(handle, ownership)
+            );
+
         // (the functions of an element of a container)
 #pragma warning disable CA2255 // before a container of the type is used
         [ModuleInitializer]

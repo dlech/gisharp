@@ -120,7 +120,7 @@ namespace GISharp.Lib.GObject
                 && TypeExtensions.TryToType(key.GType, out var managedType)
                 && (IsGenericContainer(managedType) || managedType == typeof(Strv))
                 && key.Type.IsSubclassOf(managedType)
-                && key.Type.GetConstructor([typeof(IntPtr), typeof(Transfer)]) is not null
+                && Opaque.TryGetFactory(key.Type, out _)
             );
 
         static readonly System.Collections.Concurrent.ConcurrentDictionary<
@@ -165,7 +165,7 @@ namespace GISharp.Lib.GObject
             {
                 // (a GStrv, as Get() returns it, as a Strv<T>: a copy, in
                 // UTF-8, of the strings)
-                return Activator.CreateInstance(type, [strings]);
+                return Strv.FromStrings(type, strings);
             }
             if (value is string str)
             {

@@ -57,5 +57,43 @@ namespace GISharp.Test.Runtime
             Assert.That(a, Is.EqualTo(a));
             Assert.That(a, Is.Not.EqualTo(b));
         }
+
+        // (wrapped by its factory, not by reflection: of one with none, an
+        // error that names the registration)
+        sealed class Unregistered : Opaque
+        {
+            public Unregistered(IntPtr handle, Transfer ownership)
+                : base(handle) { }
+        }
+
+        sealed class Registered : Opaque
+        {
+            public Registered(IntPtr handle, Transfer ownership)
+                : base(handle) { }
+        }
+
+        [Test]
+        public void TestFactory()
+        {
+            Assert.That(
+                () => Opaque.GetInstance<Unregistered>(0x10, Transfer.None),
+                Throws
+                    .TypeOf<NotSupportedException>()
+                    .With.Message.Contains(
+                        "Call Opaque.AddFactory(typeof(Unregistered), static (handle, ownership) => new Unregistered(handle, ownership))"
+                    )
+            );
+            Assert.That(Opaque.TryGetFactory(typeof(Registered), out _), Is.False);
+            Opaque.AddFactory(typeof(Registered), static (handle, ownership) =>
+                new Registered(handle, ownership)
+            );
+            var obj = Opaque.GetInstance<Registered>(0x10, Transfer.None);
+            Assert.That(obj.UnsafeHandle, Is.EqualTo((IntPtr)0x10));
+            // (of the hand-written types, by their module initializers)
+            Assert.That(Opaque.TryGetFactory(typeof(Utf8), out _), Is.True);
+            Assert.That(Opaque.TryGetFactory(typeof(Filename), out _), Is.True);
+            // (of a closed generic type, by its static constructor)
+            Assert.That(Opaque.TryGetFactory(typeof(Boxed<int>), out _), Is.True);
+        }
     }
 }

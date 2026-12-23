@@ -14,6 +14,31 @@ namespace GISharp.Lib.GLib
 {
     unsafe partial class Strv
     {
+        // (of each Strv<T>, by its static constructor)
+        private protected static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
+            Type,
+            Func<string[], Strv>
+        > fromStrings = new();
+
+        /// <summary>
+        /// For internal runtime use only: a new <paramref name="type"/>, a
+        /// <see cref="Strv{T}"/>, of <paramref name="strings"/>.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static Strv FromStrings(Type type, string[] strings)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            if (!fromStrings.TryGetValue(type, out var create))
+            {
+                System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle);
+                if (!fromStrings.TryGetValue(type, out create))
+                {
+                    throw new ArgumentException($"'{type}' is not a Strv<T>", nameof(type));
+                }
+            }
+            return create(strings);
+        }
+
         private protected int length;
 
         /// <summary>
@@ -73,6 +98,16 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class Strv<T> : Strv, IEnumerable<T>
         where T : ByteString
     {
+        // (its factories, of each T: a closed generic type can't be
+        // registered by the generated code)
+        static Strv()
+        {
+            Opaque.AddFactory(typeof(Strv<T>), static (handle, ownership) =>
+                new Strv<T>(handle, ownership)
+            );
+            fromStrings.AddOrUpdate(typeof(Strv<T>), static strings => new Strv<T>(strings));
+        }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

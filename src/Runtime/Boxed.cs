@@ -157,6 +157,15 @@ namespace GISharp.Runtime
 
         static readonly GType _GType = GetGType();
 
+        // (its factory, of each T: a closed generic type can't be
+        // registered by the generated code)
+        static Boxed()
+        {
+            Opaque.AddFactory(typeof(Boxed<T>), static (handle, ownership) =>
+                new Boxed<T>(handle, ownership)
+            );
+        }
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

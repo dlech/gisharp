@@ -242,7 +242,12 @@ namespace GISharp.Lib.GObject
             {
                 return (T)entry.Factory(handle, ownership);
             }
-            return (T)Activator.CreateInstance(type, handle, ownership)!;
+            // (not by reflection, which NativeAOT can break)
+            if (Opaque.TryGetFactory(type, out var factory))
+            {
+                return (T)factory(handle, ownership);
+            }
+            throw Opaque.NoFactory(type);
         }
 
         /// <summary>

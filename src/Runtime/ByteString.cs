@@ -43,6 +43,15 @@ namespace GISharp.Runtime
         public ByteString(IntPtr handle, Transfer ownership)
             : this(handle, -1, ownership) { }
 
+        // (its factory, as it has no GType)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterByteStringFactory() =>
+            Opaque.AddFactory(typeof(ByteString), static (handle, ownership) =>
+                new ByteString(handle, ownership)
+            );
+
         private static byte* NewManaged(byte[] source)
         {
             var ret = (byte*)GMarshal.Alloc(source.Length + 1);

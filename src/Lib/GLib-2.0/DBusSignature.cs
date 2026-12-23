@@ -9,6 +9,16 @@ namespace GISharp.Lib.GLib
 {
     partial class DBusSignature
     {
+        // (its factory: its constructor isn't registered by the generated
+        // code, as it has no GType)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [System.Runtime.CompilerServices.ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterDBusSignatureFactory() =>
+            Opaque.AddFactory(typeof(DBusSignature), static (handle, ownership) =>
+                new DBusSignature(handle, ownership)
+            );
+
         private static IntPtr Validate(string signature)
         {
             ArgumentNullException.ThrowIfNull(signature);

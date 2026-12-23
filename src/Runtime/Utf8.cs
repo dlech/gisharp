@@ -842,6 +842,15 @@ namespace GISharp.Runtime
         public Utf8(IntPtr handle, Transfer ownership)
             : this(handle, -1, ownership) { }
 
+        // (its factory, as it has no GType)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterUtf8Factory() =>
+            Opaque.AddFactory(typeof(Utf8), static (handle, ownership) =>
+                new Utf8(handle, ownership)
+            );
+
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

@@ -3,6 +3,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 namespace GISharp.Runtime
@@ -18,6 +19,15 @@ namespace GISharp.Runtime
         [EditorBrowsable(EditorBrowsableState.Never)]
         public Filename(IntPtr handle, Transfer ownership)
             : this(handle, -1, ownership) { }
+
+        // (its factory, as it has no GType)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterFilenameFactory() =>
+            Opaque.AddFactory(typeof(Filename), static (handle, ownership) =>
+                new Filename(handle, ownership)
+            );
 
         /// <summary>
         /// For internal runtime use only.

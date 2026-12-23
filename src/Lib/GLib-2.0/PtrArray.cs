@@ -408,6 +408,11 @@ namespace GISharp.Lib.GLib
 
         static PtrArray()
         {
+            // (its factory, of each T: a closed generic type can't be
+            // registered by the generated code)
+            Opaque.AddFactory(typeof(PtrArray<T>), static (handle, ownership) =>
+                new PtrArray<T>(handle, ownership)
+            );
             if (
                 !GMarshal.TryGetElementFunctions(
                     typeof(T),

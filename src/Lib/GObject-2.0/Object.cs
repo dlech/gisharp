@@ -96,6 +96,18 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
+        // (its factory: its constructor isn't generated)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterObjectFactory() =>
+            Opaque.AddFactory(typeof(Object), static (handle, ownership) =>
+                new Object(handle, ownership)
+            );
+
+        /// <summary>
+        /// For internal runtime use only.
+        /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public Object(IntPtr handle, Transfer ownership)
             : base(handle, ownership)
@@ -1513,8 +1525,14 @@ namespace GISharp.Lib.GObject
                     {
                         return (T)entry.Factory(handle, ownership);
                     }
-                    // managed subclasses and types that aren't registered
-                    return (T)Activator.CreateInstance(type, handle, ownership)!;
+                    // (of a type that the generated code doesn't register,
+                    // e.g. Object itself, a hand-written factory; not by
+                    // reflection, which NativeAOT can break)
+                    if (Opaque.TryGetFactory(type, out var factory))
+                    {
+                        return (T)factory(handle, ownership);
+                    }
+                    throw Opaque.NoFactory(type);
                 }
                 catch (ProxyExistsException)
                 {

@@ -24,6 +24,18 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
+        // (its factory: its constructor isn't generated)
+#pragma warning disable CA2255 // before an instance is wrapped
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterClosureFactory() =>
+            Opaque.AddFactory(typeof(Closure), static (handle, ownership) =>
+                new Closure(handle, ownership)
+            );
+
+        /// <summary>
+        /// For internal runtime use only.
+        /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public Closure(IntPtr handle, Transfer ownership)
             : base(handle)
