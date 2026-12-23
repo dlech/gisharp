@@ -98,7 +98,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>The signal "add-editable", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"add-editable\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"add-editable\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("add-editable", When = GISharp.Runtime.EmissionStage.First)]
         public event System.Action? AddEditableSignal { add { } remove { } }

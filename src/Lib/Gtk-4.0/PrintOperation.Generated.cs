@@ -557,7 +557,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>The signal "request-page-setup", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"request-page-setup\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"request-page-setup\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("request-page-setup", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? RequestPageSetupSignal { add { } remove { } }
@@ -586,7 +586,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>The signal "update-custom-widget", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"update-custom-widget\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"update-custom-widget\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("update-custom-widget", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? UpdateCustomWidgetSignal { add { } remove { } }

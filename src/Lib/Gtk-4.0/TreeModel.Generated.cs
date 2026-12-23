@@ -113,6 +113,12 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <summary>The signal "rows-reordered", which GISharp doesn't bind (its name only).</summary>
+        [System.Obsolete("GISharp doesn't bind the signal \"rows-reordered\"", true)]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.GSignalAttribute("rows-reordered", When = GISharp.Runtime.EmissionStage.First)]
+        public event System.Action? RowsReorderedSignal { add { } remove { } }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

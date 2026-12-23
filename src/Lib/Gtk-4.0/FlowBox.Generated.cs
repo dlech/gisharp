@@ -568,7 +568,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>The signal "child-activated", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"child-activated\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"child-activated\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("child-activated", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? ChildActivatedSignal { add { } remove { } }

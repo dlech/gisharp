@@ -13,7 +13,7 @@ namespace GISharp.Lib.Gtk
         internal static readonly GISharp.Runtime.GType _GType = gtk_print_operation_preview_get_type();
 
         /// <summary>The signal "got-page-size", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"got-page-size\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"got-page-size\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("got-page-size", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? GotPageSizeSignal { add { } remove { } }

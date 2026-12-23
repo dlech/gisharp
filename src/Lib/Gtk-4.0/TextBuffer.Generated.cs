@@ -307,7 +307,7 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>The signal "insert-child-anchor", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"insert-child-anchor\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"insert-child-anchor\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("insert-child-anchor", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? InsertChildAnchorSignal { add { } remove { } }

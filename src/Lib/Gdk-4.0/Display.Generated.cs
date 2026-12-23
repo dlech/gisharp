@@ -154,13 +154,13 @@ namespace GISharp.Lib.Gdk
         }
 
         /// <summary>The signal "seat-added", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"seat-added\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"seat-added\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("seat-added", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? SeatAddedSignal { add { } remove { } }
 
         /// <summary>The signal "seat-removed", which GISharp doesn't bind (its name only).</summary>
-        [System.Obsolete("GISharp doesn't bind the signal \"seat-removed\" (its parameter or return types)", true)]
+        [System.Obsolete("GISharp doesn't bind the signal \"seat-removed\"", true)]
         [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
         [GISharp.Runtime.GSignalAttribute("seat-removed", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? SeatRemovedSignal { add { } remove { } }
