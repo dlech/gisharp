@@ -6,6 +6,12 @@ using NUnit.Framework;
 
 namespace GISharp.Test.GObject.DefineAClassGuide
 {
+    partial class Counter
+    {
+        // (for the test)
+        internal void InvokeOverflowed() => Overflowed?.Invoke();
+    }
+
     public class DefineAClassGuideTests
     {
         [Test]

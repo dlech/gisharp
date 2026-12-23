@@ -24,7 +24,10 @@ The result stays valid after GLib frees its own `GValue` (e.g. after a
 drop), and `null` means "no value". Use pattern matching:
 
 ```csharp
-if (target.Value is IFile file) { ... }
+if (target.Value is IFile file)
+{
+    Console.WriteLine(file.Uri);
+}
 ```
 
 ## What you pass is a managed value too
@@ -33,8 +36,8 @@ Where the type is known (a property, a column, a GType you give), you can
 pass any managed value that converts to it:
 
 ```csharp
-obj.SetProperty("inactivity-timeout", 5);          // an int for a guint
-store.SetValue(iter, 1, 5);                        // the column's type
+obj.SetProperty("inactivity-timeout", 5); // an int for a guint
+store.SetValue(iter, 1, 5); // the column's type
 var provider = new ContentProvider(GType.String, "text");
 clipboard.Set(GType.String, "text");
 task.ReturnValue(GType.Int, 5);
@@ -66,7 +69,7 @@ So a cast must match exactly: `(int)obj.GetProperty("n")` throws for a
 which convert numbers (checked), enums and flags:
 
 ```csharp
-int n = obj.GetProperty<int>("n");       // works for a guint
+int n = obj.GetProperty<int>("n"); // works for a guint
 int count = store.GetValue<int>(iter, 1);
 ```
 

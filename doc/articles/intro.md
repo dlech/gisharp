@@ -1,1 +1,30 @@
-# Add your introductions here!
+# Introduction
+
+GISharp is a set of .NET bindings of GLib, GObject, Gio and GTK 4, generated
+from GObject introspection data, with a source generator and analyzer for
+defining GObject classes in C#. A program that uses it can be published
+ahead of time (`PublishAot`).
+
+Start here:
+
+- [Writing an application](application.md): a subclass of
+  `Gtk.Application`, its startup and activation, awaiting on the main
+  thread, and what happens to exceptions in overrides and signal handlers.
+- [Defining a GObject class in C#](define-a-class.md): properties, signals,
+  virtual methods, enums, and the GObject names that C code and UI
+  definitions use.
+- [Writing a custom widget](custom-widget.md): child widgets, binding and
+  reacting to properties, interface properties such as `Orientation`,
+  handler lifetime, and measuring.
+- [GValues in GISharp](gvalue.md): the managed values that the API takes
+  and returns where GLib is dynamically typed.
+- [Registering types with the runtime](registration.md): what code written
+  by hand (proxies, containers, delegate types) registers itself.
+- [Names that clash with .NET](names.md): the CS0104 ambiguities and their
+  `using` aliases.
+
+Every example in these articles is copied from the source files of the
+tests (`test/Test.Gtk-4.0/Docs`, and `DefineAClassGuide.cs` of
+`test/Test.GObject-2.0`), where the tests compile it and run or load it,
+and a test checks that each C# and XML code block is in one of those
+files (not that a test runs it).

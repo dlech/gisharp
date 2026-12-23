@@ -1,6 +1,14 @@
 - name: Introduction
   href: intro.md
-- name: GValues in GISharp
-  href: gvalue.md
+- name: Writing an application
+  href: application.md
 - name: Defining a GObject class in C#
   href: define-a-class.md
+- name: Writing a custom widget
+  href: custom-widget.md
+- name: GValues in GISharp
+  href: gvalue.md
+- name: Registering types with the runtime
+  href: registration.md
+- name: Names that clash with .NET
+  href: names.md

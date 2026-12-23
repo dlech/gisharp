@@ -1,0 +1,220 @@
+# Writing a custom widget
+
+A custom widget is a GObject class (see [Defining a GObject class in
+C#](define-a-class.md)) whose parent is a GTK widget. This one is a
+vertical box with two labels, which show its own properties `Caption` and
+`Temperature`, and a read-only property `Freezing` that follows
+`Temperature`.
+
+## The class
+
+```csharp
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Globalization;
+using GISharp.Lib.GObject;
+using GISharp.Lib.Gtk;
+using GISharp.Runtime;
+using Object = GISharp.Lib.GObject.Object; // (not System.Object)
+
+[GType("MyAppTemperatureDisplay")]
+public sealed partial class TemperatureDisplay : Box
+{
+    readonly Label captionLabel = new("");
+    readonly Label valueLabel = new("");
+
+    [GProperty]
+    [DefaultValue("")]
+    public partial string Caption { get; set; }
+
+    [GProperty]
+    [Range(-50, 50)]
+    public partial double Temperature { get; set; }
+
+    [GProperty]
+    public partial bool Freezing { get; private set; }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        ((IOrientable)this).Orientation = Orientation.Vertical;
+        Append(captionLabel);
+        Append(valueLabel);
+        // (of the default value, of which there is no notify)
+        Freezing = Temperature <= 0;
+        // (a string property to a string property: no transform)
+        BindProperty("Caption", captionLabel, "label", BindingFlags.SyncCreate);
+        // (a double to a string, formatted: a transform)
+        BindProperty(
+            "Temperature",
+            valueLabel,
+            "label",
+            BindingFlags.SyncCreate,
+            static (Binding binding, in Value from, ref Value to) =>
+            {
+                var temperature = (double)from.Get()!;
+                to.Set(temperature.ToString("0.0", CultureInfo.InvariantCulture) + " °C");
+                return true;
+            },
+            null
+        );
+    }
+
+    protected override void DoNotify(ParamSpec pspec)
+    {
+        base.DoNotify(pspec);
+        if (pspec.Name == "Temperature")
+        {
+            Freezing = Temperature <= 0;
+        }
+    }
+}
+```
+
+- The child widgets are created in member initializers and added in
+  `DoConstructed()`, which runs for every object of the class, also one
+  that GtkBuilder creates. (A widget template, a UI definition of the
+  children that the class sets in its class init, isn't possible: a class
+  defined in C# has no class init of its own.)
+- The class's `ConstructProperties` has the parent's properties too, so
+  `new TemperatureDisplay(new() { Caption = "Outside", Spacing = 6 })` sets
+  `Box.Spacing` as well:
+
+```csharp
+using var display = new TemperatureDisplay(new() { Caption = "Outside", Spacing = 6 });
+```
+
+## Interface properties: Orientation
+
+`Orientation` is a property of the interface `IOrientable`, which `Box`
+implements, not of `Box`: the bindings implement interface properties as
+default interface members, which C# finds only through the interface. In a
+subclass, `Orientation = Orientation.Vertical` therefore names the enum
+type `Orientation`, and C# reports CS0118 ("'Orientation' is a type but is
+used like a variable"). Set it through the interface, as above, or with the
+extension method of the interface, `this.SetOrientation(...)`; from outside
+the class, `((IOrientable)box).Orientation` or `box.SetOrientation(...)`.
+
+## Using it in a UI definition
+
+GtkBuilder creates it by its GType name and sets its properties by their
+GObject names, which are the C# names here (see [GObject
+names](define-a-class.md#gobject-names)), and the parent's:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkWindow" id="window">
+    <property name="child">
+      <object class="MyAppTemperatureDisplay" id="display">
+        <property name="Caption">Living room</property>
+        <property name="Temperature">21.5</property>
+        <property name="spacing">6</property>
+      </object>
+    </property>
+  </object>
+</interface>
+```
+
+## Reacting to its own property changes
+
+There are two ways, and the class above uses both:
+
+- **`BindProperty()`** makes another object's property follow one of this
+  object's, with a transform where the types differ (a
+  `BindingTransformFunc` that fills `to` and returns `true`) where the
+  value is to be converted in a way of your own (as a number formatted),
+  or without one where GLib's conversion does (as a string to a string).
+  `BindingFlags.SyncCreate` sets the target at once, not only at the first
+  change. GLib removes the binding when either object is finalized.
+- **`DoNotify()`**, the class handler of the `notify` signal, runs code for
+  any change of any of its properties (by the C# property, by
+  `SetProperty()`, or from C or GtkBuilder); `pspec.Name` is the GObject
+  name of the property. It runs for the values that the object is created
+  with too, but only for those that differ from the default value: the
+  generated set accessor notifies only of a change (GLib doesn't notify
+  for a property of a class defined in C# by itself), so
+  `DoConstructed()` computes `Freezing` of the default temperature.
+
+Use `BindProperty()` where another property only follows this one: GLib
+does the work, and there is no code to get wrong. Use `DoNotify()` for
+anything else, rather than a handler of the object's own `NotifySignal`,
+which would keep the object alive (see below).
+
+## Handler lifetime
+
+A signal handler keeps its delegate alive, and so the delegate's target
+and whatever it references, until it is removed. For an object with a
+property:
+
+```csharp
+[GType("MyAppReading")]
+public sealed partial class Reading : Object
+{
+    [GProperty]
+    public partial double Value { get; set; }
+}
+```
+
+and a class that watches it:
+
+```csharp
+public sealed class ReadingWatcher
+{
+    readonly Reading reading;
+
+    public int Changes { get; private set; }
+
+    public ReadingWatcher(Reading reading)
+    {
+        this.reading = reading;
+        reading.NotifySignal += OnNotify;
+    }
+
+    void OnNotify(Object sender, ParamSpec pspec) => Changes++;
+
+    // (when it is no longer needed)
+    public void Stop() => reading.NotifySignal -= OnNotify;
+}
+```
+
+While it is connected, neither the watcher nor the `Reading` (which the
+watcher references) is collected, even with no other references to them.
+After `Stop()`, both can be. Remove a handler (`-=`) when it is no longer
+needed; a handler that a widget connects to its own signal keeps the
+widget alive the same way.
+
+## DoMeasure() of a ListBoxRow
+
+GTK measures a widget by its layout manager if it has one, and calls the
+widget's `measure` virtual method (`DoMeasure()`) only if it has none.
+`ListBoxRow` has a layout manager, so
+an override of `DoMeasure()` in a subclass of it is never called. To
+measure the row yourself, remove its layout manager:
+
+```csharp
+[GType("MyAppMeasuredRow")]
+public sealed partial class MeasuredRow : ListBoxRow
+{
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        // (without it, GTK measures the row by its layout manager, not by
+        // DoMeasure())
+        SetProperty("layout-manager", null);
+    }
+
+    protected override void DoMeasure(
+        Orientation orientation,
+        int forSize,
+        out int minimum,
+        out int natural,
+        out int minimumBaseline,
+        out int naturalBaseline
+    )
+    {
+        minimum = natural = 48;
+        minimumBaseline = naturalBaseline = -1;
+    }
+}
+```

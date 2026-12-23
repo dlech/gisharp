@@ -30,7 +30,8 @@ public sealed partial class Counter : Object
     [GSignal("overflowed")]
     public event Action? Overflowed;
 
-    public Counter(int step) : this(new ConstructProperties { Step = step }) { }
+    public Counter(int step)
+        : this(new ConstructProperties { Step = step }) { }
 
     public void Increment()
     {
@@ -66,8 +67,8 @@ public sealed partial class Counter : Object
 
 The generator writes the constructors: one without parameters, one with the
 class's `ConstructProperties` (a struct of its writable properties, to set at
-creation, as `new Counter(new() { Step = 5 })`), and the ones that the runtime
-uses. A constructor of your own chains to one of them, with `: this()` or
+creation, as `new Counter(new() { Step = 5 })`, which has the writable
+properties of its parents too), and the ones that the runtime uses. A constructor of your own chains to one of them, with `: this()` or
 `: this(new ConstructProperties { … })`: GLib creates the object there, and calls
 back into it to set its construct properties and `DoConstructed()`, before your
 constructor body runs. Field initializers run first.
@@ -91,6 +92,56 @@ constructor body runs. Field initializers run first.
   a value outside them; a hand-written set accessor has to clamp it itself.
 - `Construct = GPropertyConstruct.Yes` (or `Only`) makes it a construct property,
   which GLib sets while it creates the object, to the given value or its default.
+
+## GObject names
+
+C code, GtkBuilder and `SetProperty()` know a property by its GObject name:
+the name given to `[GProperty]`, or else the C# name as it is (not
+converted to `kebab-case`). An enum with `[GType]` is a GObject enum, whose
+values have the C# names as their names and nicks, or the ones given to
+`[GEnumMember]`:
+
+```csharp
+[GType("MyAppLevel")]
+public enum Level
+{
+    Low,
+    Normal,
+
+    [GEnumMember("MY_APP_LEVEL_VERY_HIGH", "very-high")]
+    VeryHigh,
+}
+
+[GType("MyAppTank")]
+public sealed partial class Tank : Object
+{
+    // (GObject name "WaterLevel": the C# name)
+    [GProperty]
+    public partial Level WaterLevel { get; set; }
+
+    // (GObject name "max-volume": the name given)
+    [GProperty("max-volume")]
+    public partial int MaxVolume { get; set; }
+}
+```
+
+A UI definition uses those names, and an enum value's name or nick:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="MyAppTank" id="tank">
+    <property name="WaterLevel">very-high</property>
+    <property name="max-volume">500</property>
+  </object>
+  <object class="MyAppTank" id="other">
+    <property name="WaterLevel">Normal</property>
+  </object>
+  <object class="MyAppTank" id="by-name">
+    <property name="WaterLevel">MY_APP_LEVEL_VERY_HIGH</property>
+  </object>
+</interface>
+```
 
 ## Signals
 

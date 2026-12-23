@@ -7,4 +7,13 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Lib\Gtk-4.0\Gtk-4.0.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- (the UI definitions of the examples of doc/articles) -->
+    <EmbeddedResource Include="Docs\*.ui" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- (the Main() of the example of doc/articles/application.md instead
+         of the generated one, which the test host doesn't need) -->
+    <GenerateProgramFile>false</GenerateProgramFile>
+  </PropertyGroup>
 </Project>
