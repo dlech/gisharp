@@ -384,6 +384,35 @@ namespace GISharp.Test.GObject
             Assert.That(hashTableGType.ToType(), Is.EqualTo(typeof(HashTable)));
         }
 
+        sealed class BoxedFirstByType { }
+
+        // (the GType of a Boxed<T> asked for before any instance is made, by
+        // the GType it registers, is that of its instances)
+        [Test]
+        public void TestBoxedGTypeBeforeInstance()
+        {
+            var gtype = typeof(Boxed<BoxedFirstByType>).ToGType();
+            Assert.That(gtype.Fundamental, Is.EqualTo(GType.Boxed));
+            Assert.That(gtype.ToType(), Is.EqualTo(typeof(Boxed<BoxedFirstByType>)));
+            var obj = new BoxedFirstByType();
+            using var boxed = new Boxed<BoxedFirstByType>(obj);
+            var value = new Value(gtype);
+            try
+            {
+                value.Set(boxed);
+                using var got = value.Get<Boxed<BoxedFirstByType>>();
+                Assert.That(got.Value, Is.SameAs(obj));
+            }
+            finally
+            {
+                value.Unset();
+            }
+            Assert.That(
+                () => Boxed.GetManagedGType(typeof(PtrArray<Utf8>)),
+                Throws.ArgumentException
+            );
+        }
+
         [Test]
         public void TestGenericBoxedProxyInValue()
         {

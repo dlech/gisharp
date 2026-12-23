@@ -158,6 +158,15 @@ namespace GISharp.Lib.GObject
                     {
                         gtype = entry.GetGType();
                     }
+                    // (of a Boxed<T>, by the GType it registers, not by
+                    // reflection, which NativeAOT can break)
+                    else if (
+                        type.IsGenericType
+                        && type.GetGenericTypeDefinition() == typeof(Boxed<>)
+                    )
+                    {
+                        gtype = Boxed.GetManagedGType(type);
+                    }
                     // (of a generic type, as PtrArray<T>, by the registry's
                     // getter of its parent's GType)
                     else if (

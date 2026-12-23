@@ -94,6 +94,39 @@ namespace GISharp.Runtime
             }
         }
 
+        static readonly object managedGTypesLock = new();
+
+        /// <summary>
+        /// For internal runtime use only: the GType of
+        /// <paramref name="type"/>, a <see cref="Boxed{T}"/>, which it
+        /// registers with GLib the first time (not by its static
+        /// constructor, which NativeAOT can't promise to run for a type it
+        /// isn't given statically).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static GType GetManagedGType(Type type)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            if (!type.IsGenericType || type.GetGenericTypeDefinition() != typeof(Boxed<>))
+            {
+                throw new ArgumentException($"'{type}' is not a Boxed<T>", nameof(type));
+            }
+            var name = type.GetGTypeName();
+            lock (managedGTypesLock)
+            {
+                var gtype = GType.FromName(name);
+                if (gtype != GType.Invalid)
+                {
+                    return gtype;
+                }
+                using var nameUtf8 = (Utf8)name;
+                var name_ = (byte*)nameUtf8.UnsafeHandle;
+                gtype = g_boxed_type_register_static(name_, &CopyManagedType, &FreeManagedType);
+                GMarshal.PopUnhandledException();
+                return gtype;
+            }
+        }
+
         [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
         private protected static extern GType g_boxed_type_register_static(
             byte* name,
@@ -144,21 +177,12 @@ namespace GISharp.Runtime
     [GType(IsProxyForUnmanagedType = true)]
     public sealed unsafe class Boxed<T> : Boxed
     {
-        static GType GetGType()
-        {
-            var name = typeof(Boxed<T>).GetGTypeName();
-            GType.AssertGTypeName(name);
-            using var nameUtf8 = (Utf8)name;
-            var name_ = (byte*)nameUtf8.UnsafeHandle;
-            var ret = g_boxed_type_register_static(name_, &CopyManagedType, &FreeManagedType);
-            GMarshal.PopUnhandledException();
-            return ret;
-        }
-
-        static readonly GType _GType = GetGType();
+        static readonly GType _GType = GetManagedGType(typeof(Boxed<T>));
 
         // (its factory, of each T: a closed generic type can't be
-        // registered by the generated code)
+        // registered by the generated code; by its static constructor, which
+        // runs before a value of its GType can be made, as only an instance
+        // of it makes one)
         static Boxed()
         {
             Opaque.AddFactory(typeof(Boxed<T>), static (handle, ownership) =>
