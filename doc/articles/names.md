@@ -61,3 +61,16 @@ full name.
 
 `Task<T>` isn't ambiguous: only `System.Threading.Tasks` has a generic
 `Task`.
+
+## Names of properties
+
+A property has two names: the one in C#, `WaterLevel`, and its [GObject
+name](define-a-class.md#gobject-names), `water-level`. Methods that take the
+name of a property throw an `ArgumentException` for the C# name, which
+`nameof()` gives. A comparison can't:
+
+- `pspec.Name == nameof(WaterLevel)`, in `DoNotify()` or a handler of
+  `NotifySignal`, is never true. Write `pspec.Name == "water-level"`.
+- `PropertyChanged` of .NET is the other way round: its
+  `e.PropertyName` is the C# name, so compare that with
+  `nameof(WaterLevel)`.

@@ -72,6 +72,7 @@ namespace GISharp.Lib.GObject
             where T : Delegate
         {
             ArgumentNullException.ThrowIfNull(detailedSignal);
+            CheckNotifyDetail(instance, detailedSignal);
             var instance_ = (Object.UnmanagedStruct*)instance.UnsafeHandle;
             using var detailedSignalCopy = new TemporaryUtf8(
                 detailedSignal,
@@ -111,6 +112,57 @@ namespace GISharp.Lib.GObject
 
             return (ret, data, data_);
         }
+
+        // (GLib connects a handler of "notify" for any detail, and never
+        // calls it if that isn't exactly the name of a property)
+        static void CheckNotifyDetail(Object instance, string detailedSignal)
+        {
+            const string notify = "notify::";
+            if (!detailedSignal.StartsWith(notify, StringComparison.Ordinal))
+            {
+                return;
+            }
+            CheckNotifyDetail(instance, detailedSignal[notify.Length..], nameof(detailedSignal));
+        }
+
+        static void CheckNotifyDetail(Object instance, string detail, string paramName)
+        {
+            var class_ = *(ObjectClass.UnmanagedStruct**)instance.UnsafeHandle;
+            var pspec_ = ObjectClass.FindProperty(class_, detail);
+            // (e.g. "max-value" of "max_value", by which GLib finds it too)
+            var name = pspec_ is null ? null : Marshal.PtrToStringUTF8((IntPtr)pspec_->Name);
+            GC.KeepAlive(instance);
+            if (name != detail)
+            {
+                throw new ArgumentException(
+                    name is null
+                        ? ObjectClass.NoSuchProperty(class_, detail)
+                        : $"No such property \"{detail}\": the GObject name of the property is \"{name}\"",
+                    paramName
+                );
+            }
+        }
+
+        static partial void CheckConnectArgs(
+            Object instance,
+            uint signalId,
+            Quark detail,
+            Closure closure,
+            bool after
+        )
+        {
+            if (detail != Quark.Zero && signalId == Lookup("notify", GType.Object))
+            {
+                CheckNotifyDetail(instance, detail.ToString()!, nameof(detail));
+            }
+        }
+
+        static partial void CheckConnectArgs(
+            Object instance,
+            string detailedSignal,
+            Closure closure,
+            bool after
+        ) => CheckNotifyDetail(instance, detailedSignal);
 
         /// <summary>
         /// Destroy notify for <see cref="ConnectData"/>: runs the
@@ -159,6 +211,11 @@ namespace GISharp.Lib.GObject
         /// <returns>
         /// the handler id (always greater than 0 for successful connections)
         /// </returns>
+        /// <exception cref="ArgumentException">
+        /// The detail of <c>notify</c> isn't the GObject name of a property of
+        /// <paramref name="instance"/>, e.g. <c>notify::MaxValue</c> for
+        /// <c>notify::max-value</c>.
+        /// </exception>
         public static CULong Connect<T>(
             this Object instance,
             string detailedSignal,

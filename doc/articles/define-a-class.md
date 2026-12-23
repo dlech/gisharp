@@ -109,8 +109,9 @@ case with `-` between the words, as GTK names properties:
 | `Is3D` | `is3-d` |
 
 Use the GObject name wherever a property is named by a string: `Notify()`,
-`BindProperty()`, `SetProperty()`, `pspec.Name` and UI definitions.
-`nameof(WaterLevel)` is the C# name, so it isn't that. If the name made
+`BindProperty()`, `SetProperty()`, the `notify::water-level` signal,
+`pspec.Name` and UI definitions. `nameof(WaterLevel)` is the C# name, so it
+isn't that (see [Names of properties](names.md#names-of-properties)). If the name made
 isn't the one that you want, as `is3-d`, or a parent has it already, give
 one: `[GProperty("is-3d")]`. (`PropertyChanged` of .NET gives the C# name.)
 

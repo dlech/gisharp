@@ -169,6 +169,66 @@ namespace GISharp.Test.GObject
             Assert.That(handler2Count, Is.EqualTo(1));
         }
 
+        // (GLib would connect it, and never call it)
+        [TestCase("IntValue", "\"IntValue\": the GObject name of the property is \"int-value\"")]
+        [TestCase("int_value", "\"int_value\": the GObject name of the property is \"int-value\"")]
+        [TestCase("nope", "\"nope\" (")]
+        [TestCase("", "\"\" (")]
+        public void TestConnectOfNoSuchProperty(string detail, string expected)
+        {
+            using var obj = TestObject.New();
+            using var closure = new Closure((Func<object?[], object?>)(_ => null));
+            foreach (
+                var connect in new Action[]
+                {
+                    () =>
+                        obj.Connect<Object.NotifySignalHandler>($"notify::{detail}", (_, _) => { }),
+                    () => Signal.Connect(obj, $"notify::{detail}", closure),
+                    () =>
+                        obj.AddEventSignalHandler(
+                            $"notify::{detail}",
+                            (Object.NotifySignalHandler)((_, _) => { })
+                        ),
+                }
+            )
+            {
+                var ex = Assert.Throws<ArgumentException>(() => connect());
+                Assert.That(ex!.ParamName, Is.EqualTo("detailedSignal"));
+                Assert.That(ex.Message, Does.StartWith($"No such property {expected}"));
+            }
+        }
+
+        // (the overload with the id of the signal and a quark)
+        [Test]
+        public void TestConnectOfQuarkOfNoSuchProperty()
+        {
+            using var obj = TestObject.New();
+            using var closure = new Closure((Func<object?[], object?>)(_ => null));
+            var notify = Signal.Lookup("notify", GType.Object);
+            var ex = Assert.Throws<ArgumentException>(() =>
+                Signal.Connect(obj, notify, Quark.FromString("IntValue"), closure)
+            );
+            Assert.That(ex!.ParamName, Is.EqualTo("detail"));
+            Assert.That(ex.Message, Does.StartWith("No such property \"IntValue\""));
+            Assert.That(
+                Signal.Connect(obj, notify, Quark.FromString("int-value"), closure).Value,
+                Is.Not.Zero
+            );
+            Assert.That(Signal.Connect(obj, notify, default, closure).Value, Is.Not.Zero);
+        }
+
+        [Test]
+        public void TestConnectOfNotifyDetail()
+        {
+            using var obj = TestObject.New();
+            var calls = 0;
+            using var closure = new Closure((Func<object?[], object?>)(_ => ++calls));
+            obj.Connect<Object.NotifySignalHandler>("notify::int-value", (_, _) => calls++);
+            Signal.Connect(obj, "notify::int-value", closure);
+            obj.IntValue = 5;
+            Assert.That(calls, Is.EqualTo(2));
+        }
+
         [Test]
         public void TestEmissionHook()
         {
