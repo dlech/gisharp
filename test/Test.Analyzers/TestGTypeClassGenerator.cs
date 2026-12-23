@@ -153,6 +153,94 @@ namespace GISharp.Test.Analyzers
 
         static string Strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
 
+        // the registration of an enum with [GType] (its values, names and
+        // nicks, by its GType name, by which the runtime finds them, so that
+        // NativeAOT needs no reflection, and the generated code needn't name
+        // the enum, which can be private or file-local):
+        //
+        // | enum                                         | registration |
+        // |----------------------------------------------|--------------|
+        // | public, of a name                            | of its values, names as nicks |
+        // | [Flags]                                      | isFlags true |
+        // | of uint, of a value over int.MaxValue        | its bits as an int |
+        // | [GEnumMember("n", "k")], [GEnumMember(nick:)] | that name, nick |
+        // | private, nested in a class that isn't partial | by its runtime name (Ns-Outer+Inner) |
+        // | file-local, of a name                        | by the name |
+        // | a proxy (IsProxyForUnmanagedType)            | none (its library registers it) |
+        // | of byte (GI1105)                             | none |
+        // | in a generic type (GI1113)                   | none |
+        // | of a name that isn't valid (GI1103)          | none |
+        // | file-local, of no name (GI1103)              | none |
+        [TestCase(
+            "public enum E { A, B = 5 }",
+            "\"TestGenEnum\",false,newint[]{0,5},newstring[]{\"A\",\"B\"},newstring[]{\"A\",\"B\"}"
+        )]
+        [TestCase(
+            "[System.Flags] public enum E { None = 0, X = 1, Y = 2 }",
+            "\"TestGenEnum\",true,newint[]{0,1,2}"
+        )]
+        [TestCase("public enum E : uint { A = 0xFFFFFFFF }", "newint[]{-1}")]
+        [TestCase(
+            "public enum E { [GEnumMember(\"n\", \"k\")] A, [GEnumMember(nick: \"m\")] B }",
+            "newstring[]{\"n\",\"B\"},newstring[]{\"k\",\"m\"}"
+        )]
+        public void TestEnumRegistration(string declaration, string expected)
+        {
+            var (source, diagnostics) = RunWithRules(
+                "using GISharp.Runtime;\nnamespace Ns { [GType(\"TestGenEnum\")] "
+                    + declaration
+                    + " }"
+            );
+            Assert.That(diagnostics, Is.Empty);
+            Assert.That(
+                Strip(source),
+                Does.Contain("AddManagedEnum(\"TestGenEnum\"").And.Contain(expected)
+            );
+        }
+
+        // (of no name in [GType], by the name that the runtime gives it, as
+        // of a private enum nested in a class that isn't partial, which the
+        // generated code can't name)
+        [Test]
+        public void TestEnumRegistrationOfRuntimeName()
+        {
+            var (source, diagnostics) = RunWithRules(
+                "using GISharp.Runtime;\nnamespace Ns { public class Outer { [GType] private enum Inner { A } static Inner Use() => Inner.A; } }"
+            );
+            Assert.That(diagnostics, Is.Empty);
+            Assert.That(Strip(source), Does.Contain("AddManagedEnum(\"Ns-Outer+Inner\",false"));
+        }
+
+        [Test]
+        public void TestEnumRegistrationOfFileLocal()
+        {
+            var (source, diagnostics) = RunWithRules(
+                "",
+                "using GISharp.Runtime;\n[GType(\"TestGenFileEnum\")] file enum E { A }"
+            );
+            Assert.That(diagnostics, Is.Empty);
+            Assert.That(Strip(source), Does.Contain("AddManagedEnum(\"TestGenFileEnum\",false"));
+        }
+
+        [TestCase("[GType(\"TestGenProxy\", IsProxyForUnmanagedType = true)] public enum E { A }")]
+        [TestCase("[GType(\"TestGenByte\")] public enum E : byte { A }")]
+        [TestCase("public static class G<T> { [GType(\"TestGenGeneric\")] public enum E { A } }")]
+        [TestCase("[GType(\"x\")] public enum E { A }")]
+        public void TestNoEnumRegistration(string declaration)
+        {
+            var (source, _) = RunWithRules(
+                "using GISharp.Runtime;\nnamespace Ns { " + declaration + " }"
+            );
+            Assert.That(source, Does.Not.Contain("AddManagedEnum"));
+        }
+
+        [Test]
+        public void TestNoEnumRegistrationOfFileLocalWithoutName()
+        {
+            var (source, _) = RunWithRules("", "using GISharp.Runtime;\n[GType] file enum E { A }");
+            Assert.That(source, Does.Not.Contain("AddManagedEnum"));
+        }
+
         [Test]
         public void TestSealed()
         {

@@ -812,6 +812,9 @@ namespace GISharp.Analyzers
         // as GType.AssertGTypeName() (\z: $ matches before a final newline)
         static readonly Regex gtypeName = new("^[A-Za-z_][0-9A-Za-z_\\-\\+]{2,}\\z");
 
+        // (as GLib checks a GType name)
+        internal static bool IsValidGTypeName(string name) => gtypeName.IsMatch(name);
+
         // as Signal.ValidateName(), and GLib's g_signal_is_valid_name()
         static readonly Regex signalName = new("^[a-zA-Z](?:[a-zA-Z0-9_]*|[a-zA-Z0-9-]*)\\z");
 

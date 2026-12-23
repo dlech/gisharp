@@ -358,30 +358,28 @@ namespace GISharp.Lib.GObject
                     {
                         throw new ArgumentException("GType enums must be int/uint", nameof(type));
                     }
-                    var values = (int[])type.GetEnumValues();
-                    var names = type.GetEnumNames();
-                    var flagsAttribute = type.GetCustomAttributes()
-                        .OfType<FlagsAttribute>()
-                        .SingleOrDefault();
-                    if (flagsAttribute is null)
+                    // (of its generated registration, by its GType name; else,
+                    // of an assembly built without GISharp.Analyzers, by
+                    // reflection, which NativeAOT can break)
+                    var values = managedEnums.TryGetValue(gtypeName, out var managed)
+                        ? managed
+                        : EnumValuesOf(type);
+                    var count = values.Values.Length;
+                    if (!values.IsFlags)
                     {
                         var valuesMem = (void*)
-                            Marshal.AllocCoTaskMem(sizeof(EnumValue) * (values.Length + 1));
-                        var gtypeValues = new Span<EnumValue>(valuesMem, values.Length + 1);
-                        for (int i = 0; i < values.Length; i++)
+                            Marshal.AllocCoTaskMem(sizeof(EnumValue) * (count + 1));
+                        var gtypeValues = new Span<EnumValue>(valuesMem, count + 1);
+                        for (int i = 0; i < count; i++)
                         {
-                            var enumValueField = type.GetField(names[i]);
-                            var enumValueAttr = enumValueField
-                                ?.GetCustomAttributes()
-                                .OfType<GEnumMemberAttribute>()
-                                .SingleOrDefault();
-                            var valueName = enumValueAttr?.Name ?? names[i];
-                            var valueNick = enumValueAttr?.Nick ?? names[i];
-                            var enumValue = new EnumValue(values[i], valueName, valueNick);
-                            gtypeValues[i] = enumValue;
+                            gtypeValues[i] = new EnumValue(
+                                values.Values[i],
+                                values.Names[i],
+                                values.Nicks[i]
+                            );
                         }
                         // zero termination
-                        gtypeValues[values.Length] = default;
+                        gtypeValues[count] = default;
                         var gtype = Enum.RegisterStatic(
                             gtypeName,
                             new UnownedZeroTerminatedCArray<EnumValue>(valuesMem)
@@ -400,27 +398,19 @@ namespace GISharp.Lib.GObject
                     else
                     {
                         var valuesMem = (void*)
-                            Marshal.AllocCoTaskMem(sizeof(FlagsValue) * (values.Length + 1));
-                        var gtypeValues = new Span<FlagsValue>(valuesMem, values.Length + 1);
-                        for (int i = 0; i < values.Length; i++)
+                            Marshal.AllocCoTaskMem(sizeof(FlagsValue) * (count + 1));
+                        var gtypeValues = new Span<FlagsValue>(valuesMem, count + 1);
+                        for (int i = 0; i < count; i++)
                         {
-                            var enumValueField = type.GetField(names[i]);
-                            var enumValueAttr = enumValueField
-                                ?.GetCustomAttributes()
-                                .OfType<GEnumMemberAttribute>()
-                                .SingleOrDefault();
-                            var valueName = enumValueAttr?.Name ?? names[i];
-                            var valueNick = enumValueAttr?.Nick ?? names[i];
                             // (the bits of an int-based enum's value, e.g. int.MinValue)
-                            var flagValue = new FlagsValue(
-                                unchecked((uint)values[i]),
-                                valueName,
-                                valueNick
+                            gtypeValues[i] = new FlagsValue(
+                                unchecked((uint)values.Values[i]),
+                                values.Names[i],
+                                values.Nicks[i]
                             );
-                            gtypeValues[i] = flagValue;
                         }
                         // zero termination
-                        gtypeValues[values.Length] = default;
+                        gtypeValues[count] = default;
                         var gtype = Flags.RegisterStatic(
                             gtypeName,
                             new UnownedZeroTerminatedCArray<FlagsValue>(valuesMem)
@@ -439,6 +429,74 @@ namespace GISharp.Lib.GObject
                 }
             }
             throw new NotImplementedException();
+        }
+
+        // the values of an enum or flags type with [GType] defined in C#:
+        // their values, names and nicks
+        sealed record ManagedEnum(bool IsFlags, int[] Values, string[] Names, string[] Nicks);
+
+        // the enums defined in C# with [GType], by their GType name, of their
+        // generated code (which can't name a private or file-local enum, but
+        // can its GType name, which the runtime has of the type)
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<
+            string,
+            ManagedEnum
+        > managedEnums = new(StringComparer.Ordinal);
+
+        /// <summary>
+        /// For generated code only: the values of an enum (or flags, of
+        /// <paramref name="isFlags"/>) with <see cref="GTypeAttribute"/>
+        /// defined in C#, by its GType name, which the runtime registers with
+        /// GLib when it first needs its GType.
+        /// </summary>
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        public static void AddManagedEnum(
+            string name,
+            bool isFlags,
+            int[] values,
+            string[] names,
+            string[] nicks
+        )
+        {
+            ArgumentNullException.ThrowIfNull(name);
+            ArgumentNullException.ThrowIfNull(values);
+            ArgumentNullException.ThrowIfNull(names);
+            ArgumentNullException.ThrowIfNull(nicks);
+            if (names.Length != values.Length || nicks.Length != values.Length)
+            {
+                throw new ArgumentException("one name and one nick of each value");
+            }
+            // (of two of a name, GI1104, the first, as GLib registers a name
+            // once)
+            managedEnums.TryAdd(name, new(isFlags, values, names, nicks));
+        }
+
+        // (of an enum without generated registration, by reflection)
+        static ManagedEnum EnumValuesOf(Type type)
+        {
+            var values = type.GetEnumValuesAsUnderlyingType();
+            var names = type.GetEnumNames();
+            var result = new ManagedEnum(
+                type.GetCustomAttributes().OfType<FlagsAttribute>().Any(),
+                new int[values.Length],
+                new string[values.Length],
+                new string[values.Length]
+            );
+            for (var i = 0; i < values.Length; i++)
+            {
+                result.Values[i] = values.GetValue(i) switch
+                {
+                    uint u => unchecked((int)u),
+                    var v => (int)v!,
+                };
+                var enumValueAttr = type.GetField(names[i])
+                    ?.GetCustomAttributes()
+                    .OfType<GEnumMemberAttribute>()
+                    .SingleOrDefault();
+                result.Names[i] = enumValueAttr?.Name ?? names[i];
+                result.Nicks[i] = enumValueAttr?.Nick ?? names[i];
+            }
+            return result;
         }
 
         // the classes defined in C# whose registration (or class init)
