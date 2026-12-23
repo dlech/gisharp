@@ -117,6 +117,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor InvalidGTypeNameFileLocal = new(
+            "GI1103",
+            "A GType name must be valid",
+            "The GType name of '{1}' is the name that C# gives a file-local type (or one in it), '{0}', which is not valid: {2}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor InvalidGTypeName = new(
             "GI1103",
             "A GType name must be valid",
@@ -451,7 +460,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor SignalType = new(
             "GI1208",
             "The parameter and return types of a signal must be ones that the runtime passes to GLib",
-            "The type '{1}' of the signal '{0}' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] (one with IsProxyForUnmanagedType = true needs a static _GType field of its GType that isn't public, as a binding's: in the type, of an enum in the static class <enum>Extensions (<enum>Domain, of an error domain), of a generic class in its parent, a proxy with [GType] (a generic struct or interface can't be one)) or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
+            "The type '{1}' of the signal '{0}' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] (an enum of int or uint; one with IsProxyForUnmanagedType = true needs a static _GType field of its GType that isn't public, as a binding's: in the type, of an enum in the static class <enum>Extensions (<enum>Domain, of an error domain), of a generic class in its parent, a proxy with [GType] (a generic struct or interface can't be one)) or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -694,6 +703,7 @@ namespace GISharp.Analyzers
             WrappingConstructor,
             HandleConstructorNotWrapping,
             InvalidGTypeName,
+            InvalidGTypeNameFileLocal,
             DuplicateGTypeName,
             DuplicateGLibName,
             EnumType,
@@ -971,7 +981,31 @@ namespace GISharp.Analyzers
             // below: an enum of int or uint, or a class of a model, by the
             // model's)
             var validName = false;
-            if (GTypeModel.GTypeName(type, attribute) is string name)
+            // (without a name in [GType], of a file-local type or one in a
+            // file-local type (of a generic one too, of no GType name here),
+            // by the name that C# gives it: of a class, GI1001's, which says
+            // to remove 'file'; of a type that isn't an enum, GI1108's; of an
+            // enum, a name of its own, which works where removing 'file' may
+            // not, of a name of another type, or not valid)
+            if (
+                attribute.ConstructorArguments.FirstOrDefault().Value is not string
+                && FileLocalOf(type) is not null
+            )
+            {
+                if (type.TypeKind == TypeKind.Enum)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            InvalidGTypeNameFileLocal,
+                            location,
+                            GTypeModel.RuntimeGTypeName(type),
+                            type.Name,
+                            "give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
+                        )
+                    );
+                }
+            }
+            else if (GTypeModel.GTypeName(type, attribute) is string name)
             {
                 if (!gtypeName.IsMatch(name))
                 {
@@ -1081,6 +1115,19 @@ namespace GISharp.Analyzers
                         _ => false,
                     }
                 );
+
+        // (the type, or one that it is in, that is file-local)
+        static INamedTypeSymbol? FileLocalOf(INamedTypeSymbol type)
+        {
+            for (INamedTypeSymbol? t = type; t is not null; t = t.ContainingType)
+            {
+                if (t.IsFileLocal)
+                {
+                    return t;
+                }
+            }
+            return null;
+        }
 
         // GI1201 of a [GProperty] of another shape than a public instance
         // property that is not an indexer, or an explicit implementation of
@@ -3307,6 +3354,9 @@ namespace GISharp.Analyzers
                     );
                 }
 
+                // (of an enum with [GType] of another underlying type than
+                // int or uint too, next to GI1105 of the enum of source: GI1105
+                // isn't reported everywhere (another assembly, generated code))
                 if (p.Kind is null)
                 {
                     ctx.ReportDiagnostic(

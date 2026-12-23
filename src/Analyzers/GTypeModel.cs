@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: MIT
 
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace GISharp.Analyzers
 {
@@ -279,6 +281,16 @@ namespace GISharp.Analyzers
             return signalTypes.Contains(named.OriginalDefinition.ToDisplayString())
                 || AttributeOf(named.OriginalDefinition, GTypeAttribute) is AttributeData own
                     && (!IsProxy(own) || HasProxyGType(named.OriginalDefinition))
+                    // (an enum of another underlying type than int or uint,
+                    // which the runtime throws of: GI1208 of the use, next to
+                    // GI1105 of the enum of source, as GI1105 isn't reported
+                    // everywhere (another assembly, generated code))
+                    && !(
+                        !IsProxy(own)
+                        && named.EnumUnderlyingType?.SpecialType
+                            is { }
+                                and not (SpecialType.System_Int32 or SpecialType.System_UInt32)
+                    )
                 || InheritedGType(named.OriginalDefinition) is not null
                 || GenericProxyBase(named.OriginalDefinition) is not null;
         }

@@ -2161,6 +2161,260 @@ namespace GISharp.Test.Analyzers
             Assert.That(diagnostics.Count(x => x == "GI1105"), Is.EqualTo(2));
         }
 
+        // (GI1103 of a file-local type, or one in a file-local type, by the
+        // name that C# gives it, as of a file of a path, as in a build: of a
+        // class, none, GI1001's; of a struct, none, GI1108's; of an enum,
+        // with a fix that names no name, which another file's may have)
+        [TestCase("[GType] file partial class FileCls : GISharp.Lib.GObject.Object { }", "")]
+        [TestCase(
+            "file partial class Outer { [GType] public partial class Inner : GISharp.Lib.GObject.Object { } }",
+            ""
+        )]
+        [TestCase("[GType] file struct Fstruct { }", "")]
+        [TestCase(
+            "[GType] file enum Fenum { A }",
+            "Fenum: give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
+        )]
+        [TestCase(
+            "file static class Outer { [GType] public enum Inner { A } }",
+            "Inner: give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
+        )]
+        // (of an enum in a file-local generic type, of no GType name)
+        [TestCase(
+            "file static class GOuter<T> { [GType] public enum Inner { A } }",
+            "Inner: give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
+        )]
+        // (of a name that isn't valid, without 'file' too)
+        [TestCase(
+            "[GType] file enum Fe { A }",
+            "Fe: give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
+        )]
+        [TestCase("[GType(\"FileEnum\")] file enum Fenum { A }", "")]
+        public void TestFileLocalGTypeName(string source, string expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules("", "using GISharp.Runtime;\n" + source)
+                .Diagnostics.Where(x => x.Id == "GI1103")
+                .Select(x => x.GetMessage(CultureInfo.InvariantCulture))
+                .Select(x =>
+                    x.Split('\'')[1]
+                    + ": "
+                    + x[(x.IndexOf("is not valid: ", StringComparison.Ordinal) + 14)..]
+                );
+            Assert.That(string.Join("\n", diagnostics), Is.EqualTo(expected));
+        }
+
+        // (of a signal of an enum of another assembly, of byte, which the
+        // runtime throws of at registration: GI1208, where no GI1105 is)
+        [Test]
+        public void TestEnumTypeOfSignalOfLibrary()
+        {
+            var lib = TestGTypeClassGenerator.Library(
+                """
+                using GISharp.Runtime;
+
+                namespace Lib
+                {
+                    [GType("TestEnumTypeOfSignalLibByte")]
+                    public enum ByteE : byte { A }
+
+                    [GType("TestEnumTypeOfSignalLibInt")]
+                    public enum IntE { A }
+                }
+                """
+            );
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using System;
+                    using GISharp.Runtime;
+
+                    [GType("TestEnumTypeOfSignalLibCls")]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GSignal] public event Action<Lib.ByteE>? B;
+
+                        [GSignal] public event Action<Lib.IntE>? I;
+                    }
+                    """,
+                    [lib]
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning)
+                .Select(x =>
+                    x.Id + " " + x.GetMessage(CultureInfo.InvariantCulture).Split('\'')[3]
+                );
+            Assert.That(diagnostics, Is.EqualTo(new[] { "GI1208 B" }));
+        }
+
+        // (of an enum of generated code, where no GI1105 is reported: GI1202
+        // of a property, GI1208 of a signal, always of the use; of a comment
+        // of another case, which Roslyn doesn't take as generated code,
+        // GI1105 too)
+        [Test]
+        public void TestEnumTypeOfGeneratedCodeOtherCase()
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using System;
+                    using GISharp.Runtime;
+
+                    [GType("TestEnumTypeOfGeneratedCaseCls")]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty] public partial GenE B { get; set; }
+                    }
+                    """,
+                    """
+                    // <Auto-Generated/>
+                    using GISharp.Runtime;
+
+                    [GType("TestEnumTypeOfGeneratedCaseByte")]
+                    public enum GenE : byte { A }
+                    """
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning)
+                .Select(x => x.Id);
+            Assert.That(diagnostics, Is.EquivalentTo(new[] { "GI1105", "GI1202" }));
+        }
+
+        [TestCase("// <auto-generated/>\n")]
+        [TestCase("/* <autogenerated> */\n")]
+        [TestCase("#nullable enable\n// <auto-generated/>\n")]
+        [TestCase("#line hidden\n")]
+        [TestCase("#pragma warning disable CS1591\n// <auto-generated/>\n")]
+        [TestCase("", "[System.CodeDom.Compiler.GeneratedCode(\"t\", \"1\")]")]
+        public void TestEnumTypeOfGeneratedCode(string header, string attribute = "")
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using System;
+                    using GISharp.Runtime;
+
+                    [GType("TestEnumTypeOfGeneratedCls")]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty] public partial GenE B { get; set; }
+
+                        [GSignal] public event Action<GenE>? S;
+                    }
+                    """,
+                    header
+                        + """
+                        using GISharp.Runtime;
+
+                        [GType("TestEnumTypeOfGeneratedByte")]
+
+                        """
+                        + attribute
+                        + """
+
+                        public enum GenE : byte { A }
+                        """
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning)
+                .Select(x => x.Id);
+            Assert.That(diagnostics, Is.EquivalentTo(new[] { "GI1202", "GI1208" }));
+        }
+
+        // (of a signal of an enum of source of byte: GI1208 of the use, next
+        // to GI1105 of the enum)
+        [Test]
+        public void TestEnumTypeOfSignal()
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using System;
+                    using GISharp.Runtime;
+
+                    [GType("TestEnumTypeOfSignalByte")]
+                    public enum ByteE : byte { A }
+
+                    [GType("TestEnumTypeOfSignalCls")]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GSignal] public event Action<ByteE>? B;
+                    }
+                    """
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning)
+                .Select(x => x.Id);
+            Assert.That(diagnostics, Is.EquivalentTo(new[] { "GI1105", "GI1208" }));
+        }
+
+        // (of an enum of another assembly, GI1202, where no GI1105 is)
+        [Test]
+        public void TestEnumTypeOfPropertyOfLibrary()
+        {
+            var lib = TestGTypeClassGenerator.Library(
+                """
+                using GISharp.Runtime;
+
+                namespace Lib
+                {
+                    [GType("TestEnumTypeOfPropertyLibByte")]
+                    public enum ByteE : byte { A }
+                }
+                """
+            );
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using GISharp.Runtime;
+
+                    [GType("TestEnumTypeOfPropertyLibCls")]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty] public partial Lib.ByteE B { get; set; }
+                    }
+                    """,
+                    [lib]
+                )
+                .Diagnostics.Select(x => x.Id);
+            Assert.That(diagnostics, Has.Exactly(1).EqualTo("GI1202"));
+        }
+
+        // (of a property of such an enum, GI1202 of the use too, next to
+        // GI1105 of the enum: GI1105 isn't reported everywhere (another
+        // assembly, generated code), and GI1202 of the use is, always)
+        [Test]
+        public void TestEnumTypeOfProperty()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType("TestEnumTypeOfPropertyByte")]
+                    public enum Byte : byte { A }
+
+                    public enum Plain : byte { A }
+
+                    [GType("TestEnumTypeOfPropertyCls")]
+                    sealed partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty] public partial Byte B { get; set; }
+
+                        [GProperty] public partial Byte? N { get; set; }
+
+                        [GProperty] public partial Plain P { get; set; }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x =>
+                        x.StartsWith("GI1105", StringComparison.Ordinal)
+                        || x.StartsWith("GI1202", StringComparison.Ordinal)
+                    )
+                    .Select(x => x[..6] + " " + x.Split('\'')[1]),
+                Is.EquivalentTo(
+                    new[] { "GI1105 Byte", "GI1202 Byte", "GI1202 Byte?", "GI1202 Plain" }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
         [Test]
         public void TestImplementationInterface()
         {
@@ -4811,7 +5065,7 @@ namespace GISharp.Test.Analyzers
         // | proxy (e.g. Strv<T>, of Object)       |           |        |
         // | [GType] enum of int or uint, a proxy  | Enum      | no     |
         // | the same, with [Flags]                | Flags     | no     |
-        // | [GType] enum of long                  | none      | yes    |
+        // | [GType] enum of long (GI1105 too)     | none      | yes    |
         // | [GType] struct of C#                  | none      | yes    |
         // | [GType] subclass of Boxed of C#       | none      | yes    |
         // | enum without [GType] (also generated) | none      | yes    |
@@ -4855,6 +5109,7 @@ namespace GISharp.Test.Analyzers
             ["Flags", "MyFlags", false],
             ["ProxyEnum", "GISharp.Lib.Gio.FileType", false],
             ["ProxyFlags", "GISharp.Lib.Gio.ApplicationFlags", false],
+            // (next to GI1105 of the enum: TestEnumTypeOfProperty)
             ["EnumLong", "MyLong", true],
             ["Struct", "MyStruct", true],
             ["BoxedOfCSharp", "MyBoxed?", true],
@@ -5633,7 +5888,7 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(
                     new[]
                     {
-                        $"GI1208: The type '{type}' of the signal 'Signal' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] (one with IsProxyForUnmanagedType = true needs a static _GType field of its GType that isn't public, as a binding's: in the type, of an enum in the static class <enum>Extensions (<enum>Domain, of an error domain), of a generic class in its parent, a proxy with [GType] (a generic struct or interface can't be one)) or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
+                        $"GI1208: The type '{type}' of the signal 'Signal' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] (an enum of int or uint; one with IsProxyForUnmanagedType = true needs a static _GType field of its GType that isn't public, as a binding's: in the type, of an enum in the static class <enum>Extensions (<enum>Domain, of an error domain), of a generic class in its parent, a proxy with [GType] (a generic struct or interface can't be one)) or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
                     }
                 )
             );
