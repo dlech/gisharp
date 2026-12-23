@@ -2315,6 +2315,206 @@ namespace GISharp.Test.CodeGen
             Assert.That(square, Does.Contain(strip("public string? Color { init =>")));
         }
 
+        // Which properties of its interfaces are public properties of a class,
+        // in made-up GIR (a table of clashes). Sized and Again have "size",
+        // Fixed a read-only "size", Once a construct-only and Write a write-only
+        // one, Named one that is Extent in C#; Scaled "scale", Size in C#.
+        //
+        // class: its interfaces, members | public or the report's clash
+        static readonly object[][] interfacePropertyCases =
+        [
+            ["Plain", "", "Sized", "", "yes"],
+            ["PlainSub", "Plain", "Sized", "", ""],
+            ["PlainAgain", "Plain", "Again", "", ""],
+            ["PlainScaled", "Plain", "Scaled", "", "IScaled: Plain.Size"],
+            ["Both", "", "Sized Again", "", "yes"],
+            ["FixedFirst", "", "Fixed Sized", "", "yes"],
+            ["OnceFirst", "", "Once Sized", "", "yes"],
+            ["WriteFirst", "", "Write Sized", "", "yes"],
+            ["WriteFixedSized", "", "Write Fixed Sized", "", "yes"],
+            ["FixedWriteSized", "", "Fixed Write Sized", "", "yes"],
+            ["SizedWriteFixed", "", "Sized Write Fixed", "", "yes"],
+            ["WriteFixed", "", "Write Fixed", "", "IWrite: IFixed.Size, IFixed: IWrite.Size"],
+            ["Onc", "", "Once", "", "get"],
+            ["OncSized", "Onc", "Sized", "", "ISized: Onc.Size"],
+            ["Fix", "", "Fixed", "", "get"],
+            ["FixSized", "Fix", "Sized", "", "ISized: Fix.Size"],
+            // a property of the class or a parent
+            ["Own", "", "Sized", "size", ""],
+            ["OwnScaled", "", "Sized Scaled", "size", "IScaled: OwnScaled.Size"],
+            ["Base", "", "", "size", ""],
+            ["BaseSized", "Base", "Sized", "", ""],
+            ["OwnOther", "", "Sized", "scale", "ISized: OwnOther.Size"],
+            ["OwnInternal", "", "Sized", "internal", "ISized: OwnInternal.Size"],
+            ["OwnNew", "", "Sized", "public-new", ""],
+            ["OwnRenamed", "", "Sized", "renamed", "ISized: OwnRenamed.IsSize"],
+            ["OwnMerged", "", "Sized", "merged", "ISized: OwnMerged.IsSize"],
+            ["OwnRenamedScaled", "", "Scaled", "renamed", "scale"],
+            ["OwnRenamedTwo", "", "Sized Scaled", "renamed", "ISized: OwnRenamedTwo.IsSize, scale"],
+            ["OwnUnreadable", "", "Sized", "unreadable", "yes"],
+            // another member, of the class, a parent or a subclass
+            ["Method", "", "Sized", "method", "ISized: Method.Size"],
+            ["MethodBase", "", "", "method", ""],
+            ["MethodBaseSized", "MethodBase", "Sized", "", "ISized: MethodBase.Size"],
+            ["PInvoke", "", "Sized", "pinvoke", "yes"],
+            ["Failing", "", "Sized", "failing", "yes"],
+            ["Par", "", "Sized", "", "ISized: Kid.Size"],
+            ["Kid", "Par", "", "method", ""],
+            ["Kid2", "Par", "Again", "", "yes"],
+            ["Kid3", "Par", "Scaled", "", "scale"],
+            ["Size", "", "Sized", "", "ISized: Size"],
+            // two interfaces
+            ["Two", "", "Sized Scaled", "", "ISized: IScaled.Size, IScaled: ISized.Size"],
+            ["TwoAgain", "Two", "Again", "", "yes"],
+            ["TwoNames", "", "Sized Named", "", "ISized: INamed.Extent, INamed: ISized.Size"],
+            // classes that aren't generated
+            ["Survivor", "", "Sized", "", "yes"],
+            ["Unresolved", "Missing", "", "method", "fails"],
+            ["SurvivorSub", "Survivor", "Missing", "", "fails"],
+            ["SurvivorResolve", "Survivor", "", "method resolve-only", "none"],
+        ];
+
+        [Test]
+        public void TestInterfacePropertiesOfClass()
+        {
+            const string type = "transfer-ownership=\"none\"><type name=\"gint\"/></property>";
+            const string size = $"<property name=\"size\" writable=\"1\" {type}";
+            const string scale =
+                $"<property name=\"scale\" gs:managed-name=\"Size\" writable=\"1\" {type}";
+            static string iface(string name, string body) =>
+                $"<interface name=\"{name}\" c:type=\"Ip{name}\" glib:type-name=\"Ip{name}\" glib:get-type=\"ip_{name.ToLowerInvariant()}_get_type\">{body}</interface>";
+            static string method(string name, string attributes = "", string result = "none") =>
+                $"<method name=\"size\" {attributes} c:identifier=\"ip_{name.ToLowerInvariant()}_size\"><return-value transfer-ownership=\"none\"><type name=\"{result}\"/></return-value><parameters><instance-parameter name=\"self\" transfer-ownership=\"none\"><type name=\"{name}\" c:type=\"Ip{name}*\"/></instance-parameter></parameters></method>";
+            static string member(string name, string kind) =>
+                kind switch
+                {
+                    "size" => size,
+                    "scale" => scale,
+                    "internal" => size.Replace(
+                        "writable",
+                        "gs:access-modifiers=\"internal\" writable"
+                    ),
+                    "public-new" => size.Replace(
+                        "writable",
+                        "gs:access-modifiers=\"public new\" writable"
+                    ),
+                    "merged" => size.Replace("writable", "getter=\"is_size\" writable")
+                        + method(name, "", "gint")
+                            .Replace("name=\"size\"", "name=\"is_size\" glib:get-property=\"size\"")
+                            .Replace("_size\"", "_is_size\"")
+                            .Replace("is_is_", "is_"),
+                    "renamed" => size.Replace("writable", "gs:managed-name=\"IsSize\" writable"),
+                    "unreadable" =>
+                        $"<property name=\"scale\" gs:managed-name=\"Size\" readable=\"0\" writable=\"1\" construct-only=\"1\" {type}",
+                    "method" => method(name),
+                    "pinvoke" => method(name, "gs:pinvoke-only=\"1\""),
+                    "failing" => method(name, "", "Missing"),
+                    _ => "",
+                };
+            static string @class(object[] row)
+            {
+                var (name, parent) = ((string)row[0], (string)row[1]);
+                var kinds = ((string)row[3]).Split(' ');
+                var implements = ((string)row[2])
+                    .Split(' ', System.StringSplitOptions.RemoveEmptyEntries)
+                    .Select(x => $"<implements name=\"{x}\"/>");
+                return $"<class name=\"{name}\" {(parent == "" ? "" : $"parent=\"{parent}\"")} {(kinds.Contains("resolve-only") ? "gs:resolve-only=\"1\"" : "")} c:type=\"Ip{name}\" glib:type-name=\"Ip{name}\" glib:get-type=\"ip_{name.ToLowerInvariant()}_get_type\">{string.Concat(implements)}{member(name, kinds[0])}</class>";
+            }
+            var gir = XDocument.Parse(
+                $"""
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="Ip" version="1.0" shared-library="libip.so.0" c:identifier-prefixes="Ip" c:symbol-prefixes="ip">
+                    {iface("Sized", size)}
+                    {iface("Again", size)}
+                    {iface("Fixed", $"<property name=\"size\" {type}")}
+                    {iface("Once", size.Replace("writable", "construct-only=\"1\" writable"))}
+                    {iface("Write", size.Replace("writable", "readable=\"0\" writable"))}
+                    {iface(
+                    "Named",
+                    size.Replace("writable", "gs:managed-name=\"Extent\" writable")
+                )}
+                    {iface("Scaled", scale)}
+                    {string.Concat(interfacePropertyCases.Select(@class))}
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+            var repository = new Repository(gir);
+            TypeResolver.AddRepository(repository);
+            // (twice, as Program)
+            _ = repository.GetCompilationUnits().ToArray();
+            var units = repository.GetCompilationUnits().ToArray();
+            const string ns = "GISharp.Lib.Ip.";
+            var reports = repository
+                .GetInterfacePropertyClashes()
+                .Select(x => x.Replace(ns, ""))
+                .ToList();
+            static string describe(PropertyDeclarationSyntax property)
+            {
+                var code = string.Concat(
+                        Normalize(
+                                Microsoft.CodeAnalysis.CSharp.SyntaxFactory.SingletonList<MemberDeclarationSyntax>(
+                                    property
+                                )
+                            )
+                            .Where(x => !char.IsWhiteSpace(x))
+                    )
+                    .Replace(",Construct=GISharp.Runtime.GPropertyConstruct.Only", "");
+                static string of(string name, string setter) =>
+                    $"///<inheritdoc/>[GISharp.Runtime.GPropertyAttribute(\"{name}\")]publicintSize{{get=>(int)GetProperty(\"{name}\")!;{setter}}}";
+                return code == of("size", "set=>SetProperty(\"size\",value);") ? "yes"
+                    : code == of("size", "") ? "get"
+                    : code == of("scale", "set=>SetProperty(\"scale\",value);") ? "scale"
+                    : code;
+            }
+            Assert.Multiple(() =>
+            {
+                foreach (var row in interfacePropertyCases)
+                {
+                    var (name, expected) = ((string)row[0], (string)row[4]);
+                    var declaration = units
+                        .SelectMany(x => x.Item2.DescendantNodes())
+                        .OfType<ClassDeclarationSyntax>()
+                        .SingleOrDefault(x => x.Identifier.Text == name);
+                    var actual = declaration is null
+                        ? expected is "fails" or "none"
+                            ? expected
+                            : "not generated"
+                        : string.Join(
+                            ", ",
+                            reports
+                                .Where(x => x.Contains($" is not a public property of {name}: "))
+                                .Select(x =>
+                                    x.Split('.')[0] + ": " + x.Split("it clashes with ")[1]
+                                )
+                                .Concat(
+                                    declaration
+                                        .Members.OfType<PropertyDeclarationSyntax>()
+                                        // (not the class's own, whose docs
+                                        // are in a file)
+                                        .Where(x =>
+                                            x.GetLeadingTrivia()
+                                                .ToFullString()
+                                                .Contains("inheritdoc")
+                                        )
+                                        .Select(describe)
+                                )
+                        );
+                    Assert.That(actual, Is.EqualTo(expected), name);
+                }
+                Assert.That(
+                    reports,
+                    Has.Count.EqualTo(
+                        interfacePropertyCases.Sum(x => ((string)x[4]).Split(": ").Length - 1)
+                    )
+                );
+            });
+        }
+
         [Test]
         public void TestObsoleteWarningsInGeneratedCode()
         {

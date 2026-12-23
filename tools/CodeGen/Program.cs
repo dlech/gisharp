@@ -376,6 +376,11 @@ namespace GISharp.CodeGen
             // to it (which would not compile)
             _ = gir.GetCompilationUnits().ToArray();
             var codeCompileUnits = gir.GetCompilationUnits().ToArray();
+            foreach (var clash in gir.GetInterfacePropertyClashes())
+            {
+                // (an error, as it would be lost among the warnings)
+                logger.LogError("{Clash}", clash);
+            }
 
             // again, with what failed to generate, for the docs of the
             // projects that include this one

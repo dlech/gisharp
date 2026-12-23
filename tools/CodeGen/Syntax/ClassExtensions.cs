@@ -70,8 +70,9 @@ namespace GISharp.CodeGen.Syntax
         }
 
         // an interface that a parent class implements too (e.g. GdkMemoryTexture
-        // lists GdkPaintable, like GdkTexture), whose signals the parent has
-        static bool IsImplementedByParent(this Class @class, Implements implements)
+        // lists GdkPaintable, like GdkTexture), whose signals and properties the
+        // parent has
+        internal static bool IsImplementedByParent(this Class @class, Implements implements)
         {
             var name = implements.Interface.GetManagedType();
             for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)
@@ -103,6 +104,7 @@ namespace GISharp.CodeGen.Syntax
                         .Implements.Where(x => !@class.IsImplementedByParent(x))
                         .GetSignalMemberDeclarations()
                 )
+                .AddRange(@class.GetInterfacePropertyDeclarations())
                 .AddRange(@class.Functions.GetMemberDeclarations())
                 .AddRange(@class.Methods.GetMemberDeclarations())
                 .AddRange(@class.VirtualMethods.GetMemberDeclarations());
