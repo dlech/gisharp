@@ -24,7 +24,7 @@ namespace GISharp.Test.GObject
         sealed partial class UnownedWithConstruct : InitiallyUnowned
         {
             [GProperty(Construct = GPropertyConstruct.Yes)]
-            public int Number { get; set; }
+            public partial int Number { get; set; }
         }
 
         [DllImport("gobject-2.0")]

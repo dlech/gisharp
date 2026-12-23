@@ -30,6 +30,62 @@ namespace GISharp.Test.GObject
             public partial string Label { get; set; }
         }
 
+        [GType]
+        partial class PartialParent : Object
+        {
+            [GProperty]
+            [DefaultValue(5)]
+            public virtual partial int Num { get; set; }
+
+            [GProperty]
+            [DefaultValue("a")]
+            public virtual partial string Name { get; set; }
+        }
+
+        [GType]
+        sealed partial class PartialKid : PartialParent
+        {
+            public override partial int Num { get; set; }
+
+            public override partial string Name { get; set; }
+        }
+
+        [GType]
+        sealed partial class PartialText : Object
+        {
+            [GProperty]
+            public partial Utf8? Text { get; set; }
+
+            [GProperty]
+            public partial int ReadOnly { get; }
+        }
+
+        [Test]
+        public void TestDefaultOfOverride()
+        {
+            // (the parent's [DefaultValue], of the ParamSpec GLib has)
+            using var obj = new PartialKid();
+            Assert.That(obj.Num, Is.EqualTo(5));
+            Assert.That(obj.GetProperty("Num"), Is.EqualTo(5));
+            Assert.That(obj.Name, Is.EqualTo("a"));
+        }
+
+        [Test]
+        public void TestEqualInstance()
+        {
+            // (a new instance of an equal value is stored, without notify)
+            using var obj = new PartialText();
+            var names = new List<string>();
+            obj.NotifySignal += (_, pspec) => names.Add(pspec.Name.ToString());
+            using var a = new Utf8("x");
+            using var b = new Utf8("x");
+            obj.Text = a;
+            obj.Text = b;
+            Assert.That(obj.Text, Is.SameAs(b));
+            Assert.That(names, Is.EqualTo(new[] { "Text" }));
+            Assert.That(obj.ReadOnly, Is.Zero);
+        }
+
         [Test]
         public void TestDefault()
         {

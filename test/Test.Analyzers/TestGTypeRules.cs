@@ -41,7 +41,7 @@ namespace GISharp.Test.Analyzers
                         sealed partial class C : GISharp.Lib.GObject.Object
                         {
                             [GProperty(Construct = GPropertyConstruct.Yes), DefaultValue(1)]
-                            public int A { get; set; }
+                            public partial int A { get; set; }
 
                             [GProperty("b_name")]
                             public string? B { get; init; }
@@ -3809,8 +3809,11 @@ namespace GISharp.Test.Analyzers
             Assert.That(
                 diagnostics
                     .Where(x =>
-                        x.Severity == DiagnosticSeverity.Error
-                        || x.Id.StartsWith("GI", StringComparison.Ordinal)
+                        (
+                            x.Severity == DiagnosticSeverity.Error
+                            || x.Id.StartsWith("GI", StringComparison.Ordinal)
+                        )
+                        && x.Id != "GI1220"
                     )
                     .Select(x => x.GetMessage(CultureInfo.InvariantCulture)),
                 Is.EqualTo(
@@ -6798,7 +6801,7 @@ namespace GISharp.Test.Analyzers
                     """
             );
             Assert.That(
-                diagnostics,
+                diagnostics.Where(x => !x.StartsWith("GI1220", StringComparison.Ordinal)),
                 Is.EqualTo(
                     new[]
                     {
@@ -6850,7 +6853,10 @@ namespace GISharp.Test.Analyzers
                     """
             );
             Assert.That(
-                diagnostics.Where(x => !x.StartsWith("GI1103", StringComparison.Ordinal)),
+                diagnostics.Where(x =>
+                    !x.StartsWith("GI1103", StringComparison.Ordinal)
+                    && !x.StartsWith("GI1220", StringComparison.Ordinal)
+                ),
                 Is.EquivalentTo(
                     new[]
                     {
@@ -8071,7 +8077,7 @@ namespace GISharp.Test.Analyzers
                     """
             );
             Assert.That(
-                diagnostics,
+                diagnostics.Where(x => !x.StartsWith("GI1220", StringComparison.Ordinal)),
                 Is.EqualTo(
                     new[]
                     {

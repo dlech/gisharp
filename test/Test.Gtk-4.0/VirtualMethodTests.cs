@@ -121,7 +121,7 @@ namespace GISharp.Test.Gtk
         sealed partial class Notifying : Object
         {
             [GProperty]
-            public int Number { get; set; }
+            public partial int Number { get; set; }
 
             public int Notified;
 

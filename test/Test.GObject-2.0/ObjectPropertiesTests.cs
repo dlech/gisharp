@@ -430,25 +430,25 @@ namespace GISharp.Test.GObject
         partial class TestHideA : Object
         {
             [GProperty("count")]
-            public int Count { get; set; }
+            public partial int Count { get; set; }
         }
 
         [GType]
         sealed partial class TestHideB : TestHideA
         {
             [GProperty("count")]
-            public new int Count { get; set; }
+            public new partial int Count { get; set; }
         }
 
         [GType]
         sealed partial class TestDispatch : Object
         {
             [GProperty("count")]
-            public int Count { get; set; }
+            public partial int Count { get; set; }
 
             [GProperty("other")]
             [Obsolete("by reflection", true)]
-            public string? Other { get; set; }
+            public partial string? Other { get; set; }
         }
 
         [GType]
@@ -505,7 +505,7 @@ namespace GISharp.Test.GObject
         sealed partial class TestUnderscore : Object
         {
             [GProperty("my_prop")]
-            public int MyProp { get; set; }
+            public partial int MyProp { get; set; }
         }
 
         [GType]
@@ -611,27 +611,27 @@ namespace GISharp.Test.GObject
         sealed partial class TestInfiniteProperties : Object
         {
             [GProperty, DefaultValue(double.PositiveInfinity)]
-            public double Double { get; set; } = double.PositiveInfinity;
+            public partial double Double { get; set; }
 
             [GProperty, DefaultValue(float.NegativeInfinity)]
-            public float Float { get; set; } = float.NegativeInfinity;
+            public partial float Float { get; set; }
         }
 
         [GType]
         sealed partial class TestCLongProperties : Object
         {
             [GProperty]
-            public System.Runtime.InteropServices.CLong Long { get; set; }
+            public partial System.Runtime.InteropServices.CLong Long { get; set; }
 
             [GProperty]
-            public System.Runtime.InteropServices.CULong ULong { get; set; }
+            public partial System.Runtime.InteropServices.CULong ULong { get; set; }
         }
 
         [GType]
         sealed partial class TestGTypeProperty : Object
         {
             [GProperty]
-            public GType Type { get; set; }
+            public partial GType Type { get; set; }
         }
 
         // (on purpose: the runtime's exceptions of default values that GLib
@@ -641,14 +641,14 @@ namespace GISharp.Test.GObject
         sealed partial class WithDefaultValueOfAnotherType : Object
         {
             [GProperty, DefaultValue(1)]
-            public long Number { get; set; }
+            public partial long Number { get; set; }
         }
 
         [GType]
         partial class FailedParentClass : Object
         {
             [GProperty, DefaultValue(1)]
-            public long Number { get; set; }
+            public partial long Number { get; set; }
         }
 
         [GType]
@@ -658,21 +658,21 @@ namespace GISharp.Test.GObject
         sealed partial class WithPropertyOfSubclassOfFailedClass : Object
         {
             [GProperty]
-            public SubclassOfFailedClass? Other { get; set; }
+            public partial SubclassOfFailedClass? Other { get; set; }
         }
 
         [GType]
         sealed partial class WithPropertyOfFailedClass : Object
         {
             [GProperty]
-            public WithDefaultValueOfAnotherType? Other { get; set; }
+            public partial WithDefaultValueOfAnotherType? Other { get; set; }
         }
 
         [GType]
         sealed partial class WithDefaultValueOfAnotherType2 : Object
         {
             [GProperty, DefaultValue(1)]
-            public long Number { get; set; }
+            public partial long Number { get; set; }
         }
 
         [GType]
@@ -684,8 +684,12 @@ namespace GISharp.Test.GObject
         [GType]
         sealed partial class WithDefaultValueNotOfEnum : Object
         {
+            // (an initializer, not [DefaultValue], as the test is of its
+            // ParamSpec's default)
+#pragma warning disable GI1220
             [GProperty]
             public TestEnumWithoutZero Value { get; set; } = TestEnumWithoutZero.One;
+#pragma warning restore GI1220
         }
 
         [GType, Flags]
@@ -698,28 +702,28 @@ namespace GISharp.Test.GObject
         sealed partial class WithDefaultValueNotOfFlags : Object
         {
             [GProperty, DefaultValue((TestFlagsOfOne)2)]
-            public TestFlagsOfOne Value { get; set; }
+            public partial TestFlagsOfOne Value { get; set; }
         }
 
         [GType]
         sealed partial class WithDefaultValueNaN : Object
         {
             [GProperty, DefaultValue(double.NaN)]
-            public double Value { get; set; }
+            public partial double Value { get; set; }
         }
 
         [GType]
         partial class ParentWithPropertyOfFailedSubclass : Object
         {
             [GProperty]
-            public FailedSubclassAsPropertyType? Other { get; set; }
+            public partial FailedSubclassAsPropertyType? Other { get; set; }
         }
 
         [GType]
         sealed partial class FailedSubclassAsPropertyType : ParentWithPropertyOfFailedSubclass
         {
             [GProperty, DefaultValue(1)]
-            public long Number { get; set; }
+            public partial long Number { get; set; }
         }
 
         [GType]
@@ -727,10 +731,10 @@ namespace GISharp.Test.GObject
         {
             // (first: the subclass is registered before the class init fails)
             [GProperty]
-            public SubclassOfFailedParentAsPropertyType? Other { get; set; }
+            public partial SubclassOfFailedParentAsPropertyType? Other { get; set; }
 
             [GProperty, DefaultValue(1)]
-            public long Number { get; set; }
+            public partial long Number { get; set; }
         }
 
         [GType]
@@ -742,10 +746,10 @@ namespace GISharp.Test.GObject
         {
             // (first: the subclass is registered before the class init fails)
             [GProperty]
-            public SubclassOfFailedParentAsPropertyType2? Other { get; set; }
+            public partial SubclassOfFailedParentAsPropertyType2? Other { get; set; }
 
             [GProperty, DefaultValue(1)]
-            public long Number { get; set; }
+            public partial long Number { get; set; }
         }
 
         [GType]
@@ -757,7 +761,7 @@ namespace GISharp.Test.GObject
         partial class ParentWithPropertyOfSubclass : Object
         {
             [GProperty]
-            public SubclassAsPropertyType? Other { get; set; }
+            public partial SubclassAsPropertyType? Other { get; set; }
         }
 
         [GType]
@@ -767,7 +771,7 @@ namespace GISharp.Test.GObject
         partial class ParentWithPropertyOfSubclass2 : Object
         {
             [GProperty]
-            public SubclassAsPropertyType2? Other { get; set; }
+            public partial SubclassAsPropertyType2? Other { get; set; }
         }
 
         [GType]
@@ -777,7 +781,7 @@ namespace GISharp.Test.GObject
         partial class WithDefaultValueParent : Object
         {
             [GProperty]
-            public virtual long Number { get; set; }
+            public virtual partial long Number { get; set; }
         }
 
         // (GLib overrides the property with the parent's ParamSpec: the
@@ -787,14 +791,14 @@ namespace GISharp.Test.GObject
         sealed partial class WithDefaultValueOfOverride : WithDefaultValueParent
         {
             [DefaultValue(1)]
-            public override long Number { get; set; }
+            public override partial long Number { get; set; }
         }
 
         [GType]
         partial class WithOverrideNameParent : Object
         {
             [GProperty("value")]
-            public virtual int Value { get; set; }
+            public virtual partial int Value { get; set; }
         }
 
         // (GLib overrides the parent's "value", by its name, with its
@@ -803,7 +807,7 @@ namespace GISharp.Test.GObject
         sealed partial class WithOverrideName : WithOverrideNameParent
         {
             [GProperty("other", Construct = GPropertyConstruct.Yes)]
-            public override int Value { get; set; }
+            public override partial int Value { get; set; }
         }
 #pragma warning restore GI1213
 

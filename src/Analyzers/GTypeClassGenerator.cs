@@ -1188,11 +1188,11 @@ namespace GISharp.Analyzers
         // the default value of a property as an expression of the type (its
         // [DefaultValue] of the property's type, as GI1214 has it, else the
         // type's default)
-        static string DefaultOf(GPropertyModel p, string type)
+        static string DefaultOf(GPropertyModel p, string type, IPropertySymbol? of = null)
         {
             var fallback = type == "string" ? "null" : $"default({type})";
             var attribute = GTypeModel.AttributeOf(
-                p.Symbol,
+                of ?? p.Symbol,
                 "System.ComponentModel.DefaultValueAttribute"
             );
             if (attribute is not { ConstructorArguments.Length: 1 })
@@ -2020,8 +2020,9 @@ namespace GISharp.Analyzers
                     || property.NullableAnnotation != NullableAnnotation.NotAnnotated
                     || !IsGeneratedPartial(property)
                     || GTypeModel.AttributeOf(property, GTypeModel.GPropertyAttribute) is null
+                        && GPropertyModel.Of(property) is null
                     || GTypeModel.AttributeOf(
-                        property,
+                        ParamSpecOwner(property),
                         "System.ComponentModel.DefaultValueAttribute"
                     )
                         is { ConstructorArguments.Length: 1 } defaultValue
@@ -2189,7 +2190,10 @@ namespace GISharp.Analyzers
                     || property.PartialImplementationPart is not null
                     || property.IsStatic
                     || property.IsIndexer
+                    // (with [GProperty], or an override of one, which
+                    // inherits it)
                     || GTypeModel.AttributeOf(property, GTypeModel.GPropertyAttribute) is null
+                        && GPropertyModel.Of(property) is null
                     || property
                         .DeclaringSyntaxReferences.Select(x => x.GetSyntax())
                         .OfType<PropertyDeclarationSyntax>()
@@ -2204,21 +2208,24 @@ namespace GISharp.Analyzers
                 );
                 var propertyType = property.Type.ToDisplayString(typeFormat);
                 var field = PartialField(property);
+                // (of the [DefaultValue] of the property whose ParamSpec GLib
+                // has, of an override, the parent's)
+                var owner = ParamSpecOwner(property);
                 var initializer =
                     model is not null
-                    && GTypeModel.AttributeOf(
-                        property,
-                        "System.ComponentModel.DefaultValueAttribute"
-                    )
+                    && GTypeModel.AttributeOf(owner, "System.ComponentModel.DefaultValueAttribute")
                         is not null
-                        ? " = " + DefaultOf(model, propertyType)
+                        ? " = " + DefaultOf(model, propertyType, owner)
                         : "";
                 var notify = model is null ? "" : $" this.Notify({Literal(model.Name)});";
+                // (not CS0649 of a get-only one, which only its default sets)
                 sb.AppendLine(
                     $$"""
+                    #pragma warning disable CS0649
                     [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
                     [global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
                     private {{propertyType}} {{field}}{{initializer}};
+                    #pragma warning restore CS0649
                     {{declaration.Modifiers}} {{propertyType}} @{{property.Name}}
                     {
                     """
@@ -2233,12 +2240,27 @@ namespace GISharp.Analyzers
                             SyntaxKind.InitAccessorDeclaration =>
                                 $"{modifiers}init => this.{field} = value;",
                             _ =>
-                                $"{modifiers}set {{ if (!global::System.Collections.Generic.EqualityComparer<{propertyType}>.Default.Equals(this.{field}, value)) {{ this.{field} = value;{notify} }} }}",
+                                $"{modifiers}set {{ var changed = !global::System.Collections.Generic.EqualityComparer<{propertyType}>.Default.Equals(this.{field}, value); this.{field} = value; if (changed) {{{notify} }} }}",
                         }
                     );
                 }
                 sb.AppendLine("}");
             }
+        }
+
+        // (the property whose ParamSpec GLib has: of an override, the one
+        // that it overrides, that registers it)
+        internal static IPropertySymbol ParamSpecOwner(IPropertySymbol property)
+        {
+            var owner = property;
+            while (
+                GPropertyModel.Of(owner) is { Original: { } original }
+                && original.ContainingType.TypeKind != TypeKind.Interface
+            )
+            {
+                owner = original;
+            }
+            return owner;
         }
 
         // (the field of a generated partial property)

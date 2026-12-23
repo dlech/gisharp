@@ -188,20 +188,24 @@ namespace GISharp.Test.GObject
             using var obj = TestObjectPropertiesBase.New();
             var notificationCount = 0;
 
+            var names = new System.Collections.Generic.List<string?>();
             ((INotifyPropertyChanged)obj).PropertyChanged += (sender, e) =>
             {
-                Assert.That(e.PropertyName == nameof(obj.DoubleValue));
+                names.Add(e.PropertyName);
                 notificationCount++;
             };
 
-            // IntValue does not notify of property change
+            // IntValue, partial, which the generator implements, notifies of
+            // a change, once, in C# or by GLib, and not of the same value
             obj.IntValue = 1;
-            Assert.That(notificationCount, Is.EqualTo(0));
-
-            // likewise, setting the property from unmanged code should not
-            // trigger a change either
+            obj.IntValue = 1;
             obj.SetProperty(nameof(obj.IntValue), 1);
-            Assert.That(notificationCount, Is.EqualTo(0));
+            Assert.That(names, Is.EqualTo(new[] { nameof(obj.IntValue) }));
+            obj.SetProperty(nameof(obj.IntValue), 2);
+            Assert.That(obj.IntValue, Is.EqualTo(2));
+            Assert.That(names, Has.Count.EqualTo(2));
+            names.Clear();
+            notificationCount = 0;
 
             // DoubleValue does notify
             obj.DoubleValue = 1;
@@ -211,6 +215,7 @@ namespace GISharp.Test.GObject
             // notifies and that it only notifies once
             obj.SetProperty(nameof(obj.DoubleValue), 1.0);
             Assert.That(notificationCount, Is.EqualTo(2));
+            Assert.That(names, Is.All.EqualTo(nameof(obj.DoubleValue)));
         }
 
         [Test]
@@ -374,7 +379,7 @@ namespace GISharp.Test.GObject
                 CreateInstance<TestFilenamePropertyObject>();
 
             [GProperty("value")]
-            public Filename? Value { get; set; }
+            public partial Filename? Value { get; set; }
         }
 
         [Test]
@@ -394,7 +399,7 @@ namespace GISharp.Test.GObject
                 CreateInstance<TestStringPropertyObject>();
 
             [GProperty("value")]
-            public string? Value { get; set; }
+            public partial string? Value { get; set; }
         }
 
         [Test]
@@ -458,7 +463,7 @@ namespace GISharp.Test.GObject
             public static TestPtrArrayObject New() => CreateInstance<TestPtrArrayObject>();
 
             [GProperty("array")]
-            public PtrArray<Utf8>? Array { get; set; }
+            public partial PtrArray<Utf8>? Array { get; set; }
 
             [GSignal]
             public event Action<PtrArray<Utf8>>? ArrayHappened;
@@ -520,13 +525,13 @@ namespace GISharp.Test.GObject
             public static TestStrvPropertyObject New() => CreateInstance<TestStrvPropertyObject>();
 
             [GProperty("strv")]
-            public Strv<Utf8>? Strv { get; set; }
+            public partial Strv<Utf8>? Strv { get; set; }
 
             [GSignal]
             public event Action<Strv<Utf8>>? StrvHappened;
 
             [GProperty("filenames")]
-            public Strv<Filename>? Filenames { get; set; }
+            public partial Strv<Filename>? Filenames { get; set; }
 
             [GSignal]
             public event Action<Strv<Filename>>? FilenamesHappened;
@@ -538,7 +543,7 @@ namespace GISharp.Test.GObject
             public static TestUtf8PropertyObject New() => CreateInstance<TestUtf8PropertyObject>();
 
             [GProperty("value")]
-            public Utf8? Value { get; set; }
+            public partial Utf8? Value { get; set; }
         }
 
         // This will fail because it lacks the GTypeAttribute
@@ -567,7 +572,7 @@ namespace GISharp.Test.GObject
         partial class TestObjectPropertiesBase : Object
         {
             [GProperty]
-            public int IntValue { get; set; }
+            public partial int IntValue { get; set; }
 
             public const string BoolValuePropertyName = "bool-value";
             public const string BoolValuePropertyNick = "Boolean Value";
@@ -578,7 +583,7 @@ namespace GISharp.Test.GObject
             [DisplayName(BoolValuePropertyNick)]
             [System.ComponentModel.Description(BoolValuePropertyBlurb)]
             [DefaultValue(BoolValuePropertyDefaultValue)]
-            public virtual bool BoolValue { get; set; } = BoolValuePropertyDefaultValue;
+            public virtual partial bool BoolValue { get; set; }
 
             double _DoubleValue;
 
@@ -594,7 +599,7 @@ namespace GISharp.Test.GObject
             }
 
             [GProperty]
-            public Boxed<object?>? ObjectProperty { get; set; }
+            public partial Boxed<object?>? ObjectProperty { get; set; }
 
             public static TestObjectPropertiesBase New()
             {
@@ -606,7 +611,7 @@ namespace GISharp.Test.GObject
         sealed partial class TestObjectPropertiesSubclass : TestObjectPropertiesBase
         {
             [GProperty]
-            public new int IntValue { get; set; }
+            public new partial int IntValue { get; set; }
 
             // PropertyAttribute is inherited, so GObject property name will be "bool-value"
             // ComponentModel attributes are ignored on overridden properties though,
@@ -614,7 +619,7 @@ namespace GISharp.Test.GObject
             // the default value as far as the GObject type system is concerned.
 #pragma warning disable GI1213 // (of no effect: what the test checks)
             [DefaultValue(!BoolValuePropertyDefaultValue)]
-            public override bool BoolValue { get; set; } = !BoolValuePropertyDefaultValue;
+            public override partial bool BoolValue { get; set; }
 #pragma warning restore GI1213
 
             public static new TestObjectPropertiesSubclass New()
@@ -822,21 +827,21 @@ namespace GISharp.Test.GObject
         sealed partial class TestMutualA : Object
         {
             [GProperty("b")]
-            public TestMutualB? B { get; set; }
+            public partial TestMutualB? B { get; set; }
         }
 
         [GType]
         sealed partial class TestMutualB : Object
         {
             [GProperty("a")]
-            public TestMutualA? A { get; set; }
+            public partial TestMutualA? A { get; set; }
         }
 
         [GType]
         sealed partial class TestSelfPropertyObject : Object
         {
             [GProperty("other")]
-            public TestSelfPropertyObject? Other { get; set; }
+            public partial TestSelfPropertyObject? Other { get; set; }
         }
 
         [Test]

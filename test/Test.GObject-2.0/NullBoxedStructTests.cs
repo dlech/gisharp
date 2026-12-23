@@ -19,7 +19,7 @@ namespace GISharp.Test.GObject
         sealed partial class FdHolder : Object
         {
             [GProperty]
-            public PollFD Fd { get; set; }
+            public partial PollFD Fd { get; set; }
 
             [GSignal]
             public event Action<PollFD>? Got;

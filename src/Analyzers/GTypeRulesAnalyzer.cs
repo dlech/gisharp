@@ -243,6 +243,24 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor AutoSetter = new(
+            "GI1220",
+            "A property with [GProperty] should emit notify when its value changes",
+            "'{0}' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): {1}",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
+        internal static readonly DiagnosticDescriptor PartialInitializer = new(
+            "GI1221",
+            "A partial property with [GProperty] can't have an initializer",
+            "'{0}' is partial, which the generator implements, and can't have an initializer (CS8050): {1}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NoChainUp = new(
             "GI1107",
             "An override of a virtual method documented to chain up must chain up",
@@ -617,6 +635,8 @@ namespace GISharp.Analyzers
             NoImplementationInterface,
             NoChainUp,
             NoChainUpAbstract,
+            AutoSetter,
+            PartialInitializer,
             PropertyDispatchOverride,
             NoPrerequisite,
             OverrideOfSignal,
@@ -2321,6 +2341,106 @@ namespace GISharp.Analyzers
                 ? signal.Name
                 : null;
 
+        // GI1220 of a [GProperty] property with an auto set accessor, which
+        // never emits notify (not of init, nor of a construct-only one, which
+        // doesn't change after construction, nor of an abstract one); GI1221
+        // of an initializer of a partial one (CS8050); with the code to write
+        static void AnalyzeNotify(SymbolAnalysisContext ctx, GPropertyModel p)
+        {
+            var property = p.Symbol;
+            // (of a property that goes into the model, of a class with its own
+            // [GType] of C# 9 or later, whose code is generated: not one that
+            // another rule rejects)
+            if (
+                p.Kind is null
+                || !p.IsRegistered
+                || GTypeModel.AttributeOf(property.ContainingType, GTypeModel.GTypeAttribute)
+                    is null
+                || property.IsAbstract
+                || !property.ExplicitInterfaceImplementations.IsEmpty
+                || property
+                    .DeclaringSyntaxReferences.Select(x => x.GetSyntax(ctx.CancellationToken))
+                    .OfType<PropertyDeclarationSyntax>()
+                    .FirstOrDefault()
+                    is not { AccessorList: { } accessors } declaration
+                || declaration.SyntaxTree.Options
+                    is CSharpParseOptions { LanguageVersion: < LanguageVersion.CSharp9 }
+            )
+            {
+                return;
+            }
+            var initializer = declaration.Initializer?.Value;
+            var constant = initializer is not null && IsConstantLike(initializer);
+            var type = declaration.Type.ToString();
+            var field = "_" + char.ToLowerInvariant(property.Name[0]) + property.Name.Substring(1);
+            var handWritten =
+                $"give it a backing field {field}{(initializer is null ? "" : $" = {initializer}")}, 'get => {field};' and 'set {{ if (!System.Collections.Generic.EqualityComparer<{type}>.Default.Equals({field}, value)) {{ {field} = value; Notify(\"{p.Name}\"); }} }}'";
+            var defaultValue = initializer is null
+                ? ""
+                : $", without '= {initializer}', and with [DefaultValue({initializer})], which the generator initializes it to";
+            if (declaration.Modifiers.Any(SyntaxKind.PartialKeyword))
+            {
+                if (initializer is not null)
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            PartialInitializer,
+                            initializer.GetLocation(),
+                            property.Name,
+                            constant
+                                ? $"remove '= {initializer}', and give it [DefaultValue({initializer})], which the generator initializes it to"
+                                : $"make it not partial, and {handWritten}"
+                        )
+                    );
+                }
+                return;
+            }
+            var set = accessors.Accessors.FirstOrDefault(x =>
+                x.IsKind(SyntaxKind.SetAccessorDeclaration)
+            );
+            if (
+                set is not { Body: null, ExpressionBody: null }
+                || GPropertyModel.ConstructOf(p.Attribute) == 2
+            )
+            {
+                return;
+            }
+            var partial =
+                declaration.SyntaxTree.Options
+                    is CSharpParseOptions { LanguageVersion: >= LanguageVersion.CSharp13 }
+                && (initializer is null || constant);
+            var accessorList = string.Join(
+                " ",
+                accessors.Accessors.Select(x =>
+                    (x.Modifiers.Count == 0 ? "" : x.Modifiers + " ") + x.Keyword.Text + ";"
+                )
+            );
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    AutoSetter,
+                    declaration.Identifier.GetLocation(),
+                    property.Name,
+                    partial
+                        ? $"declare it '{declaration.Modifiers} partial {type} {property.Name} {{ {accessorList} }}', which the generator implements, with notify{defaultValue}"
+                        : handWritten
+                )
+            );
+        }
+
+        // (an expression that [DefaultValue] can have: a literal, a name,
+        // e.g. of a const, an enum's value or double.PositiveInfinity, or an
+        // operator of them, e.g. -1 or !Default)
+        static bool IsConstantLike(ExpressionSyntax expression) =>
+            expression switch
+            {
+                LiteralExpressionSyntax or IdentifierNameSyntax or MemberAccessExpressionSyntax =>
+                    true,
+                PrefixUnaryExpressionSyntax x => IsConstantLike(x.Operand),
+                ParenthesizedExpressionSyntax x => IsConstantLike(x.Expression),
+                BinaryExpressionSyntax x => IsConstantLike(x.Left) && IsConstantLike(x.Right),
+                _ => false,
+            };
+
         static bool IsObsoleteError(ISymbol symbol) =>
             symbol
                 .GetAttributes()
@@ -2565,6 +2685,8 @@ namespace GISharp.Analyzers
                 {
                     continue;
                 }
+
+                AnalyzeNotify(ctx, p);
 
                 if (!propertyName.IsMatch(name))
                 {

@@ -17,7 +17,7 @@ namespace GISharp.Test.Gtk
         partial class FittingParent : Object
         {
             [GProperty("orientation")]
-            public virtual Orientation Orientation { get; set; }
+            public virtual partial Orientation Orientation { get; set; }
         }
 
         [GType]

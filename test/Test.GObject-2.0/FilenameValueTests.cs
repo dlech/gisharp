@@ -44,7 +44,7 @@ namespace GISharp.Test.GObject
         sealed partial class FilenameHolder : Object
         {
             [GProperty("name")]
-            public Filename? Name { get; set; }
+            public partial Filename? Name { get; set; }
 
 #pragma warning disable CS0067 // (emitted by GLib only)
             [GSignal("happened")]
