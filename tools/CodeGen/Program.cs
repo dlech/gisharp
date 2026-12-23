@@ -491,6 +491,8 @@ namespace GISharp.CodeGen
 
             var registrations = codeCompileUnits
                 .SelectMany(x => x.unit.GetGTypeRegistrations())
+                .Concat(codeCompileUnits.SelectMany(x => x.unit.GetGenericFactoryRegistrations()))
+                .Distinct()
                 .OrderBy(x => x, StringComparer.Ordinal)
                 .ToList();
             if (registrations.Count > 0)

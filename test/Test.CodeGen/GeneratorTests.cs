@@ -1930,6 +1930,94 @@ namespace GISharp.Test.CodeGen
         // (the names of the managed properties of its GObject properties,
         // for PropertyChanged: of both spellings of the attribute; not of a
         // nested type's)
+        // (of each closed type of a generic container of GLib that the code
+        // names, its factory, once: in a type, a member access or a type
+        // argument; not of a type that isn't a GLib container)
+        // (of a type without a GType that has a constructor of a handle, its
+        // factory; not of one without, an abstract one or a static one)
+        [Test]
+        public void TestRegistrationOfFactoryWithoutGType()
+        {
+            var unit = Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseCompilationUnit(
+                """
+                namespace N
+                {
+                    public sealed partial class R : GISharp.Runtime.Opaque
+                    {
+                        public R(System.IntPtr handle, GISharp.Runtime.Transfer ownership)
+                            : base(handle) { }
+                    }
+
+                    public abstract partial class A : GISharp.Runtime.Opaque
+                    {
+                        public A(System.IntPtr handle, GISharp.Runtime.Transfer ownership)
+                            : base(handle) { }
+                    }
+
+                    public sealed partial class B : GISharp.Runtime.Opaque
+                    {
+                        public B(System.IntPtr handle)
+                            : base(handle) { }
+                    }
+
+                    public static partial class S { }
+                }
+                """
+            );
+            Assert.That(
+                unit.GetGTypeRegistrations(),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GISharp.Runtime.Opaque.AddFactory(typeof(N.R), static (handle, ownership) => new N.R(handle, ownership));",
+                    }
+                )
+            );
+        }
+
+        [Test]
+        public void TestRegistrationOfGenericFactories()
+        {
+            var unit = Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseCompilationUnit(
+                """
+                namespace N
+                {
+                    public partial class A
+                    {
+                        public GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget> F() =>
+                            GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>>(default, default);
+
+                        public GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8?>> G() =>
+                            GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8?>>.GetInstance<GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8?>>>(default, default);
+
+                        public System.Collections.Generic.List<int> H() => new();
+
+                        public GISharp.Lib.GLib.PtrArray<T> J<T>() where T : GISharp.Runtime.Opaque => default;
+
+                        public System.Type K() => typeof(GISharp.Lib.GLib.PtrArray<>);
+
+                        public GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.PtrArray<T>> L<T>() where T : GISharp.Runtime.Opaque => default;
+
+                        public global::GISharp.Lib.GLib.Strv<global::GISharp.Runtime.Utf8> M() => default;
+                    }
+                }
+                """
+            );
+            var registrations = unit.GetGenericFactoryRegistrations().Distinct().ToList();
+            Assert.That(
+                registrations,
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>(handle, ownership));",
+                        "GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8>>), static (handle, ownership) => new GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8>>(handle, ownership));",
+                        "GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Utf8>(handle, ownership));",
+                        "GISharp.Runtime.Opaque.AddFactory(typeof(global::GISharp.Lib.GLib.Strv<global::GISharp.Runtime.Utf8>), static (handle, ownership) => new global::GISharp.Lib.GLib.Strv<global::GISharp.Runtime.Utf8>(handle, ownership));",
+                    }
+                )
+            );
+        }
+
         [Test]
         public void TestRegistrationOfPropertyNames()
         {
