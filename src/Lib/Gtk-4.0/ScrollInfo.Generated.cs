@@ -155,7 +155,12 @@ namespace GISharp.Lib.Gtk
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)gtk_scroll_info_ref((GISharp.Lib.Gtk.ScrollInfo.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)gtk_scroll_info_ref((GISharp.Lib.Gtk.ScrollInfo.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Turns horizontal scrolling on or off.

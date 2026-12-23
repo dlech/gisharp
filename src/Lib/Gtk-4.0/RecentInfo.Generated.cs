@@ -886,7 +886,12 @@ namespace GISharp.Lib.Gtk
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)gtk_recent_info_ref((GISharp.Lib.Gtk.RecentInfo.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)gtk_recent_info_ref((GISharp.Lib.Gtk.RecentInfo.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Decreases the reference count of @info by one.

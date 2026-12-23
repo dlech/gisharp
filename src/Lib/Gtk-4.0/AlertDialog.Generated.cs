@@ -23,7 +23,17 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.SinceAttribute("4.10")]
         [GISharp.Runtime.GPropertyAttribute("buttons")]
         [System.Diagnostics.CodeAnalysis.DisallowNullAttribute]
-        public string[]? Buttons { get => GetButtons() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetButtons(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value ?? throw new System.ArgumentNullException(nameof(value)))); }
+        public string[]? Buttons
+        {
+            get
+            {
+                var ret = GetButtons() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+
+            set => SetButtons(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value ?? throw new System.ArgumentNullException(nameof(value))));
+        }
 
         /// <include file="AlertDialog.xmldoc" path="declaration/member[@name='AlertDialog.CancelButton']/*" />
         [GISharp.Runtime.SinceAttribute("4.10")]

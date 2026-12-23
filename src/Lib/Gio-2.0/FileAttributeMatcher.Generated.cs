@@ -304,7 +304,12 @@ namespace GISharp.Lib.Gio
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)g_file_attribute_matcher_ref((GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)g_file_attribute_matcher_ref((GISharp.Lib.Gio.FileAttributeMatcher.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Subtracts all attributes of @subtract from @matcher and returns

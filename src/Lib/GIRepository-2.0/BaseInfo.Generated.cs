@@ -486,7 +486,12 @@ namespace GISharp.Lib.GIRepository
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)g_base_info_ref((GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)g_base_info_ref((GISharp.Lib.GIRepository.BaseInfo.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Decreases the reference count of @info. When its reference count

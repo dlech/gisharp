@@ -19,11 +19,31 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Artists']/*" />
         [GISharp.Runtime.GPropertyAttribute("artists")]
-        public string[]? Artists { get => GetArtists() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetArtists(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value)); }
+        public string[]? Artists
+        {
+            get
+            {
+                var ret = GetArtists() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+
+            set => SetArtists(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value));
+        }
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Authors']/*" />
         [GISharp.Runtime.GPropertyAttribute("authors")]
-        public string[]? Authors { get => GetAuthors() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetAuthors(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value)); }
+        public string[]? Authors
+        {
+            get
+            {
+                var ret = GetAuthors() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+
+            set => SetAuthors(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value));
+        }
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Comments']/*" />
         [GISharp.Runtime.GPropertyAttribute("comments")]
@@ -35,7 +55,17 @@ namespace GISharp.Lib.Gtk
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.Documenters']/*" />
         [GISharp.Runtime.GPropertyAttribute("documenters")]
-        public string[]? Documenters { get => GetDocumenters() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetDocumenters(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value)); }
+        public string[]? Documenters
+        {
+            get
+            {
+                var ret = GetDocumenters() is { UnsafeHandle: not 0 } array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null;
+                System.GC.KeepAlive(this);
+                return ret;
+            }
+
+            set => SetDocumenters(value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(value));
+        }
 
         /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.License']/*" />
         [GISharp.Runtime.GPropertyAttribute("license")]

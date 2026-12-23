@@ -300,6 +300,7 @@ namespace GISharp.Lib.GLib
             var @string_ = (byte*)@string.UnsafeHandle;
             var ret_ = g_variant_new_bytestring(@string_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(@string);
             return ret_;
         }
 
@@ -904,6 +905,7 @@ namespace GISharp.Lib.GLib
             var objectPath_ = (byte*)objectPath.UnsafeHandle;
             var ret_ = g_variant_new_object_path(objectPath_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(objectPath);
             return ret_;
         }
 
@@ -999,6 +1001,7 @@ namespace GISharp.Lib.GLib
             var signature_ = (byte*)signature.UnsafeHandle;
             var ret_ = g_variant_new_signature(signature_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(signature);
             return ret_;
         }
 
@@ -3569,7 +3572,12 @@ namespace GISharp.Lib.GLib
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)g_variant_ref((GISharp.Lib.GLib.Variant.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)g_variant_ref((GISharp.Lib.GLib.Variant.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// #GVariant uses a floating reference count system.  All functions with

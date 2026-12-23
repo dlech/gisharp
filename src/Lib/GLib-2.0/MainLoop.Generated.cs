@@ -195,7 +195,12 @@ namespace GISharp.Lib.GLib
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)g_main_loop_ref((GISharp.Lib.GLib.MainLoop.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)g_main_loop_ref((GISharp.Lib.GLib.MainLoop.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Runs a main loop until [method@GLib.MainLoop.quit] is called on the loop.

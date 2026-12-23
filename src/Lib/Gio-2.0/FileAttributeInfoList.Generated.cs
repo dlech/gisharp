@@ -198,7 +198,12 @@ namespace GISharp.Lib.Gio
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)g_file_attribute_info_list_ref((GISharp.Lib.Gio.FileAttributeInfoList.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)g_file_attribute_info_list_ref((GISharp.Lib.Gio.FileAttributeInfoList.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Removes a reference from the given @list. If the reference count

@@ -542,7 +542,12 @@ namespace GISharp.Lib.Gdk
         /// Takes ownership of the unmanaged pointer without freeing it.
         /// The managed object can no longer be used (will throw disposed exception).
         /// </summary>
-        public override System.IntPtr Take() => (System.IntPtr)gdk_content_formats_ref((GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*)UnsafeHandle);
+        public override System.IntPtr Take()
+        {
+            var ret = (System.IntPtr)gdk_content_formats_ref((GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*)UnsafeHandle);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Prints the given @formats into a human-readable string.
