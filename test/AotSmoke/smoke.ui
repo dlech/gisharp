@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="SmokeGauge" id="gauge">
+    <property name="level">high</property>
+    <property name="label">from the UI</property>
+  </object>
+</interface>

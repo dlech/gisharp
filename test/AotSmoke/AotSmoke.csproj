@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A small app that test/aot-smoke.sh publishes with NativeAOT and runs:
+       GISharp must work there with only PublishAot=true (no trimmer
+       descriptor, no rooted assemblies, no suppressed warnings). It isn't
+       part of GISharp.slnx or the normal test run. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <IsPackable>false</IsPackable>
+    <Src>$(MSBuildThisFileDirectory)../../src/</Src>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(Src)Runtime/Runtime.csproj" />
+    <ProjectReference Include="$(Src)Lib/GLib-2.0/GLib-2.0.csproj" />
+    <ProjectReference Include="$(Src)Lib/GObject-2.0/GObject-2.0.csproj" />
+    <ProjectReference Include="$(Src)Lib/Gio-2.0/Gio-2.0.csproj" />
+    <ProjectReference Include="$(Src)Lib/Gdk-4.0/Gdk-4.0.csproj" />
+    <ProjectReference Include="$(Src)Lib/Gtk-4.0/Gtk-4.0.csproj" />
+    <ProjectReference
+      Include="$(Src)Analyzers/Analyzers.csproj"
+      OutputItemType="Analyzer"
+      ReferenceOutputAssembly="false"
+    />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="smoke.ui" LogicalName="smoke.ui" />
+  </ItemGroup>
+</Project>
