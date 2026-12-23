@@ -880,9 +880,214 @@ namespace GISharp.Lib.GObject
             return New(typeof(T).ToGType(), values);
         }
 
+        // the properties without which a library aborts or crashes the process
+        // when GLib creates an object of a class (or of a subclass of it), or
+        // when it is used, by GType name: each item is a set of alternatives,
+        // of which one is needed (a value that isn't null or an empty array,
+        // nor an empty string of one in emptyStringIsMissing); null: the
+        // class can't be created by its properties
+        // at all (only by a constructor or a method that returns one), nor
+        // can a subclass of it, but for one in subclassesCreatable
+        static readonly Dictionary<string, string[][]?> requiredProperties = new()
+        {
+            // (GLib's g_assert() of them in constructed, and of properties
+            // that the objects have, see CheckBinding())
+            ["GBinding"] =
+            [
+                ["source"],
+                ["target"],
+                ["source-property"],
+                ["target-property"],
+            ],
+            // (none, or none in the array, which replaces the name: a
+            // critical, then a crash when it is used)
+            ["GThemedIcon"] =
+            [
+                ["names", "name"],
+            ],
+            ["GdkClipboard"] =
+            [
+                ["display"],
+            ],
+            ["GtkNamedAction"] =
+            [
+                ["action-name"],
+            ],
+            ["GtkStackPage"] =
+            [
+                ["child"],
+            ],
+            // (not a member of the bindings: by name only)
+            ["GdkTexture"] =
+            [
+                ["color-state"],
+            ],
+            // (its data isn't a property)
+            ["GdkMemoryTexture"] = null,
+            // (abstract in effect: it has no output stream, and GLib aborts
+            // when it is used or disposed)
+            ["GFileIOStream"] = null,
+        };
+
+        // (the classes of null in requiredProperties of which a subclass can
+        // be created: it overrides what the class itself doesn't have)
+        static readonly HashSet<string> subclassesCreatable = ["GFileIOStream"];
+
+        // (the properties whose empty string the library aborts of)
+        static readonly HashSet<string> emptyStringIsMissing =
+        [
+            "action-name",
+            "source-property",
+            "target-property",
+        ];
+
+        // throws if creating an object of gtype with values would abort the
+        // process (see requiredProperties)
+        static void CheckRequiredProperties(
+            GType gtype,
+            IReadOnlyList<(string Name, object? Value)> values
+        )
+        {
+            // (of each property, its first value: GLib takes a construct
+            // property, as all of these are, once, the first, and logs a
+            // critical of another)
+            var first = new Dictionary<string, object?>();
+            foreach (var (n, v) in values)
+            {
+                // (what Value.Set() takes from an OwnedValue)
+                first.TryAdd(
+                    Canonical(n),
+                    v is OwnedValue { IsDisposed: false } owned ? owned.Get() : v
+                );
+            }
+            for (var t = gtype; t != GType.Invalid && t != GType.None; t = t.Parent)
+            {
+                if (
+                    t.Name is not string tName
+                    || !requiredProperties.TryGetValue(tName, out var required)
+                )
+                {
+                    continue;
+                }
+                if (required is null)
+                {
+                    if (t == gtype)
+                    {
+                        throw new ArgumentException(
+                            $"A '{tName}' can't be created by its properties (the library would abort or crash the process): create it by one of its constructors, or a method that returns one",
+                            nameof(values)
+                        );
+                    }
+                    if (!subclassesCreatable.Contains(tName))
+                    {
+                        throw new ArgumentException(
+                            $"A '{gtype.Name}' can't be created: it is a subclass of '{tName}', which can't be created by its properties (the library would abort or crash the process)",
+                            nameof(values)
+                        );
+                    }
+                    continue;
+                }
+                var missing = required
+                    .Where(alternatives =>
+                        !alternatives.Any(p => first.TryGetValue(p, out var v) && IsSet(p, v))
+                    )
+                    .Select(alternatives =>
+                        string.Join(" or ", alternatives.Select(p => $"'{p}' ({MemberName(p)})"))
+                    )
+                    .ToArray();
+                if (missing.Length > 0)
+                {
+                    var of = t == gtype ? "" : $" (a '{tName}')";
+                    throw new ArgumentException(
+                        $"A '{gtype.Name}'{of} can't be created without {string.Join(", ", missing)} (the library would abort or crash the process): set them in its ConstructProperties (or by name, by CreateInstance()), or create it by one of its constructors",
+                        nameof(values)
+                    );
+                }
+                if (tName == "GBinding")
+                {
+                    CheckBinding(first);
+                }
+                // (an empty array replaces the name)
+                if (
+                    tName == "GThemedIcon"
+                    && first.TryGetValue("names", out var names)
+                    && names is not null
+                    && !IsSet("names", names)
+                )
+                {
+                    var of = t == gtype ? "" : $" (a '{tName}')";
+                    throw new ArgumentException(
+                        $"A '{gtype.Name}'{of} can't be created with an empty 'names' (Names) (the library would crash the process): give a name in it, or set only 'name' (Name)",
+                        nameof(values)
+                    );
+                }
+            }
+        }
+
+        // (GLib takes '_' for '-' in a property name, and the name of a
+        // type before "::")
+        static string Canonical(string name)
+        {
+            var i = name.IndexOf("::", StringComparison.Ordinal);
+            return (i < 0 ? name : name[(i + 2)..]).Replace('_', '-');
+        }
+
+        // (not null or an empty array, nor an empty string of one in
+        // emptyStringIsMissing)
+        static bool IsSet(string property, object? value) =>
+            value switch
+            {
+                null => false,
+                string s => s.Length > 0 || !emptyStringIsMissing.Contains(property),
+                Utf8 or Filename => value.ToString() is { Length: > 0 }
+                    || !emptyStringIsMissing.Contains(property),
+                System.Array a => a.Length > 0,
+                GISharp.Lib.GLib.Strv s => s.Length > 0,
+                _ => true,
+            };
+
+        // (GLib aborts the process of a binding of a property that its
+        // object doesn't have)
+        static void CheckBinding(Dictionary<string, object?> values)
+        {
+            object? Get(string name) => values.GetValueOrDefault(name);
+            foreach (
+                var (obj, property) in new[]
+                {
+                    ("source", "source-property"),
+                    ("target", "target-property"),
+                }
+            )
+            {
+                if (Get(obj) is not Object o || Get(property)?.ToString() is not string name)
+                {
+                    continue;
+                }
+                var objClass = TypeClass.GetInstance<ObjectClass>(o.GetGType());
+                if (objClass.FindProperty(name) is null)
+                {
+                    throw new ArgumentException(
+                        $"A 'GBinding' can't be created with '{property}' ({MemberName(property)}) '{name}': its {obj} (a '{o.GetGType().Name}') has no such property (GLib would abort the process)",
+                        nameof(values)
+                    );
+                }
+            }
+        }
+
+        // (the member of ConstructProperties of a property, e.g.
+        // SourceProperty of "source-property")
+        static string MemberName(string property) =>
+            string.Concat(
+                property
+                    .Split('-', '_')
+                    .Where(x => x.Length > 0)
+                    .Select(x => char.ToUpperInvariant(x[0]) + x[1..])
+            );
+
         // a new object of gtype with properties, by name
         static UnmanagedStruct* New(GType gtype, IReadOnlyList<(string Name, object? Value)> values)
         {
+            CheckRequiredProperties(gtype, values);
             var nParameters = values.Count;
             var paramArray = stackalloc Parameter[nParameters];
             // (the ones initialized so far, which are freed)
