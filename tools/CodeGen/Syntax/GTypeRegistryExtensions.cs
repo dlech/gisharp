@@ -11,6 +11,8 @@ namespace GISharp.CodeGen.Syntax
     static class GTypeRegistryExtensions
     {
         const string GTypeAttribute = "GISharp.Runtime.GTypeAttribute";
+        const string GPropertyAttribute = "GISharp.Runtime.GPropertyAttribute";
+        const string GPropertyAttributeShort = "GISharp.Runtime.GProperty";
 
         /// <summary>
         /// Gets a GTypeRegistry.Register() statement for each type in the
@@ -68,6 +70,20 @@ namespace GISharp.CodeGen.Syntax
 
                     yield return $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory});";
 
+                    // (the names of the managed properties of its GObject
+                    // properties, for PropertyChanged: not by reflection,
+                    // which NativeAOT can break)
+                    var properties = GetGProperties(type).ToList();
+                    if (properties.Count > 0)
+                    {
+                        var names = string.Join(", ", properties.Select(x => x.Name));
+                        var managedNames = string.Join(
+                            ", ",
+                            properties.Select(x => $"\"{x.ManagedName}\"")
+                        );
+                        yield return $"GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof({typeName}), new string[] {{ {names} }}, new string[] {{ {managedNames} }});";
+                    }
+
                     if (
                         type is TypeDeclarationSyntax declaration
                         && declaration
@@ -82,6 +98,34 @@ namespace GISharp.CodeGen.Syntax
                     {
                         yield return $"{typeName}.{SignalExtensions.RegisterSignalCallbacks(type.Identifier.ValueText)}();";
                     }
+                }
+            }
+        }
+
+        // the GObject properties that a type declares (not its nested
+        // types, e.g. ConstructProperties): their name (a literal) and the
+        // name of their managed property
+        static IEnumerable<(string Name, string ManagedName)> GetGProperties(
+            BaseTypeDeclarationSyntax type
+        )
+        {
+            if (type is not TypeDeclarationSyntax declaration)
+            {
+                yield break;
+            }
+            foreach (var property in declaration.Members.OfType<PropertyDeclarationSyntax>())
+            {
+                var attribute = property
+                    .AttributeLists.SelectMany(x => x.Attributes)
+                    .FirstOrDefault(x =>
+                        x.Name.ToString() is GPropertyAttribute or GPropertyAttributeShort
+                    );
+                if (
+                    attribute?.ArgumentList?.Arguments.FirstOrDefault()?.Expression
+                    is LiteralExpressionSyntax literal
+                )
+                {
+                    yield return (literal.ToString(), property.Identifier.ValueText);
                 }
             }
         }

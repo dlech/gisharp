@@ -3,6 +3,7 @@
 
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
@@ -17,6 +18,66 @@ namespace GISharp.Lib.GObject
 {
     unsafe partial class ObjectClass
     {
+        // the names of the managed properties of a type's GObject
+        // properties, by their generated code (weakly of the type, which a
+        // collectible AssemblyLoadContext can unload)
+        static readonly ConditionalWeakTable<
+            Type,
+            Dictionary<string, string>
+        > managedPropertyNames = new();
+
+        /// <summary>
+        /// For generated code only: adds the names of the managed properties
+        /// of the GObject properties that a type declares (for
+        /// <see cref="System.ComponentModel.INotifyPropertyChanged"/>; of an
+        /// explicit implementation, the name of the interface property).
+        /// </summary>
+        /// <param name="type">The managed type.</param>
+        /// <param name="names">The GObject property names.</param>
+        /// <param name="managedNames">The names of their managed
+        /// properties, in the same order.</param>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddPropertyNames(Type type, string[] names, string[] managedNames)
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            ArgumentNullException.ThrowIfNull(names);
+            ArgumentNullException.ThrowIfNull(managedNames);
+            if (names.Length != managedNames.Length)
+            {
+                throw new ArgumentException(
+                    "There must be one managed name for each name",
+                    nameof(managedNames)
+                );
+            }
+            var map = new Dictionary<string, string>(names.Length, StringComparer.Ordinal);
+            for (var i = 0; i < names.Length; i++)
+            {
+                map[names[i]] = managedNames[i];
+            }
+            managedPropertyNames.AddOrUpdate(type, map);
+        }
+
+        /// <summary>
+        /// Gets the name of the managed property of a GObject property of a
+        /// type, its own or of the nearest parent that declares one, if
+        /// there is one (by its generated code: see
+        /// <see cref="AddPropertyNames"/>).
+        /// </summary>
+        internal static string? TryGetPropertyName(Type type, string name)
+        {
+            for (var t = type; t is not null; t = t.BaseType)
+            {
+                if (
+                    managedPropertyNames.TryGetValue(t, out var map)
+                    && map.TryGetValue(name, out var managedName)
+                )
+                {
+                    return managedName;
+                }
+            }
+            return null;
+        }
+
         // (managed type, GObject property name) -> property
         static readonly ConcurrentDictionary<(Type, string), PropertyInfo?> propertyInfos = new();
 

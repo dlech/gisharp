@@ -616,7 +616,14 @@ namespace GISharp.Analyzers
             }
             sb.Append("partial class ").AppendLine(name);
             sb.AppendLine("{");
-            AppendModuleInitializer(sb, type, model, generateConstructors, containing.Count == 0);
+            AppendModuleInitializer(
+                sb,
+                type,
+                model,
+                properties,
+                generateConstructors,
+                containing.Count == 0
+            );
 
             if (generateConstructors && !DeclaresConstructor(type, IsHandleConstructor))
             {
@@ -790,6 +797,7 @@ namespace GISharp.Analyzers
             StringBuilder sb,
             INamedTypeSymbol type,
             GTypeModel model,
+            List<GPropertyModel> properties,
             bool generateConstructors,
             bool isEntry
         )
@@ -811,16 +819,41 @@ namespace GISharp.Analyzers
             sb.AppendLine(
                 $$"""
                 {{Never}}
-                {{entry}}internal static void __ModuleInit_{{hash:x8}}() =>
+                {{entry}}internal static void __ModuleInit_{{hash:x8}}()
+                {
                     global::GISharp.Lib.GObject.ObjectClass.AddManagedClass(
                         {{Literal(model.Name!)}},
                         typeof({{typeName}}),
                         static () => {{typeName}}.__RegisterGType_{{hash:x8}}(),
                         {{factory}}
                     );
-
                 """
             );
+            // (the names of the managed properties of its GObject properties,
+            // for PropertyChanged: of an explicit implementation, of the
+            // interface property)
+            if (properties.Count > 0)
+            {
+                sb.AppendLine(
+                    $$"""
+                    global::GISharp.Lib.GObject.ObjectClass.AddPropertyNames(
+                        typeof({{typeName}}),
+                        new string[] { {{string.Join(", ", properties.Select(p => Literal(p.Name)))}} },
+                        new string[] { {{string.Join(
+                        ", ",
+                        properties.Select(p =>
+                            Literal(
+                                p.Symbol.ExplicitInterfaceImplementations.FirstOrDefault()?.Name
+                                    ?? p.Symbol.Name
+                            )
+                        )
+                    )}} }
+                    );
+                    """
+                );
+            }
+            sb.AppendLine("}");
+            sb.AppendLine();
         }
 
         // the code that registers the class with GLib (__RegisterGType_*()),

@@ -424,6 +424,38 @@ namespace GISharp.Test.Analyzers
         // (GLib's set and get of a property that the code can't use: of an
         // init accessor, obsolete as an error, experimental, by an
         // UnsafeAccessor of the accessor)
+        // (the names of the managed properties of its GObject properties, for
+        // PropertyChanged, by the module initializer)
+        [Test]
+        public void TestPropertyNames()
+        {
+            var (source, diagnostics) = Run(
+                """
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                [GType]
+                sealed partial class C : Object
+                {
+                    [GProperty("lvl")]
+                    public partial int Level { get; set; }
+
+                    [GProperty("on")]
+                    public partial bool On { get; set; }
+                }
+                """
+            );
+            Assert.That(diagnostics, Is.Empty);
+            Assert.That(
+                Strip(source),
+                Does.Contain(
+                    Strip(
+                        "global::GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(global::C), new string[] { \"lvl\", \"on\" }, new string[] { \"Level\", \"On\" });"
+                    )
+                )
+            );
+        }
+
         [Test]
         public void TestDispatchByUnsafeAccessor()
         {

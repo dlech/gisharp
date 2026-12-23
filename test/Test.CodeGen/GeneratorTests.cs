@@ -1927,6 +1927,62 @@ namespace GISharp.Test.CodeGen
             Assert.That(registrations.Count(x => x.Contains("SignalCallbacks")), Is.EqualTo(1));
         }
 
+        // (the names of the managed properties of its GObject properties,
+        // for PropertyChanged: of both spellings of the attribute; not of a
+        // nested type's)
+        [Test]
+        public void TestRegistrationOfPropertyNames()
+        {
+            var unit = Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseCompilationUnit(
+                """
+                namespace N
+                {
+                    [GISharp.Runtime.GTypeAttribute("NI")]
+                    public partial interface I
+                    {
+                        [GISharp.Runtime.GPropertyAttribute("x-y")]
+                        int XY { get; }
+                    }
+
+                    [GISharp.Runtime.GTypeAttribute("NA")]
+                    public partial class A
+                    {
+                        [GISharp.Runtime.GPropertyAttribute("enabled")]
+                        public bool Enabled { get; set; }
+
+                        [GISharp.Runtime.GPropertyAttribute("label")]
+                        public string LabelText { get; set; }
+
+                        public int NotAProperty { get; set; }
+
+                        public sealed class ConstructProperties
+                        {
+                            [GISharp.Runtime.GProperty("enabled")]
+                            public bool Enabled { init { } }
+                        }
+                    }
+
+                    [GISharp.Runtime.GTypeAttribute("NB")]
+                    public partial class B { }
+                }
+                """
+            );
+            var registrations = unit.GetGTypeRegistrations().ToList();
+            Assert.That(
+                registrations,
+                Does.Contain(
+                    "GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(N.I), new string[] { \"x-y\" }, new string[] { \"XY\" });"
+                )
+            );
+            Assert.That(
+                registrations,
+                Does.Contain(
+                    "GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(N.A), new string[] { \"enabled\", \"label\" }, new string[] { \"Enabled\", \"LabelText\" });"
+                )
+            );
+            Assert.That(registrations.Count(x => x.Contains("AddPropertyNames")), Is.EqualTo(2));
+        }
+
         [Test]
         public void TestCrefOfExtensionProperty()
         {
