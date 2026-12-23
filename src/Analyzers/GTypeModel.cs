@@ -277,9 +277,69 @@ namespace GISharp.Analyzers
             // (a subclass of Object without [GType] of its own has its
             // parent's, which is inherited)
             return signalTypes.Contains(named.OriginalDefinition.ToDisplayString())
-                || AttributeOf(named.OriginalDefinition, GTypeAttribute) is not null
+                || AttributeOf(named.OriginalDefinition, GTypeAttribute) is AttributeData own
+                    && (!IsProxy(own) || HasProxyGType(named.OriginalDefinition))
                 || InheritedGType(named.OriginalDefinition) is not null
                 || GenericProxyBase(named.OriginalDefinition) is not null;
+        }
+
+        // (of a proxy type, whose GType the runtime finds by its static
+        // _GType field that isn't public, as a binding's generated code has
+        // it, as TypeExtensions.GetGType(): the type's own, an enum's in its
+        // Extensions or Domain class, a generic type's in its parent; one of
+        // a referenced assembly has it, as its internal members aren't seen)
+        static bool HasProxyGType(INamedTypeSymbol definition)
+        {
+            if (!definition.Locations.Any(x => x.IsInSource))
+            {
+                return true;
+            }
+            var implementation = definition;
+            if (definition.TypeKind == TypeKind.Enum)
+            {
+                var name =
+                    definition.Name
+                    + (
+                        AttributeOf(definition, "GISharp.Runtime.GErrorDomainAttribute") is null
+                            ? "Extensions"
+                            : "Domain"
+                    );
+                implementation = (
+                    definition.ContainingType?.GetTypeMembers(name)
+                    ?? definition.ContainingNamespace.GetTypeMembers(name)
+                ).FirstOrDefault(x => x.Arity == 0);
+                if (implementation is null)
+                {
+                    return false;
+                }
+            }
+            else if (
+                definition.IsGenericType
+                && definition.BaseType?.OriginalDefinition.ToDisplayString() != BoxedType
+            )
+            {
+                if (definition.BaseType is not { } parent)
+                {
+                    return false;
+                }
+                // (a referenced assembly's proxy; not System.ValueType or
+                // System.Object, of a generic type of no parent with one)
+                if (!parent.OriginalDefinition.Locations.Any(x => x.IsInSource))
+                {
+                    return AttributeOf(parent.OriginalDefinition, GTypeAttribute)
+                            is AttributeData attribute
+                        && IsProxy(attribute);
+                }
+                implementation = parent.OriginalDefinition;
+            }
+            return implementation
+                .GetMembers("_GType")
+                .OfType<IFieldSymbol>()
+                .Any(x =>
+                    x.IsStatic
+                    && x.DeclaredAccessibility != Accessibility.Public
+                    && x.Type.ToDisplayString() == "GISharp.Runtime.GType"
+                );
         }
 
         /// <summary>
@@ -357,6 +417,11 @@ namespace GISharp.Analyzers
                     : null;
             }
             var proxy = IsProxy(attribute);
+            // (whose GType the runtime can't find, and throws at class init)
+            if (proxy && !HasProxyGType(definition))
+            {
+                return null;
+            }
             switch (definition.TypeKind)
             {
                 // (of int or uint, which the runtime registers, or a proxy)

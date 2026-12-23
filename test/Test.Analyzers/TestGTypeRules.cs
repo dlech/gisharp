@@ -4926,7 +4926,7 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(
                     new[]
                     {
-                        $"GI1202: The type '{type}' of the property 'P' is not one that the runtime makes a GObject property of: a subclass of Object with a GType, a proxy of a boxed type, an enum with [GType] of int or uint, or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename; not Value, which can't be the NULL that a GValue property can be: use Variant, or the type of its values)",
+                        $"GI1202: The type '{type}' of the property 'P' is not one that the runtime makes a GObject property of: a subclass of Object with a GType, a proxy of a boxed type or an enum with [GType] of int or uint (of a proxy, one with IsProxyForUnmanagedType = true needs a static _GType field of its GType that isn't public, as a binding's: in the type, of an enum in the static class <enum>Extensions (<enum>Domain, of an error domain), of a generic class in its parent, a proxy with [GType] (a generic struct or interface can't be one)), or one of bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename; not Value, which can't be the NULL that a GValue property can be: use Variant, or the type of its values)",
                     }
                 )
             );
@@ -5410,6 +5410,168 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // GI1208 of a proxy type of the compilation's own
+        // (IsProxyForUnmanagedType = true), whose GType the runtime finds by
+        // its static _GType field that isn't public (of an enum, in its
+        // Extensions class), as a binding's, and throws at class init
+        // without it ("Could not find _GType field"); not of a binding's
+        // (whose internal _GType isn't seen)
+        //
+        // | type of the signal                                       | GI1208 |
+        // |----------------------------------------------------------|--------|
+        // | proxy enum, no Extensions class                          | yes    |
+        // | proxy enum, private static _GType in its Extensions      | none   |
+        // | proxy enum, public static _GType in its Extensions       | yes (the runtime looks for one that isn't public) |
+        // | proxy interface, without / with private static _GType    | yes / none |
+        // | proxy class, no _GType                                   | yes    |
+        // | a binding's (Gio.ApplicationFlags, Gio.IAction)          | none   |
+        // | generic proxy struct, its parent System.ValueType (_GType of its own, which the runtime doesn't look for) | yes |
+        // GI1202 of a property of a proxy type of the compilation's own
+        // without the _GType field, as GI1208 of a signal's (the runtime
+        // throws at class init)
+        [Test]
+        public void TestPropertyTypeOfProxy()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType("NoField", IsProxyForUnmanagedType = true)]
+                    enum NoField { X }
+
+                    [GType("WithField", IsProxyForUnmanagedType = true)]
+                    enum WithField { X }
+
+                    static class WithFieldExtensions
+                    {
+                        static readonly GType _GType = GType.Invalid;
+                    }
+
+                    [GType("GenStruct", IsProxyForUnmanagedType = true)]
+                    struct GenStruct<T>
+                    {
+                        static readonly GType _GType = GType.Invalid;
+                    }
+
+                    [GType]
+                    sealed partial class Holder : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty] public NoField Aa { get; init; }
+                        [GProperty] public WithField Bb { get; init; }
+                        [GProperty] public GenStruct<int> Cc { get; init; }
+                        [GProperty] public GISharp.Lib.Gio.ApplicationFlags Dd { get; init; }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.StartsWith("GI1202", StringComparison.Ordinal))
+                    .Select(x => x.Split('\'')[3] + ":" + x.Split('\'')[1]),
+                Is.EquivalentTo(new[] { "Aa:NoField", "Cc:GenStruct<int>" }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestSignalTypeOfProxy()
+        {
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType("NoField", IsProxyForUnmanagedType = true)]
+                    enum NoField { X }
+
+                    [GType("WithField", IsProxyForUnmanagedType = true)]
+                    enum WithField { X }
+
+                    static class WithFieldExtensions
+                    {
+                        static readonly GType _GType = GType.Invalid;
+                    }
+
+                    [GType("PublicField", IsProxyForUnmanagedType = true)]
+                    enum PublicField { X }
+
+                    static class PublicFieldExtensions
+                    {
+                        public static readonly GType _GType = GType.Invalid;
+                    }
+
+                    [GType("INoField", IsProxyForUnmanagedType = true)]
+                    interface INoField { }
+
+                    [GType("IWithField", IsProxyForUnmanagedType = true)]
+                    interface IWithField
+                    {
+                        private static readonly GType _GType = GType.Invalid;
+                    }
+
+                    [GType("ClsNoField", IsProxyForUnmanagedType = true)]
+                    class ClsNoField : GISharp.Lib.GObject.Object
+                    {
+                        public ClsNoField(IntPtr handle, Transfer ownership) : base(handle, ownership) { }
+                    }
+
+                    [GType("GenStruct", IsProxyForUnmanagedType = true)]
+                    struct GenStruct<T>
+                    {
+                        static readonly GType _GType = GType.Invalid;
+                    }
+
+                    [GType]
+                    sealed partial class Sender : GISharp.Lib.GObject.Object
+                    {
+                        [GSignal] public event Action<NoField>? Aa;
+                        [GSignal] public event Action<WithField>? Bb;
+                        [GSignal] public event Action<PublicField>? Cc;
+                        [GSignal] public event Action<INoField>? Dd;
+                        [GSignal] public event Action<IWithField>? Ee;
+                        [GSignal] public event Action<ClsNoField>? Ff;
+                        [GSignal] public event Action<GISharp.Lib.Gio.ApplicationFlags>? Gg;
+                        [GSignal] public event Action<GISharp.Lib.Gio.IAction>? Hh;
+                        [GSignal] public event Action<GenStruct<int>>? Ii;
+
+                        void Raise()
+                        {
+                            Aa?.Invoke(default);
+                            Bb?.Invoke(default);
+                            Cc?.Invoke(default);
+                            Dd?.Invoke(null!);
+                            Ee?.Invoke(null!);
+                            Ff?.Invoke(null!);
+                            Gg?.Invoke(default);
+                            Hh?.Invoke(null!);
+                            Ii?.Invoke(default);
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.StartsWith("GI1208", StringComparison.Ordinal))
+                    .Select(x => x.Split('\'')[3] + ":" + x.Split('\'')[1]),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "Aa:NoField",
+                        "Cc:PublicField",
+                        "Dd:INoField",
+                        "Ff:ClsNoField",
+                        "Ii:GenStruct<int>",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal)
+                    && !x.StartsWith("CS0414", StringComparison.Ordinal)
+                    && !x.StartsWith("CS0169", StringComparison.Ordinal)
+                ),
+                Is.Empty,
+                string.Join("\n", diagnostics)
+            );
+        }
+
         // a signal of a type that GI1208 rejects has no code in the class
         // init, whose dispatcher couldn't pass its arguments (e.g. CS1620
         // of a ref parameter): GI1208 is its only diagnostic (C# doesn't
@@ -5450,7 +5612,7 @@ namespace GISharp.Test.Analyzers
                 Is.EqualTo(
                     new[]
                     {
-                        $"GI1208: The type '{type}' of the signal 'Signal' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
+                        $"GI1208: The type '{type}' of the signal 'Signal' is not one that the runtime passes to GLib (or is by reference): it must be by value, and a type with [GType] (one with IsProxyForUnmanagedType = true needs a static _GType field of its GType that isn't public, as a binding's: in the type, of an enum in the static class <enum>Extensions (<enum>Domain, of an error domain), of a generic class in its parent, a proxy with [GType] (a generic struct or interface can't be one)) or one of void, bool, sbyte, byte, int, uint, long, ulong, float, double, CLong, CULong, string, Utf8, Filename, IntPtr, GType, Object, ParamSpec and Variant (not ByteString, which the runtime converts to no gchararray: use Utf8 or Filename)",
                     }
                 )
             );
