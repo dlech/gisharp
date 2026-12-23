@@ -1354,7 +1354,10 @@ namespace GISharp.CodeGen
                     camelCase = true;
                 }
 
-                name = camelCase ? name.ToCamelCase() : name.ToPascalCase();
+                if (!element.Attribute(gs + "keep-name").AsBool())
+                {
+                    name = camelCase ? name.ToCamelCase() : name.ToPascalCase();
+                }
 
                 // C# identifiers can't start with a digit (e.g. GTK_LICENSE_0BSD)
                 if (name.Length > 0 && char.IsAsciiDigit(name[0]))

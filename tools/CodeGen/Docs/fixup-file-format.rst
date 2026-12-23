@@ -154,6 +154,14 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:keep-name``
+    Description
+        On a ``constant``: its managed name is its name in the GIR, which isn't
+        changed to PascalCase, e.g. for names that differ only in their case
+        as ``GDK_KEY_a`` and ``GDK_KEY_A``.
+    Values
+        ``1``, ``0`` (default)
+
 ``gs:string-array-overload``
     Description
         On a ``function``, ``method`` or ``constructor`` with a parameter that
