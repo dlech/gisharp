@@ -421,6 +421,47 @@ namespace GISharp.Test.Analyzers
             Assert.That(source, Does.Not.Contain("AddManagedEnum"));
         }
 
+        // (GLib's set and get of a property that the code can't use: of an
+        // init accessor, obsolete as an error, experimental, by an
+        // UnsafeAccessor of the accessor)
+        [Test]
+        public void TestDispatchByUnsafeAccessor()
+        {
+            var (source, diagnostics) = RunWithRules(
+                """
+                using System;
+                using System.Diagnostics.CodeAnalysis;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                namespace Test
+                {
+
+                    [GType]
+                    sealed partial class C : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty("init", Construct = GPropertyConstruct.Only)]
+                        public partial int Init { get; init; }
+
+                        [GProperty("old"), Obsolete("no", true)]
+                        public partial int Old { get; set; }
+
+                        [GProperty("new"), Experimental("TEST001")]
+                        public partial int New { get; set; }
+
+                    }
+                }
+                """
+            );
+            Assert.That(diagnostics.Where(x => x.Id != "GI1001"), Is.Empty);
+            var stripped = Strip(source);
+            Assert.That(stripped, Does.Contain("case\"init\":__Set_"));
+            Assert.That(stripped, Does.Contain("Name=\"set_Init\")]privatestaticexternvoid__Set_"));
+            Assert.That(stripped, Does.Contain("Name=\"set_Old\")]"));
+            Assert.That(stripped, Does.Contain("Name=\"get_Old\")]privatestaticexternint__Get_"));
+            Assert.That(stripped, Does.Contain("Name=\"set_New\")]"));
+        }
+
         [Test]
         public void TestSealed()
         {
@@ -682,7 +723,8 @@ namespace GISharp.Test.Analyzers
         public void TestHidesInitOnly()
         {
             // (a property that hides one of its parent, which the code can't
-            // set: by reflection, not by the parent's code)
+            // set: by an UnsafeAccessor of its own init accessor, not by the
+            // parent's code)
             var (source, diagnostics) = Run(
                 """
                 using GISharp.Lib.GObject;
@@ -706,15 +748,21 @@ namespace GISharp.Test.Analyzers
             Assert.That(diagnostics, Is.Empty);
             var b = Strip(source[source.IndexOf("partial class B", StringComparison.Ordinal)..]);
             var set = b[..b.IndexOf("TryGetGProperty", StringComparison.Ordinal)];
-            Assert.That(set, Does.Contain(Strip("case \"count\": return false;")));
+            Assert.That(set, Does.Contain(Strip("case \"count\": __Set_")));
+            Assert.That(
+                b,
+                Does.Contain(Strip("Name = \"set_Count\")] private static extern void __Set_"))
+                    .And.Contain(Strip("(global::B obj, int value);"))
+            );
             Assert.That(b, Does.Contain(Strip("case \"count\": value.Set(this.@Count);")));
         }
 
         [Test]
         public void TestObsoleteAndExperimental()
         {
-            // (the code doesn't use one that it can't: by reflection; its
-            // member of ConstructProperties has the same attributes)
+            // (the code doesn't use one that it can't: by an UnsafeAccessor of
+            // its accessors; its member of ConstructProperties has the same
+            // attributes)
             var (source, diagnostics) = Run(
                 """
                 using System;
@@ -758,11 +806,8 @@ namespace GISharp.Test.Analyzers
             );
             foreach (var name in new[] { "error", "id", "exp" })
             {
-                Assert.That(
-                    s.Split(Strip($"case \"{name}\": return false;")).Length - 1,
-                    Is.EqualTo(2),
-                    name
-                );
+                Assert.That(s, Does.Contain(Strip($"case \"{name}\": __Set_")), name);
+                Assert.That(s, Does.Contain(Strip($"case \"{name}\": value.Set(__Get_")), name);
             }
             Assert.That(s, Does.Contain(Strip("case \"old\": this.@Old = value.Get<int>();")));
         }

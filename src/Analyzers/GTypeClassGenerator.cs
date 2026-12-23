@@ -1732,10 +1732,40 @@ namespace GISharp.Analyzers
                 .Select(x => x.Name)
                 .ToImmutableHashSet();
             var value = "ref global::GISharp.Lib.GObject.Value value";
-            // a case for every property that the class registers: one that
-            // the code can't set or get (e.g. init-only, or obsolete as an
-            // error) by reflection, not by a property of its parent that it
-            // hides
+            var typeName = type.ToDisplayString(typeofFormat);
+            var hash = Hash(typeName);
+            // (of an accessor that the code can't call, an init accessor, or
+            // one of an obsolete as an error or experimental property: by an
+            // UnsafeAccessor of it, which isn't a use of it, so that the
+            // runtime needs no reflection, which NativeAOT can break; unless
+            // the property's type can't be used either)
+            var accessors = new StringBuilder();
+            string Accessor(GPropertyModel p, IMethodSymbol accessor)
+            {
+                var propertyType = p.Symbol.Type.ToDisplayString(typeFormat);
+                var method =
+                    $"__{(accessor.MethodKind == MethodKind.PropertySet ? "Set" : "Get")}_{hash:x8}_{accessors.Length:x}";
+                accessors.AppendLine(
+                    $$"""
+                    {{Never}}
+                    [global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = {{Literal(
+                        accessor.MetadataName
+                    )}})]
+                    private static extern {{(
+                        accessor.MethodKind == MethodKind.PropertySet ? "void" : propertyType
+                    )}} {{method}}({{typeName}} obj{{(
+                        accessor.MethodKind == MethodKind.PropertySet
+                            ? $", {propertyType} value"
+                            : ""
+                    )}});
+
+                    """
+                );
+                return method;
+            }
+            // a case for every property that the class registers: of one
+            // that the code can't set or get, by an UnsafeAccessor (above),
+            // else none, not by a property of its parent that it hides
             if (properties.Count > 0 && !own.Contains("TrySetGProperty"))
             {
                 sb.AppendLine(
@@ -1750,13 +1780,27 @@ namespace GISharp.Analyzers
                 );
                 foreach (var p in properties)
                 {
-                    if (
-                        !p.IsRegistered
-                        || p.SetMethod is not { IsInitOnly: false }
-                        || !CanUse(p, p.SetMethod)
-                    )
+                    if (!p.IsRegistered || p.SetMethod is null)
                     {
                         sb.AppendLine($"case {Literal(p.Name)}: return false;");
+                        continue;
+                    }
+                    if (p.SetMethod.IsInitOnly || !CanUse(p, p.SetMethod))
+                    {
+                        sb.AppendLine(
+                            CanUseType(p)
+                                ? $$"""
+                                case {{Literal(p.Name)}}:
+                                {{Accessor(
+                                    p,
+                                    p.SetMethod
+                                )}}(this, value.Get<{{p.Symbol.Type.ToDisplayString(
+                                    typeFormat
+                                )}}>());
+                                return true;
+                                """
+                                : $"case {Literal(p.Name)}: return false;"
+                        );
                         continue;
                     }
                     var propertyType = p.Symbol.Type.ToDisplayString(typeFormat);
@@ -1791,9 +1835,22 @@ namespace GISharp.Analyzers
                 );
                 foreach (var p in properties)
                 {
-                    if (!p.IsRegistered || p.GetMethod is null || !CanUse(p, p.GetMethod))
+                    if (!p.IsRegistered || p.GetMethod is null)
                     {
                         sb.AppendLine($"case {Literal(p.Name)}: return false;");
+                        continue;
+                    }
+                    if (!CanUse(p, p.GetMethod))
+                    {
+                        sb.AppendLine(
+                            CanUseType(p)
+                                ? $$"""
+                                case {{Literal(p.Name)}}:
+                                value.Set({{Accessor(p, p.GetMethod)}}(this));
+                                return true;
+                                """
+                                : $"case {Literal(p.Name)}: return false;"
+                        );
                         continue;
                     }
                     sb.AppendLine(
@@ -1812,7 +1869,35 @@ namespace GISharp.Analyzers
                     """
                 );
             }
+            sb.Append(accessors);
         }
+
+        // (the property's type, and the types that it is of, can be used:
+        // none is obsolete as an error, or experimental)
+        static bool CanUseType(GPropertyModel p) =>
+            UsedTypes(p.Symbol.Type)
+                .All(t =>
+                {
+                    for (ISymbol? s = t; s is not null; s = s.ContainingType)
+                    {
+                        foreach (var attribute in AttributesOf(s))
+                        {
+                            switch (attribute.AttributeClass?.ToDisplayString())
+                            {
+                                case ExperimentalAttribute:
+                                    return false;
+                                case ObsoleteAttribute
+                                    when attribute.ConstructorArguments.Length > 1
+                                        && attribute.ConstructorArguments[1].Value is true
+                                        || attribute.NamedArguments.Any(x =>
+                                            x.Key == "DiagnosticId"
+                                        ):
+                                    return false;
+                            }
+                        }
+                    }
+                    return true;
+                });
 
         // the properties that the class init installs for the class, of its
         // properties with [GProperty]: its
