@@ -10,5 +10,1309 @@ and/or use gtk-doc annotations.  -->
   <package name="pango" gs:managed-name="Pango" />
   <c:include name="pango/pango.h" gs:managed-name="Pango/pango.h" />
   <doc:format name="gi-docgen" gs:managed-name="GiDocgen" />
-  <namespace name="Pango" version="1.0" shared-library="libpango-1.0.so.0" c:identifier-prefixes="Pango" c:symbol-prefixes="pango" gs:managed-name="Pango" />
+  <namespace name="Pango" version="1.0" shared-library="libpango-1.0.so.0" c:identifier-prefixes="Pango" c:symbol-prefixes="pango" gs:managed-name="Pango">
+    <glib:boxed name="FontDescription" c:type="PangoFontDescription" opaque="1" glib:type-name="PangoFontDescription" glib:get-type="pango_font_description_get_type" c:symbol-prefix="font_description" gs:managed-name="FontDescription">
+      <doc xml:space="preserve" filename="pango/pango-font.h" line="33">A `PangoFontDescription` describes a font in an implementation-independent
+manner.
+
+`PangoFontDescription` structures are used both to list what fonts are
+available on the system and also for specifying the characteristics of
+a font to load.</doc>
+      <source-position filename="pango/pango-font.h" line="43" />
+      <constructor name="new" c:identifier="pango_font_description_new" gs:dll-name="pango-1.0" gs:managed-name="New">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="83">Creates a new font description structure with all fields unset.</doc>
+        <source-position filename="pango/pango-font.h" line="294" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="88">the newly allocated `PangoFontDescription`,
+  which should be freed using [method@Pango.FontDescription.free].</doc>
+          <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <method name="better_match" c:identifier="pango_font_description_better_match" gs:dll-name="pango-1.0" gs:managed-name="BetterMatch">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="938">Determines if the style attributes of @new_match are a closer match
+for @desc than those of @old_match are, or if @old_match is %NULL,
+determines if @new_match is a match at all.
+
+Approximate matching is done for weight and style; other style attributes
+must match exactly. Style attributes are all attributes other than family
+and size-related attributes. Approximate matching for style considers
+%PANGO_STYLE_OBLIQUE and %PANGO_STYLE_ITALIC as matches, but not as good
+a match as when the styles are equal.
+
+Note that @old_match must match @desc.</doc>
+        <source-position filename="pango/pango-font.h" line="394" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="956">%TRUE if @new_match is a better match</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="940">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="old_match" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="oldMatch" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="941">a `PangoFontDescription`, or %NULL</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="new_match" transfer-ownership="none" gs:managed-name="newMatch" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="942">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="old_match" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="oldMatch" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="941">a `PangoFontDescription`, or %NULL</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="new_match" transfer-ownership="none" gs:managed-name="newMatch" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="942">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="copy" c:identifier="pango_font_description_copy" gs:dll-name="pango-1.0" gs:managed-name="Copy" gs:special-func="copy" gs:pinvoke-only="1">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="982">Make a copy of a `PangoFontDescription`.</doc>
+        <source-position filename="pango/pango-font.h" line="296" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="988">the newly allocated `PangoFontDescription`,
+  which should be freed with [method@Pango.FontDescription.free],
+  or %NULL if @desc was %NULL.</doc>
+          <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="984">a `PangoFontDescription`, may be %NULL</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="equal" c:identifier="pango_font_description_equal" gs:dll-name="pango-1.0" gs:managed-name="Equals" gs:equal="1">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="1059">Compares two font descriptions for equality.
+
+Two font descriptions are considered equal if the fonts they describe
+are provably identical. This means that their masks do not have to match,
+as long as other fields are all the same. (Two font descriptions may
+result in identical fonts being loaded, but still compare %FALSE.)</doc>
+        <source-position filename="pango/pango-font.h" line="302" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="1071">%TRUE if the two font descriptions are identical,
+  %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc1" transfer-ownership="none" gs:managed-name="desc1" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1061">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="desc2" transfer-ownership="none" gs:managed-name="desc2" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1062">another `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="desc2" transfer-ownership="none" gs:managed-name="desc2" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1062">another `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="free" c:identifier="pango_font_description_free" gs:dll-name="pango-1.0" gs:managed-name="Free" gs:special-func="free" gs:pinvoke-only="1">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="1149">Frees a font description.</doc>
+        <source-position filename="pango/pango-font.h" line="305" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1151">a `PangoFontDescription`, may be %NULL</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_family" gs:dll-name="pango-1.0" gs:managed-name="Family">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="164">Gets the family name field of a font description.
+
+See [method@Pango.FontDescription.set_family].</doc>
+        <source-position filename="pango/pango-font.h" line="317" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="172">the family name field for the
+  font description, or %NULL if not previously set. This has the same
+  life-time as the font description itself and should not be freed.</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="166">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_family" c:identifier="pango_font_description_get_family" gs:dll-name="pango-1.0" gs:managed-name="GetFamily" gs:property-getter-for="Family" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="164">Gets the family name field of a font description.
+
+See [method@Pango.FontDescription.set_family].</doc>
+        <source-position filename="pango/pango-font.h" line="317" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="172">the family name field for the
+  font description, or %NULL if not previously set. This has the same
+  life-time as the font description itself and should not be freed.</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="166">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_features" version="1.56" gs:dll-name="pango-1.0" gs:managed-name="Features">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="695">Gets the features field of a font description.
+
+See [method@Pango.FontDescription.set_features].</doc>
+        <source-position filename="pango/pango-font.h" line="370" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="703">the features field for the font
+  description, or %NULL if not previously set. This has the same
+  life-time as the font description itself and should not be freed.</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="697">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_features" c:identifier="pango_font_description_get_features" version="1.56" gs:dll-name="pango-1.0" gs:managed-name="GetFeatures" gs:property-getter-for="Features" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="695">Gets the features field of a font description.
+
+See [method@Pango.FontDescription.set_features].</doc>
+        <source-position filename="pango/pango-font.h" line="370" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="703">the features field for the font
+  description, or %NULL if not previously set. This has the same
+  life-time as the font description itself and should not be freed.</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="697">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_gravity" version="1.16" gs:dll-name="pango-1.0" gs:managed-name="Gravity">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="489">Gets the gravity field of a font description.
+
+See [method@Pango.FontDescription.set_gravity].</doc>
+        <source-position filename="pango/pango-font.h" line="352" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="497">the gravity field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find out
+  if the field was explicitly set or not.</doc>
+          <type name="Gravity" c:type="PangoGravity" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="491">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_gravity" c:identifier="pango_font_description_get_gravity" version="1.16" gs:dll-name="pango-1.0" gs:managed-name="GetGravity" gs:property-getter-for="Gravity" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="489">Gets the gravity field of a font description.
+
+See [method@Pango.FontDescription.set_gravity].</doc>
+        <source-position filename="pango/pango-font.h" line="352" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="497">the gravity field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find out
+  if the field was explicitly set or not.</doc>
+          <type name="Gravity" c:type="PangoGravity" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="491">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_set_fields" gs:dll-name="pango-1.0" gs:managed-name="SetFields">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="762">Determines which fields in a font description have been set.</doc>
+        <source-position filename="pango/pango-font.h" line="379" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="768">a bitmask with bits set corresponding to the
+  fields in @desc that have been set.</doc>
+          <type name="FontMask" c:type="PangoFontMask" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="764">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_set_fields" c:identifier="pango_font_description_get_set_fields" gs:dll-name="pango-1.0" gs:managed-name="GetSetFields" gs:property-getter-for="SetFields" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="762">Determines which fields in a font description have been set.</doc>
+        <source-position filename="pango/pango-font.h" line="379" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="768">a bitmask with bits set corresponding to the
+  fields in @desc that have been set.</doc>
+          <type name="FontMask" c:type="PangoFontMask" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="764">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_size" gs:dll-name="pango-1.0" gs:managed-name="Size">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="381">Gets the size field of a font description.
+
+See [method@Pango.FontDescription.set_size].</doc>
+        <source-position filename="pango/pango-font.h" line="342" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="389">the size field for the font description in points
+  or device units. You must call
+  [method@Pango.FontDescription.get_size_is_absolute] to find out
+  which is the case. Returns 0 if the size field has not previously
+  been set or it has been set to 0 explicitly.
+  Use [method@Pango.FontDescription.get_set_fields] to find out
+  if the field was explicitly set or not.</doc>
+          <type name="gint" c:type="gint" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="383">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_size" c:identifier="pango_font_description_get_size" gs:dll-name="pango-1.0" gs:managed-name="GetSize" gs:property-getter-for="Size" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="381">Gets the size field of a font description.
+
+See [method@Pango.FontDescription.set_size].</doc>
+        <source-position filename="pango/pango-font.h" line="342" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="389">the size field for the font description in points
+  or device units. You must call
+  [method@Pango.FontDescription.get_size_is_absolute] to find out
+  which is the case. Returns 0 if the size field has not previously
+  been set or it has been set to 0 explicitly.
+  Use [method@Pango.FontDescription.get_set_fields] to find out
+  if the field was explicitly set or not.</doc>
+          <type name="gint" c:type="gint" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="383">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_size_is_absolute" version="1.8" gs:dll-name="pango-1.0" gs:managed-name="SizeIsAbsolute">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="431">Determines whether the size of the font is in points (not absolute)
+or device units (absolute).
+
+See [method@Pango.FontDescription.set_size]
+and [method@Pango.FontDescription.set_absolute_size].</doc>
+        <source-position filename="pango/pango-font.h" line="347" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="441">whether the size for the font description is in
+  points or device units. Use [method@Pango.FontDescription.get_set_fields]
+  to find out if the size field of the font description was explicitly
+  set or not.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="433">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_size_is_absolute" c:identifier="pango_font_description_get_size_is_absolute" version="1.8" gs:dll-name="pango-1.0" gs:managed-name="GetSizeIsAbsolute" gs:property-getter-for="SizeIsAbsolute" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="431">Determines whether the size of the font is in points (not absolute)
+or device units (absolute).
+
+See [method@Pango.FontDescription.set_size]
+and [method@Pango.FontDescription.set_absolute_size].</doc>
+        <source-position filename="pango/pango-font.h" line="347" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="441">whether the size for the font description is in
+  points or device units. Use [method@Pango.FontDescription.get_set_fields]
+  to find out if the size field of the font description was explicitly
+  set or not.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="433">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_stretch" gs:dll-name="pango-1.0" gs:managed-name="Stretch">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="332">Gets the stretch field of a font description.
+
+See [method@Pango.FontDescription.set_stretch].</doc>
+        <source-position filename="pango/pango-font.h" line="337" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="340">the stretch field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find
+  out if the field was explicitly set or not.</doc>
+          <type name="Stretch" c:type="PangoStretch" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="334">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_stretch" c:identifier="pango_font_description_get_stretch" gs:dll-name="pango-1.0" gs:managed-name="GetStretch" gs:property-getter-for="Stretch" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="332">Gets the stretch field of a font description.
+
+See [method@Pango.FontDescription.set_stretch].</doc>
+        <source-position filename="pango/pango-font.h" line="337" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="340">the stretch field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find
+  out if the field was explicitly set or not.</doc>
+          <type name="Stretch" c:type="PangoStretch" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="334">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_style" gs:dll-name="pango-1.0" gs:managed-name="Style">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="210">Gets the style field of a `PangoFontDescription`.
+
+See [method@Pango.FontDescription.set_style].</doc>
+        <source-position filename="pango/pango-font.h" line="322" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="218">the style field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to
+  find out if the field was explicitly set or not.</doc>
+          <type name="Style" c:type="PangoStyle" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="212">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_style" c:identifier="pango_font_description_get_style" gs:dll-name="pango-1.0" gs:managed-name="GetStyle" gs:property-getter-for="Style" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="210">Gets the style field of a `PangoFontDescription`.
+
+See [method@Pango.FontDescription.set_style].</doc>
+        <source-position filename="pango/pango-font.h" line="322" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="218">the style field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to
+  find out if the field was explicitly set or not.</doc>
+          <type name="Style" c:type="PangoStyle" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="212">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_variant" gs:dll-name="pango-1.0" gs:managed-name="Variant">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="250">Gets the variant field of a `PangoFontDescription`.
+
+See [method@Pango.FontDescription.set_variant].</doc>
+        <source-position filename="pango/pango-font.h" line="327" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="258">the variant field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find
+  out if the field was explicitly set or not.</doc>
+          <type name="Variant" c:type="PangoVariant" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="252">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_variant" c:identifier="pango_font_description_get_variant" gs:dll-name="pango-1.0" gs:managed-name="GetVariant" gs:property-getter-for="Variant" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="250">Gets the variant field of a `PangoFontDescription`.
+
+See [method@Pango.FontDescription.set_variant].</doc>
+        <source-position filename="pango/pango-font.h" line="327" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="258">the variant field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find
+  out if the field was explicitly set or not.</doc>
+          <type name="Variant" c:type="PangoVariant" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="252">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_variations" version="1.42" gs:dll-name="pango-1.0" gs:managed-name="Variations">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="588">Gets the variations field of a font description.
+
+See [method@Pango.FontDescription.set_variations].</doc>
+        <source-position filename="pango/pango-font.h" line="361" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="596">the variations field for the font
+  description, or %NULL if not previously set. This has the same
+  life-time as the font description itself and should not be freed.</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="590">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_variations" c:identifier="pango_font_description_get_variations" version="1.42" gs:dll-name="pango-1.0" gs:managed-name="GetVariations" gs:property-getter-for="Variations" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="588">Gets the variations field of a font description.
+
+See [method@Pango.FontDescription.set_variations].</doc>
+        <source-position filename="pango/pango-font.h" line="361" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="596">the variations field for the font
+  description, or %NULL if not previously set. This has the same
+  life-time as the font description itself and should not be freed.</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="590">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_weight" gs:dll-name="pango-1.0" gs:managed-name="Weight">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="292">Gets the weight field of a font description.
+
+See [method@Pango.FontDescription.set_weight].</doc>
+        <source-position filename="pango/pango-font.h" line="332" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="300">the weight field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find
+  out if the field was explicitly set or not.</doc>
+          <type name="Weight" c:type="PangoWeight" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="294">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_weight" c:identifier="pango_font_description_get_weight" gs:dll-name="pango-1.0" gs:managed-name="GetWeight" gs:property-getter-for="Weight" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="292">Gets the weight field of a font description.
+
+See [method@Pango.FontDescription.set_weight].</doc>
+        <source-position filename="pango/pango-font.h" line="332" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="300">the weight field for the font description.
+  Use [method@Pango.FontDescription.get_set_fields] to find
+  out if the field was explicitly set or not.</doc>
+          <type name="Weight" c:type="PangoWeight" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="294">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="hash" c:identifier="pango_font_description_hash" gs:dll-name="pango-1.0" gs:managed-name="GetHashCode" gs:hash="1">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="1113">Computes a hash of a `PangoFontDescription` structure.
+
+This is suitable to be used, for example, as an argument
+to g_hash_table_new(). The hash value is independent of @desc-&gt;mask.</doc>
+        <source-position filename="pango/pango-font.h" line="300" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="1122">the hash value.</doc>
+          <type name="guint" c:type="guint" gs:managed-name="System.Int32" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1115">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="merge" c:identifier="pango_font_description_merge" gs:dll-name="pango-1.0" gs:managed-name="Merge">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="804">Merges the fields that are set in @desc_to_merge into the fields in
+@desc.
+
+If @replace_existing is %FALSE, only fields in @desc that
+are not already set are affected. If %TRUE, then fields that are
+already set will be replaced as well.
+
+If @desc_to_merge is %NULL, this function performs nothing.</doc>
+        <source-position filename="pango/pango-font.h" line="385" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="806">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="desc_to_merge" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="descToMerge" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="807">the `PangoFontDescription` to merge from,
+  or %NULL</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="replace_existing" transfer-ownership="none" gs:managed-name="replaceExisting" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="809">if %TRUE, replace fields in @desc with the
+  corresponding values from @desc_to_merge, even if they
+  are already exist.</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="desc_to_merge" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="descToMerge" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="807">the `PangoFontDescription` to merge from,
+  or %NULL</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="replace_existing" transfer-ownership="none" gs:managed-name="replaceExisting" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="809">if %TRUE, replace fields in @desc with the
+  corresponding values from @desc_to_merge, even if they
+  are already exist.</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_absolute_size" c:identifier="pango_font_description_set_absolute_size" version="1.8" gs:dll-name="pango-1.0" gs:managed-name="SetAbsoluteSize">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="405">Sets the size field of a font description, in device units.
+
+This is mutually exclusive with [method@Pango.FontDescription.set_size]
+which sets the font size in points.</doc>
+        <source-position filename="pango/pango-font.h" line="344" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="407">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="408">the new size, in Pango units. There are %PANGO_SCALE Pango units
+  in one device unit. For an output backend where a device unit is a pixel,
+  a @size value of 10 * PANGO_SCALE gives a 10 pixel font.</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="408">the new size, in Pango units. There are %PANGO_SCALE Pango units
+  in one device unit. For an output backend where a device unit is a pixel,
+  a @size value of 10 * PANGO_SCALE gives a 10 pixel font.</doc>
+            <type name="gdouble" c:type="double" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_family" c:identifier="pango_font_description_set_family" gs:dll-name="pango-1.0" gs:managed-name="SetFamily" gs:property-setter-for="Family" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="101">Sets the family name field of a font description.
+
+The family
+name represents a family of related font styles, and will
+resolve to a particular `PangoFontFamily`. In some uses of
+`PangoFontDescription`, it is also possible to use a comma
+separated list of family names for this field.</doc>
+        <source-position filename="pango/pango-font.h" line="311" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="103">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="family" transfer-ownership="none" gs:managed-name="family" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="104">a string representing the family name.</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="family" transfer-ownership="none" gs:managed-name="family" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="104">a string representing the family name.</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_features" c:identifier="pango_font_description_set_features" version="1.56" gs:dll-name="pango-1.0" gs:managed-name="SetFeatures" gs:property-setter-for="Features" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="652">Sets the features field of a font description.
+
+OpenType font features allow to enable or disable certain optional
+features of a font, such as tabular numbers.
+
+The format of the features string is comma-separated list of
+feature assignments, with each assignment being one of these forms:
+
+    FEATURE=n
+
+where FEATURE must be a 4 character tag that identifies and OpenType
+feature, and n an integer (depending on the feature, the allowed
+values may be 0, 1 or bigger numbers). Unknown features are ignored.
+
+Note that font features set in this way are enabled for the entire text
+that is using the font, which is not appropriate for all OpenType features.
+The intended use case is to select character variations (features cv01 - c99),
+style sets (ss01 - ss20) and the like.
+
+Pango does not currently have a way to find supported OpenType features
+of a font. Both harfbuzz and freetype have API for this. See for example
+[hb_ot_layout_table_get_feature_tags](https://harfbuzz.github.io/harfbuzz-hb-ot-layout.html#hb-ot-layout-table-get-feature-tags).
+
+Features that are not supported by the font are silently ignored.</doc>
+        <source-position filename="pango/pango-font.h" line="367" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="654">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="features" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="features" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="655">a string representing the features</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="features" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="features" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="655">a string representing the features</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_gravity" c:identifier="pango_font_description_set_gravity" version="1.16" gs:dll-name="pango-1.0" gs:managed-name="SetGravity" gs:property-setter-for="Gravity" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="456">Sets the gravity field of a font description.
+
+The gravity field
+specifies how the glyphs should be rotated. If @gravity is
+%PANGO_GRAVITY_AUTO, this actually unsets the gravity mask on
+the font description.
+
+This function is seldom useful to the user. Gravity should normally
+be set on a `PangoContext`.</doc>
+        <source-position filename="pango/pango-font.h" line="349" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="458">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="gravity" transfer-ownership="none" gs:managed-name="gravity" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="459">the gravity for the font description.</doc>
+            <type name="Gravity" c:type="PangoGravity" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="gravity" transfer-ownership="none" gs:managed-name="gravity" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="459">the gravity for the font description.</doc>
+            <type name="Gravity" c:type="PangoGravity" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_size" c:identifier="pango_font_description_set_size" gs:dll-name="pango-1.0" gs:managed-name="SetSize" gs:property-setter-for="Size" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="352">Sets the size field of a font description in fractional points.
+
+This is mutually exclusive with
+[method@Pango.FontDescription.set_absolute_size].</doc>
+        <source-position filename="pango/pango-font.h" line="339" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="354">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="355">the size of the font in points, scaled by %PANGO_SCALE.
+  (That is, a @size value of 10 * PANGO_SCALE is a 10 point font.
+  The conversion factor between points and device units depends on
+  system configuration and the output device. For screen display, a
+  logical DPI of 96 is common, in which case a 10 point font corresponds
+  to a 10 * (96 / 72) = 13.3 pixel font.
+  Use [method@Pango.FontDescription.set_absolute_size] if you need
+  a particular size in device units.</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="355">the size of the font in points, scaled by %PANGO_SCALE.
+  (That is, a @size value of 10 * PANGO_SCALE is a 10 point font.
+  The conversion factor between points and device units depends on
+  system configuration and the output device. For screen display, a
+  logical DPI of 96 is common, in which case a 10 point font corresponds
+  to a 10 * (96 / 72) = 13.3 pixel font.
+  Use [method@Pango.FontDescription.set_absolute_size] if you need
+  a particular size in device units.</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_stretch" c:identifier="pango_font_description_set_stretch" gs:dll-name="pango-1.0" gs:managed-name="SetStretch" gs:property-setter-for="Stretch" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="312">Sets the stretch field of a font description.
+
+The [enum@Pango.Stretch] field specifies how narrow or
+wide the font should be.</doc>
+        <source-position filename="pango/pango-font.h" line="334" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="314">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="stretch" transfer-ownership="none" gs:managed-name="stretch" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="315">the stretch for the font description</doc>
+            <type name="Stretch" c:type="PangoStretch" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="stretch" transfer-ownership="none" gs:managed-name="stretch" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="315">the stretch for the font description</doc>
+            <type name="Stretch" c:type="PangoStretch" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_style" c:identifier="pango_font_description_set_style" gs:dll-name="pango-1.0" gs:managed-name="SetStyle" gs:property-setter-for="Style" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="184">Sets the style field of a `PangoFontDescription`.
+
+The [enum@Pango.Style] enumeration describes whether the font is
+slanted and the manner in which it is slanted; it can be either
+%PANGO_STYLE_NORMAL, %PANGO_STYLE_ITALIC, or %PANGO_STYLE_OBLIQUE.
+
+Most fonts will either have a italic style or an oblique style,
+but not both, and font matching in Pango will match italic
+specifications with oblique fonts and vice-versa if an exact
+match is not found.</doc>
+        <source-position filename="pango/pango-font.h" line="319" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="186">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="style" transfer-ownership="none" gs:managed-name="style" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="187">the style for the font description</doc>
+            <type name="Style" c:type="PangoStyle" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="style" transfer-ownership="none" gs:managed-name="style" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="187">the style for the font description</doc>
+            <type name="Style" c:type="PangoStyle" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_variant" c:identifier="pango_font_description_set_variant" gs:dll-name="pango-1.0" gs:managed-name="SetVariant" gs:property-setter-for="Variant" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="230">Sets the variant field of a font description.
+
+The [enum@Pango.Variant] can either be %PANGO_VARIANT_NORMAL
+or %PANGO_VARIANT_SMALL_CAPS.</doc>
+        <source-position filename="pango/pango-font.h" line="324" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="232">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="variant" transfer-ownership="none" gs:managed-name="variant" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="233">the variant type for the font description.</doc>
+            <type name="Variant" c:type="PangoVariant" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="variant" transfer-ownership="none" gs:managed-name="variant" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="233">the variant type for the font description.</doc>
+            <type name="Variant" c:type="PangoVariant" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_variations" c:identifier="pango_font_description_set_variations" version="1.42" gs:dll-name="pango-1.0" gs:managed-name="SetVariations" gs:property-setter-for="Variations" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="553">Sets the variations field of a font description.
+
+OpenType font variations allow to select a font instance by
+specifying values for a number of axes, such as width or weight.
+
+The format of the variations string is
+
+    AXIS1=VALUE,AXIS2=VALUE...
+
+with each AXIS a 4 character tag that identifies a font axis,
+and each VALUE a floating point number. Unknown axes are ignored,
+and values are clamped to their allowed range.
+
+Pango does not currently have a way to find supported axes of
+a font. Both harfbuzz and freetype have API for this. See
+for example [hb_ot_var_get_axis_infos](https://harfbuzz.github.io/harfbuzz-hb-ot-var.html#hb-ot-var-get-axis-infos).</doc>
+        <source-position filename="pango/pango-font.h" line="358" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="555">a `PangoFontDescription`.</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="variations" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="variations" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="556">a string representing the variations</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="variations" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="variations" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="556">a string representing the variations</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_weight" c:identifier="pango_font_description_set_weight" gs:dll-name="pango-1.0" gs:managed-name="SetWeight" gs:property-setter-for="Weight" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="270">Sets the weight field of a font description.
+
+The weight field
+specifies how bold or light the font should be. In addition
+to the values of the [enum@Pango.Weight] enumeration, other
+intermediate numeric values are possible.</doc>
+        <source-position filename="pango/pango-font.h" line="329" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="272">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="weight" transfer-ownership="none" gs:managed-name="weight" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="273">the weight for the font description.</doc>
+            <type name="Weight" c:type="PangoWeight" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="weight" transfer-ownership="none" gs:managed-name="weight" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="273">the weight for the font description.</doc>
+            <type name="Weight" c:type="PangoWeight" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="to_filename" c:identifier="pango_font_description_to_filename" gs:dll-name="pango-1.0" gs:managed-name="ToFilename">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="1872">Creates a filename representation of a font description.
+
+The filename is identical to the result from calling
+[method@Pango.FontDescription.to_string], but with underscores
+instead of characters that are untypical in filenames, and in
+lower case only.</doc>
+        <source-position filename="pango/pango-font.h" line="403" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="1883">a new string that must be freed with g_free().</doc>
+          <type name="utf8" c:type="char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1874">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="to_string" c:identifier="pango_font_description_to_string" gs:dll-name="pango-1.0" gs:managed-name="ToString" gs:to-string="1">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="1777">Creates a string representation of a font description.
+
+See [func@Pango.FontDescription.from_string] for a description
+of the format of the string representation. The family list in
+the string description will only have a terminating comma if
+the last word of the list is a valid style option.</doc>
+        <source-position filename="pango/pango-font.h" line="401" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="1788">a new string that must be freed with g_free().</doc>
+          <type name="utf8" c:type="char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1779">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="const PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="unset_fields" c:identifier="pango_font_description_unset_fields" gs:dll-name="pango-1.0" gs:managed-name="UnsetFields">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="779">Unsets some of the fields in a `PangoFontDescription`.
+
+The unset fields will get back to their default values.</doc>
+        <source-position filename="pango/pango-font.h" line="381" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="desc" transfer-ownership="none" gs:managed-name="desc" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="781">a `PangoFontDescription`</doc>
+            <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="to_unset" transfer-ownership="none" gs:managed-name="toUnset" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="782">bitmask of fields in the @desc to unset.</doc>
+            <type name="FontMask" c:type="PangoFontMask" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="to_unset" transfer-ownership="none" gs:managed-name="toUnset" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="782">bitmask of fields in the @desc to unset.</doc>
+            <type name="FontMask" c:type="PangoFontMask" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <function name="from_string" c:identifier="pango_font_description_from_string" gs:dll-name="pango-1.0" gs:managed-name="FromString">
+        <doc xml:space="preserve" filename="pango/fonts.c" line="1462">Creates a new font description from a string representation.
+
+The string must have the form
+
+    [FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS] [FEATURES]
+
+where FAMILY-LIST is a comma-separated list of families optionally
+terminated by a comma, STYLE_OPTIONS is a whitespace-separated list
+of words where each word describes one of style, variant, weight,
+stretch, or gravity, and SIZE is a decimal number (size in points)
+or optionally followed by the unit modifier "px" for absolute size.
+
+The following words are understood as styles:
+"Normal", "Roman", "Oblique", "Italic".
+
+The following words are understood as variants:
+"Small-Caps", "All-Small-Caps", "Petite-Caps", "All-Petite-Caps",
+"Unicase", "Title-Caps".
+
+The following words are understood as weights:
+"Thin", "Ultra-Light", "Extra-Light", "Light", "Semi-Light",
+"Demi-Light", "Book", "Regular", "Medium", "Semi-Bold", "Demi-Bold",
+"Bold", "Ultra-Bold", "Extra-Bold", "Heavy", "Black", "Ultra-Black",
+"Extra-Black".
+
+The following words are understood as stretch values:
+"Ultra-Condensed", "Extra-Condensed", "Condensed", "Semi-Condensed",
+"Semi-Expanded", "Expanded", "Extra-Expanded", "Ultra-Expanded".
+
+The following words are understood as gravity values:
+"Not-Rotated", "South", "Upside-Down", "North", "Rotated-Left",
+"East", "Rotated-Right", "West".
+
+The following words are understood as color values:
+"With-Color", "Without-Color".
+
+VARIATIONS is a comma-separated list of font variations
+of the form @‍axis1=value,axis2=value,...
+
+FEATURES is a comma-separated list of font features of the form
+\#‍feature1=value,feature2=value,...
+The =value part can be ommitted if the value is 1.
+
+Any one of the options may be absent. If FAMILY-LIST is absent, then
+the family_name field of the resulting font description will be
+initialized to %NULL. If STYLE-OPTIONS is missing, then all style
+options will be set to the default values. If SIZE is missing, the
+size in the resulting font description will be set to 0.
+
+A typical example:
+
+    Cantarell Italic Light 15 @‍wght=200 #‍tnum=1</doc>
+        <source-position filename="pango/pango-font.h" line="399" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="pango/fonts.c" line="1519">a new `PangoFontDescription`.</doc>
+          <type name="FontDescription" c:type="PangoFontDescription*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1464">string representation of a font description.</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="str" transfer-ownership="none" gs:managed-name="str" direction="in">
+            <doc xml:space="preserve" filename="pango/fonts.c" line="1464">string representation of a font description.</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_font_description_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </glib:boxed>
+    <bitfield name="FontMask" glib:type-name="PangoFontMask" glib:get-type="pango_font_mask_get_type" c:type="PangoFontMask" gs:managed-name="FontMask">
+      <doc xml:space="preserve" filename="pango/pango-font.h" line="172">The bits in a `PangoFontMask` correspond to the set fields in a
+`PangoFontDescription`.</doc>
+      <member name="family" value="1" c:identifier="PANGO_FONT_MASK_FAMILY" glib:nick="family" glib:name="PANGO_FONT_MASK_FAMILY" gs:managed-name="Family">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="174">the font family is specified.</doc>
+      </member>
+      <member name="style" value="2" c:identifier="PANGO_FONT_MASK_STYLE" glib:nick="style" glib:name="PANGO_FONT_MASK_STYLE" gs:managed-name="Style">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="175">the font style is specified.</doc>
+      </member>
+      <member name="variant" value="4" c:identifier="PANGO_FONT_MASK_VARIANT" glib:nick="variant" glib:name="PANGO_FONT_MASK_VARIANT" gs:managed-name="Variant">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="176">the font variant is specified.</doc>
+      </member>
+      <member name="weight" value="8" c:identifier="PANGO_FONT_MASK_WEIGHT" glib:nick="weight" glib:name="PANGO_FONT_MASK_WEIGHT" gs:managed-name="Weight">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="177">the font weight is specified.</doc>
+      </member>
+      <member name="stretch" value="16" c:identifier="PANGO_FONT_MASK_STRETCH" glib:nick="stretch" glib:name="PANGO_FONT_MASK_STRETCH" gs:managed-name="Stretch">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="178">the font stretch is specified.</doc>
+      </member>
+      <member name="size" value="32" c:identifier="PANGO_FONT_MASK_SIZE" glib:nick="size" glib:name="PANGO_FONT_MASK_SIZE" gs:managed-name="Size">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="179">the font size is specified.</doc>
+      </member>
+      <member name="gravity" value="64" c:identifier="PANGO_FONT_MASK_GRAVITY" version="1.16" glib:nick="gravity" glib:name="PANGO_FONT_MASK_GRAVITY" gs:managed-name="Gravity">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="184">The font gravity is specified.</doc>
+      </member>
+      <member name="variations" value="128" c:identifier="PANGO_FONT_MASK_VARIATIONS" version="1.42" glib:nick="variations" glib:name="PANGO_FONT_MASK_VARIATIONS" gs:managed-name="Variations">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="191">OpenType font variations are specified.</doc>
+      </member>
+      <member name="features" value="256" c:identifier="PANGO_FONT_MASK_FEATURES" version="1.56" glib:nick="features" glib:name="PANGO_FONT_MASK_FEATURES" gs:managed-name="Features">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="198">OpenType font features are specified.</doc>
+      </member>
+      <member name="color" value="512" c:identifier="PANGO_FONT_MASK_COLOR" version="1.57" glib:nick="color" glib:name="PANGO_FONT_MASK_COLOR" gs:managed-name="Color">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="205">Font color is specified.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_font_mask_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </bitfield>
+    <enumeration name="Gravity" version="1.16" glib:type-name="PangoGravity" glib:get-type="pango_gravity_get_type" c:type="PangoGravity" gs:managed-name="Gravity">
+      <doc xml:space="preserve" filename="pango/pango-gravity.h" line="29">`PangoGravity` represents the orientation of glyphs in a segment
+of text.
+
+This is useful when rendering vertical text layouts. In those situations,
+the layout is rotated using a non-identity [struct@Pango.Matrix], and then
+glyph orientation is controlled using `PangoGravity`.
+
+Not every value in this enumeration makes sense for every usage of
+`PangoGravity`; for example, %PANGO_GRAVITY_AUTO only can be passed to
+[method@Pango.Context.set_base_gravity] and can only be returned by
+[method@Pango.Context.get_base_gravity].
+
+See also: [enum@Pango.GravityHint]</doc>
+      <member name="south" value="0" c:identifier="PANGO_GRAVITY_SOUTH" glib:nick="south" glib:name="PANGO_GRAVITY_SOUTH" gs:managed-name="South">
+        <doc xml:space="preserve" filename="pango/pango-gravity.h" line="31">Glyphs stand upright (default) &lt;img align="right" valign="center" src="m-south.png"&gt;</doc>
+      </member>
+      <member name="east" value="1" c:identifier="PANGO_GRAVITY_EAST" glib:nick="east" glib:name="PANGO_GRAVITY_EAST" gs:managed-name="East">
+        <doc xml:space="preserve" filename="pango/pango-gravity.h" line="32">Glyphs are rotated 90 degrees counter-clockwise. &lt;img align="right" valign="center" src="m-east.png"&gt;</doc>
+      </member>
+      <member name="north" value="2" c:identifier="PANGO_GRAVITY_NORTH" glib:nick="north" glib:name="PANGO_GRAVITY_NORTH" gs:managed-name="North">
+        <doc xml:space="preserve" filename="pango/pango-gravity.h" line="33">Glyphs are upside-down. &lt;img align="right" valign="cener" src="m-north.png"&gt;</doc>
+      </member>
+      <member name="west" value="3" c:identifier="PANGO_GRAVITY_WEST" glib:nick="west" glib:name="PANGO_GRAVITY_WEST" gs:managed-name="West">
+        <doc xml:space="preserve" filename="pango/pango-gravity.h" line="34">Glyphs are rotated 90 degrees clockwise. &lt;img align="right" valign="center" src="m-west.png"&gt;</doc>
+      </member>
+      <member name="auto" value="4" c:identifier="PANGO_GRAVITY_AUTO" glib:nick="auto" glib:name="PANGO_GRAVITY_AUTO" gs:managed-name="Auto">
+        <doc xml:space="preserve" filename="pango/pango-gravity.h" line="35">Gravity is resolved from the context matrix</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_gravity_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="Stretch" glib:type-name="PangoStretch" glib:get-type="pango_stretch_get_type" c:type="PangoStretch" gs:managed-name="Stretch">
+      <doc xml:space="preserve" filename="pango/pango-font.h" line="145">An enumeration specifying the width of the font relative to other designs
+within a family.</doc>
+      <member name="ultra_condensed" value="0" c:identifier="PANGO_STRETCH_ULTRA_CONDENSED" glib:nick="ultra-condensed" glib:name="PANGO_STRETCH_ULTRA_CONDENSED" gs:managed-name="UltraCondensed">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="147">ultra condensed width</doc>
+      </member>
+      <member name="extra_condensed" value="1" c:identifier="PANGO_STRETCH_EXTRA_CONDENSED" glib:nick="extra-condensed" glib:name="PANGO_STRETCH_EXTRA_CONDENSED" gs:managed-name="ExtraCondensed">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="148">extra condensed width</doc>
+      </member>
+      <member name="condensed" value="2" c:identifier="PANGO_STRETCH_CONDENSED" glib:nick="condensed" glib:name="PANGO_STRETCH_CONDENSED" gs:managed-name="Condensed">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="149">condensed width</doc>
+      </member>
+      <member name="semi_condensed" value="3" c:identifier="PANGO_STRETCH_SEMI_CONDENSED" glib:nick="semi-condensed" glib:name="PANGO_STRETCH_SEMI_CONDENSED" gs:managed-name="SemiCondensed">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="150">semi condensed width</doc>
+      </member>
+      <member name="normal" value="4" c:identifier="PANGO_STRETCH_NORMAL" glib:nick="normal" glib:name="PANGO_STRETCH_NORMAL" gs:managed-name="Normal">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="151">the normal width</doc>
+      </member>
+      <member name="semi_expanded" value="5" c:identifier="PANGO_STRETCH_SEMI_EXPANDED" glib:nick="semi-expanded" glib:name="PANGO_STRETCH_SEMI_EXPANDED" gs:managed-name="SemiExpanded">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="152">semi expanded width</doc>
+      </member>
+      <member name="expanded" value="6" c:identifier="PANGO_STRETCH_EXPANDED" glib:nick="expanded" glib:name="PANGO_STRETCH_EXPANDED" gs:managed-name="Expanded">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="153">expanded width</doc>
+      </member>
+      <member name="extra_expanded" value="7" c:identifier="PANGO_STRETCH_EXTRA_EXPANDED" glib:nick="extra-expanded" glib:name="PANGO_STRETCH_EXTRA_EXPANDED" gs:managed-name="ExtraExpanded">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="154">extra expanded width</doc>
+      </member>
+      <member name="ultra_expanded" value="8" c:identifier="PANGO_STRETCH_ULTRA_EXPANDED" glib:nick="ultra-expanded" glib:name="PANGO_STRETCH_ULTRA_EXPANDED" gs:managed-name="UltraExpanded">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="155">ultra expanded width</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_stretch_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="Style" glib:type-name="PangoStyle" glib:get-type="pango_style_get_type" c:type="PangoStyle" gs:managed-name="Style">
+      <doc xml:space="preserve" filename="pango/pango-font.h" line="66">An enumeration specifying the various slant styles possible for a font.</doc>
+      <member name="normal" value="0" c:identifier="PANGO_STYLE_NORMAL" glib:nick="normal" glib:name="PANGO_STYLE_NORMAL" gs:managed-name="Normal">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="68">the font is upright.</doc>
+      </member>
+      <member name="oblique" value="1" c:identifier="PANGO_STYLE_OBLIQUE" glib:nick="oblique" glib:name="PANGO_STYLE_OBLIQUE" gs:managed-name="Oblique">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="69">the font is slanted, but in a roman style.</doc>
+      </member>
+      <member name="italic" value="2" c:identifier="PANGO_STYLE_ITALIC" glib:nick="italic" glib:name="PANGO_STYLE_ITALIC" gs:managed-name="Italic">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="70">the font is slanted in an italic style.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_style_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="Variant" glib:type-name="PangoVariant" glib:get-type="pango_variant_get_type" c:type="PangoVariant" gs:managed-name="Variant">
+      <doc xml:space="preserve" filename="pango/pango-font.h" line="80">An enumeration specifying capitalization variant of the font.</doc>
+      <member name="normal" value="0" c:identifier="PANGO_VARIANT_NORMAL" glib:nick="normal" glib:name="PANGO_VARIANT_NORMAL" gs:managed-name="Normal">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="82">A normal font.</doc>
+      </member>
+      <member name="small_caps" value="1" c:identifier="PANGO_VARIANT_SMALL_CAPS" glib:nick="small-caps" glib:name="PANGO_VARIANT_SMALL_CAPS" gs:managed-name="SmallCaps">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="83">A font with the lower case characters
+  replaced by smaller variants of the capital characters.</doc>
+      </member>
+      <member name="all_small_caps" value="2" c:identifier="PANGO_VARIANT_ALL_SMALL_CAPS" glib:nick="all-small-caps" glib:name="PANGO_VARIANT_ALL_SMALL_CAPS" version="1.50" gs:managed-name="AllSmallCaps">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="85">A font with all characters
+  replaced by smaller variants of the capital characters.</doc>
+      </member>
+      <member name="petite_caps" value="3" c:identifier="PANGO_VARIANT_PETITE_CAPS" glib:nick="petite-caps" glib:name="PANGO_VARIANT_PETITE_CAPS" version="1.50" gs:managed-name="PetiteCaps">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="87">A font with the lower case characters
+  replaced by smaller variants of the capital characters.
+  Petite Caps can be even smaller than Small Caps.</doc>
+      </member>
+      <member name="all_petite_caps" value="4" c:identifier="PANGO_VARIANT_ALL_PETITE_CAPS" glib:nick="all-petite-caps" glib:name="PANGO_VARIANT_ALL_PETITE_CAPS" version="1.50" gs:managed-name="AllPetiteCaps">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="90">A font with all characters
+  replaced by smaller variants of the capital characters.
+  Petite Caps can be even smaller than Small Caps.</doc>
+      </member>
+      <member name="unicase" value="5" c:identifier="PANGO_VARIANT_UNICASE" glib:nick="unicase" glib:name="PANGO_VARIANT_UNICASE" version="1.50" gs:managed-name="Unicase">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="93">A font with the upper case characters
+  replaced by smaller variants of the capital letters.</doc>
+      </member>
+      <member name="title_caps" value="6" c:identifier="PANGO_VARIANT_TITLE_CAPS" glib:nick="title-caps" glib:name="PANGO_VARIANT_TITLE_CAPS" version="1.50" gs:managed-name="TitleCaps">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="95">A font with capital letters that
+  are more suitable for all-uppercase titles.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_variant_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="Weight" glib:type-name="PangoWeight" glib:get-type="pango_weight_get_type" c:type="PangoWeight" gs:managed-name="Weight">
+      <doc xml:space="preserve" filename="pango/pango-font.h" line="110">An enumeration specifying the weight (boldness) of a font.
+
+Weight is specified as a numeric value ranging from 100 to 1000.
+This enumeration simply provides some common, predefined values.</doc>
+      <member name="thin" value="100" c:identifier="PANGO_WEIGHT_THIN" glib:nick="thin" glib:name="PANGO_WEIGHT_THIN" version="1.24" gs:managed-name="Thin">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="112">the thin weight (= 100)</doc>
+      </member>
+      <member name="ultralight" value="200" c:identifier="PANGO_WEIGHT_ULTRALIGHT" glib:nick="ultralight" glib:name="PANGO_WEIGHT_ULTRALIGHT" gs:managed-name="Ultralight">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="113">the ultralight weight (= 200)</doc>
+      </member>
+      <member name="light" value="300" c:identifier="PANGO_WEIGHT_LIGHT" glib:nick="light" glib:name="PANGO_WEIGHT_LIGHT" gs:managed-name="Light">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="114">the light weight (= 300)</doc>
+      </member>
+      <member name="semilight" value="350" c:identifier="PANGO_WEIGHT_SEMILIGHT" glib:nick="semilight" glib:name="PANGO_WEIGHT_SEMILIGHT" version="1.36" gs:managed-name="Semilight">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="115">the semilight weight (= 350)7</doc>
+      </member>
+      <member name="book" value="380" c:identifier="PANGO_WEIGHT_BOOK" glib:nick="book" glib:name="PANGO_WEIGHT_BOOK" version="1.24" gs:managed-name="Book">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="116">the book weight (= 380))</doc>
+      </member>
+      <member name="normal" value="400" c:identifier="PANGO_WEIGHT_NORMAL" glib:nick="normal" glib:name="PANGO_WEIGHT_NORMAL" gs:managed-name="Normal">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="117">the default weight (= 400)</doc>
+      </member>
+      <member name="medium" value="500" c:identifier="PANGO_WEIGHT_MEDIUM" glib:nick="medium" glib:name="PANGO_WEIGHT_MEDIUM" version="1.24" gs:managed-name="Medium">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="118">the medium weight (= 500)</doc>
+      </member>
+      <member name="semibold" value="600" c:identifier="PANGO_WEIGHT_SEMIBOLD" glib:nick="semibold" glib:name="PANGO_WEIGHT_SEMIBOLD" gs:managed-name="Semibold">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="119">the semibold weight (= 600)</doc>
+      </member>
+      <member name="bold" value="700" c:identifier="PANGO_WEIGHT_BOLD" glib:nick="bold" glib:name="PANGO_WEIGHT_BOLD" gs:managed-name="Bold">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="120">the bold weight (= 700)</doc>
+      </member>
+      <member name="ultrabold" value="800" c:identifier="PANGO_WEIGHT_ULTRABOLD" glib:nick="ultrabold" glib:name="PANGO_WEIGHT_ULTRABOLD" gs:managed-name="Ultrabold">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="121">the ultrabold weight (= 800)</doc>
+      </member>
+      <member name="heavy" value="900" c:identifier="PANGO_WEIGHT_HEAVY" glib:nick="heavy" glib:name="PANGO_WEIGHT_HEAVY" gs:managed-name="Heavy">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="122">the heavy weight (= 900)</doc>
+      </member>
+      <member name="ultraheavy" value="1000" c:identifier="PANGO_WEIGHT_ULTRAHEAVY" glib:nick="ultraheavy" glib:name="PANGO_WEIGHT_ULTRAHEAVY" version="1.24" gs:managed-name="Ultraheavy">
+        <doc xml:space="preserve" filename="pango/pango-font.h" line="123">the ultraheavy weight (= 1000)</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_weight_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+  </namespace>
 </repository>

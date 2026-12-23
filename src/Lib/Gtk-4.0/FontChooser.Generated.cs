@@ -20,6 +20,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("font")]
         string? Font { get => (string?)((GISharp.Lib.GObject.Object)this).GetProperty("font"); set => ((GISharp.Lib.GObject.Object)this).SetProperty("font", value); }
 
+        /// <include file="FontChooser.xmldoc" path="declaration/member[@name='IFontChooser.FontDesc']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("font-desc")]
+        GISharp.Lib.Pango.FontDescription? FontDesc { get => (GISharp.Lib.Pango.FontDescription?)((GISharp.Lib.GObject.Object)this).GetProperty("font-desc"); set => ((GISharp.Lib.GObject.Object)this).SetProperty("font-desc", value); }
+
         /// <include file="FontChooser.xmldoc" path="declaration/member[@name='IFontChooser.FontFeatures']/*" />
         [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
@@ -106,6 +112,7 @@ namespace GISharp.Lib.Gtk
     public unsafe partial interface IFontChooserImplementation : GISharp.Lib.Gtk.IFontChooser
     {
         abstract string? GISharp.Lib.Gtk.IFontChooser.Font { get; set; }
+        abstract GISharp.Lib.Pango.FontDescription? GISharp.Lib.Gtk.IFontChooser.FontDesc { get; set; }
         abstract string? GISharp.Lib.Gtk.IFontChooser.FontFeatures { get; }
         abstract string? GISharp.Lib.Gtk.IFontChooser.Language { get; set; }
         abstract GISharp.Lib.Gtk.FontChooserLevel GISharp.Lib.Gtk.IFontChooser.Level { get; set; }
@@ -186,6 +193,54 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_font_chooser_get_font(fontchooser_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.GMarshal.PtrToStringUTF8AndFree((System.IntPtr)ret_);
+            System.GC.KeepAlive(fontchooser);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the currently-selected font.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Note that this can be a different string than what you set with
+        /// [method@Gtk.FontChooser.set_font], as the font chooser widget may
+        /// normalize font names and thus return a string with a different
+        /// structure. For example, “Helvetica Italic Bold 12” could be
+        /// normalized to “Helvetica Bold Italic 12”.
+        /// </para>
+        /// <para>
+        /// Use [method@Pango.FontDescription.equal] if you want to compare two
+        /// font descriptions.
+        /// </para>
+        /// </remarks>
+        /// <param name="fontchooser">
+        /// a `GtkFontChooser`
+        /// </param>
+        /// <returns>
+        /// A `PangoFontDescription` for the
+        ///   current font
+        /// </returns>
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton]\ninstead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Pango.FontDescription" type="PangoFontDescription*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 direction:in */
+        private static extern GISharp.Lib.Pango.FontDescription.UnmanagedStruct* gtk_font_chooser_get_font_desc(
+        /* <type name="FontChooser" type="GtkFontChooser*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser);
+        static partial void CheckGetFontDescArgs(this GISharp.Lib.Gtk.IFontChooser fontchooser);
+
+        /// <include file="FontChooser.xmldoc" path="declaration/member[@name='FontChooser.GetFontDesc(GISharp.Lib.Gtk.IFontChooser)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton]\ninstead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public static GISharp.Lib.Pango.FontDescription? GetFontDesc(this GISharp.Lib.Gtk.IFontChooser fontchooser)
+        {
+            CheckGetFontDescArgs(fontchooser);
+            var fontchooser_ = (GISharp.Lib.Gtk.FontChooser.UnmanagedStruct*)fontchooser.UnsafeHandle;
+            var ret_ = gtk_font_chooser_get_font_desc(fontchooser_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Pango.FontDescription.GetInstance<GISharp.Lib.Pango.FontDescription>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(fontchooser);
             return ret;
         }
@@ -445,6 +500,43 @@ namespace GISharp.Lib.Gtk
             {
                 fontnameMarshaller_.Free();
             }
+        }
+
+        /// <summary>
+        /// Sets the currently-selected font from @font_desc.
+        /// </summary>
+        /// <param name="fontchooser">
+        /// a `GtkFontChooser`
+        /// </param>
+        /// <param name="fontDesc">
+        /// a `PangoFontDescription`
+        /// </param>
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton]\ninstead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_font_chooser_set_font_desc(
+        /* <type name="FontChooser" type="GtkFontChooser*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser,
+        /* <type name="Pango.FontDescription" type="const PangoFontDescription*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Pango.FontDescription.UnmanagedStruct* fontDesc);
+        static partial void CheckSetFontDescArgs(this GISharp.Lib.Gtk.IFontChooser fontchooser, GISharp.Lib.Pango.FontDescription fontDesc);
+
+        /// <include file="FontChooser.xmldoc" path="declaration/member[@name='FontChooser.SetFontDesc(GISharp.Lib.Gtk.IFontChooser,GISharp.Lib.Pango.FontDescription)']/*" />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton]\ninstead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        public static void SetFontDesc(this GISharp.Lib.Gtk.IFontChooser fontchooser, GISharp.Lib.Pango.FontDescription fontDesc)
+        {
+            CheckSetFontDescArgs(fontchooser, fontDesc);
+            var fontchooser_ = (GISharp.Lib.Gtk.FontChooser.UnmanagedStruct*)fontchooser.UnsafeHandle;
+            var fontDesc_ = (GISharp.Lib.Pango.FontDescription.UnmanagedStruct*)fontDesc.UnsafeHandle;
+            gtk_font_chooser_set_font_desc(fontchooser_, fontDesc_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(fontchooser);
+            System.GC.KeepAlive(fontDesc);
         }
 
         /// <summary>

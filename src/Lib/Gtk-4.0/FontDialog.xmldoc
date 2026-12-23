@@ -1,0 +1,79 @@
+<declaration>
+
+<member name='FontDialog.Filter'>
+<summary>
+Returns the filter that decides which fonts to display
+in the font chooser dialog.
+</summary>
+</member>
+
+<member name='FontDialog.Modal'>
+<summary>
+Returns whether the font chooser dialog blocks interaction
+with the parent window while it is presented.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDialog.Title'>
+<summary>
+Returns the title that will be shown on the font chooser dialog.
+</summary>
+</member>
+
+<member name='FontDialog.FontDialog()'>
+<summary>
+Creates a new `GtkFontDialog` object.
+</summary>
+</member>
+
+<member name='FontDialog.ChooseFontAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Pango.FontDescription?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Presents a font chooser dialog to the user.
+</summary>
+<remarks>
+<para>
+The font chooser dialog will be set up for selecting a font.
+</para>
+<para>
+If you want to let the user select font features as well,
+use <c>Gtk.FontDialog.choose_font_and_features</c> instead.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="initialValue">
+the font to select initially
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FontDialog'>
+<summary>
+Asynchronous API to present a font chooser dialog.
+</summary>
+<remarks>
+<para>
+`GtkFontDialog` collects the arguments that are needed to present
+the dialog to the user, such as a title for the dialog and whether
+it should be modal.
+</para>
+<para>
+The dialog is shown with the <see cref="FontDialog.ChooseFontAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Pango.FontDescription,GISharp.Lib.Gio.Cancellable)"/>
+function or its variants.
+</para>
+<para>
+See <see cref="FontDialogButton"/> for a convenient control
+that uses `GtkFontDialog` and presents the results.
+</para>
+</remarks>
+</member>
+
+</declaration>

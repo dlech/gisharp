@@ -174,6 +174,7 @@ public sealed partial class SmokeApp : Application
             Try("input", Input);
             Try("list models", ListModels);
             Try("drawing", Drawing);
+            Try("editing and dialog buttons", EditingAndDialogButtons);
             try
             {
                 await Async();
@@ -457,6 +458,17 @@ public sealed partial class SmokeApp : Application
         }
         window.Destroy();
         Check("DrawingArea", drawn >= 20, drawn);
+    }
+
+    void EditingAndDialogButtons()
+    {
+        var buffer = new EntryBuffer("ü");
+        Equal("Entry of EntryBuffer", "ü", new Entry(buffer).Text);
+        using var font = GISharp.Lib.Pango.FontDescription.FromString("Sans 12");
+        var button = new FontDialogButton(new FontDialog()) { FontDesc = font };
+        Equal("FontDialogButton", "Sans", button.FontDesc?.Family);
+        var color = new ColorDialogButton(new ColorDialog()) { Rgba = new(0, 1, 0, 1) };
+        Equal("ColorDialogButton", 1f, color.Rgba.Green);
     }
 
     async Task Async()

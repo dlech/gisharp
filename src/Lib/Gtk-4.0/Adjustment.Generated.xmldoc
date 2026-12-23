@@ -176,7 +176,7 @@ It also contains step and page increments, and a page size.
 </para>
 <para>
 Adjustments are used within several GTK widgets, including
-<see cref="SpinButton"/>, <c>Gtk.Viewport</c>, <c>Gtk.Scrollbar</c>
+<see cref="SpinButton"/>, <see cref="Viewport"/>, <see cref="Scrollbar"/>
 and <see cref="Scale"/>.
 </para>
 <para>

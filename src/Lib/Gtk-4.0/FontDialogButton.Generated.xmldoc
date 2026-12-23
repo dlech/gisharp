@@ -1,0 +1,130 @@
+<declaration>
+
+<member name='FontDialogButton.Dialog'>
+<summary>
+Returns the `GtkFontDialog` of this instance.
+</summary>
+</member>
+
+<member name='FontDialogButton.FontDesc'>
+<summary>
+Returns the font of the button.
+</summary>
+<remarks>
+<para>
+This function is what should be used to obtain
+the font that was chosen by the user. To get
+informed about changes, listen to "notify::font-desc".
+</para>
+</remarks>
+</member>
+
+<member name='FontDialogButton.FontFeatures'>
+<summary>
+Returns the font features of the button.
+</summary>
+<remarks>
+<para>
+This function is what should be used to obtain the font features
+that were chosen by the user. To get informed about changes, listen
+to "notify::font-features".
+</para>
+<para>
+Note that the button will only let users choose font features
+if <see cref="FontDialogButton.Level"/> is set to
+`GTK_FONT_LEVEL_FEATURES`.
+</para>
+</remarks>
+</member>
+
+<member name='FontDialogButton.Level'>
+<summary>
+Returns the level of detail at which this dialog
+lets the user select fonts.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="FontLevel.Font"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDialogButton.UseFont'>
+<summary>
+Returns whether the selected font is used in the label.
+</summary>
+</member>
+
+<member name='FontDialogButton.UseSize'>
+<summary>
+Returns whether the selected font size is used in the label.
+</summary>
+</member>
+
+<member name='FontDialogButton.FontDialogButton(GISharp.Lib.Gtk.FontDialog?)'>
+<summary>
+Creates a new `GtkFontDialogButton` with the
+given `GtkFontDialog`.
+</summary>
+<remarks>
+<para>
+You can pass `NULL` to this function and set a `GtkFontDialog`
+later. The button will be insensitive until that happens.
+</para>
+</remarks>
+<param name="dialog">
+the `GtkFontDialog` to use
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when the font dialog button is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkFontDialogButton` is an action signal
+and emitting it causes the button to pop up its dialog.
+</para>
+</remarks>
+<param name="fontDialogButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='FontDialogButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='FontDialogButton'>
+<summary>
+Opens a font chooser dialog to select a font.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="font-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkFontDialogButton" src="font-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is suitable widget for selecting a font in a preference dialog.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+fontbutton
+╰── button.font
+    ╰── [content]
+```
+</para>
+<para>
+`GtkFontDialogButton` has a single CSS node with name fontbutton which
+contains a button node with the .font style class.
+</para>
+</remarks>
+</member>
+
+</declaration>

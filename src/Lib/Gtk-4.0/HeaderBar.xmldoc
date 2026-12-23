@@ -161,7 +161,7 @@ the title.
 </para>
 <para>
 Each of the boxes contains a `windowcontrols` subnode, see
-<c>Gtk.WindowControls</c> for details, as well as other children.
+<see cref="WindowControls"/> for details, as well as other children.
 </para>
 <para>
 # Accessibility

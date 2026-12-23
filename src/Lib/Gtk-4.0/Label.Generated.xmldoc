@@ -253,7 +253,7 @@ Gets emitted to activate a URI.
 <remarks>
 <para>
 Applications may connect to it to override the default behaviour,
-which is to call <c>Gtk.FileLauncher.launch</c>.
+which is to call <see cref="FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 </remarks>
 <param name="label">

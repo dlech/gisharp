@@ -1,0 +1,376 @@
+<declaration>
+
+<member name='FontDescription.Family'>
+<summary>
+Gets the family name field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Family"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Features'>
+<summary>
+Gets the features field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Features"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Gravity'>
+<summary>
+Gets the gravity field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Gravity"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.SetFields'>
+<summary>
+Determines which fields in a font description have been set.
+</summary>
+</member>
+
+<member name='FontDescription.Size'>
+<summary>
+Gets the size field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Size"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.SizeIsAbsolute'>
+<summary>
+Determines whether the size of the font is in points (not absolute)
+or device units (absolute).
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Size"/>
+and <see cref="FontDescription.SetAbsoluteSize(double)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Stretch'>
+<summary>
+Gets the stretch field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Stretch"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Style'>
+<summary>
+Gets the style field of a `PangoFontDescription`.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Style"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Variant'>
+<summary>
+Gets the variant field of a `PangoFontDescription`.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Variant"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Variations'>
+<summary>
+Gets the variations field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Variations"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.Weight'>
+<summary>
+Gets the weight field of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.Weight"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FontDescription.FontDescription()'>
+<summary>
+Creates a new font description structure with all fields unset.
+</summary>
+</member>
+
+<member name='FontDescription.FromString(string)'>
+<summary>
+Creates a new font description from a string representation.
+</summary>
+<remarks>
+<para>
+The string must have the form
+</para>
+<para>
+    [FAMILY-LIST] [STYLE-OPTIONS] [SIZE] [VARIATIONS] [FEATURES]
+</para>
+<para>
+where FAMILY-LIST is a comma-separated list of families optionally
+terminated by a comma, STYLE_OPTIONS is a whitespace-separated list
+of words where each word describes one of style, variant, weight,
+stretch, or gravity, and SIZE is a decimal number (size in points)
+or optionally followed by the unit modifier "px" for absolute size.
+</para>
+<para>
+The following words are understood as styles:
+"Normal", "Roman", "Oblique", "Italic".
+</para>
+<para>
+The following words are understood as variants:
+"Small-Caps", "All-Small-Caps", "Petite-Caps", "All-Petite-Caps",
+"Unicase", "Title-Caps".
+</para>
+<para>
+The following words are understood as weights:
+"Thin", "Ultra-Light", "Extra-Light", "Light", "Semi-Light",
+"Demi-Light", "Book", "Regular", "Medium", "Semi-Bold", "Demi-Bold",
+"Bold", "Ultra-Bold", "Extra-Bold", "Heavy", "Black", "Ultra-Black",
+"Extra-Black".
+</para>
+<para>
+The following words are understood as stretch values:
+"Ultra-Condensed", "Extra-Condensed", "Condensed", "Semi-Condensed",
+"Semi-Expanded", "Expanded", "Extra-Expanded", "Ultra-Expanded".
+</para>
+<para>
+The following words are understood as gravity values:
+"Not-Rotated", "South", "Upside-Down", "North", "Rotated-Left",
+"East", "Rotated-Right", "West".
+</para>
+<para>
+The following words are understood as color values:
+"With-Color", "Without-Color".
+</para>
+<para>
+VARIATIONS is a comma-separated list of font variations
+of the form @‍axis1=value,axis2=value,...
+</para>
+<para>
+FEATURES is a comma-separated list of font features of the form
+\#‍feature1=value,feature2=value,...
+The =value part can be ommitted if the value is 1.
+</para>
+<para>
+Any one of the options may be absent. If FAMILY-LIST is absent, then
+the family_name field of the resulting font description will be
+initialized to <c>null</c>. If STYLE-OPTIONS is missing, then all style
+options will be set to the default values. If SIZE is missing, the
+size in the resulting font description will be set to 0.
+</para>
+<para>
+A typical example:
+</para>
+<para>
+    Cantarell Italic Light 15 @‍wght=200 #‍tnum=1
+</para>
+</remarks>
+<param name="str">
+string representation of a font description.
+</param>
+<returns>
+a new `PangoFontDescription`.
+</returns>
+</member>
+
+<member name='FontDescription.BetterMatch(GISharp.Lib.Pango.FontDescription?,GISharp.Lib.Pango.FontDescription)'>
+<summary>
+Determines if the style attributes of <paramref name="newMatch"/> are a closer match
+for this instance than those of <paramref name="oldMatch"/> are, or if <paramref name="oldMatch"/> is <c>null</c>,
+determines if <paramref name="newMatch"/> is a match at all.
+</summary>
+<remarks>
+<para>
+Approximate matching is done for weight and style; other style attributes
+must match exactly. Style attributes are all attributes other than family
+and size-related attributes. Approximate matching for style considers
+<see cref="Style.Oblique"/> and <see cref="Style.Italic"/> as matches, but not as good
+a match as when the styles are equal.
+</para>
+<para>
+Note that <paramref name="oldMatch"/> must match this instance.
+</para>
+</remarks>
+<param name="oldMatch">
+a `PangoFontDescription`, or <c>null</c>
+</param>
+<param name="newMatch">
+a `PangoFontDescription`
+</param>
+<returns>
+<c>true</c> if <paramref name="newMatch"/> is a better match
+</returns>
+</member>
+
+<member name='FontDescription.Equals(GISharp.Lib.Pango.FontDescription?)'>
+<summary>
+Compares two font descriptions for equality.
+</summary>
+<remarks>
+<para>
+Two font descriptions are considered equal if the fonts they describe
+are provably identical. This means that their masks do not have to match,
+as long as other fields are all the same. (Two font descriptions may
+result in identical fonts being loaded, but still compare <c>false</c>.)
+</para>
+</remarks>
+<param name="desc2">
+another `PangoFontDescription`
+</param>
+<returns>
+<c>true</c> if the two font descriptions are identical,
+  <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='FontDescription.GetHashCode()'>
+<summary>
+Computes a hash of a `PangoFontDescription` structure.
+</summary>
+<remarks>
+<para>
+This is suitable to be used, for example, as an argument
+to g_hash_table_new(). The hash value is independent of this instance-&gt;mask.
+</para>
+</remarks>
+<returns>
+the hash value.
+</returns>
+</member>
+
+<member name='FontDescription.Merge(GISharp.Lib.Pango.FontDescription?,bool)'>
+<summary>
+Merges the fields that are set in <paramref name="descToMerge"/> into the fields in
+this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="replaceExisting"/> is <c>false</c>, only fields in this instance that
+are not already set are affected. If <c>true</c>, then fields that are
+already set will be replaced as well.
+</para>
+<para>
+If <paramref name="descToMerge"/> is <c>null</c>, this function performs nothing.
+</para>
+</remarks>
+<param name="descToMerge">
+the `PangoFontDescription` to merge from,
+  or <c>null</c>
+</param>
+<param name="replaceExisting">
+if <c>true</c>, replace fields in this instance with the
+  corresponding values from <paramref name="descToMerge"/>, even if they
+  are already exist.
+</param>
+</member>
+
+<member name='FontDescription.SetAbsoluteSize(double)'>
+<summary>
+Sets the size field of a font description, in device units.
+</summary>
+<remarks>
+<para>
+This is mutually exclusive with <see cref="FontDescription.Size"/>
+which sets the font size in points.
+</para>
+</remarks>
+<param name="size">
+the new size, in Pango units. There are %PANGO_SCALE Pango units
+  in one device unit. For an output backend where a device unit is a pixel,
+  a <paramref name="size"/> value of 10 * PANGO_SCALE gives a 10 pixel font.
+</param>
+</member>
+
+<member name='FontDescription.ToFilename()'>
+<summary>
+Creates a filename representation of a font description.
+</summary>
+<remarks>
+<para>
+The filename is identical to the result from calling
+<see cref="FontDescription.ToString()"/>, but with underscores
+instead of characters that are untypical in filenames, and in
+lower case only.
+</para>
+</remarks>
+<returns>
+a new string that must be freed with g_free().
+</returns>
+</member>
+
+<member name='FontDescription.ToString()'>
+<summary>
+Creates a string representation of a font description.
+</summary>
+<remarks>
+<para>
+See <see cref="FontDescription.FromString(string)"/> for a description
+of the format of the string representation. The family list in
+the string description will only have a terminating comma if
+the last word of the list is a valid style option.
+</para>
+</remarks>
+<returns>
+a new string that must be freed with g_free().
+</returns>
+</member>
+
+<member name='FontDescription.UnsetFields(GISharp.Lib.Pango.FontMask)'>
+<summary>
+Unsets some of the fields in a `PangoFontDescription`.
+</summary>
+<remarks>
+<para>
+The unset fields will get back to their default values.
+</para>
+</remarks>
+<param name="toUnset">
+bitmask of fields in this instance to unset.
+</param>
+</member>
+
+<member name='FontDescription'>
+<summary>
+A `PangoFontDescription` describes a font in an implementation-independent
+manner.
+</summary>
+<remarks>
+<para>
+`PangoFontDescription` structures are used both to list what fonts are
+available on the system and also for specifying the characteristics of
+a font to load.
+</para>
+</remarks>
+</member>
+
+</declaration>

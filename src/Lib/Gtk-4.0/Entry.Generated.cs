@@ -127,6 +127,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="Entry.xmldoc" path="declaration/member[@name='Entry.Alignment']/*" />
         public float Alignment { get => GetAlignment(); set => SetAlignment(value); }
 
+        /// <include file="Entry.xmldoc" path="declaration/member[@name='Entry.Buffer']/*" />
+        [GISharp.Runtime.GPropertyAttribute("buffer", Construct = GISharp.Runtime.GPropertyConstruct.Yes)]
+        public GISharp.Lib.Gtk.EntryBuffer Buffer { get => GetBuffer(); set => SetBuffer(value); }
+
         /// <include file="Entry.xmldoc" path="declaration/member[@name='Entry.Completion']/*" />
         [System.ObsoleteAttribute("GtkEntryCompletion will be removed in GTK 5.")]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
@@ -206,6 +210,12 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("activates-default")]
             public bool ActivatesDefault { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "activates-default", value); }
+
+            /// <summary>
+            /// The buffer object which actually stores the text.
+            /// </summary>
+            [GISharp.Runtime.GProperty("buffer")]
+            public GISharp.Lib.Gtk.EntryBuffer? Buffer { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "buffer", value); }
 
             /// <summary>
             /// The auxiliary completion object to use with the entry.
@@ -1031,6 +1041,39 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>
+        /// Creates a new entry with the specified text buffer.
+        /// </summary>
+        /// <param name="buffer">
+        /// The buffer to use for the new `GtkEntry`.
+        /// </param>
+        /// <returns>
+        /// a new `GtkEntry`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.Widget.UnmanagedStruct* gtk_entry_new_with_buffer(
+        /* <type name="EntryBuffer" type="GtkEntryBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct* buffer);
+        static partial void CheckNewWithBufferArgs(GISharp.Lib.Gtk.EntryBuffer buffer);
+
+        static GISharp.Lib.Gtk.Widget.UnmanagedStruct* NewWithBuffer(GISharp.Lib.Gtk.EntryBuffer buffer)
+        {
+            CheckNewWithBufferArgs(buffer);
+            var buffer_ = (GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct*)buffer.UnsafeHandle;
+            var ret_ = gtk_entry_new_with_buffer(buffer_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(buffer);
+            return ret_;
+        }
+
+        /// <include file="Entry.xmldoc" path="declaration/member[@name='Entry.Entry(GISharp.Lib.Gtk.EntryBuffer)']/*" />
+        public Entry(GISharp.Lib.Gtk.EntryBuffer buffer) : this((System.IntPtr)NewWithBuffer(buffer), GISharp.Runtime.Transfer.None)
+        {
+        }
+
         /// <include file="Entry.xmldoc" path="declaration/member[@name='ActivateSignalHandler']/*" />
         public delegate void ActivateSignalHandler(GISharp.Lib.Gtk.Entry entry);
 
@@ -1217,6 +1260,36 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_entry_get_alignment(entry_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = (float)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Get the `GtkEntryBuffer` object which holds the text for
+        /// this widget.
+        /// </summary>
+        /// <param name="entry">
+        /// a `GtkEntry`
+        /// </param>
+        /// <returns>
+        /// A `GtkEntryBuffer` object.
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="EntryBuffer" type="GtkEntryBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct* gtk_entry_get_buffer(
+        /* <type name="Entry" type="GtkEntry*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry);
+        partial void CheckGetBufferArgs();
+
+        private GISharp.Lib.Gtk.EntryBuffer GetBuffer()
+        {
+            CheckGetBufferArgs();
+            var entry_ = (GISharp.Lib.Gtk.Entry.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_entry_get_buffer(entry_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gtk.EntryBuffer.GetInstance<GISharp.Lib.Gtk.EntryBuffer>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -2322,6 +2395,39 @@ namespace GISharp.Lib.Gtk
             gtk_entry_set_alignment(entry_, xalign_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Set the `GtkEntryBuffer` object which holds the text for
+        /// this widget.
+        /// </summary>
+        /// <param name="entry">
+        /// a `GtkEntry`
+        /// </param>
+        /// <param name="buffer">
+        /// a `GtkEntryBuffer`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_entry_set_buffer(
+        /* <type name="Entry" type="GtkEntry*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry,
+        /* <type name="EntryBuffer" type="GtkEntryBuffer*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct* buffer);
+        partial void CheckSetBufferArgs(GISharp.Lib.Gtk.EntryBuffer buffer);
+
+        private void SetBuffer(GISharp.Lib.Gtk.EntryBuffer buffer)
+        {
+            CheckSetBufferArgs(buffer);
+            var entry_ = (GISharp.Lib.Gtk.Entry.UnmanagedStruct*)UnsafeHandle;
+            var buffer_ = (GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct*)buffer.UnsafeHandle;
+            gtk_entry_set_buffer(entry_, buffer_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(buffer);
         }
 
         /// <summary>

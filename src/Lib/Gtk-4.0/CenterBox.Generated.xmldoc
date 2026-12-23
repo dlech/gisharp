@@ -1,0 +1,109 @@
+<declaration>
+
+<member name='CenterBox.BaselinePosition'>
+<summary>
+Gets the baseline position of the center box.
+</summary>
+<remarks>
+<para>
+See <see cref="CenterBox.BaselinePosition"/>.
+</para>
+<para>
+The default value is <see cref="BaselinePosition.Center"/>.
+</para>
+</remarks>
+</member>
+
+<member name='CenterBox.CenterWidget'>
+<summary>
+Gets the center widget.
+</summary>
+</member>
+
+<member name='CenterBox.EndWidget'>
+<summary>
+Gets the end widget.
+</summary>
+</member>
+
+<member name='CenterBox.ShrinkCenterLast'>
+<summary>
+Gets whether the center widget shrinks after other children.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='CenterBox.StartWidget'>
+<summary>
+Gets the start widget.
+</summary>
+</member>
+
+<member name='CenterBox.CenterBox()'>
+<summary>
+Creates a new `GtkCenterBox`.
+</summary>
+</member>
+
+<member name='CenterBox'>
+<summary>
+Arranges three children in a row, keeping the middle child
+centered as well as possible.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="centerbox-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkCenterBox" src="centerbox.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+To add children to `GtkCenterBox`, use <see cref="CenterBox.StartWidget"/>,
+<see cref="CenterBox.CenterWidget"/> and
+<see cref="CenterBox.EndWidget"/>.
+</para>
+<para>
+The sizing and positioning of children can be influenced with the
+align and expand properties of the children.
+</para>
+<para>
+# GtkCenterBox as GtkBuildable
+</para>
+<para>
+The `GtkCenterBox` implementation of the `GtkBuildable` interface
+supports placing children in the 3 positions by specifying “start”, “center”
+or “end” as the “type” attribute of a `&lt;child&gt;` element.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkCenterBox` uses a single CSS node with the name “box”,
+</para>
+<para>
+The first child of the `GtkCenterBox` will be allocated depending on the
+text direction, i.e. in left-to-right layouts it will be allocated on the
+left and in right-to-left layouts on the right.
+</para>
+<para>
+In vertical orientation, the nodes of the children are arranged from top to
+bottom.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+Until GTK 4.10, `GtkCenterBox` used the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+Starting from GTK 4.12, `GtkCenterBox` uses the <see cref="AccessibleRole.Generic"/>
+role.
+</para>
+</remarks>
+</member>
+
+</declaration>

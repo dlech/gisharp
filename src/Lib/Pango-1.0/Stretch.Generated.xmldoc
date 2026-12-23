@@ -1,0 +1,64 @@
+<declaration>
+
+<member name='Stretch.UltraCondensed'>
+<summary>
+ultra condensed width
+</summary>
+</member>
+
+<member name='Stretch.ExtraCondensed'>
+<summary>
+extra condensed width
+</summary>
+</member>
+
+<member name='Stretch.Condensed'>
+<summary>
+condensed width
+</summary>
+</member>
+
+<member name='Stretch.SemiCondensed'>
+<summary>
+semi condensed width
+</summary>
+</member>
+
+<member name='Stretch.Normal'>
+<summary>
+the normal width
+</summary>
+</member>
+
+<member name='Stretch.SemiExpanded'>
+<summary>
+semi expanded width
+</summary>
+</member>
+
+<member name='Stretch.Expanded'>
+<summary>
+expanded width
+</summary>
+</member>
+
+<member name='Stretch.ExtraExpanded'>
+<summary>
+extra expanded width
+</summary>
+</member>
+
+<member name='Stretch.UltraExpanded'>
+<summary>
+ultra expanded width
+</summary>
+</member>
+
+<member name='Stretch'>
+<summary>
+An enumeration specifying the width of the font relative to other designs
+within a family.
+</summary>
+</member>
+
+</declaration>

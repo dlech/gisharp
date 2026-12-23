@@ -1,0 +1,90 @@
+<declaration>
+
+<member name='Viewport.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Viewport.ScrollToFocus'>
+<summary>
+Gets whether the viewport is scrolling to keep the focused
+child in view.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Viewport.Viewport(GISharp.Lib.Gtk.Adjustment?,GISharp.Lib.Gtk.Adjustment?)'>
+<summary>
+Creates a new `GtkViewport`.
+</summary>
+<remarks>
+<para>
+The new viewport uses the given adjustments, or default
+adjustments if none are given.
+</para>
+</remarks>
+<param name="hadjustment">
+horizontal adjustment
+</param>
+<param name="vadjustment">
+vertical adjustment
+</param>
+</member>
+
+<member name='Viewport.ScrollTo(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.ScrollInfo?)'>
+<summary>
+Scrolls a descendant of the viewport into view.
+</summary>
+<remarks>
+<para>
+The viewport and the descendant must be visible and mapped for
+this function to work, otherwise no scrolling will be performed.
+</para>
+</remarks>
+<param name="descendant">
+a descendant widget of the viewport
+</param>
+<param name="scroll">
+details of how to perform
+  the scroll operation or NULL to scroll into view
+</param>
+</member>
+
+<member name='Viewport'>
+<summary>
+Implements scrollability for widgets that don't support scrolling
+on their own.
+</summary>
+<remarks>
+<para>
+Use `GtkViewport` to scroll child widgets such as `GtkGrid`,
+`GtkBox`, and so on.
+</para>
+<para>
+The `GtkViewport` will start scrolling content only if allocated
+less than the child widget’s minimum size in a given orientation.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkViewport` has a single CSS node with name `viewport`.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+Until GTK 4.10, `GtkViewport` used the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+Starting from GTK 4.12, `GtkViewport` uses the <see cref="AccessibleRole.Generic"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

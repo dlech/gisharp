@@ -1,0 +1,70 @@
+<declaration>
+
+<member name='FontMask.Family'>
+<summary>
+the font family is specified.
+</summary>
+</member>
+
+<member name='FontMask.Style'>
+<summary>
+the font style is specified.
+</summary>
+</member>
+
+<member name='FontMask.Variant'>
+<summary>
+the font variant is specified.
+</summary>
+</member>
+
+<member name='FontMask.Weight'>
+<summary>
+the font weight is specified.
+</summary>
+</member>
+
+<member name='FontMask.Stretch'>
+<summary>
+the font stretch is specified.
+</summary>
+</member>
+
+<member name='FontMask.Size'>
+<summary>
+the font size is specified.
+</summary>
+</member>
+
+<member name='FontMask.Gravity'>
+<summary>
+The font gravity is specified.
+</summary>
+</member>
+
+<member name='FontMask.Variations'>
+<summary>
+OpenType font variations are specified.
+</summary>
+</member>
+
+<member name='FontMask.Features'>
+<summary>
+OpenType font features are specified.
+</summary>
+</member>
+
+<member name='FontMask.Color'>
+<summary>
+Font color is specified.
+</summary>
+</member>
+
+<member name='FontMask'>
+<summary>
+The bits in a `PangoFontMask` correspond to the set fields in a
+`PangoFontDescription`.
+</summary>
+</member>
+
+</declaration>

@@ -1,0 +1,113 @@
+<declaration>
+
+<member name='WindowControls.DecorationLayout'>
+<summary>
+Gets the decoration layout of this window controls widget
+</summary>
+</member>
+
+<member name='WindowControls.Empty'>
+<summary>
+Gets whether the widget has any window buttons.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='WindowControls.Side'>
+<summary>
+Gets the side to which this window controls widget belongs.
+</summary>
+</member>
+
+<member name='WindowControls.UseNativeControls'>
+<summary>
+Returns whether platform native window controls are shown.
+</summary>
+</member>
+
+<member name='WindowControls.WindowControls(GISharp.Lib.Gtk.PackType)'>
+<summary>
+Creates a new `GtkWindowControls`.
+</summary>
+<param name="side">
+the side
+</param>
+</member>
+
+<member name='WindowControls'>
+<summary>
+Shows window frame controls.
+</summary>
+<remarks>
+<para>
+Typical window frame controls are minimize, maximize and close buttons,
+and the window icon.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="windowcontrols-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkWindowControls" src="windowcontrols.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`GtkWindowControls` only displays start or end side of the controls (see
+<see cref="WindowControls.Side"/>), so it's intended to be always used
+in pair with another `GtkWindowControls` for the opposite side, for example:
+</para>
+<para>
+```xml
+&lt;object class="GtkBox"&gt;
+  &lt;child&gt;
+    &lt;object class="GtkWindowControls"&gt;
+      &lt;property name="side"&gt;start&lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+</para>
+<para>
+  ...
+</para>
+<para>
+  &lt;child&gt;
+    &lt;object class="GtkWindowControls"&gt;
+      &lt;property name="side"&gt;end&lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+windowcontrols
+├── [image.icon]
+├── [button.minimize]
+├── [button.maximize]
+╰── [button.close]
+```
+</para>
+<para>
+A `GtkWindowControls`' CSS node is called windowcontrols. It contains
+subnodes corresponding to each title button. Which of the title buttons
+exist and where they are placed exactly depends on the desktop environment
+and <see cref="WindowControls.DecorationLayout"/> value.
+</para>
+<para>
+When <see cref="WindowControls.Empty"/> is true, it gets the .empty
+style class.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkWindowControls` uses the <see cref="AccessibleRole.Group"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

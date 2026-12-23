@@ -1,0 +1,56 @@
+<declaration>
+
+<member name='Gravity.South'>
+<summary>
+Glyphs stand upright (default) &lt;img align="right" valign="center" src="m-south.png"&gt;
+</summary>
+</member>
+
+<member name='Gravity.East'>
+<summary>
+Glyphs are rotated 90 degrees counter-clockwise. &lt;img align="right" valign="center" src="m-east.png"&gt;
+</summary>
+</member>
+
+<member name='Gravity.North'>
+<summary>
+Glyphs are upside-down. &lt;img align="right" valign="cener" src="m-north.png"&gt;
+</summary>
+</member>
+
+<member name='Gravity.West'>
+<summary>
+Glyphs are rotated 90 degrees clockwise. &lt;img align="right" valign="center" src="m-west.png"&gt;
+</summary>
+</member>
+
+<member name='Gravity.Auto'>
+<summary>
+Gravity is resolved from the context matrix
+</summary>
+</member>
+
+<member name='Gravity'>
+<summary>
+`PangoGravity` represents the orientation of glyphs in a segment
+of text.
+</summary>
+<remarks>
+<para>
+This is useful when rendering vertical text layouts. In those situations,
+the layout is rotated using a non-identity <c>Pango.Matrix</c>, and then
+glyph orientation is controlled using `PangoGravity`.
+</para>
+<para>
+Not every value in this enumeration makes sense for every usage of
+`PangoGravity`; for example, <see cref="Gravity.Auto"/> only can be passed to
+<c>Pango.Context.set_base_gravity</c> and can only be returned by
+<c>Pango.Context.get_base_gravity</c>.
+</para>
+<para>
+See also: <c>Pango.GravityHint</c>
+</para>
+</remarks>
+</member>
+
+</declaration>

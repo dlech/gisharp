@@ -135,6 +135,12 @@ the internals of `PangoFontDescription`.
 </remarks>
 </member>
 
+<member name='TextTag.FontDesc'>
+<summary>
+Font description as a `PangoFontDescription`.
+</summary>
+</member>
+
 <member name='TextTag.FontFeatures'>
 <summary>
 OpenType font features, as a string.
@@ -469,6 +475,17 @@ Whether the `size` property is set.
 </summary>
 </member>
 
+<member name='TextTag.Stretch'>
+<summary>
+Font stretch as a `PangoStretch`, e.g. %PANGO_STRETCH_CONDENSED.
+</summary>
+<remarks>
+<para>
+The default value is %PANGO_STRETCH_NORMAL.
+</para>
+</remarks>
+</member>
+
 <member name='TextTag.StretchSet'>
 <summary>
 Whether the `stretch` property is set.
@@ -502,6 +519,17 @@ If the `strikethrough-rgba` property has been set.
 <summary>
 Whether the `strikethrough` property is set.
 </summary>
+</member>
+
+<member name='TextTag.Style'>
+<summary>
+Font style as a `PangoStyle`, e.g. %PANGO_STYLE_ITALIC.
+</summary>
+<remarks>
+<para>
+The default value is %PANGO_STYLE_NORMAL.
+</para>
+</remarks>
 </member>
 
 <member name='TextTag.StyleSet'>
@@ -548,6 +576,17 @@ If the `underline-rgba` property has been set.
 <summary>
 Whether the `underline` property is set.
 </summary>
+</member>
+
+<member name='TextTag.Variant'>
+<summary>
+Font variant as a `PangoVariant`, e.g. %PANGO_VARIANT_SMALL_CAPS.
+</summary>
+<remarks>
+<para>
+The default value is %PANGO_VARIANT_NORMAL.
+</para>
+</remarks>
 </member>
 
 <member name='TextTag.VariantSet'>

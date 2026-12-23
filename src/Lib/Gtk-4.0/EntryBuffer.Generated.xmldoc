@@ -1,0 +1,239 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='EntryBuffer.Bytes'>
+<summary>
+Retrieves the length in bytes of the buffer.
+</summary>
+<remarks>
+<para>
+See <see cref="EntryBuffer.Length"/>.
+</para>
+</remarks>
+</member>
+
+<member name='EntryBuffer.Length'>
+<summary>
+Retrieves the length in characters of the buffer.
+</summary>
+</member>
+
+<member name='EntryBuffer.MaxLength'>
+<summary>
+Retrieves the maximum allowed length of the text in this instance.
+</summary>
+</member>
+
+<member name='EntryBuffer.Text'>
+<summary>
+Retrieves the contents of the buffer.
+</summary>
+<remarks>
+<para>
+The memory pointer returned by this call will not change
+unless this object emits a signal, or is finalized.
+</para>
+</remarks>
+</member>
+
+<member name='DeletedTextSignalHandler'>
+<summary>
+The text is altered in the default handler for this signal.
+</summary>
+<remarks>
+<para>
+If you want access to the text after the text has been modified,
+use %G_CONNECT_AFTER.
+</para>
+</remarks>
+<param name="entryBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+the position the text was deleted at.
+</param>
+<param name="nChars">
+The number of characters that were deleted.
+</param>
+</member>
+
+<member name='EntryBuffer.DeletedTextSignal'>
+<seealso cref="DeletedTextSignalHandler"/>
+</member>
+
+<member name='InsertedTextSignalHandler'>
+<summary>
+This signal is emitted after text is inserted into the buffer.
+</summary>
+<param name="entryBuffer">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+the position the text was inserted at.
+</param>
+<param name="chars">
+The text that was inserted.
+</param>
+<param name="nChars">
+The number of characters that were inserted.
+</param>
+</member>
+
+<member name='EntryBuffer.InsertedTextSignal'>
+<seealso cref="InsertedTextSignalHandler"/>
+</member>
+
+<member name='EntryBuffer.DeleteText(uint,int)'>
+<summary>
+Deletes a sequence of characters from the buffer.
+</summary>
+<remarks>
+<para>
+<paramref name="nChars"/> characters are deleted starting at <paramref name="position"/>.
+If <paramref name="nChars"/> is negative, then all characters until the
+end of the text are deleted.
+</para>
+<para>
+If <paramref name="position"/> or <paramref name="nChars"/> are out of bounds, then they
+are coerced to sane values.
+</para>
+<para>
+Note that the positions are specified in characters,
+not bytes.
+</para>
+</remarks>
+<param name="position">
+position at which to delete text
+</param>
+<param name="nChars">
+number of characters to delete
+</param>
+<returns>
+The number of characters deleted.
+</returns>
+</member>
+
+<member name='EntryBuffer.EmitDeletedText(uint,uint)'>
+<summary>
+Used when subclassing `GtkEntryBuffer`.
+</summary>
+<param name="position">
+position at which text was deleted
+</param>
+<param name="nChars">
+number of characters deleted
+</param>
+</member>
+
+<member name='EntryBuffer.EmitInsertedText(uint,string,uint)'>
+<summary>
+Used when subclassing `GtkEntryBuffer`.
+</summary>
+<param name="position">
+position at which text was inserted
+</param>
+<param name="chars">
+text that was inserted
+</param>
+<param name="nChars">
+number of characters inserted
+</param>
+</member>
+
+<member name='EntryBuffer.DoDeleteText(uint,uint)'>
+<summary>
+Deletes a sequence of characters from the buffer.
+</summary>
+<remarks>
+<para>
+<paramref name="nChars"/> characters are deleted starting at <paramref name="position"/>.
+If <paramref name="nChars"/> is negative, then all characters until the
+end of the text are deleted.
+</para>
+<para>
+If <paramref name="position"/> or <paramref name="nChars"/> are out of bounds, then they
+are coerced to sane values.
+</para>
+<para>
+Note that the positions are specified in characters,
+not bytes.
+</para>
+</remarks>
+<param name="position">
+position at which to delete text
+</param>
+<param name="nChars">
+number of characters to delete
+</param>
+<returns>
+The number of characters deleted.
+</returns>
+</member>
+
+<member name='EntryBuffer.DoDeletedText(uint,uint)'>
+</member>
+
+<member name='EntryBuffer.DoGetLength()'>
+<summary>
+Retrieves the length in characters of the buffer.
+</summary>
+<returns>
+The number of characters in the buffer.
+</returns>
+</member>
+
+<member name='EntryBuffer.DoInsertText(uint,string,uint)'>
+<summary>
+Inserts <paramref name="nChars"/> characters of <paramref name="chars"/> into the contents of the
+buffer, at position <paramref name="position"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="nChars"/> is negative, then characters from chars will be inserted
+until a null-terminator is found. If <paramref name="position"/> or <paramref name="nChars"/> are out of
+bounds, or the maximum buffer text length is exceeded, then they are
+coerced to sane values.
+</para>
+<para>
+Note that the position and length are in characters, not in bytes.
+</para>
+</remarks>
+<param name="position">
+the position at which to insert text.
+</param>
+<param name="chars">
+the text to insert into the buffer.
+</param>
+<param name="nChars">
+the length of the text in characters, or -1
+</param>
+<returns>
+The number of characters actually inserted.
+</returns>
+</member>
+
+<member name='EntryBuffer.DoInsertedText(uint,string,uint)'>
+</member>
+
+<member name='EntryBuffer'>
+<summary>
+Holds the text that is displayed in a single-line text entry widget.
+</summary>
+<remarks>
+<para>
+A single `GtkEntryBuffer` object can be shared by multiple widgets
+which will then share the same text content, but not the cursor
+position, visibility attributes, icon etc.
+</para>
+<para>
+`GtkEntryBuffer` may be derived from. Such a derived class might allow
+text to be stored in an alternate location, such as non-pageable memory,
+useful in the case of important passwords. Or a derived class could
+integrate with an application’s concept of undo/redo.
+</para>
+</remarks>
+</member>
+
+</declaration>

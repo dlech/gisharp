@@ -1,0 +1,44 @@
+<declaration>
+
+<member name='WindowHandle.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='WindowHandle.WindowHandle()'>
+<summary>
+Creates a new `GtkWindowHandle`.
+</summary>
+</member>
+
+<member name='WindowHandle'>
+<summary>
+Implements titlebar functionality for a window.
+</summary>
+<remarks>
+<para>
+When added into a window, it can be dragged to move the window,
+and it implements the right click, double click and middle click
+behaviors that are expected of a titlebar.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+`GtkWindowHandle` has a single CSS node with the name `windowhandle`.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+Until GTK 4.10, `GtkWindowHandle` used the <see cref="AccessibleRole.Group"/> role.
+</para>
+<para>
+Starting from GTK 4.12, `GtkWindowHandle` uses the <see cref="AccessibleRole.Generic"/>
+role.
+</para>
+</remarks>
+</member>
+
+</declaration>

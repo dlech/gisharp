@@ -64,6 +64,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("font")]
         public string? Font { get => (string?)GetProperty("font")!; set => SetProperty("font", value); }
 
+        /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.FontDesc']/*" />
+        [GISharp.Runtime.GPropertyAttribute("font-desc")]
+        public GISharp.Lib.Pango.FontDescription? FontDesc { get => (GISharp.Lib.Pango.FontDescription?)GetProperty("font-desc")!; set => SetProperty("font-desc", value); }
+
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.Foreground']/*" />
         [GISharp.Runtime.GPropertyAttribute("foreground")]
         public string? Foreground { set => SetProperty("foreground", value); }
@@ -128,6 +132,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("size-set")]
         public bool SizeSet { get => (bool)GetProperty("size-set")!; set => SetProperty("size-set", value); }
 
+        /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.Stretch']/*" />
+        [GISharp.Runtime.GPropertyAttribute("stretch")]
+        public GISharp.Lib.Pango.Stretch Stretch { get => (GISharp.Lib.Pango.Stretch)GetProperty("stretch")!; set => SetProperty("stretch", value); }
+
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.StretchSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("stretch-set")]
         public bool StretchSet { get => (bool)GetProperty("stretch-set")!; set => SetProperty("stretch-set", value); }
@@ -140,6 +148,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("strikethrough-set")]
         public bool StrikethroughSet { get => (bool)GetProperty("strikethrough-set")!; set => SetProperty("strikethrough-set", value); }
 
+        /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.Style']/*" />
+        [GISharp.Runtime.GPropertyAttribute("style")]
+        public GISharp.Lib.Pango.Style Style { get => (GISharp.Lib.Pango.Style)GetProperty("style")!; set => SetProperty("style", value); }
+
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.StyleSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("style-set")]
         public bool StyleSet { get => (bool)GetProperty("style-set")!; set => SetProperty("style-set", value); }
@@ -151,6 +163,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.UnderlineSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("underline-set")]
         public bool UnderlineSet { get => (bool)GetProperty("underline-set")!; set => SetProperty("underline-set", value); }
+
+        /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.Variant']/*" />
+        [GISharp.Runtime.GPropertyAttribute("variant")]
+        public GISharp.Lib.Pango.Variant Variant { get => (GISharp.Lib.Pango.Variant)GetProperty("variant")!; set => SetProperty("variant", value); }
 
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.VariantSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("variant-set")]
@@ -248,6 +264,12 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("font")]
             public string? Font { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font", value); }
+
+            /// <summary>
+            /// The <c>font-desc</c> property.
+            /// </summary>
+            [GISharp.Runtime.GProperty("font-desc")]
+            public GISharp.Lib.Pango.FontDescription? FontDesc { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font-desc", value); }
 
             /// <summary>
             /// The <c>foreground</c> property.
@@ -360,6 +382,12 @@ namespace GISharp.Lib.Gtk
             public bool SizeSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size-set", value); }
 
             /// <summary>
+            /// The <c>stretch</c> property.
+            /// </summary>
+            [GISharp.Runtime.GProperty("stretch")]
+            public GISharp.Lib.Pango.Stretch Stretch { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "stretch", value); }
+
+            /// <summary>
             /// The <c>stretch-set</c> property.
             /// </summary>
             [GISharp.Runtime.GProperty("stretch-set")]
@@ -378,6 +406,12 @@ namespace GISharp.Lib.Gtk
             public bool StrikethroughSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough-set", value); }
 
             /// <summary>
+            /// The <c>style</c> property.
+            /// </summary>
+            [GISharp.Runtime.GProperty("style")]
+            public GISharp.Lib.Pango.Style Style { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "style", value); }
+
+            /// <summary>
             /// The <c>style-set</c> property.
             /// </summary>
             [GISharp.Runtime.GProperty("style-set")]
@@ -394,6 +428,12 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("underline-set")]
             public bool UnderlineSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "underline-set", value); }
+
+            /// <summary>
+            /// The <c>variant</c> property.
+            /// </summary>
+            [GISharp.Runtime.GProperty("variant")]
+            public GISharp.Lib.Pango.Variant Variant { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "variant", value); }
 
             /// <summary>
             /// The <c>variant-set</c> property.

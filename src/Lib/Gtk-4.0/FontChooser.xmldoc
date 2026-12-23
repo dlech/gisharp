@@ -11,6 +11,12 @@ The default value is <c>"Sans 10"</c>.
 </remarks>
 </member>
 
+<member name='IFontChooser.FontDesc'>
+<summary>
+The font description as a `PangoFontDescription`.
+</summary>
+</member>
+
 <member name='IFontChooser.FontFeatures'>
 <summary>
 The selected font features.
@@ -131,7 +137,7 @@ structure. For example, “Helvetica Italic Bold 12” could be
 normalized to “Helvetica Bold Italic 12”.
 </para>
 <para>
-Use <c>Pango.FontDescription.equal</c> if you want to compare two
+Use <see cref="Pango.FontDescription.Equals(GISharp.Lib.Pango.FontDescription)"/> if you want to compare two
 font descriptions.
 </para>
 </remarks>
@@ -141,6 +147,32 @@ a `GtkFontChooser`
 <returns>
 A string with the name
   of the current font
+</returns>
+</member>
+
+<member name='FontChooser.GetFontDesc(GISharp.Lib.Gtk.IFontChooser)'>
+<summary>
+Gets the currently-selected font.
+</summary>
+<remarks>
+<para>
+Note that this can be a different string than what you set with
+<see cref="FontChooser.SetFont(GISharp.Lib.Gtk.IFontChooser,string)"/>, as the font chooser widget may
+normalize font names and thus return a string with a different
+structure. For example, “Helvetica Italic Bold 12” could be
+normalized to “Helvetica Bold Italic 12”.
+</para>
+<para>
+Use <see cref="Pango.FontDescription.Equals(GISharp.Lib.Pango.FontDescription)"/> if you want to compare two
+font descriptions.
+</para>
+</remarks>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<returns>
+A `PangoFontDescription` for the
+  current font
 </returns>
 </member>
 
@@ -220,6 +252,18 @@ a `GtkFontChooser`
 </param>
 <param name="fontname">
 a font name like “Helvetica 12” or “Times Bold 18”
+</param>
+</member>
+
+<member name='FontChooser.SetFontDesc(GISharp.Lib.Gtk.IFontChooser,GISharp.Lib.Pango.FontDescription)'>
+<summary>
+Sets the currently-selected font from <paramref name="fontDesc"/>.
+</summary>
+<param name="fontchooser">
+a `GtkFontChooser`
+</param>
+<param name="fontDesc">
+a `PangoFontDescription`
 </param>
 </member>
 

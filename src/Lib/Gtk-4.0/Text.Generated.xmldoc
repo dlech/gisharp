@@ -1,0 +1,641 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Text.ImModule'>
+<summary>
+Which input method module should be used.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.IMMulticontext</c>.
+</para>
+<para>
+Setting this to a non-`NULL` value overrides the system-wide
+input method. See the <see cref="Settings.GtkImModule"/>
+setting.
+</para>
+</remarks>
+</member>
+
+<member name='Text.InvisibleCharSet'>
+<summary>
+Whether the invisible char has been set.
+</summary>
+</member>
+
+<member name='Text.ScrollOffset'>
+<summary>
+Number of pixels scrolled of the screen to the left.
+</summary>
+</member>
+
+<member name='Text.ActivatesDefault'>
+<summary>
+Returns whether pressing &lt;kbd&gt;Enter&lt;/kbd&gt; will activate
+the default widget for the window containing the widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Text.ActivatesDefault"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Text.Buffer'>
+<summary>
+Get the entry buffer object which holds the text for
+this widget.
+</summary>
+</member>
+
+<member name='Text.EnableEmojiCompletion'>
+<summary>
+Returns whether Emoji completion is enabled.
+</summary>
+</member>
+
+<member name='Text.ExtraMenu'>
+<summary>
+Gets the extra menu model of the text widget.
+</summary>
+<remarks>
+<para>
+See <see cref="Text.ExtraMenu"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Text.InputHints'>
+<summary>
+Gets the input hints of the text widget.
+</summary>
+</member>
+
+<member name='Text.InputPurpose'>
+<summary>
+Gets the input purpose of the text widget.
+</summary>
+</member>
+
+<member name='Text.InvisibleChar'>
+<summary>
+Retrieves the character displayed when visibility is set to false.
+</summary>
+<remarks>
+<para>
+Note that GTK does not compute this value unless it needs it,
+so the value returned by this function is not very useful unless
+it has been explicitly set with <see cref="Text.InvisibleChar"/>.
+</para>
+<para>
+The default value is 42.
+</para>
+</remarks>
+</member>
+
+<member name='Text.MaxLength'>
+<summary>
+Retrieves the maximum allowed length of the contents.
+</summary>
+<remarks>
+<para>
+See <see cref="Text.MaxLength"/>.
+</para>
+<para>
+This is equivalent to getting this instance's `GtkEntryBuffer` and
+calling <see cref="EntryBuffer.MaxLength"/> on it.
+</para>
+</remarks>
+</member>
+
+<member name='Text.OverwriteMode'>
+<summary>
+Gets whether text is overwritten when typing.
+</summary>
+<remarks>
+<para>
+See <see cref="Text.OverwriteMode"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Text.PlaceholderText'>
+<summary>
+Retrieves the text that will be displayed when the text widget
+is empty and unfocused
+</summary>
+<remarks>
+<para>
+See <see cref="Text.PlaceholderText"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Text.PropagateTextWidth'>
+<summary>
+Returns whether the text widget will grow and shrink
+with the content.
+</summary>
+</member>
+
+<member name='Text.TextLength'>
+<summary>
+Retrieves the length of the contents.
+</summary>
+<remarks>
+<para>
+This is equivalent to getting this instance's `GtkEntryBuffer`
+and calling <see cref="EntryBuffer.Length"/> on it.
+</para>
+</remarks>
+</member>
+
+<member name='Text.TruncateMultiline'>
+<summary>
+Returns whether pasted text will be truncated to the first line.
+</summary>
+</member>
+
+<member name='Text.Visibility'>
+<summary>
+Retrieves whether the text is visible.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Text.Text()'>
+<summary>
+Creates a new `GtkText`.
+</summary>
+</member>
+
+<member name='Text.Text(GISharp.Lib.Gtk.EntryBuffer)'>
+<summary>
+Creates a new `GtkText` with the specified buffer.
+</summary>
+<param name="buffer">
+the buffer to use
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when the user hits the &lt;kbd&gt;Enter&lt;/kbd&gt; key.
+</summary>
+<remarks>
+<para>
+The default bindings for this signal are all forms
+of the &lt;kbd&gt;Enter&lt;/kbd&gt; key.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='BackspaceSignalHandler'>
+<summary>
+Emitted when the user asks for it.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Backspace&lt;/kbd&gt; and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Backspace&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.BackspaceSignal'>
+<seealso cref="BackspaceSignalHandler"/>
+</member>
+
+<member name='CopyClipboardSignalHandler'>
+<summary>
+Emitted to copy the selection to the clipboard.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;c&lt;/kbd&gt; and
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Insert&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.CopyClipboardSignal'>
+<seealso cref="CopyClipboardSignalHandler"/>
+</member>
+
+<member name='CutClipboardSignalHandler'>
+<summary>
+Emitted to cut the selection to the clipboard.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;x&lt;/kbd&gt; and
+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Delete&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.CutClipboardSignal'>
+<seealso cref="CutClipboardSignalHandler"/>
+</member>
+
+<member name='DeleteFromCursorSignalHandler'>
+<summary>
+Emitted when the user initiates a text deletion.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+If the <paramref name="type"/> is <see cref="DeleteType.Chars"/>, GTK deletes the
+selection if there is one, otherwise it deletes the requested
+number of characters.
+</para>
+<para>
+The default bindings for this signal are &lt;kbd&gt;Delete&lt;/kbd&gt;
+for deleting a character and &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Delete&lt;/kbd&gt;
+for deleting a word.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+<param name="type">
+the granularity of the deletion
+</param>
+<param name="count">
+the number of <paramref name="type"/> units to delete
+</param>
+</member>
+
+<member name='Text.DeleteFromCursorSignal'>
+<seealso cref="DeleteFromCursorSignalHandler"/>
+</member>
+
+<member name='InsertAtCursorSignalHandler'>
+<summary>
+Emitted when the user initiates the insertion of a
+fixed string at the cursor.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+This signal has no default bindings.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+<param name="string">
+the string to insert
+</param>
+</member>
+
+<member name='Text.InsertAtCursorSignal'>
+<seealso cref="InsertAtCursorSignalHandler"/>
+</member>
+
+<member name='InsertEmojiSignalHandler'>
+<summary>
+Emitted to present the Emoji chooser.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;.&lt;/kbd&gt; and
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;;&lt;/kbd&gt;
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.InsertEmojiSignal'>
+<seealso cref="InsertEmojiSignalHandler"/>
+</member>
+
+<member name='MoveCursorSignalHandler'>
+<summary>
+Emitted when the user initiates a cursor movement.
+</summary>
+<remarks>
+<para>
+If the cursor is not visible in <c>self</c>, this signal causes
+the viewport to be moved instead.
+</para>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+Applications should not connect to it, but may emit it with
+<c>GObject.signal_emit_by_name</c> if they need to control
+the cursor programmatically.
+</para>
+<para>
+The default bindings for this signal come in two variants,
+the variant with the &lt;kbd&gt;Shift&lt;/kbd&gt; modifier extends the
+selection, the variant without it does not.
+There are too many key combinations to list them all here.
+</para>
+<para>
+- &lt;kbd&gt;←&lt;/kbd&gt;, &lt;kbd&gt;→&lt;/kbd&gt;, &lt;kbd&gt;↑&lt;/kbd&gt;, &lt;kbd&gt;↓&lt;/kbd&gt;
+  move by individual characters/lines
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;←&lt;/kbd&gt;, etc. move by words/paragraphs
+- &lt;kbd&gt;Home&lt;/kbd&gt; and &lt;kbd&gt;End&lt;/kbd&gt; move to the ends of the buffer
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+<param name="step">
+the granularity of the move
+</param>
+<param name="count">
+the number of <paramref name="step"/> units to move
+</param>
+<param name="extend">
+true if the move should extend the selection
+</param>
+</member>
+
+<member name='Text.MoveCursorSignal'>
+<seealso cref="MoveCursorSignalHandler"/>
+</member>
+
+<member name='PasteClipboardSignalHandler'>
+<summary>
+Emitted to paste the contents of the clipboard.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal are
+&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;v&lt;/kbd&gt; and &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Insert&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.PasteClipboardSignal'>
+<seealso cref="PasteClipboardSignalHandler"/>
+</member>
+
+<member name='PreeditChangedSignalHandler'>
+<summary>
+Emitted when the preedit text changes.
+</summary>
+<remarks>
+<para>
+If an input method is used, the typed text will not immediately
+be committed to the buffer. So if you are interested in the text,
+connect to this signal.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+<param name="preedit">
+the current preedit string
+</param>
+</member>
+
+<member name='Text.PreeditChangedSignal'>
+<seealso cref="PreeditChangedSignalHandler"/>
+</member>
+
+<member name='ToggleOverwriteSignalHandler'>
+<summary>
+Emitted to toggle the overwrite mode.
+</summary>
+<remarks>
+<para>
+This is a [keybinding signal](class.SignalAction.html).
+</para>
+<para>
+The default bindings for this signal is &lt;kbd&gt;Insert&lt;/kbd&gt;.
+</para>
+</remarks>
+<param name="text">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Text.ToggleOverwriteSignal'>
+<seealso cref="ToggleOverwriteSignalHandler"/>
+</member>
+
+<member name='Text.GrabFocusWithoutSelecting()'>
+<summary>
+Causes the text widget to have the keyboard focus.
+</summary>
+<remarks>
+<para>
+It behaves like <see cref="Widget.GrabFocus()"/>,
+except that it does not select the contents of this instance.
+</para>
+<para>
+You only want to call this on some special entries
+which the user usually doesn't want to replace all
+text in, such as search-as-you-type entries.
+</para>
+</remarks>
+<returns>
+true if focus is now inside this instance
+</returns>
+</member>
+
+<member name='Text.UnsetInvisibleChar()'>
+<summary>
+Unsets the invisible char.
+</summary>
+<remarks>
+<para>
+After calling this, the default invisible char is used again.
+</para>
+</remarks>
+</member>
+
+<member name='Text'>
+<summary>
+A single-line text entry.
+</summary>
+<remarks>
+<para>
+`GtkText` is the common implementation of single-line text editing
+that is shared between <see cref="Entry"/>, <see cref="PasswordEntry"/>,
+<see cref="SpinButton"/>, and other widgets. In all of these, a `GtkText`
+instance is used as the delegate for the <see cref="IEditable"/> implementation.
+</para>
+<para>
+A large number of key bindings s supported by default. If the entered
+text is longer than the allocation of the widget, the widget will scroll
+so that the cursor position is visible.
+</para>
+<para>
+When using an entry for passwords and other sensitive information,
+it can be put into “password mode” using <see cref="Text.Visibility"/>.
+In this mode, entered text is displayed using an “invisible” character.
+By default, GTK picks the best invisible character that is available
+in the current font, but it can be changed with
+<see cref="Text.InvisibleChar"/>.
+</para>
+<para>
+If you want to add icons or progress display in an entry, look at
+<see cref="Entry"/>. There are other alternatives for more specialized
+use cases, such as <see cref="SearchEntry"/>.
+</para>
+<para>
+If you need multi-line editable text, use <see cref="TextView"/>.
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkText` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;F10&lt;/kbd&gt; or &lt;kbd&gt;Menu&lt;/kbd&gt; opens the context menu.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;A&lt;/kbd&gt; or &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;&amp;sol;&lt;/kbd&gt;
+  selects all the text.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;A&lt;/kbd&gt; or
+  &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;&amp;bsol;&lt;/kbd&gt; unselects all.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt; undoes the last modification.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Y&lt;/kbd&gt; or &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;Z&lt;/kbd&gt;
+  redoes the last undone modification.
+- &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;T&lt;/kbd&gt; toggles the text direction.
+- &lt;kbd&gt;Clear&lt;/kbd&gt; clears the content.
+</para>
+<para>
+Additionally, the following signals have default keybindings:
+</para>
+<para>
+- <see cref="Text.ActivateSignal"/>
+- <see cref="Text.BackspaceSignal"/>
+- <see cref="Text.CopyClipboardSignal"/>
+- <see cref="Text.CutClipboardSignal"/>
+- <see cref="Text.DeleteFromCursorSignal"/>
+- <see cref="Text.InsertEmojiSignal"/>
+- <see cref="Text.MoveCursorSignal"/>
+- <see cref="Text.PasteClipboardSignal"/>
+- <see cref="Text.ToggleOverwriteSignal"/>
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkText` defines a set of built-in actions:
+</para>
+<para>
+- `clipboard.copy` copies the contents to the clipboard.
+- `clipboard.cut` copies the contents to the clipboard and deletes it from
+  the widget.
+- `clipboard.paste` inserts the contents of the clipboard into the widget.
+- `menu.popup` opens the context menu.
+- `misc.insert-emoji` opens the Emoji chooser.
+- `misc.toggle-visibility` toggles the `GtkText`:visibility property.
+- `misc.toggle-direction` toggles the text direction.
+- `selection.delete` deletes the current selection.
+- `selection.select-all` selects all of the widgets content.
+- `text.redo` redoes the last change to the contents.
+- `text.undo` undoes the last change to the contents.
+- `text.clear` removes all content.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+text[.read-only]
+├── placeholder
+├── undershoot.left
+├── undershoot.right
+├── [selection]
+├── [cursor-handle[.top]
+├── [cursor-handle.bottom]
+├── [block-cursor]
+├── [cursor-handle[.top/.bottom][.insertion-cursor]]
+╰── [window.popup]
+```
+</para>
+<para>
+`GtkText` has a main node with the name `text`. Depending on the properties
+of the widget, the `.read-only` style class may appear.
+</para>
+<para>
+When the entry has a selection, it adds a subnode with the name `selection`.
+</para>
+<para>
+When the entry is in overwrite mode, it adds a subnode with the name
+`block-cursor` that determines how the block cursor is drawn.
+</para>
+<para>
+The CSS node for a context menu is added as a subnode with the name `popup`.
+</para>
+<para>
+The `undershoot` nodes are used to draw the underflow indication when content
+is scrolled out of view. These nodes get the `.left` or `.right` style class
+added depending on where the indication is drawn.
+</para>
+<para>
+When touch is used and touch selection handles are shown, they are using
+CSS nodes with name `cursor-handle`. They get the `.top` or `.bottom` style
+class depending on where they are shown in relation to the selection. If
+there is just a single handle for the text cursor, it gets the style class
+`.insertion-cursor`.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkText` uses the <see cref="AccessibleRole.None"/> role, which causes it to be
+skipped for accessibility. This is because `GtkText` is expected to be used
+as a delegate for a `GtkEditable` implementation that will be represented
+to accessibility.
+</para>
+</remarks>
+</member>
+
+</declaration>

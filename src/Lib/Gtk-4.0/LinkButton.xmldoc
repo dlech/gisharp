@@ -48,7 +48,7 @@ Emitted each time the `GtkLinkButton` is clicked.
 </summary>
 <remarks>
 <para>
-The default handler will call <c>Gtk.FileLauncher.launch</c> with the URI
+The default handler will call <see cref="FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/> with the URI
 stored inside the <see cref="LinkButton.Uri"/> property.
 </para>
 <para>
@@ -93,7 +93,7 @@ The URI bound to a `GtkLinkButton` can be set specifically using
 <see cref="LinkButton.Uri"/>.
 </para>
 <para>
-By default, `GtkLinkButton` calls <c>Gtk.FileLauncher.launch</c> when the button
+By default, `GtkLinkButton` calls <see cref="FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/> when the button
 is clicked. This behaviour can be overridden by connecting to the
 <see cref="LinkButton.ActivateLinkSignal"/> signal and returning <c>true</c> from
 the signal handler.

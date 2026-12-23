@@ -270,7 +270,7 @@ Base class for widgets which visualize an adjustment.
 <remarks>
 <para>
 Widgets that are derived from `GtkRange` include
-<see cref="Scale"/> and <c>Gtk.Scrollbar</c>.
+<see cref="Scale"/> and <see cref="Scrollbar"/>.
 </para>
 <para>
 Apart from signals for monitoring the parameters of the adjustment,

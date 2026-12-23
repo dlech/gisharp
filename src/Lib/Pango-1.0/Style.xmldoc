@@ -1,0 +1,27 @@
+<declaration>
+
+<member name='Style.Normal'>
+<summary>
+the font is upright.
+</summary>
+</member>
+
+<member name='Style.Oblique'>
+<summary>
+the font is slanted, but in a roman style.
+</summary>
+</member>
+
+<member name='Style.Italic'>
+<summary>
+the font is slanted in an italic style.
+</summary>
+</member>
+
+<member name='Style'>
+<summary>
+An enumeration specifying the various slant styles possible for a font.
+</summary>
+</member>
+
+</declaration>

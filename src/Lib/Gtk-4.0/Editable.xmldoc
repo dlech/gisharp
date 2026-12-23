@@ -464,7 +464,7 @@ implementation to.
 </summary>
 <remarks>
 <para>
-Typically, the delegate is a <c>Gtk.Text</c> widget.
+Typically, the delegate is a <see cref="Text"/> widget.
 </para>
 </remarks>
 <returns>
@@ -566,7 +566,7 @@ implementation to.
 </summary>
 <remarks>
 <para>
-Typically, the delegate is a <c>Gtk.Text</c> widget.
+Typically, the delegate is a <see cref="Text"/> widget.
 </para>
 </remarks>
 </member>
@@ -928,7 +928,7 @@ actions.
 <para>
 This results in an additional copy of text changes and are not
 stored in secure memory. As such, undo is forcefully disabled
-when <c>Gtk.Text:visibility</c> is set to <c>false</c>.
+when <see cref="Text.Visibility"/> is set to <c>false</c>.
 </para>
 </remarks>
 <param name="editable">

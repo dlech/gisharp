@@ -1,0 +1,87 @@
+<declaration>
+
+<member name='Weight.Thin'>
+<summary>
+the thin weight (= 100)
+</summary>
+</member>
+
+<member name='Weight.Ultralight'>
+<summary>
+the ultralight weight (= 200)
+</summary>
+</member>
+
+<member name='Weight.Light'>
+<summary>
+the light weight (= 300)
+</summary>
+</member>
+
+<member name='Weight.Semilight'>
+<summary>
+the semilight weight (= 350)7
+</summary>
+</member>
+
+<member name='Weight.Book'>
+<summary>
+the book weight (= 380))
+</summary>
+</member>
+
+<member name='Weight.Normal'>
+<summary>
+the default weight (= 400)
+</summary>
+</member>
+
+<member name='Weight.Medium'>
+<summary>
+the medium weight (= 500)
+</summary>
+</member>
+
+<member name='Weight.Semibold'>
+<summary>
+the semibold weight (= 600)
+</summary>
+</member>
+
+<member name='Weight.Bold'>
+<summary>
+the bold weight (= 700)
+</summary>
+</member>
+
+<member name='Weight.Ultrabold'>
+<summary>
+the ultrabold weight (= 800)
+</summary>
+</member>
+
+<member name='Weight.Heavy'>
+<summary>
+the heavy weight (= 900)
+</summary>
+</member>
+
+<member name='Weight.Ultraheavy'>
+<summary>
+the ultraheavy weight (= 1000)
+</summary>
+</member>
+
+<member name='Weight'>
+<summary>
+An enumeration specifying the weight (boldness) of a font.
+</summary>
+<remarks>
+<para>
+Weight is specified as a numeric value ranging from 100 to 1000.
+This enumeration simply provides some common, predefined values.
+</para>
+</remarks>
+</member>
+
+</declaration>

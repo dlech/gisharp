@@ -126,7 +126,7 @@ Emitted every time a URL is activated.
 <remarks>
 <para>
 Applications may connect to it to override the default behaviour,
-which is to call <c>Gtk.FileLauncher.launch</c>.
+which is to call <see cref="FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 </remarks>
 <param name="aboutDialog">
@@ -190,7 +190,7 @@ option from the `Help` menu. All parts of the dialog are optional.
 </para>
 <para>
 About dialogs often contain links and email addresses. `GtkAboutDialog`
-displays these as clickable links. By default, it calls <c>Gtk.FileLauncher.launch</c>
+displays these as clickable links. By default, it calls <see cref="FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>
 when a user clicks one. The behaviour can be overridden with the
 <see cref="AboutDialog.ActivateLinkSignal"/> signal.
 </para>

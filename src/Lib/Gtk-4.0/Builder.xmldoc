@@ -858,7 +858,7 @@ property types:
 - transforms (in the format understood by <c>Gsk.Transform.parse</c>)
 - Pango attribute lists (in the format understood by <c>Pango.AttrList.to_string</c>)
 - Pango tab arrays (in the format understood by <c>Pango.TabArray.to_string</c>)
-- Pango font descriptions (in the format understood by <c>Pango.FontDescription.from_string</c>)
+- Pango font descriptions (in the format understood by <see cref="Pango.FontDescription.FromString(string)"/>)
 - `GVariant` (in the format understood by <c>GLib.Variant.parse</c>)
 - textures (can be specified as an object id, a resource path or a filename of an image file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(System.ReadOnlySpan{byte})"/> was used)
 - GFile (like textures, can be specified as an object id, a URI or a filename of a file to load relative to the Builder file or the CWD if <see cref="Builder.AddFromString(System.ReadOnlySpan{byte})"/> was used)

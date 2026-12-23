@@ -1,0 +1,84 @@
+<declaration>
+
+<member name='Scrollbar.Adjustment'>
+<summary>
+Returns the scrollbar's adjustment.
+</summary>
+</member>
+
+<member name='Scrollbar.Scrollbar(GISharp.Lib.Gtk.Orientation,GISharp.Lib.Gtk.Adjustment?)'>
+<summary>
+Creates a new scrollbar with the given orientation.
+</summary>
+<param name="orientation">
+the scrollbar’s orientation.
+</param>
+<param name="adjustment">
+the <see cref="Adjustment"/> to use, or <c>null</c>
+  to create a new adjustment.
+</param>
+</member>
+
+<member name='Scrollbar'>
+<summary>
+Shows a horizontal or vertical scrollbar.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="scrollbar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkScrollbar" src="scrollbar.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Its position and movement are controlled by the adjustment that is passed to
+or created by <see cref="Scrollbar.Scrollbar(GISharp.Lib.Gtk.Orientation,GISharp.Lib.Gtk.Adjustment)"/>. See <see cref="Adjustment"/> for more
+details. The <see cref="Adjustment.Value"/> field sets the position of the
+thumb and must be between <see cref="Adjustment.Lower"/> and
+<see cref="Adjustment.Upper"/> - <see cref="Adjustment.PageSize"/>.
+The <see cref="Adjustment.PageSize"/> represents the size of the visible
+scrollable area.
+</para>
+<para>
+The fields <see cref="Adjustment.StepIncrement"/> and
+<see cref="Adjustment.PageIncrement"/> fields are added to or subtracted
+from the <see cref="Adjustment.Value"/> when the user asks to move by a step
+(using e.g. the cursor arrow keys) or by a page (using e.g. the Page Down/Up
+keys).
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+scrollbar
+╰── range[.fine-tune]
+    ╰── trough
+        ╰── slider
+```
+</para>
+<para>
+`GtkScrollbar` has a main CSS node with name scrollbar and a subnode for its
+contents. The main node gets the .horizontal or .vertical style classes applied,
+depending on the scrollbar's orientation.
+</para>
+<para>
+The range node gets the style class .fine-tune added when the scrollbar is
+in 'fine-tuning' mode.
+</para>
+<para>
+Other style classes that may be added to scrollbars inside
+<see cref="ScrolledWindow"/> include the positional classes (.left, .right,
+.top, .bottom) and style classes related to overlay scrolling (.overlay-indicator,
+.dragging, .hovering).
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkScrollbar` uses the <see cref="AccessibleRole.Scrollbar"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

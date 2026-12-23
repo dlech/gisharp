@@ -1,0 +1,231 @@
+<declaration>
+
+<member name='RecentInfo.Added'>
+<summary>
+Gets the time when the resource
+was added to the recently used resources list.
+</summary>
+</member>
+
+<member name='RecentInfo.Age'>
+<summary>
+Gets the number of days elapsed since the last update
+of the resource pointed by this instance.
+</summary>
+</member>
+
+<member name='RecentInfo.Applications'>
+<summary>
+Retrieves the list of applications that have registered this resource.
+</summary>
+</member>
+
+<member name='RecentInfo.Description'>
+<summary>
+Gets the (short) description of the resource, or <c>null</c> if it has none.
+</summary>
+</member>
+
+<member name='RecentInfo.DisplayName'>
+<summary>
+Gets the name of the resource.
+</summary>
+<remarks>
+<para>
+If none has been defined, the basename
+of the resource is obtained.
+</para>
+</remarks>
+</member>
+
+<member name='RecentInfo.Gicon'>
+<summary>
+Retrieves the icon associated to the resource MIME type.
+</summary>
+</member>
+
+<member name='RecentInfo.Groups'>
+<summary>
+Returns all groups registered for the recently used item this instance.
+</summary>
+<remarks>
+<para>
+The array of returned group names will be <c>null</c> terminated, so
+length might optionally be <c>null</c>.
+</para>
+</remarks>
+</member>
+
+<member name='RecentInfo.MimeType'>
+<summary>
+Gets the MIME type of the resource.
+</summary>
+</member>
+
+<member name='RecentInfo.Modified'>
+<summary>
+Gets the time when the meta-data
+for the resource was last modified.
+</summary>
+</member>
+
+<member name='RecentInfo.PrivateHint'>
+<summary>
+Gets the value of the “private” flag.
+</summary>
+<remarks>
+<para>
+Resources in the recently used list that have this flag
+set to <c>true</c> should only be displayed by the applications
+that have registered them.
+</para>
+</remarks>
+</member>
+
+<member name='RecentInfo.ShortName'>
+<summary>
+Computes a valid UTF-8 string that can be used as the
+name of the item in a menu or list.
+</summary>
+<remarks>
+<para>
+For example, calling this function on an item that refers
+to “file:///foo/bar.txt” will yield “bar.txt”.
+</para>
+</remarks>
+</member>
+
+<member name='RecentInfo.Uri'>
+<summary>
+Gets the URI of the resource.
+</summary>
+</member>
+
+<member name='RecentInfo.UriDisplay'>
+<summary>
+Gets a displayable version of the resource’s URI.
+</summary>
+<remarks>
+<para>
+If the resource is local, it returns a local path; if the
+resource is not local, it returns the UTF-8 encoded content
+of <see cref="RecentInfo.Uri"/>.
+</para>
+</remarks>
+</member>
+
+<member name='RecentInfo.Visited'>
+<summary>
+Gets the time when the meta-data
+for the resource was last visited.
+</summary>
+</member>
+
+<member name='RecentInfo.IsLocal'>
+<summary>
+Checks whether the resource is local or not by looking at the
+scheme of its URI.
+</summary>
+</member>
+
+<member name='RecentInfo.Exists()'>
+<summary>
+Checks whether the resource pointed by this instance still exists.
+At the moment this check is done only on resources pointing
+to local files.
+</summary>
+<returns>
+<c>true</c> if the resource exists
+</returns>
+</member>
+
+<member name='RecentInfo.TryGetApplicationInfo(string,string?,uint,GISharp.Lib.GLib.DateTime?)'>
+<summary>
+Gets the data regarding the application that has registered the resource
+pointed by this instance.
+</summary>
+<remarks>
+<para>
+If the command line contains any escape characters defined inside the
+storage specification, they will be expanded.
+</para>
+</remarks>
+<param name="appName">
+the name of the application that has registered this item
+</param>
+<param name="appExec">
+return location for the string containing
+   the command line
+</param>
+<param name="count">
+return location for the number of times this item was registered
+</param>
+<param name="stamp">
+return location for the time this item was last
+   registered for this application
+</param>
+<returns>
+<c>true</c> if an application with <paramref name="appName"/> has registered this
+  resource inside the recently used list, or <c>false</c> otherwise. The
+  <paramref name="appExec"/> string is owned by the `GtkRecentInfo` and should not be
+  modified or freed
+</returns>
+</member>
+
+<member name='RecentInfo.HasApplication(string)'>
+<summary>
+Checks whether an application registered this resource using <paramref name="appName"/>.
+</summary>
+<param name="appName">
+a string containing an application name
+</param>
+<returns>
+<c>true</c> if an application with name <paramref name="appName"/> was found,
+  <c>false</c> otherwise
+</returns>
+</member>
+
+<member name='RecentInfo.HasGroup(string)'>
+<summary>
+Checks whether <paramref name="groupName"/> appears inside the groups
+registered for the recently used item this instance.
+</summary>
+<param name="groupName">
+name of a group
+</param>
+<returns>
+<c>true</c> if the group was found
+</returns>
+</member>
+
+<member name='RecentInfo.LastApplication()'>
+<summary>
+Gets the name of the last application that have registered the
+recently used resource represented by this instance.
+</summary>
+<returns>
+an application name, or <c>null</c> if no application is registered
+</returns>
+</member>
+
+<member name='RecentInfo.Match(GISharp.Lib.Gtk.RecentInfo)'>
+<summary>
+Checks whether two `GtkRecentInfo` point to the same resource.
+</summary>
+<param name="infoB">
+a `GtkRecentInfo`
+</param>
+<returns>
+<c>true</c> if both `GtkRecentInfo` point to the same
+  resource, <c>false</c> otherwise
+</returns>
+</member>
+
+<member name='RecentInfo'>
+<summary>
+Contains the metadata associated with an item in the
+recently used files list.
+</summary>
+</member>
+
+</declaration>

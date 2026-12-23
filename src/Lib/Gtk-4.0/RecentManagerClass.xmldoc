@@ -1,0 +1,27 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Changed'>
+</member>
+
+<member name='UnmanagedStruct.GtkRecent1'>
+</member>
+
+<member name='UnmanagedStruct.GtkRecent2'>
+</member>
+
+<member name='UnmanagedStruct.GtkRecent3'>
+</member>
+
+<member name='UnmanagedStruct.GtkRecent4'>
+</member>
+
+<member name='RecentManagerClass'>
+<summary>
+`GtkRecentManagerClass` contains only private data.
+</summary>
+</member>
+
+</declaration>

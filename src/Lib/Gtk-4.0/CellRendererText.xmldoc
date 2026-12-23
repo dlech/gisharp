@@ -36,6 +36,9 @@ Background color as a `GdkRGBA`
 <member name='CellRendererText.Font'>
 </member>
 
+<member name='CellRendererText.FontDesc'>
+</member>
+
 <member name='CellRendererText.Foreground'>
 </member>
 
@@ -107,6 +110,9 @@ The text that will be displayed in the `GtkCellRenderer` if
 <member name='CellRendererText.SizeSet'>
 </member>
 
+<member name='CellRendererText.Stretch'>
+</member>
+
 <member name='CellRendererText.StretchSet'>
 </member>
 
@@ -116,6 +122,9 @@ The text that will be displayed in the `GtkCellRenderer` if
 <member name='CellRendererText.StrikethroughSet'>
 </member>
 
+<member name='CellRendererText.Style'>
+</member>
+
 <member name='CellRendererText.StyleSet'>
 </member>
 
@@ -123,6 +132,9 @@ The text that will be displayed in the `GtkCellRenderer` if
 </member>
 
 <member name='CellRendererText.UnderlineSet'>
+</member>
+
+<member name='CellRendererText.Variant'>
 </member>
 
 <member name='CellRendererText.VariantSet'>

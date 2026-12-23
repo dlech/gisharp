@@ -1,0 +1,87 @@
+<declaration>
+
+<member name='FileLauncher.AlwaysAsk'>
+<summary>
+Returns whether to ask the user which app to use.
+</summary>
+</member>
+
+<member name='FileLauncher.File'>
+<summary>
+Gets the file that will be opened.
+</summary>
+</member>
+
+<member name='FileLauncher.Writable'>
+<summary>
+Returns whether to make the file writable for the handler.
+</summary>
+</member>
+
+<member name='FileLauncher.FileLauncher(GISharp.Lib.Gio.IFile?)'>
+<summary>
+Creates a new `GtkFileLauncher` object.
+</summary>
+<param name="file">
+the file to open
+</param>
+</member>
+
+<member name='FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Launches an application to open the file.
+</summary>
+<remarks>
+<para>
+This may present an app chooser dialog to the user.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileLauncher.OpenContainingFolderAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Launches a file manager to show the file in its parent directory.
+</summary>
+<remarks>
+<para>
+This is only supported for native files. It will fail if <c>file</c>
+is e.g. a http:// uri.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='FileLauncher'>
+<summary>
+Asynchronous API to open a file with an application.
+</summary>
+<remarks>
+<para>
+`GtkFileLauncher` collects the arguments that are needed to open the file.
+</para>
+<para>
+Depending on system configuration, user preferences and available APIs, this
+may or may not show an app chooser dialog or launch the default application
+right away.
+</para>
+<para>
+The operation is started with the <see cref="FileLauncher.LaunchAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/> function.
+</para>
+<para>
+To launch uris that don't represent files, use <see cref="UriLauncher"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

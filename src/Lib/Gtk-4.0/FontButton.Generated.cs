@@ -122,6 +122,14 @@ namespace GISharp.Lib.Gtk
             public string? Font { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font", value); }
 
             /// <summary>
+            /// The font description as a `PangoFontDescription`.
+            /// </summary>
+            [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+            [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+            [GISharp.Runtime.GProperty("font-desc")]
+            public GISharp.Lib.Pango.FontDescription? FontDesc { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font-desc", value); }
+
+            /// <summary>
             /// The language for which the font features were selected.
             /// </summary>
             [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
@@ -668,6 +676,12 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [GISharp.Runtime.GPropertyAttribute("font")]
         public string? Font { get => (string?)GetProperty("font")!; set => SetProperty("font", value); }
+
+        /// <inheritdoc />
+        [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]
+        [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
+        [GISharp.Runtime.GPropertyAttribute("font-desc")]
+        public GISharp.Lib.Pango.FontDescription? FontDesc { get => (GISharp.Lib.Pango.FontDescription?)GetProperty("font-desc")!; set => SetProperty("font-desc", value); }
 
         /// <inheritdoc />
         [System.ObsoleteAttribute("Use [class@Gtk.FontDialog] and [class@Gtk.FontDialogButton] instead")]

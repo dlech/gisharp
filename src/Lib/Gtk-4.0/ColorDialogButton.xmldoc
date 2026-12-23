@@ -1,0 +1,89 @@
+<declaration>
+
+<member name='ColorDialogButton.Dialog'>
+<summary>
+Returns the `GtkColorDialog` of this instance.
+</summary>
+</member>
+
+<member name='ColorDialogButton.Rgba'>
+<summary>
+Returns the color of the button.
+</summary>
+<remarks>
+<para>
+This function is what should be used to obtain
+the color that was chosen by the user. To get
+informed about changes, listen to "notify::rgba".
+</para>
+</remarks>
+</member>
+
+<member name='ColorDialogButton.ColorDialogButton(GISharp.Lib.Gtk.ColorDialog?)'>
+<summary>
+Creates a new `GtkColorDialogButton` with the
+given `GtkColorDialog`.
+</summary>
+<remarks>
+<para>
+You can pass `NULL` to this function and set a `GtkColorDialog`
+later. The button will be insensitive until that happens.
+</para>
+</remarks>
+<param name="dialog">
+the `GtkColorDialog` to use
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when the color dialog button is activated.
+</summary>
+<remarks>
+<para>
+The `::activate` signal on `GtkColorDialogButton` is an action signal
+and emitting it causes the button to pop up its dialog.
+</para>
+</remarks>
+<param name="colorDialogButton">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='ColorDialogButton.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ColorDialogButton'>
+<summary>
+Opens a color chooser dialog to select a color.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="color-button-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkColorDialogButton" src="color-button.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It is suitable widget for selecting a color in a preference dialog.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+colorbutton
+╰── button.color
+    ╰── [content]
+```
+</para>
+<para>
+`GtkColorDialogButton` has a single CSS node with name colorbutton which
+contains a button node. To differentiate it from a plain `GtkButton`,
+it gets the .color style class.
+</para>
+</remarks>
+</member>
+
+</declaration>

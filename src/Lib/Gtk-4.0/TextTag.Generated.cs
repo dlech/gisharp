@@ -89,6 +89,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("font")]
         public string? Font { get => (string?)GetProperty("font")!; set => SetProperty("font", value); }
 
+        /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.FontDesc']/*" />
+        [GISharp.Runtime.GPropertyAttribute("font-desc")]
+        public GISharp.Lib.Pango.FontDescription? FontDesc { get => (GISharp.Lib.Pango.FontDescription?)GetProperty("font-desc")!; set => SetProperty("font-desc", value); }
+
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.FontFeatures']/*" />
         [GISharp.Runtime.GPropertyAttribute("font-features")]
         public string? FontFeatures { get => (string?)GetProperty("font-features")!; set => SetProperty("font-features", value); }
@@ -275,6 +279,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("size-set")]
         public bool SizeSet { get => (bool)GetProperty("size-set")!; set => SetProperty("size-set", value); }
 
+        /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.Stretch']/*" />
+        [GISharp.Runtime.GPropertyAttribute("stretch")]
+        public GISharp.Lib.Pango.Stretch Stretch { get => (GISharp.Lib.Pango.Stretch)GetProperty("stretch")!; set => SetProperty("stretch", value); }
+
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.StretchSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("stretch-set")]
         public bool StretchSet { get => (bool)GetProperty("stretch-set")!; set => SetProperty("stretch-set", value); }
@@ -294,6 +302,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.StrikethroughSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("strikethrough-set")]
         public bool StrikethroughSet { get => (bool)GetProperty("strikethrough-set")!; set => SetProperty("strikethrough-set", value); }
+
+        /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.Style']/*" />
+        [GISharp.Runtime.GPropertyAttribute("style")]
+        public GISharp.Lib.Pango.Style Style { get => (GISharp.Lib.Pango.Style)GetProperty("style")!; set => SetProperty("style", value); }
 
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.StyleSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("style-set")]
@@ -318,6 +330,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.UnderlineSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("underline-set")]
         public bool UnderlineSet { get => (bool)GetProperty("underline-set")!; set => SetProperty("underline-set", value); }
+
+        /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.Variant']/*" />
+        [GISharp.Runtime.GPropertyAttribute("variant")]
+        public GISharp.Lib.Pango.Variant Variant { get => (GISharp.Lib.Pango.Variant)GetProperty("variant")!; set => SetProperty("variant", value); }
 
         /// <include file="TextTag.xmldoc" path="declaration/member[@name='TextTag.VariantSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("variant-set")]
@@ -496,6 +512,12 @@ namespace GISharp.Lib.Gtk
             /// </remarks>
             [GISharp.Runtime.GProperty("font")]
             public string? Font { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font", value); }
+
+            /// <summary>
+            /// Font description as a `PangoFontDescription`.
+            /// </summary>
+            [GISharp.Runtime.GProperty("font-desc")]
+            public GISharp.Lib.Pango.FontDescription? FontDesc { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "font-desc", value); }
 
             /// <summary>
             /// OpenType font features, as a string.
@@ -834,6 +856,17 @@ namespace GISharp.Lib.Gtk
             public bool SizeSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "size-set", value); }
 
             /// <summary>
+            /// Font stretch as a `PangoStretch`, e.g. %PANGO_STRETCH_CONDENSED.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %PANGO_STRETCH_NORMAL.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("stretch")]
+            public GISharp.Lib.Pango.Stretch Stretch { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "stretch", value); }
+
+            /// <summary>
             /// Whether the `stretch` property is set.
             /// </summary>
             [GISharp.Runtime.GProperty("stretch-set")]
@@ -867,6 +900,17 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("strikethrough-set")]
             public bool StrikethroughSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "strikethrough-set", value); }
+
+            /// <summary>
+            /// Font style as a `PangoStyle`, e.g. %PANGO_STYLE_ITALIC.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %PANGO_STYLE_NORMAL.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("style")]
+            public GISharp.Lib.Pango.Style Style { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "style", value); }
 
             /// <summary>
             /// Whether the `style` property is set.
@@ -913,6 +957,17 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("underline-set")]
             public bool UnderlineSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "underline-set", value); }
+
+            /// <summary>
+            /// Font variant as a `PangoVariant`, e.g. %PANGO_VARIANT_SMALL_CAPS.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %PANGO_VARIANT_NORMAL.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("variant")]
+            public GISharp.Lib.Pango.Variant Variant { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "variant", value); }
 
             /// <summary>
             /// Whether the `variant` property is set.

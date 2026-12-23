@@ -36,9 +36,9 @@ Gets the child widget of this instance.
 </summary>
 <remarks>
 <para>
-If the scrolled window automatically added a <c>Gtk.Viewport</c>, this
+If the scrolled window automatically added a <see cref="Viewport"/>, this
 function will return the viewport widget, and you can retrieve its child
-using <c>Gtk.Viewport.get_child</c>.
+using <see cref="Viewport.Child"/>.
 </para>
 </remarks>
 </member>
@@ -365,7 +365,7 @@ associated adjustments, and optionally draws a frame around the child.
 <para>
 Widgets with native scrolling support, i.e. those whose classes implement
 the <see cref="IScrollable"/> interface, are added directly. For other types
-of widget, the class <c>Gtk.Viewport</c> acts as an adaptor, giving
+of widget, the class <see cref="Viewport"/> acts as an adaptor, giving
 scrollability to other widgets. <see cref="ScrolledWindow.Child"/>
 intelligently accounts for whether or not the added child is a `GtkScrollable`.
 If it isn’t, then it wraps the child in a `GtkViewport`. Therefore, you can
@@ -380,7 +380,7 @@ Unless <see cref="ScrolledWindow.HscrollbarPolicy"/> and
 around its child. The scroll position of the child, and if applicable the
 scrollbars, is controlled by the <see cref="ScrolledWindow.Hadjustment"/>
 and <see cref="ScrolledWindow.Vadjustment"/> that are associated with the
-`GtkScrolledWindow`. See the docs on <c>Gtk.Scrollbar</c> for the details,
+`GtkScrolledWindow`. See the docs on <see cref="Scrollbar"/> for the details,
 but note that the “step_increment” and “page_increment” fields are only
 effective if the policy causes scrollbars to be present.
 </para>

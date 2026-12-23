@@ -31,7 +31,7 @@ The level of granularity for the font selection.
 <remarks>
 <para>
 Depending on this value, the `PangoFontDescription` that
-is returned by <c>Gtk.FontDialogButton.get_font_desc</c>
+is returned by <see cref="FontDialogButton.FontDesc"/>
 will have more or less fields set.
 </para>
 </remarks>

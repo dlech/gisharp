@@ -1,0 +1,105 @@
+<declaration>
+
+<member name='EditableLabel.Editing'>
+<summary>
+Returns whether the label is currently in “editing mode”.
+</summary>
+</member>
+
+<member name='EditableLabel.EditableLabel(string)'>
+<summary>
+Creates a new `GtkEditableLabel` widget.
+</summary>
+<param name="str">
+the text for the label
+</param>
+</member>
+
+<member name='EditableLabel.StartEditing()'>
+<summary>
+Switches the label into “editing mode”.
+</summary>
+</member>
+
+<member name='EditableLabel.StopEditing(bool)'>
+<summary>
+Switches the label out of “editing mode”.
+</summary>
+<remarks>
+<para>
+If <paramref name="commit"/> is <c>true</c>, the resulting text is kept as the
+<see cref="IEditable.Text"/> property value, otherwise the
+resulting text is discarded and the label will keep its
+previous <see cref="IEditable.Text"/> property value.
+</para>
+</remarks>
+<param name="commit">
+whether to set the edited text on the label
+</param>
+</member>
+
+<member name='EditableLabel'>
+<summary>
+Allows users to edit the displayed text by switching to an “edit mode”.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="editable-label-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkEditableLabel" src="editable-label.png"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`GtkEditableLabel` does not have API of its own, but it
+implements the <see cref="IEditable"/> interface.
+</para>
+<para>
+The default bindings for activating the edit mode is
+to click or press the Enter key. The default bindings
+for leaving the edit mode are the Enter key (to save
+the results) or the Escape key (to cancel the editing).
+</para>
+<para>
+# Shortcuts and Gestures
+</para>
+<para>
+`GtkEditableLabel` supports the following keyboard shortcuts:
+</para>
+<para>
+- &lt;kbd&gt;Enter&lt;/kbd&gt; starts editing.
+- &lt;kbd&gt;Escape&lt;/kbd&gt; stops editing.
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkEditableLabel` defines a set of built-in actions:
+</para>
+<para>
+- `editing.starts` switches the widget into editing mode.
+- `editing.stop` switches the widget out of editing mode.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+editablelabel[.editing]
+╰── stack
+    ├── label
+    ╰── text
+```
+</para>
+<para>
+`GtkEditableLabel` has a main node with the name editablelabel.
+When the entry is in editing mode, it gets the .editing style
+class.
+</para>
+<para>
+For all the subnodes added to the text node in various situations,
+see <see cref="Text"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

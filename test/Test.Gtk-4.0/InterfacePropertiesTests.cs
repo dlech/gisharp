@@ -193,7 +193,12 @@ namespace GISharp.Test.Gtk
                     }
                 }
             }
-            Assert.That(missing, Is.Empty);
+            // (a class can't have a member of its own name)
+            string[] clashes =
+                ofAssembly == typeof(Box)
+                    ? ["Text: IEditable.get_Text", "Text: IEditable.set_Text"]
+                    : [];
+            Assert.That(missing, Is.EquivalentTo(clashes));
             Assert.That(count, Is.AtLeast(atLeast));
         }
     }

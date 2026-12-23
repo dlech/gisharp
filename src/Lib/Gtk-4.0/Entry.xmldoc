@@ -282,6 +282,13 @@ See also: <see cref="Editable.extension(IEditable).Alignment"/>
 </remarks>
 </member>
 
+<member name='Entry.Buffer'>
+<summary>
+Get the `GtkEntryBuffer` object which holds the text for
+this widget.
+</summary>
+</member>
+
 <member name='Entry.Completion'>
 <summary>
 Returns the auxiliary completion object currently
@@ -386,7 +393,7 @@ Retrieves the current length of the text in this instance.
 <remarks>
 <para>
 This is equivalent to getting this instance's `GtkEntryBuffer`
-and calling <c>Gtk.EntryBuffer.get_length</c> on it.
+and calling <see cref="EntryBuffer.Length"/> on it.
 </para>
 </remarks>
 </member>
@@ -409,6 +416,15 @@ The default value is <c>true</c>.
 <summary>
 Creates a new entry.
 </summary>
+</member>
+
+<member name='Entry.Entry(GISharp.Lib.Gtk.EntryBuffer)'>
+<summary>
+Creates a new entry with the specified text buffer.
+</summary>
+<param name="buffer">
+The buffer to use for the new `GtkEntry`.
+</param>
 </member>
 
 <member name='ActivateSignalHandler'>
@@ -970,7 +986,7 @@ The node has the style class .pulse when the shown progress is pulsing.
 </para>
 <para>
 For all the subnodes added to the text node in various situations,
-see <c>Gtk.Text</c>.
+see <see cref="Text"/>.
 </para>
 <para>
 # GtkEntry as GtkBuildable

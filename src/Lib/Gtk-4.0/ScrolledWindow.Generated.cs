@@ -109,7 +109,7 @@ namespace GISharp.Lib.Gtk
             /// <para>
             /// When setting this property, if the child widget does not implement
             /// <see cref="IScrollable"/>, the scrolled window will add the child to
-            /// a <c>Gtk.Viewport</c> and then set the viewport as the child.
+            /// a <see cref="Viewport"/> and then set the viewport as the child.
             /// </para>
             /// </remarks>
             [GISharp.Runtime.GProperty("child")]
