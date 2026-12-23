@@ -10,6 +10,7 @@ namespace GISharp.Lib.GLib
 #pragma warning restore CA2255
         internal static void Register()
         {
+            GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(GISharp.Lib.GLib.PollFD), static () => default(GISharp.Lib.GLib.PollFD));
             GISharp.Runtime.GTypeRegistry.Register("GArray", typeof(GISharp.Lib.GLib.Array), static () => GISharp.Lib.GLib.Array._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GByteArray", typeof(GISharp.Lib.GLib.ByteArray), static () => GISharp.Lib.GLib.ByteArray._GType, static (handle, ownership) => new GISharp.Lib.GLib.ByteArray(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GBytes", typeof(GISharp.Lib.GLib.Bytes), static () => GISharp.Lib.GLib.Bytes._GType, static (handle, ownership) => new GISharp.Lib.GLib.Bytes(handle, ownership));

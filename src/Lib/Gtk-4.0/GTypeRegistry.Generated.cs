@@ -175,6 +175,8 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.Gtk.TreeViewColumn.__RegisterTreeViewColumnSignalCallbacks();
             GISharp.Lib.Gtk.Widget.__RegisterWidgetSignalCallbacks();
             GISharp.Lib.Gtk.Window.__RegisterWindowSignalCallbacks();
+            GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(GISharp.Lib.Gtk.TextIter), static () => default(GISharp.Lib.Gtk.TextIter));
+            GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(GISharp.Lib.Gtk.TreeIter), static () => default(GISharp.Lib.Gtk.TreeIter));
             GISharp.Runtime.GTypeRegistry.Register("GtkAboutDialog", typeof(GISharp.Lib.Gtk.AboutDialog), static () => GISharp.Lib.Gtk.AboutDialog._GType, static (handle, ownership) => new GISharp.Lib.Gtk.AboutDialog(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkAccessible", typeof(GISharp.Lib.Gtk.IAccessible), static () => GISharp.Lib.Gtk.IAccessible._GType, static (handle, ownership) => new GISharp.Lib.Gtk.IAccessible.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkAccessibleAutocomplete", typeof(GISharp.Lib.Gtk.AccessibleAutocomplete), static () => GISharp.Lib.Gtk.AccessibleAutocompleteExtensions._GType, null);

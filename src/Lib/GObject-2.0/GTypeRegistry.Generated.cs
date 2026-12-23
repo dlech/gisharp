@@ -15,6 +15,7 @@ namespace GISharp.Lib.GObject
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.GObject.BindingGroup), new string[] { "source" }, new string[] { "Source" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.GObject.SignalGroup), new string[] { "target", "target-type" }, new string[] { "Target", "TargetType" });
             GISharp.Lib.GObject.SignalGroup.__RegisterSignalGroupSignalCallbacks();
+            GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(GISharp.Lib.GObject.Value), static () => default(GISharp.Lib.GObject.Value));
             GISharp.Runtime.GTypeRegistry.Register("GBinding", typeof(GISharp.Lib.GObject.Binding), static () => GISharp.Lib.GObject.Binding._GType, static (handle, ownership) => new GISharp.Lib.GObject.Binding(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GBindingFlags", typeof(GISharp.Lib.GObject.BindingFlags), static () => GISharp.Lib.GObject.BindingFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GBindingGroup", typeof(GISharp.Lib.GObject.BindingGroup), static () => GISharp.Lib.GObject.BindingGroup._GType, static (handle, ownership) => new GISharp.Lib.GObject.BindingGroup(handle, ownership));
