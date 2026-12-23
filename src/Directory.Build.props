@@ -19,4 +19,48 @@
   <ItemGroup Condition="'$(MSBuildProjectName)' != 'Analyzers'">
     <AssemblyAttribute Include="System.Runtime.CompilerServices.DisableRuntimeMarshallingAttribute" />
   </ItemGroup>
+
+  <!--
+    The NuGet packages: one of each library (`dotnet pack GISharp.slnx`), named
+    after its assembly. The analyzers have none of their own: they are in the
+    package of GObject-2.0, which every library that has GObject classes needs.
+  -->
+  <PropertyGroup>
+    <!-- the version of all the packages (doc/articles/getting-started.md
+         names it too, and test/package-smoke.sh checks that) -->
+    <Version>0.1.0-preview.1</Version>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MSBuildProjectName)' != 'Analyzers'">
+    <IsPackable>true</IsPackable>
+    <Authors>GISharp contributors</Authors>
+    <Description>.NET bindings of the GLib and GTK libraries (GISharp): $(MSBuildProjectName).</Description>
+    <PackageTags>glib;gobject;gtk;gtk4;bindings</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/dlech/gisharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dlech/gisharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+  <!-- (paths of the repository in the symbols and the assemblies, not of the
+       machine that built them; the root comes from git) -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' And Exists('$(MSBuildThisFileDirectory)../.git')">
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' != 'Analyzers'">
+    <None
+      Include="$(MSBuildThisFileDirectory)PACKAGE.md"
+      Pack="true"
+      PackagePath="/"
+      Visible="false"
+    />
+    <!-- (the MIT license asks for its text in all copies) -->
+    <None
+      Include="$(MSBuildThisFileDirectory)../LICENSE.txt"
+      Pack="true"
+      PackagePath="/"
+      Visible="false"
+    />
+  </ItemGroup>
 </Project>

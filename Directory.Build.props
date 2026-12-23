@@ -7,5 +7,7 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <!-- the recommended code analysis rules; exceptions are in .editorconfig -->
     <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- only the libraries are NuGet packages (src/Directory.Build.props) -->
+    <IsPackable>false</IsPackable>
   </PropertyGroup>
 </Project>
