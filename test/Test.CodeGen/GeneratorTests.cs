@@ -1935,6 +1935,39 @@ namespace GISharp.Test.CodeGen
         // argument; not of a type that isn't a GLib container)
         // (of a type without a GType that has a constructor of a handle, its
         // factory; not of one without, an abstract one or a static one)
+        // (of an interface with a nested proxy, the class that the proxy
+        // derives from)
+        [Test]
+        public void TestRegistrationOfProxyBase()
+        {
+            var unit = Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseCompilationUnit(
+                """
+                namespace N
+                {
+                    [GISharp.Runtime.GTypeAttribute("NI", IsProxyForUnmanagedType = true)]
+                    public partial interface I
+                    {
+                        internal sealed class Proxy : GISharp.Lib.Gtk.Widget, N.I
+                        {
+                            public Proxy(System.IntPtr handle, GISharp.Runtime.Transfer ownership) : base(handle, ownership)
+                            {
+                            }
+                        }
+                    }
+                }
+                """
+            );
+            Assert.That(
+                unit.GetGTypeRegistrations(),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GISharp.Runtime.GTypeRegistry.Register(\"NI\", typeof(N.I), null, static (handle, ownership) => new N.I.Proxy(handle, ownership), typeof(GISharp.Lib.Gtk.Widget));",
+                    }
+                )
+            );
+        }
+
         [Test]
         public void TestRegistrationOfFactoryWithoutGType()
         {

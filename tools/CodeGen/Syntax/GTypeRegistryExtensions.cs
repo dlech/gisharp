@@ -80,7 +80,13 @@ namespace GISharp.CodeGen.Syntax
                             ? $"static (handle, ownership) => new {typeName}.Proxy(handle, ownership)"
                         : "null";
 
-                    yield return $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory});";
+                    // (of an interface or abstract class, the class that
+                    // its proxy derives from: not by reflection, which
+                    // NativeAOT can break)
+                    var proxyBase = GetNestedProxyBase(type);
+                    yield return proxyBase is null
+                        ? $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory});"
+                        : $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory}, typeof({proxyBase}));";
 
                     // (of a struct, a boxed default value of it, which a
                     // copy of a boxed value is read into: not made by
@@ -238,6 +244,18 @@ namespace GISharp.CodeGen.Syntax
             && declaration
                 .Members.OfType<ClassDeclarationSyntax>()
                 .Any(c => c.Identifier.ValueText == "Proxy");
+
+        // the class that the nested Proxy class (see HasNestedProxy())
+        // derives from: the first of its base list, which the generated code
+        // writes fully qualified
+        static string? GetNestedProxyBase(BaseTypeDeclarationSyntax type) =>
+            HasNestedProxy(type)
+                ? ((TypeDeclarationSyntax)type)
+                    .Members.OfType<ClassDeclarationSyntax>()
+                    .First(c => c.Identifier.ValueText == "Proxy")
+                    .BaseList?.Types.FirstOrDefault()
+                    ?.Type.ToString()
+                : null;
 
         static bool DeclaresGType(TypeDeclarationSyntax type) =>
             type

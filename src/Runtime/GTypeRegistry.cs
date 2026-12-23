@@ -29,11 +29,15 @@ namespace GISharp.Runtime
         /// type system if needed), or <c>null</c> if unknown.</param>
         /// <param name="Factory">Creates a proxy for an unmanaged instance, or
         /// <c>null</c> if the type can't be instantiated.</param>
+        /// <param name="ProxyBase">Of an interface (or abstract class), the
+        /// class that the proxy that <paramref name="Factory"/> creates
+        /// derives from (e.g. its prerequisite class), or <c>null</c>.</param>
         public sealed record Entry(
             string Name,
             Type Type,
             Func<GType>? GetGType,
-            Func<IntPtr, Transfer, IOpaque>? Factory
+            Func<IntPtr, Transfer, IOpaque>? Factory,
+            Type? ProxyBase = null
         );
 
         static readonly ConcurrentDictionary<string, Entry> byName = new(StringComparer.Ordinal);
@@ -48,9 +52,23 @@ namespace GISharp.Runtime
             Type type,
             Func<GType>? getGType,
             Func<IntPtr, Transfer, IOpaque>? factory
+        ) => Register(name, type, getGType, factory, null);
+
+        /// <summary>
+        /// For generated code only: of an interface (or abstract class), with
+        /// the class that its proxy derives from (see
+        /// <see cref="Entry.ProxyBase"/>).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void Register(
+            string name,
+            Type type,
+            Func<GType>? getGType,
+            Func<IntPtr, Transfer, IOpaque>? factory,
+            Type? proxyBase
         )
         {
-            var added = TryRegister(name, type, getGType, factory, out _);
+            var added = TryRegister(name, type, getGType, factory, proxyBase, out _);
             Debug.Assert(added, $"GType '{name}' or type {type} is registered more than once");
         }
 
@@ -75,6 +93,22 @@ namespace GISharp.Runtime
             Func<GType>? getGType,
             Func<IntPtr, Transfer, IOpaque>? factory,
             [NotNullWhen(false)] out Entry? existing
+        ) => TryRegister(name, type, getGType, factory, null, out existing);
+
+        /// <summary>
+        /// For generated code only: <see cref="TryRegister(string, Type,
+        /// Func{GType}?, Func{IntPtr, Transfer, IOpaque}?, out Entry?)"/> with
+        /// the class that the proxy of an interface (or abstract class)
+        /// derives from (see <see cref="Entry.ProxyBase"/>).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static bool TryRegister(
+            string name,
+            Type type,
+            Func<GType>? getGType,
+            Func<IntPtr, Transfer, IOpaque>? factory,
+            Type? proxyBase,
+            [NotNullWhen(false)] out Entry? existing
         )
         {
             // (one at a time: a name or a type registered is registered with
@@ -87,7 +121,7 @@ namespace GISharp.Runtime
                 {
                     return false;
                 }
-                var entry = new Entry(name, type, getGType, factory);
+                var entry = new Entry(name, type, getGType, factory, proxyBase);
                 byName[name] = entry;
                 byType[type] = entry;
             }
