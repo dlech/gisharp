@@ -770,7 +770,7 @@ namespace GISharp.Test.Analyzers
                 )
             );
             // (the name of the C# property, as the runtime registers it)
-            Assert.That(s, Does.Contain(Strip("With(__values, \"Label\", value)")));
+            Assert.That(s, Does.Contain(Strip("With(__values, \"label\", value)")));
             // (it has no member, but its name is the runtime's by reflection)
             Assert.That(s, Does.Not.Contain(Strip("With(__values, \"hidden\"")));
             Assert.That(s, Does.Contain(Strip("case \"hidden\": return false;")));
@@ -780,7 +780,7 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(
                 s,
-                Does.Contain(Strip("case \"Label\": value.Set(this.@Label); return true;"))
+                Does.Contain(Strip("case \"label\": value.Set(this.@Label); return true;"))
             );
             // (Object has none, so it hides none)
             Assert.That(s, Does.Contain(Strip("public struct ConstructProperties")));

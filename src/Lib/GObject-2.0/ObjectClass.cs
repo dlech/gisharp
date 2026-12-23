@@ -389,8 +389,37 @@ namespace GISharp.Lib.GObject
             IntPtr classStruct,
             uint propertyId,
             ParamSpec pspec
+        ) => InstallManagedProperty(classStruct, propertyId, pspec, null);
+
+        /// <summary>
+        /// For generated code only: installs a property of a class defined in
+        /// C#, in its class init, whose name is derived from its C# name,
+        /// <paramref name="derivedFrom"/>, with a warning if a parent has one
+        /// of the name (which GISharp.Analyzers reports only of a parent's
+        /// that C# has).
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void InstallManagedProperty(
+            IntPtr classStruct,
+            uint propertyId,
+            ParamSpec pspec,
+            string? derivedFrom
         )
         {
+            if (derivedFrom is not null)
+            {
+                var name_ = (byte*)Marshal.StringToCoTaskMemUTF8(pspec.Name);
+                var existing = g_object_class_find_property((UnmanagedStruct*)classStruct, name_);
+                Marshal.FreeCoTaskMem((IntPtr)name_);
+                if (existing is not null)
+                {
+                    // (no exception: a later version of a library may add a
+                    // property of the name)
+                    Log.Warning(
+                        $"The property '{derivedFrom}' of a class defined in C# has the GObject name '{pspec.Name}', derived from its C# name, which a parent has too: it replaces the parent's for GLib. Give it a name of its own: [GProperty(\"other-name\")]"
+                    );
+                }
+            }
             g_object_class_install_property(
                 (UnmanagedStruct*)classStruct,
                 propertyId,

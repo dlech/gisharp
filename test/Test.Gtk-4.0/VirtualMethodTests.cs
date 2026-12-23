@@ -140,7 +140,7 @@ namespace GISharp.Test.Gtk
             using var obj = new Notifying();
             var notified = 0;
             obj.NotifySignal += (_, _) => notified++;
-            obj.Notify("Number");
+            obj.Notify("number");
             Assert.That(obj.Notified, Is.EqualTo(1));
             Assert.That(notified, Is.EqualTo(1));
         }

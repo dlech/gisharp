@@ -168,13 +168,13 @@ namespace GISharp.Test.GObject
             using var obj = TestObjectPropertiesBase.New();
             // check if setting properties from unmanged code works
             Assume.That(obj.IntValue, Is.EqualTo(0));
-            obj.SetProperty(nameof(obj.IntValue), 1);
+            obj.SetProperty("int-value", 1);
             Assert.That(obj.IntValue, Is.EqualTo(1));
 
             // also make sure that non-GTypes get boxed
             Assume.That(obj.ObjectProperty, Is.Null);
             var expectedObj = new object();
-            obj.SetProperty(nameof(obj.ObjectProperty), new Boxed<object?>(expectedObj));
+            obj.SetProperty("object-property", new Boxed<object?>(expectedObj));
             Assert.That(obj.ObjectProperty?.Value, Is.SameAs(expectedObj));
         }
 
@@ -185,7 +185,7 @@ namespace GISharp.Test.GObject
             // the new keyword does not override a property, just hides it...
 
             Assume.That(obj.IntValue, Is.EqualTo(0));
-            obj.SetProperty(nameof(obj.IntValue), 1);
+            obj.SetProperty("int-value", 1);
             Assert.That(obj.IntValue, Is.EqualTo(1));
 
             Assert.That(((TestObjectPropertiesBase)obj).IntValue, Is.EqualTo(0));
@@ -194,8 +194,8 @@ namespace GISharp.Test.GObject
                 TypeClass.Get(typeof(TestObjectPropertiesBase).ToGType());
             using var subclassObjClass = (ObjectClass)
                 TypeClass.Get(typeof(TestObjectPropertiesSubclass).ToGType());
-            using (var baseIntValueProp = baseObjClass.FindProperty(nameof(obj.IntValue))!)
-            using (var subclassIntValueProp = subclassObjClass.FindProperty(nameof(obj.IntValue))!)
+            using (var baseIntValueProp = baseObjClass.FindProperty("int-value")!)
+            using (var subclassIntValueProp = subclassObjClass.FindProperty("int-value")!)
             {
                 // ...so ParamSpecs should not be the same
                 Assert.That(
@@ -236,9 +236,9 @@ namespace GISharp.Test.GObject
             // a change, once, in C# or by GLib, and not of the same value
             obj.IntValue = 1;
             obj.IntValue = 1;
-            obj.SetProperty(nameof(obj.IntValue), 1);
+            obj.SetProperty("int-value", 1);
             Assert.That(names, Is.EqualTo(new[] { nameof(obj.IntValue) }));
-            obj.SetProperty(nameof(obj.IntValue), 2);
+            obj.SetProperty("int-value", 2);
             Assert.That(obj.IntValue, Is.EqualTo(2));
             Assert.That(names, Has.Count.EqualTo(2));
             names.Clear();
@@ -250,7 +250,7 @@ namespace GISharp.Test.GObject
 
             // also make sure changing the property from unmanged code
             // notifies and that it only notifies once
-            obj.SetProperty(nameof(obj.DoubleValue), 1.0);
+            obj.SetProperty("double-value", 1.0);
             Assert.That(notificationCount, Is.EqualTo(2));
             Assert.That(names, Is.All.EqualTo(nameof(obj.DoubleValue)));
         }
@@ -661,7 +661,7 @@ namespace GISharp.Test.GObject
                 set
                 {
                     _DoubleValue = value;
-                    Notify(nameof(DoubleValue));
+                    Notify("double-value");
                 }
             }
 
@@ -677,7 +677,8 @@ namespace GISharp.Test.GObject
         [GType]
         sealed partial class TestObjectPropertiesSubclass : TestObjectPropertiesBase
         {
-            [GProperty]
+            // (the parent's name, given: derived, it is GI1205)
+            [GProperty("int-value")]
             public new partial int IntValue { get; set; }
 
             // PropertyAttribute is inherited, so GObject property name will be "bool-value"

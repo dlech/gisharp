@@ -39,10 +39,10 @@ public sealed partial class TemperatureDisplay : Box
         // (of the default value, of which there is no notify)
         Freezing = Temperature <= 0;
         // (a string property to a string property: no transform)
-        BindProperty("Caption", captionLabel, "label", BindingFlags.SyncCreate);
+        BindProperty("caption", captionLabel, "label", BindingFlags.SyncCreate);
         // (a double to a string, formatted: a transform)
         BindProperty(
-            "Temperature",
+            "temperature",
             valueLabel,
             "label",
             BindingFlags.SyncCreate,
@@ -59,7 +59,7 @@ public sealed partial class TemperatureDisplay : Box
     protected override void DoNotify(ParamSpec pspec)
     {
         base.DoNotify(pspec);
-        if (pspec.Name == "Temperature")
+        if (pspec.Name == "temperature")
         {
             Freezing = Temperature <= 0;
         }

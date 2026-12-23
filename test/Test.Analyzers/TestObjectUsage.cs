@@ -962,8 +962,23 @@ namespace GISharp.Test.Analyzers
             ],
             ["CompilationUnderscore", "A", "x_y", "x_y A.ConstructProperties.Other"],
             ["CompilationNoSuchName", "A", "other", null],
-            ["CompilationUnnamed", "A", "MyValue", "MyValue A.ConstructProperties.MyValue"],
-            ["CompilationUnnamedOtherName", "A", "my-value", null],
+            ["CompilationUnnamed", "A", "my-value", "my-value A.ConstructProperties.MyValue"],
+            ["CompilationUnnamedOtherName", "A", "MyValue", null],
+            // (a ConstructProperties written by hand has no names)
+            [
+                "LibraryHandWritten",
+                "L.LibHand",
+                "max-value",
+                "max-value L.LibHand.ConstructProperties.MaxValue",
+            ],
+            ["LibraryHandWrittenOtherName", "L.LibHand", "MaxValue", null],
+            [
+                "CompilationCopiedOfHandWritten",
+                "H",
+                "max-value",
+                "max-value H.ConstructProperties.MaxValue",
+            ],
+            ["CompilationCopiedOfHandWrittenOtherName", "H", "MaxValue", null],
             [
                 "CompilationCopiedOfLibrary",
                 "E2",
@@ -995,6 +1010,28 @@ namespace GISharp.Test.Analyzers
 
                         [GProperty("u_score")]
                         public int UScore { get; set; }
+                    }
+
+                    [GType("TestLibHand")]
+                    public partial class LibHand : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty]
+                        public int MaxValue { get; set; }
+
+                        public LibHand(ConstructProperties properties)
+                            : base(properties.GetValues()) { }
+
+                        public new struct ConstructProperties
+                        {
+                            PropertyValues values;
+
+                            public int MaxValue
+                            {
+                                init => values = PropertyValues.With(values, "max-value", value);
+                            }
+
+                            public PropertyValues GetValues() => values;
+                        }
                     }
 
                     [GType("TestLibEntry")]
@@ -1041,6 +1078,11 @@ namespace GISharp.Test.Analyzers
 
                     [GProperty]
                     public int MyValue { get; set; }
+                }
+
+                [GType("TestByMemberH")]
+                sealed partial class H : L.LibHand
+                {
                 }
 
                 [GType("TestByMemberE2")]

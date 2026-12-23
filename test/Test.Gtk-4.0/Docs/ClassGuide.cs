@@ -22,11 +22,11 @@ public enum Level
 [GType("MyAppTank")]
 public sealed partial class Tank : Object
 {
-    // (GObject name "WaterLevel": the C# name)
+    // (GObject name "water-level": from the C# name)
     [GProperty]
     public partial Level WaterLevel { get; set; }
 
-    // (GObject name "max-volume": the name given)
-    [GProperty("max-volume")]
+    // (GObject name "capacity": the name given)
+    [GProperty("capacity")]
     public partial int MaxVolume { get; set; }
 }

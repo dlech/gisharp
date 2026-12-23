@@ -46,7 +46,7 @@ namespace GISharp.Test.GObject
         public void TestPropertyOfNull()
         {
             using var obj = new FdHolder();
-            obj.SetProperty("Fd", null);
+            obj.SetProperty("fd", null);
             Assert.That(obj.Fd, Is.EqualTo(default(PollFD)));
         }
 

@@ -49,7 +49,7 @@ namespace GISharp.Test.GObject
             using var obj = new Strings();
             Assert.That((string)obj.U, Is.EqualTo("x"));
             Assert.That(obj.F.ToString(), Is.EqualTo("y"));
-            Assert.That(obj.GetProperty("U")?.ToString(), Is.EqualTo("x"));
+            Assert.That(obj.GetProperty("u")?.ToString(), Is.EqualTo("x"));
         }
 
         [GType]
@@ -88,7 +88,7 @@ namespace GISharp.Test.GObject
             // (the parent's [DefaultValue], of the ParamSpec GLib has)
             using var obj = new PartialKid();
             Assert.That(obj.Num, Is.EqualTo(5));
-            Assert.That(obj.GetProperty("Num"), Is.EqualTo(5));
+            Assert.That(obj.GetProperty("num"), Is.EqualTo(5));
             Assert.That(obj.Name, Is.EqualTo("a"));
         }
 
@@ -104,7 +104,7 @@ namespace GISharp.Test.GObject
             obj.Text = a;
             obj.Text = b;
             Assert.That(obj.Text, Is.SameAs(b));
-            Assert.That(names, Is.EqualTo(new[] { "Text" }));
+            Assert.That(names, Is.EqualTo(new[] { "text" }));
             Assert.That(obj.ReadOnly, Is.Zero);
         }
 
@@ -115,7 +115,7 @@ namespace GISharp.Test.GObject
             Assert.That(obj.Number, Is.EqualTo(21.0));
             Assert.That(obj.Count, Is.EqualTo(5));
             Assert.That(obj.Label, Is.EqualTo("abc"));
-            Assert.That(obj.GetProperty("Number"), Is.EqualTo(21.0));
+            Assert.That(obj.GetProperty("number"), Is.EqualTo(21.0));
         }
 
         [Test]
@@ -126,13 +126,13 @@ namespace GISharp.Test.GObject
             obj.NotifySignal += (_, pspec) => names.Add(pspec.Name.ToString());
             obj.Number = 4.0;
             obj.Number = 4.0;
-            Assert.That(names, Is.EqualTo(new[] { "Number" }));
-            obj.SetProperty("Number", 5.0);
-            obj.SetProperty("Number", 5.0);
-            Assert.That(names, Is.EqualTo(new[] { "Number", "Number" }));
+            Assert.That(names, Is.EqualTo(new[] { "number" }));
+            obj.SetProperty("number", 5.0);
+            obj.SetProperty("number", 5.0);
+            Assert.That(names, Is.EqualTo(new[] { "number", "number" }));
             Assert.That(obj.Number, Is.EqualTo(5.0));
             obj.Label = "x";
-            Assert.That(names, Is.EqualTo(new[] { "Number", "Number", "Label" }));
+            Assert.That(names, Is.EqualTo(new[] { "number", "number", "label" }));
         }
 
         [Test]

@@ -75,9 +75,9 @@ namespace GISharp.Test.GObject
             // (a GParamSpecGType: GType's own GType is a gpointer, of
             // which a GParamSpecPointer can't hold a GType)
             using var obj = new TestGTypeProperty();
-            obj.SetProperty("Type", GType.Int);
+            obj.SetProperty("type", GType.Int);
             Assert.That(obj.Type, Is.EqualTo(GType.Int));
-            Assert.That(obj.GetProperty("Type"), Is.EqualTo(GType.Int));
+            Assert.That(obj.GetProperty("type"), Is.EqualTo(GType.Int));
         }
 
         // (the messages of an exception and of its inner ones)
@@ -170,7 +170,7 @@ namespace GISharp.Test.GObject
             Assert.That(subclass.Parent, Is.EqualTo(parent));
             using var obj = new SubclassAsPropertyType();
             using var other = new SubclassAsPropertyType();
-            obj.SetProperty(nameof(obj.Other), other);
+            obj.SetProperty("other", other);
             Assert.That(obj.Other, Is.SameAs(other));
         }
 
@@ -184,7 +184,7 @@ namespace GISharp.Test.GObject
             Assert.That(subclass.Parent, Is.EqualTo(parent));
             using var obj = new SubclassAsPropertyType2();
             using var other = new SubclassAsPropertyType2();
-            obj.SetProperty(nameof(obj.Other), other);
+            obj.SetProperty("other", other);
             Assert.That(obj.Other, Is.SameAs(other));
         }
 
@@ -249,7 +249,7 @@ namespace GISharp.Test.GObject
         public void TestDefaultValueOfOverride()
         {
             using var obj = new WithDefaultValueOfOverride();
-            obj.SetProperty("Number", 2L);
+            obj.SetProperty("number", 2L);
             Assert.That(obj.Number, Is.EqualTo(2));
         }
 
@@ -535,22 +535,22 @@ namespace GISharp.Test.GObject
             // NaN too, as default values (not NaN) and through GObject:
             // without a critical)
             var oclass = (ObjectClass)TypeClass.Get(typeof(TestInfiniteProperties).ToGType());
-            var d = (ParamSpecDouble)oclass.FindProperty("Double");
+            var d = (ParamSpecDouble)oclass.FindProperty("double");
             Assert.That(d.DefaultValue, Is.EqualTo(double.PositiveInfinity));
             Assert.That(d.Minimum, Is.EqualTo(double.NegativeInfinity));
-            var f = (ParamSpecFloat)oclass.FindProperty("Float");
+            var f = (ParamSpecFloat)oclass.FindProperty("float");
             Assert.That(f.DefaultValue, Is.EqualTo(float.NegativeInfinity));
             Assert.That(f.Maximum, Is.EqualTo(float.PositiveInfinity));
             using var obj = new TestInfiniteProperties();
-            obj.SetProperty("Double", double.NegativeInfinity);
-            obj.SetProperty("Float", float.PositiveInfinity);
+            obj.SetProperty("double", double.NegativeInfinity);
+            obj.SetProperty("float", float.PositiveInfinity);
             Assert.That(obj.Double, Is.EqualTo(double.NegativeInfinity));
             Assert.That(obj.Float, Is.EqualTo(float.PositiveInfinity));
-            obj.SetProperty("Double", double.NaN);
-            obj.SetProperty("Float", float.NaN);
+            obj.SetProperty("double", double.NaN);
+            obj.SetProperty("float", float.NaN);
             Assert.That(obj.Double, Is.NaN);
             Assert.That(obj.Float, Is.NaN);
-            Assert.That(obj.GetProperty("Double"), Is.NaN);
+            Assert.That(obj.GetProperty("double"), Is.NaN);
         }
 
         [Test]
@@ -558,8 +558,8 @@ namespace GISharp.Test.GObject
         {
             // (a ParamSpec of C's long, which is 64 bits on LP64, as CLong)
             var oclass = (ObjectClass)TypeClass.Get(typeof(TestCLongProperties).ToGType());
-            var l = (ParamSpecLong)oclass.FindProperty("Long");
-            var u = (ParamSpecULong)oclass.FindProperty("ULong");
+            var l = (ParamSpecLong)oclass.FindProperty("long");
+            var u = (ParamSpecULong)oclass.FindProperty("u-long");
             var windows = OperatingSystem.IsWindows();
             Assert.That(l.Minimum.Value, Is.EqualTo(windows ? int.MinValue : nint.MinValue));
             Assert.That(l.Maximum.Value, Is.EqualTo(windows ? int.MaxValue : nint.MaxValue));
@@ -567,8 +567,8 @@ namespace GISharp.Test.GObject
             Assert.That(u.Maximum.Value, Is.EqualTo(windows ? uint.MaxValue : nuint.MaxValue));
             // (any value of the C# property, through GObject)
             using var obj = new TestCLongProperties();
-            obj.SetProperty("Long", new System.Runtime.InteropServices.CLong(l.Minimum.Value));
-            obj.SetProperty("ULong", new System.Runtime.InteropServices.CULong(u.Maximum.Value));
+            obj.SetProperty("long", new System.Runtime.InteropServices.CLong(l.Minimum.Value));
+            obj.SetProperty("u-long", new System.Runtime.InteropServices.CULong(u.Maximum.Value));
             Assert.That(obj.Long.Value, Is.EqualTo(l.Minimum.Value));
             Assert.That(obj.ULong.Value, Is.EqualTo(u.Maximum.Value));
         }

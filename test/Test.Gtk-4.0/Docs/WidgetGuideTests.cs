@@ -59,8 +59,8 @@ public class WidgetGuideTests
         builder.AddFromString(ReadUi());
         using var window = (Window)builder.GetObject("window")!;
         var display = (TemperatureDisplay)builder.GetObject("display")!;
-        // (the properties that the XML names "Caption" and "Temperature",
-        // the C# names, and a parent's)
+        // (the properties that the XML names "caption" and "temperature",
+        // of the C# names, and a parent's)
         Assert.That(display.Caption, Is.EqualTo("Living room"));
         Assert.That(display.Temperature, Is.EqualTo(21.5));
         Assert.That(display.Spacing, Is.EqualTo(6));
@@ -89,15 +89,15 @@ public class WidgetGuideTests
         display.Temperature = -3;
         Assert.That(display.ShownTemperature, Is.EqualTo("-3.0 °C"));
         Assert.That(display.Freezing, Is.True);
-        display.SetProperty("Temperature", 4.0);
+        display.SetProperty("temperature", 4.0);
         Assert.That(display.ShownTemperature, Is.EqualTo("4.0 °C"));
         Assert.That(display.Freezing, Is.False);
         display.Caption = "Garden";
         Assert.That(display.ShownCaption, Is.EqualTo("Garden"));
-        // (the C# name, also of a property of the class's ConstructProperties)
+        // (the name, also of a property of the class's ConstructProperties)
         Assert.That(
             ((ObjectClass)TypeClass.Get(typeof(TemperatureDisplay).ToGType())).FindProperty(
-                "Caption"
+                "caption"
             ),
             Is.Not.Null
         );

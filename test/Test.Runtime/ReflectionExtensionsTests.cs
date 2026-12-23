@@ -94,6 +94,60 @@ namespace GISharp.Test.Runtime
             public override int R { get; set; }
         }
 
+#pragma warning disable CA1822 // (for their names only)
+        sealed class Names
+        {
+            public int MaxValue => 0;
+            public int URL => 0;
+            public int Url => 0;
+            public int HTMLTitle => 0;
+            public int Html5Title => 0;
+            public int IOStream => 0;
+            public int Level2 => 0;
+            public int X1Y2 => 0;
+            public int Is3D => 0;
+            public int SHA512Hash => 0;
+            public int ULong => 0;
+            public int IDs => 0;
+            public int A => 0;
+            public int maxValue => 0;
+            public int Max_Value => 0;
+            public int max_value => 0;
+        }
+#pragma warning restore CA1822
+
+        // the name of a [GProperty] without one is derived from the C# name
+        [TestCase("MaxValue", "max-value")]
+        [TestCase("URL", "url")]
+        [TestCase("Url", "url")]
+        [TestCase("HTMLTitle", "html-title")]
+        [TestCase("Html5Title", "html5-title")]
+        [TestCase("IOStream", "io-stream")]
+        [TestCase("Level2", "level2")]
+        [TestCase("X1Y2", "x1-y2")]
+        [TestCase("Is3D", "is3-d")]
+        [TestCase("SHA512Hash", "sha512-hash")]
+        [TestCase("ULong", "u-long")]
+        [TestCase("IDs", "i-ds")]
+        [TestCase("A", "a")]
+        [TestCase("maxValue", "max-value")]
+        [TestCase("Max_Value", "max-value")]
+        [TestCase("max_value", "max-value")]
+        public void TestDerivedName(string name, string expected)
+        {
+            Assert.That(
+                typeof(Names).GetProperty(name)!.TryGetGPropertyName(),
+                Is.EqualTo(expected)
+            );
+            // (the words of .NET's policy)
+            Assert.That(
+                System
+                    .Text.Json.JsonNamingPolicy.KebabCaseLower.ConvertName(name)
+                    .Replace('_', '-'),
+                Is.EqualTo(expected)
+            );
+        }
+
         // the GObject name of a property that overrides or implements a
         // GObject property is that one's, which GLib overrides by it (not of
         // its own [GProperty]); of another, of its own [GProperty]

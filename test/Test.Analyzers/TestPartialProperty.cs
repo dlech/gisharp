@@ -82,7 +82,7 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(source, Does.Contain("private double __gs_Number = (double)(21D);"));
             Assert.That(source, Does.Contain("private string __gs_Label = \"abc\";"));
-            Assert.That(source, Does.Contain("this.Notify(\"Number\");"));
+            Assert.That(source, Does.Contain("this.Notify(\"number\");"));
             Assert.That(source, Does.Contain("this.Notify(\"my-name\");"));
             Assert.That(source, Does.Contain("private set { var changed = !"));
             Assert.That(source, Does.Contain("init => this.__gs_Once = value;"));
@@ -440,7 +440,7 @@ namespace GISharp.Test.Analyzers
                             public virtual string Y
                             {
                                 get => y;
-                                set { y = value; Notify("Y"); }
+                                set { y = value; Notify("y"); }
                             }
                             string y = "";
                         }
@@ -633,7 +633,7 @@ namespace GISharp.Test.Analyzers
         )]
         [TestCase(
             "static int Compute() => 5; [GProperty] public int Count { get; set; } = Compute();",
-            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Compute(), 'get => _count;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } }'"
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Compute(), 'get => _count;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"count\"); } }'"
         )]
         [TestCase(
             "const bool Default = true; [GProperty] public bool On { get; set; } = !Default;",
@@ -649,7 +649,7 @@ namespace GISharp.Test.Analyzers
             ""
         )]
         [TestCase(
-            "int count; [GProperty] public int Count { get => count; set { count = value; Notify(\"Count\"); } }",
+            "int count; [GProperty] public int Count { get => count; set { count = value; Notify(\"count\"); } }",
             ""
         )]
         [TestCase(
@@ -662,7 +662,7 @@ namespace GISharp.Test.Analyzers
             ""
         )]
         [TestCase(
-            "static int Compute() => 5; int _count = Compute(); [GProperty] public int Count { get => _count; set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } } }",
+            "static int Compute() => 5; int _count = Compute(); [GProperty] public int Count { get => _count; set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"count\"); } } }",
             ""
         )]
         // (with [DefaultValue], or an initializer of another type, or not a
@@ -678,7 +678,7 @@ namespace GISharp.Test.Analyzers
         [TestCase("[GProperty, DefaultValue((long)5)] public partial long Count { get; set; }", "")]
         [TestCase(
             "static readonly int Five = 5; [GProperty] public int Count { get; set; } = Five;",
-            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Five, 'get => _count;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } }'"
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Five, 'get => _count;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"count\"); } }'"
         )]
         [TestCase(
             "[GProperty] public string Name { get; set; } = string.Empty;",
@@ -697,10 +697,10 @@ namespace GISharp.Test.Analyzers
         // generic class, GI1005's, whose code isn't generated)
         [TestCase(
             "static int Compute() => 5; [GProperty] public int Count { get; private set; } = Compute();",
-            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Compute(), 'get => _count;' and 'private set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } }'"
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Compute(), 'get => _count;' and 'private set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"count\"); } }'"
         )]
         [TestCase(
-            "static int Compute() => 5; int _count = Compute(); [GProperty] public int Count { get => _count; private set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } } }",
+            "static int Compute() => 5; int _count = Compute(); [GProperty] public int Count { get => _count; private set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"count\"); } } }",
             ""
         )]
         // (of a [DefaultValue] that GI1214 rejects, its fix first; not a
@@ -710,15 +710,15 @@ namespace GISharp.Test.Analyzers
         // initializer's)
         [TestCase(
             "[GProperty] public double D { get; set; } = double.NaN;",
-            "GI1220: 'D' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _d = double.NaN, 'get => _d;' and 'set { if (!System.Collections.Generic.EqualityComparer<double>.Default.Equals(_d, value)) { _d = value; Notify(\"D\"); } }'"
+            "GI1220: 'D' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _d = double.NaN, 'get => _d;' and 'set { if (!System.Collections.Generic.EqualityComparer<double>.Default.Equals(_d, value)) { _d = value; Notify(\"d\"); } }'"
         )]
         [TestCase(
             "[GType] public enum Ez { Zero, One } [GProperty] public Ez E { get; set; } = (Ez)7;",
-            "GI1220: 'E' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _e = (Ez)7, 'get => _e;' and 'set { if (!System.Collections.Generic.EqualityComparer<Ez>.Default.Equals(_e, value)) { _e = value; Notify(\"E\"); } }'"
+            "GI1220: 'E' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _e = (Ez)7, 'get => _e;' and 'set { if (!System.Collections.Generic.EqualityComparer<Ez>.Default.Equals(_e, value)) { _e = value; Notify(\"e\"); } }'"
         )]
         [TestCase(
             "[GProperty] public IntPtr P { get; set; } = (IntPtr)5;",
-            "GI1220: 'P' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _p = (IntPtr)5, 'get => _p;' and 'set { if (!System.Collections.Generic.EqualityComparer<IntPtr>.Default.Equals(_p, value)) { _p = value; Notify(\"P\"); } }'"
+            "GI1220: 'P' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _p = (IntPtr)5, 'get => _p;' and 'set { if (!System.Collections.Generic.EqualityComparer<IntPtr>.Default.Equals(_p, value)) { _p = value; Notify(\"p\"); } }'"
         )]
         [TestCase(
             "[GProperty] public int Count { get; set; } = default;",
@@ -808,11 +808,11 @@ namespace GISharp.Test.Analyzers
         )]
         [TestCase("[GProperty, DefaultValue((long)5)] public long Count { get; init; } = 5;", "")]
         [TestCase(
-            "int _count = 2; [GProperty, DefaultValue(5)] public int Count { get => _count; set { _count = value; Notify(\"Count\"); } }",
+            "int _count = 2; [GProperty, DefaultValue(5)] public int Count { get => _count; set { _count = value; Notify(\"count\"); } }",
             "GI1222: 'Count' starts as 2, not its default value, 5, @@initialize '_count' to the same value, '= 5', or change its [DefaultValue] to [DefaultValue(2)], of '_count''s"
         )]
         [TestCase(
-            "int _count = 5; [GProperty, DefaultValue(5)] public int Count { get => _count; set { _count = value; Notify(\"Count\"); } }",
+            "int _count = 5; [GProperty, DefaultValue(5)] public int Count { get => _count; set { _count = value; Notify(\"count\"); } }",
             ""
         )]
         [TestCase(
@@ -903,7 +903,7 @@ namespace GISharp.Test.Analyzers
                         sealed partial class Holder : GISharp.Lib.GObject.Object
                         {
                             [GProperty, DefaultValue(5)]
-                            public int Count { get => _count; set { _count = value; Notify("Count"); } }
+                            public int Count { get => _count; set { _count = value; Notify("count"); } }
                         }
                         """,
                     "sealed partial class Holder { int _count = 2; }"

@@ -111,7 +111,7 @@ namespace GISharp.Test.Analyzers
                 + "GLib has no range of a property of 'string?', only of sbyte, byte, int, uint, long, ulong, float and double: remove it"
         )]
         [TestCase(
-            "int _level = 1; [GProperty, DefaultValue(1), Range(1, 10)] public int Level { get => _level; set { if (_level != value) { _level = value; Notify(\"Level\"); } } }",
+            "int _level = 1; [GProperty, DefaultValue(1), Range(1, 10)] public int Level { get => _level; set { if (_level != value) { _level = value; Notify(\"level\"); } } }",
             ""
         )]
         // (as GLib compares: of a float in float, of a long in long; of an
@@ -164,7 +164,7 @@ namespace GISharp.Test.Analyzers
             "GI1222: 'Level' starts as 20, not its default value, the default of its type, which GLib takes for a new object's (as g_object_new() of no value, a reset and introspection do), but sets of a construct property only: remove '= 20', which is outside its [Range]"
         )]
         [TestCase(
-            "int _level = 20; [GProperty, Range(0, 10)] public int Level { get => _level; set { _level = value; Notify(\"Level\"); } }",
+            "int _level = 20; [GProperty, Range(0, 10)] public int Level { get => _level; set { _level = value; Notify(\"level\"); } }",
             "GI1222: 'Level' starts as 20, not its default value, the default of its type, which GLib takes for a new object's (as g_object_new() of no value, a reset and introspection do), but sets of a construct property only: remove the initializer of '_level', which is outside its [Range]"
         )]
         [TestCase(
@@ -183,7 +183,7 @@ namespace GISharp.Test.Analyzers
         )]
         [TestCase(
             "static int Compute() => 5; [GProperty, Range(1, 10)] public int Level { get; set; } = Compute();",
-            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"Level\"); } }'\nGI1224: The default value of 'Level', the default of its type, is outside its [Range], 1 to 10, so GLib makes no property of it: give it [DefaultValue(1)], and initialize it (or the field that its getter returns) to the same value, '= 1'"
+            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"level\"); } }'\nGI1224: The default value of 'Level', the default of its type, is outside its [Range], 1 to 10, so GLib makes no property of it: give it [DefaultValue(1)], and initialize it (or the field that its getter returns) to the same value, '= 1'"
         )]
         public void TestDiagnostics(string members, string expected)
         {
@@ -213,23 +213,23 @@ namespace GISharp.Test.Analyzers
         // following both, none)
         [TestCase(
             "[GProperty, DefaultValue(20), Range(1, 10)] public int Level { get; set; }",
-            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"Level\"); } }'\nGI1224: The default value of 'Level', 20, is outside its [Range], 1 to 10, so GLib makes no property of it: change its [DefaultValue] to [DefaultValue(10)], and initialize it (or the field that its getter returns) to the same value, '= 10'"
+            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"level\"); } }'\nGI1224: The default value of 'Level', 20, is outside its [Range], 1 to 10, so GLib makes no property of it: change its [DefaultValue] to [DefaultValue(10)], and initialize it (or the field that its getter returns) to the same value, '= 10'"
         )]
         [TestCase(
             "[GProperty, Range(1, 10)] public int Level { get; set; } = 20;",
-            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"Level\"); } }'\nGI1224: The default value of 'Level', the default of its type, is outside its [Range], 1 to 10, so GLib makes no property of it: give it [DefaultValue(1)], and initialize it (or the field that its getter returns) to the same value, '= 1'"
+            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"level\"); } }'\nGI1224: The default value of 'Level', the default of its type, is outside its [Range], 1 to 10, so GLib makes no property of it: give it [DefaultValue(1)], and initialize it (or the field that its getter returns) to the same value, '= 1'"
         )]
         [TestCase(
-            "int _level = 10; [GProperty, DefaultValue(10), Range(1, 10)] public int Level { get => _level; set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"Level\"); } } }",
+            "int _level = 10; [GProperty, DefaultValue(10), Range(1, 10)] public int Level { get => _level; set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"level\"); } } }",
             ""
         )]
         [TestCase(
             "static int Compute() => 5; [GProperty, DefaultValue(20), Range(1, 10)] public int Level { get; set; } = Compute();",
-            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"Level\"); } }'\nGI1224: The default value of 'Level', 20, is outside its [Range], 1 to 10, so GLib makes no property of it: change its [DefaultValue] to [DefaultValue(10)], and initialize it (or the field that its getter returns) to the same value, '= 10'"
+            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"level\"); } }'\nGI1224: The default value of 'Level', 20, is outside its [Range], 1 to 10, so GLib makes no property of it: change its [DefaultValue] to [DefaultValue(10)], and initialize it (or the field that its getter returns) to the same value, '= 10'"
         )]
         [TestCase(
             "static int Compute() => 5; [GProperty, Range(1, 10)] public int Level { get; set; } = Compute();",
-            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"Level\"); } }'\nGI1224: The default value of 'Level', the default of its type, is outside its [Range], 1 to 10, so GLib makes no property of it: give it [DefaultValue(1)], and initialize it (or the field that its getter returns) to the same value, '= 1'"
+            "GI1220: 'Level' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _level, 'get => _level;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_level, value)) { _level = value; Notify(\"level\"); } }'\nGI1224: The default value of 'Level', the default of its type, is outside its [Range], 1 to 10, so GLib makes no property of it: give it [DefaultValue(1)], and initialize it (or the field that its getter returns) to the same value, '= 1'"
         )]
         public void TestBelowCSharp13(string members, string expected)
         {
@@ -285,11 +285,11 @@ namespace GISharp.Test.Analyzers
             );
             Assert.That(
                 source,
-                Does.Contain("ParamSpecDouble(\"Temp\", \"Temp\", \"Temp\", 0.0, 40.0,")
+                Does.Contain("ParamSpecDouble(\"temp\", \"temp\", \"temp\", 0.0, 40.0,")
             );
             Assert.That(
                 source,
-                Does.Contain("ParamSpecInt64(\"Big\", \"Big\", \"Big\", (long)1, (long)10,")
+                Does.Contain("ParamSpecInt64(\"big\", \"big\", \"big\", (long)1, (long)10,")
             );
             Assert.That(source, Does.Contain("ParamFlags.LaxValidation"));
             // (Par's and Kid's set accessors, of the ParamSpec's range)

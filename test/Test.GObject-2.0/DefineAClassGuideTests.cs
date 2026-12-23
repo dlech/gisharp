@@ -26,7 +26,7 @@ namespace GISharp.Test.GObject.DefineAClassGuide
             // (clamped to its [Range], by C# and by GLib)
             counter.Step = 500;
             Assert.That(counter.Step, Is.EqualTo(100));
-            counter.SetProperty("Step", 0);
+            counter.SetProperty("step", 0);
             Assert.That(counter.Step, Is.EqualTo(1));
 
             // (notify of a change)

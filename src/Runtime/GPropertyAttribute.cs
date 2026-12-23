@@ -13,7 +13,9 @@ namespace GISharp.Runtime
     /// This is used to mark properties for registration with the GObject type
     /// system. Its name, with '_' as '-' (as GLib has it; "my-prop" of
     /// <c>[GProperty("my_prop")]</c>), is <see cref="Name"/> if specified,
-    /// otherwise the property's C# name; of an override,
+    /// otherwise it is derived from the property's C# name, in lower case
+    /// with '-' between words: "max-value" of <c>MaxValue</c>, "url" of
+    /// <c>URL</c>, "html5-title" of <c>Html5Title</c>. Of an override,
     /// it is the name of the parent's property, and of an implementation
     /// of an interface's property, that one's. When wrapping unmanaged
     /// types, the <see cref="Name"/> value must be set to the actual value

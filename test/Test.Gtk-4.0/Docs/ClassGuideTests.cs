@@ -30,8 +30,8 @@ public class ClassGuideTests
         Assert.That(((Tank)builder.GetObject("by-name")!).WaterLevel, Is.EqualTo(Level.VeryHigh));
         // (the GObject names)
         var tankClass = (ObjectClass)TypeClass.Get(typeof(Tank).ToGType());
-        Assert.That(tankClass.FindProperty("WaterLevel"), Is.Not.Null);
-        Assert.That(tankClass.FindProperty("max-volume"), Is.Not.Null);
+        Assert.That(tankClass.FindProperty("water-level"), Is.Not.Null);
+        Assert.That(tankClass.FindProperty("capacity"), Is.Not.Null);
         Assert.That(typeof(Level).ToGType().Name, Is.EqualTo("MyAppLevel"));
     }
 }

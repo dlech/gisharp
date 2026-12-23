@@ -1099,7 +1099,7 @@ namespace GISharp.Analyzers
                     continue;
                 }
                 sb.AppendLine(
-                    $"{GObject}ObjectClass.InstallManagedProperty(class_, {id}, {ParamSpecOf(p)});"
+                    $"{GObject}ObjectClass.InstallManagedProperty(class_, {id}, {ParamSpecOf(p)}{(p.IsNameDerived ? $", {Literal($"{p.Symbol.ContainingType.Name}.{p.Symbol.Name}")}" : "")});"
                 );
             }
             // (field-like events, of which C# reports CS0067 if nothing uses
@@ -2363,12 +2363,9 @@ namespace GISharp.Analyzers
             {
                 foreach (var property in t.GetMembers(name).OfType<IPropertySymbol>())
                 {
-                    if (GTypeModel.GPropertyOf(property) is { } attribute)
+                    if (GPropertyModel.GObjectName(property) is string gname)
                     {
-                        return (
-                            attribute.ConstructorArguments.FirstOrDefault().Value as string
-                            ?? property.Name
-                        ).Replace('_', '-');
+                        return gname;
                     }
                 }
             }

@@ -43,10 +43,10 @@ public sealed partial class TemperatureDisplay : Box
         // (of the default value, of which there is no notify)
         Freezing = Temperature <= 0;
         // (a string property to a string property: no transform)
-        BindProperty("Caption", captionLabel, "label", BindingFlags.SyncCreate);
+        BindProperty("caption", captionLabel, "label", BindingFlags.SyncCreate);
         // (a double to a string, formatted: a transform)
         BindProperty(
-            "Temperature",
+            "temperature",
             valueLabel,
             "label",
             BindingFlags.SyncCreate,
@@ -63,7 +63,7 @@ public sealed partial class TemperatureDisplay : Box
     protected override void DoNotify(ParamSpec pspec)
     {
         base.DoNotify(pspec);
-        if (pspec.Name == "Temperature")
+        if (pspec.Name == "temperature")
         {
             Freezing = Temperature <= 0;
         }
@@ -98,7 +98,7 @@ the class, `((IOrientable)box).Orientation` or `box.SetOrientation(...)`.
 ## Using it in a UI definition
 
 GtkBuilder creates it by its GType name and sets its properties by their
-GObject names, which are the C# names here (see [GObject
+GObject names, here `caption` and `temperature` (see [GObject
 names](define-a-class.md#gobject-names)), and the parent's:
 
 ```xml
@@ -107,8 +107,8 @@ names](define-a-class.md#gobject-names)), and the parent's:
   <object class="GtkWindow" id="window">
     <property name="child">
       <object class="MyAppTemperatureDisplay" id="display">
-        <property name="Caption">Living room</property>
-        <property name="Temperature">21.5</property>
+        <property name="caption">Living room</property>
+        <property name="temperature">21.5</property>
         <property name="spacing">6</property>
       </object>
     </property>

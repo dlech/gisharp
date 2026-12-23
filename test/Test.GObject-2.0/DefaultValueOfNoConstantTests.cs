@@ -41,11 +41,11 @@ namespace GISharp.Test.GObject
             Assert.That(obj.U, Is.EqualTo(new CULong(0)));
             Assert.That(obj.V, Is.Null);
             Assert.That(obj.M, Is.EqualTo(new CLong(0)));
-            Assert.That(obj.GetProperty("L"), Is.EqualTo(new CLong(0)));
-            Assert.That(obj.GetProperty("U"), Is.EqualTo(new CULong(0)));
-            Assert.That(obj.GetProperty("V"), Is.Null);
+            Assert.That(obj.GetProperty("l"), Is.EqualTo(new CLong(0)));
+            Assert.That(obj.GetProperty("u"), Is.EqualTo(new CULong(0)));
+            Assert.That(obj.GetProperty("v"), Is.Null);
             var spec = (ParamSpecLong)
-                ((ObjectClass)TypeClass.Get(obj.GetGType())).FindProperty("L")!;
+                ((ObjectClass)TypeClass.Get(obj.GetGType())).FindProperty("l")!;
             Assert.That(spec.DefaultValue, Is.EqualTo(new CLong(0)));
         }
     }

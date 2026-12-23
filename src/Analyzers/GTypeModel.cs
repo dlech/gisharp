@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using GISharp.Runtime;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 
@@ -652,18 +653,21 @@ namespace GISharp.Analyzers
             // property that GLib overrides by it, if any)
             Name =
                 Original is null
-                    ? (NameOf(attribute) ?? interfaceProperty?.Name ?? symbol.Name).Replace(
-                        '_',
-                        '-'
-                    )
+                    ? GPropertyName.Of(NameOf(attribute), interfaceProperty?.Name ?? symbol.Name)
                 : ImplementsInterfaceGProperty
-                    ? (NameOf(GTypeModel.GPropertyOf(Original)!) ?? Original.Name).Replace('_', '-')
+                    ? GPropertyName.Of(NameOf(GTypeModel.GPropertyOf(Original)!), Original.Name)
                 : Of(Original)!.Name;
             SetMethod = Accessor(symbol, set: true);
             GetMethod = Accessor(symbol, set: false);
         }
 
         ImmutableArray<IPropertySymbol> implemented;
+
+        /// <summary>
+        /// Its name is derived from its C# name: its <c>[GProperty]</c> gives
+        /// none, and GLib doesn't override another property by it.
+        /// </summary>
+        public bool IsNameDerived => Original is null && NameOf(Attribute) is null;
 
         /// <summary>The property.</summary>
         public IPropertySymbol Symbol { get; }

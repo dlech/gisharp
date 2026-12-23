@@ -6052,7 +6052,7 @@ namespace GISharp.Test.Analyzers
                     {
                         public override int X { get; set; }
 
-                        [GProperty("X")]
+                        [GProperty("x")]
                         public int Y { get; set; }
                     }
                     """
@@ -6085,6 +6085,155 @@ namespace GISharp.Test.Analyzers
             Assert.That(
                 Of(diagnostics, "GI1201", "GI1205"),
                 Is.EquivalentTo(new[] { "Q: GI1201", "Q: GI1205" }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        // GI1205 of a name derived from the C# name (of a [GProperty] without
+        // one): one that another property of the class, or of a parent, has
+        //
+        // | property of B : A                     | name of another          | diagnostic      |
+        // |---------------------------------------|--------------------------|-----------------|
+        // | [GProperty] Url                       | B.URL, derived           | GI1205          |
+        // | [GProperty] MaxValue                  | B.X, "max-value"         | GI1205          |
+        // | [GProperty] MaxValue                  | B.X, "MaxValue"          | none            |
+        // | [GProperty] new Foo                   | A.Foo, derived           | GI1205 (parent) |
+        // | [GProperty("foo")] new Foo            | A.Foo, derived           | none (given)    |
+        // | [GProperty] override Foo              | A.Foo, derived           | none            |
+        // | [GProperty] TooltipText               | Widget's (a binding's)   | GI1205 (parent) |
+        // | [GProperty("tooltip-text")] TooltipText | Widget's               | none (given)    |
+        // | [GProperty] Orientation               | IOrientable's, of a Box  | GI1205 (parent) |
+        // | [GProperty] Orientation, implementing | IOrientable's            | none            |
+        // | [GProperty] Foo                       | none                     | none            |
+        // | [GProperty("foo")] Limit              | A.Foo, derived           | GI1205 (parent) |
+        // | [GProperty("foo")] Limit              | A.Foo, "foo"             | none (given)    |
+        // | [GProperty("label")] Limit            | Frame.Label, "label"     | none (given)    |
+        // | the first, next to new Foo, not a GObject property | A.Foo, derived | GI1205 (parent) |
+        // | the first, next to [GProperty("other")] new Foo    | A.Foo, derived | GI1205 (parent) |
+        // | the first, next to override Foo     | B.Foo                    | GI1205 (B.Foo)  |
+        // (the last six by TestNameOfParentsDerivedProperty)
+        [TestCase("", "public int URL { get; set; } [GProperty] public int Url", "Url")]
+        [TestCase(
+            "",
+            "public int X_ { get; set; } [GProperty(\"max-value\")] public int X { get; set; } [GProperty] public int MaxValue",
+            "MaxValue"
+        )]
+        [TestCase(
+            "",
+            "public int X_ { get; set; } [GProperty(\"MaxValue\")] public int X { get; set; } [GProperty] public int MaxValue",
+            null
+        )]
+        [TestCase("Object", "public new int Foo", "Foo: A.Foo")]
+        [TestCase(
+            "Object",
+            "public int X_ { get; set; } [GProperty(\"foo\")] public new int Foo",
+            null
+        )]
+        [TestCase("Object", "public override int Foo", null)]
+        [TestCase(
+            "GISharp.Lib.Gtk.Widget",
+            "public new string? TooltipText",
+            "TooltipText: Widget.TooltipText"
+        )]
+        [TestCase(
+            "GISharp.Lib.Gtk.Widget",
+            "public int X_ { get; set; } [GProperty(\"tooltip-text\")] public new string? TooltipText",
+            null
+        )]
+        [TestCase("GISharp.Lib.Gtk.Box", "public int Orientation", "Orientation: Box.Orientation")]
+        [TestCase(
+            "Object, GISharp.Lib.Gtk.IOrientableImplementation",
+            "public GISharp.Lib.Gtk.Orientation Orientation",
+            null
+        )]
+        [TestCase("Object", "public int Bar", null)]
+        public void TestDerivedPropertyName(string parent, string property, string? expected)
+        {
+            var isBinding = parent.Contains("Gtk", StringComparison.Ordinal);
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    using Object = GISharp.Lib.GObject.Object;
+
+                    [GType]
+                    partial class A : {{(isBinding ? parent : "Object")}}
+                    {
+                        {{(
+                        isBinding
+                            ? ""
+                            : $"[GProperty] public virtual partial int {(property.Contains("Foo", StringComparison.Ordinal) ? "Foo" : "Other")} {{ get; set; }}"
+                    )}}
+                    }
+
+                    [GType]
+                    sealed partial class B : {{(
+                        isBinding && parent.StartsWith("Object", StringComparison.Ordinal)
+                            ? parent
+                            : "A"
+                    )}}
+                    {
+                        [GProperty]
+                        {{property}} { get; set; }
+                    }
+                    """
+            );
+            var found = diagnostics
+                .Where(x => x.StartsWith("GI1205", StringComparison.Ordinal))
+                .Select(x =>
+                    x.Split('\'') is var p && x.Contains("of its parent", StringComparison.Ordinal)
+                        ? $"{p[1]}: {p[5]}"
+                        : p[1]
+                );
+            Assert.That(
+                found,
+                Is.EqualTo(expected is null ? [] : new[] { expected }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [TestCase("", "foo", "", "Limit: A.Foo")]
+        [TestCase("(\"foo\")", "foo", "", null)]
+        [TestCase("", "label", "", null)]
+        [TestCase("", "foo", "public new int Foo => 0;", "Limit: A.Foo")]
+        [TestCase(
+            "",
+            "foo",
+            "[GProperty(\"other\")] public new partial int Foo { get; set; }",
+            "Limit: A.Foo"
+        )]
+        [TestCase("", "foo", "public override partial int Foo { get; set; }", "Limit: Foo")]
+        public void TestNameOfParentsDerivedProperty(
+            string ofParent,
+            string name,
+            string other,
+            string? expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType]
+                    partial class A : GISharp.Lib.Gtk.Frame
+                    {
+                        [GProperty{{ofParent}}]
+                        public virtual partial int Foo { get; set; }
+                    }
+
+                    [GType]
+                    sealed partial class B : A
+                    {
+                        {{other}}
+
+                        [GProperty("{{name}}")]
+                        public partial int Limit { get; set; }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x => x.StartsWith("GI1205", StringComparison.Ordinal))
+                    .Select(x => x.Split('\'') is var p ? $"{p[1]}: {p[5]}" : ""),
+                Is.EqualTo(expected is null ? [] : new[] { expected }),
                 string.Join("\n", diagnostics)
             );
         }
@@ -8658,10 +8807,10 @@ namespace GISharp.Test.Analyzers
                     [GType]
                     sealed partial class B : A
                     {
-                        [GProperty("Foo")]
+                        [GProperty("foo")]
                         int X { get; set; }
 
-                        [GProperty("Foo")]
+                        [GProperty("foo")]
                         int Y { get; set; }
                     }
                     """

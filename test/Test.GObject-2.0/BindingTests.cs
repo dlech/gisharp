@@ -35,8 +35,8 @@ namespace GISharp.Test.GObject
                     {
                         Source = obj1,
                         Target = null,
-                        SourceProperty = nameof(TestObject.IntValue),
-                        TargetProperty = nameof(TestObject.IntValue),
+                        SourceProperty = "int-value",
+                        TargetProperty = "int-value",
                     }
                 )
             );
@@ -51,9 +51,9 @@ namespace GISharp.Test.GObject
                     "source-property",
                     "nope",
                     "target-property",
-                    nameof(TestObject.IntValue),
+                    "int-value",
                     "source_property",
-                    nameof(TestObject.IntValue)
+                    "int-value"
                 )
             );
             Assert.That(ex!.Message, Does.Contain("'source-property' (SourceProperty) 'nope'"));
@@ -66,9 +66,9 @@ namespace GISharp.Test.GObject
                     "target",
                     obj1,
                     "source-property",
-                    nameof(TestObject.IntValue),
+                    "int-value",
                     "target-property",
-                    nameof(TestObject.IntValue)
+                    "int-value"
                 )
             );
             Assert.That(ex!.Message, Does.Contain("without 'target' (Target) (the library"));
@@ -80,7 +80,7 @@ namespace GISharp.Test.GObject
                         Source = obj1,
                         Target = obj1,
                         SourceProperty = "",
-                        TargetProperty = nameof(TestObject.IntValue),
+                        TargetProperty = "int-value",
                     }
                 )
             );
@@ -95,7 +95,7 @@ namespace GISharp.Test.GObject
                     {
                         Source = obj1,
                         Target = obj1,
-                        SourceProperty = nameof(TestObject.IntValue),
+                        SourceProperty = "int-value",
                         TargetProperty = "nope",
                     }
                 )
@@ -113,8 +113,8 @@ namespace GISharp.Test.GObject
                 {
                     Source = obj1,
                     Target = obj2,
-                    SourceProperty = nameof(TestObject.IntValue),
-                    TargetProperty = nameof(TestObject.IntValue),
+                    SourceProperty = "int-value",
+                    TargetProperty = "int-value",
                     Flags = BindingFlags.SyncCreate,
                 }
             );
@@ -127,9 +127,9 @@ namespace GISharp.Test.GObject
                 "target",
                 obj3,
                 "source_property",
-                nameof(TestObject.IntValue),
+                "int-value",
                 "target_property",
-                nameof(TestObject.IntValue),
+                "int-value",
                 "flags",
                 BindingFlags.SyncCreate
             );
@@ -144,7 +144,7 @@ namespace GISharp.Test.GObject
             using var obj1 = TestObject.New();
             using var obj2 = TestObject.New();
             using var source = new OwnedValue(obj1.GetGType(), obj1);
-            using var property = new OwnedValue(GType.String, nameof(TestObject.IntValue));
+            using var property = new OwnedValue(GType.String, "int-value");
             using var nope = new OwnedValue(GType.String, "nope");
             using var none = new OwnedValue(GType.String, null);
             Binding create(OwnedValue sourceProperty) =>
@@ -173,9 +173,9 @@ namespace GISharp.Test.GObject
             using var obj1 = TestObject.New();
             using var obj2 = TestObject.New();
             using var binding = obj1.BindProperty(
-                nameof(TestObject.IntValue),
+                "int-value",
                 obj2,
-                nameof(TestObject.IntValue),
+                "int-value",
                 BindingFlags.Default
             );
             Assume.That(obj1.IntValue, Is.EqualTo(0));
@@ -203,9 +203,9 @@ namespace GISharp.Test.GObject
             using var obj1 = TestObject.New();
             using var obj2 = TestObject.New();
             using var binding = obj1.BindProperty(
-                nameof(TestObject.IntValue),
+                "int-value",
                 obj2,
-                nameof(TestObject.IntValue),
+                "int-value",
                 BindingFlags.Default,
                 Plus5,
                 null
@@ -236,7 +236,7 @@ namespace GISharp.Test.GObject
             set
             {
                 _IntValue = value;
-                Notify(nameof(IntValue));
+                Notify("int-value");
             }
         }
 

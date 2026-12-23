@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <object class="MyAppTank" id="tank">
-    <property name="WaterLevel">very-high</property>
-    <property name="max-volume">500</property>
+    <property name="water-level">very-high</property>
+    <property name="capacity">500</property>
   </object>
   <object class="MyAppTank" id="other">
-    <property name="WaterLevel">Normal</property>
+    <property name="water-level">Normal</property>
   </object>
   <object class="MyAppTank" id="by-name">
-    <property name="WaterLevel">MY_APP_LEVEL_VERY_HIGH</property>
+    <property name="water-level">MY_APP_LEVEL_VERY_HIGH</property>
   </object>
 </interface>

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text.RegularExpressions;
+using GISharp.Runtime;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -442,7 +443,28 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor DuplicatePropertyName = new(
             "GI1205",
             "The GObject names of the properties of a class must be unique",
-            "The property '{0}' has the GObject name '{1}', as '{2}' has",
+            "The property '{0}' has the GObject name '{1}'{3}, as '{2}' has",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1205 of a name derived from the C# name)
+        internal static readonly DiagnosticDescriptor DerivedNameOfParentsProperty = new(
+            "GI1205",
+            "The GObject names of the properties of a class must be unique",
+            "The property '{0}' has the GObject name '{1}', derived from its C# name, as '{2}' of its parent has, so GLib and GtkBuilder take '{0}' for it in a '{3}': give it a name of its own, as [GProperty(\"other-name\")], or [GProperty(\"{1}\")] to replace the parent's",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
+        // (GI1205 of a name given, that a parent's property of another C# name
+        // has derived)
+        internal static readonly DiagnosticDescriptor NameOfParentsDerivedProperty = new(
+            "GI1205",
+            "The GObject names of the properties of a class must be unique",
+            "The property '{0}' has the GObject name '{1}', as '{2}' of its parent has, derived from its C# name, so GLib and GtkBuilder take '{0}' for it in a '{3}': give it another name, or, to replace the parent's, its C# name too",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -487,7 +509,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor PropertyName = new(
             "GI1209",
             "A GObject property name must be valid",
-            "The GObject name '{0}' of the property '{1}' is not valid: it must start with a letter, followed by letters, digits, '-' and '_'",
+            "The GObject name '{0}' of the property '{1}' is not valid: it must start with a letter, followed by letters, digits, '-' and '_'{2}",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -738,6 +760,8 @@ namespace GISharp.Analyzers
             ConstructNoSetter,
             ConstructInitializer,
             DuplicatePropertyName,
+            DerivedNameOfParentsProperty,
+            NameOfParentsDerivedProperty,
             InterfaceOfBoundParent,
             InterfacePropertyOfImplementingParent,
             InterfacePropertyOfParent,
@@ -3409,7 +3433,49 @@ namespace GISharp.Analyzers
                 if (!propertyName.IsMatch(name))
                 {
                     ctx.ReportDiagnostic(
-                        Diagnostic.Create(PropertyName, property.Locations[0], name, property.Name)
+                        Diagnostic.Create(
+                            PropertyName,
+                            property.Locations[0],
+                            name,
+                            property.Name,
+                            p.IsNameDerived
+                                ? " (it is derived from the C# name: give another one, [GProperty(\"other-name\")])"
+                                : ""
+                        )
+                    );
+                }
+                else if (
+                    // (GI1212, GI1219 of one that overrides or implements)
+                    property.OverriddenProperty
+                        is null
+                    && p.InterfaceProperty is null
+                    && ParentPropertyOfName(model.Parent, name) is var (parents, owner)
+                    // (a name given replaces the parent's property; but a
+                    // property of another C# name may have the name of the
+                    // parent's by chance, as the parent's isn't written; not
+                    // if the class has one of the parent's C# name, as an
+                    // override, a duplicate)
+                    && (
+                        p.IsNameDerived
+                        || model
+                            .Type.GetMembers(parents.Name)
+                            .OfType<IPropertySymbol>()
+                            .All(x => GPropertyModel.GObjectName(x) != name)
+                            && GPropertyModel.Of(parents) is { IsNameDerived: true }
+                    )
+                )
+                {
+                    ctx.ReportDiagnostic(
+                        Diagnostic.Create(
+                            p.IsNameDerived
+                                ? DerivedNameOfParentsProperty
+                                : NameOfParentsDerivedProperty,
+                            property.Locations[0],
+                            property.Name,
+                            name,
+                            $"{owner.Name}.{parents.Name}",
+                            property.ContainingType.Name
+                        )
                     );
                 }
 
@@ -3540,7 +3606,10 @@ namespace GISharp.Analyzers
                             property.Locations[0],
                             property.Name,
                             entry.Key,
-                            same[0].Property.Name
+                            same[0].Property.Name,
+                            GPropertyModel.Of(property) is { IsNameDerived: true }
+                                ? ", derived from its C# name (give it another one, [GProperty(\"other-name\")])"
+                                : ""
                         )
                     );
                 }
@@ -3890,9 +3959,9 @@ namespace GISharp.Analyzers
                     .Select(x =>
                         (
                             x.Property,
-                            Name: (GPropertyModel.NameOf(x.Attribute!) ?? x.Property.Name).Replace(
-                                '_',
-                                '-'
+                            Name: GPropertyName.Of(
+                                GPropertyModel.NameOf(x.Attribute!),
+                                x.Property.Name
                             )
                         )
                     )
@@ -4127,7 +4196,7 @@ namespace GISharp.Analyzers
                             !property.IsStatic
                             && GTypeModel.GPropertyOf(property) is AttributeData attribute
                             && GPropertyModel.IsGTypeInterface(iface)
-                            && (GPropertyModel.NameOf(attribute) ?? property.Name).Replace('_', '-')
+                            && GPropertyName.Of(GPropertyModel.NameOf(attribute), property.Name)
                                 == name
                         )
                         {

@@ -76,10 +76,10 @@ constructor body runs. Field initializers run first.
 ## Properties
 
 - `[GProperty]` on a property installs a GObject property, named after the C#
-  property (or the name given to it).
+  property (`water-level` of `WaterLevel`), or by the name given to it.
 - Declare it `partial` (C# 13 or later): the generator implements it, and its set
   accessor emits `notify` when the value changes. A hand-written set accessor calls
-  `Notify("Name")` itself; GLib doesn't emit `notify` for a property of a C# class
+  `Notify("water-level")` itself, with the GObject name; GLib doesn't emit `notify` for a property of a C# class
   on its own.
 - `[DefaultValue]` gives its default value, which GLib uses for a reset and
   introspection, and sets a construct property to when it creates an object
@@ -96,8 +96,25 @@ constructor body runs. Field initializers run first.
 ## GObject names
 
 C code, GtkBuilder and `SetProperty()` know a property by its GObject name:
-the name given to `[GProperty]`, or else the C# name as it is (not
-converted to `kebab-case`). An enum with `[GType]` is a GObject enum, whose
+the name given to `[GProperty]`, or else one made from the C# name, in lower
+case with `-` between the words, as GTK names properties:
+
+| C# name | GObject name |
+| --- | --- |
+| `WaterLevel` | `water-level` |
+| `URL`, `Url` | `url` |
+| `HTMLTitle` | `html-title` |
+| `Html5Title` | `html5-title` |
+| `Level2` | `level2` |
+| `Is3D` | `is3-d` |
+
+Use the GObject name wherever a property is named by a string: `Notify()`,
+`BindProperty()`, `SetProperty()`, `pspec.Name` and UI definitions.
+`nameof(WaterLevel)` is the C# name, so it isn't that. If the name made
+isn't the one that you want, as `is3-d`, or a parent has it already, give
+one: `[GProperty("is-3d")]`. (`PropertyChanged` of .NET gives the C# name.)
+
+An enum with `[GType]` is a GObject enum, whose
 values have the C# names as their names and nicks, or the ones given to
 `[GEnumMember]`:
 
@@ -115,12 +132,12 @@ public enum Level
 [GType("MyAppTank")]
 public sealed partial class Tank : Object
 {
-    // (GObject name "WaterLevel": the C# name)
+    // (GObject name "water-level": from the C# name)
     [GProperty]
     public partial Level WaterLevel { get; set; }
 
-    // (GObject name "max-volume": the name given)
-    [GProperty("max-volume")]
+    // (GObject name "capacity": the name given)
+    [GProperty("capacity")]
     public partial int MaxVolume { get; set; }
 }
 ```
@@ -131,14 +148,14 @@ A UI definition uses those names, and an enum value's name or nick:
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <object class="MyAppTank" id="tank">
-    <property name="WaterLevel">very-high</property>
-    <property name="max-volume">500</property>
+    <property name="water-level">very-high</property>
+    <property name="capacity">500</property>
   </object>
   <object class="MyAppTank" id="other">
-    <property name="WaterLevel">Normal</property>
+    <property name="water-level">Normal</property>
   </object>
   <object class="MyAppTank" id="by-name">
-    <property name="WaterLevel">MY_APP_LEVEL_VERY_HIGH</property>
+    <property name="water-level">MY_APP_LEVEL_VERY_HIGH</property>
   </object>
 </interface>
 ```

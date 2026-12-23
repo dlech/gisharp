@@ -28,11 +28,11 @@ namespace GISharp.Test.GObject
         public void TestParamSpec()
         {
             using var objClass = (ObjectClass)TypeClass.Get(typeof(Ranged).ToGType());
-            using var temp = (ParamSpecDouble)objClass.FindProperty("Temp")!;
+            using var temp = (ParamSpecDouble)objClass.FindProperty("temp")!;
             Assert.That(temp.Minimum, Is.EqualTo(0.0));
             Assert.That(temp.Maximum, Is.EqualTo(40.0));
             Assert.That(temp.Flags.HasFlag(ParamFlags.LaxValidation));
-            using var level = (ParamSpecInt)objClass.FindProperty("Level")!;
+            using var level = (ParamSpecInt)objClass.FindProperty("level")!;
             Assert.That(level.Minimum, Is.EqualTo(1));
             Assert.That(level.Maximum, Is.EqualTo(10));
             Assert.That(level.Flags.HasFlag(ParamFlags.LaxValidation));
@@ -48,11 +48,11 @@ namespace GISharp.Test.GObject
             Assert.That(obj.Temp, Is.EqualTo(40.0));
             obj.Level = 0;
             Assert.That(obj.Level, Is.EqualTo(1));
-            obj.SetProperty("Temp", -5.0);
+            obj.SetProperty("temp", -5.0);
             Assert.That(obj.Temp, Is.EqualTo(0.0));
-            obj.SetProperty("Level", 99);
+            obj.SetProperty("level", 99);
             Assert.That(obj.Level, Is.EqualTo(10));
-            Assert.That(obj.GetProperty("Level"), Is.EqualTo(10));
+            Assert.That(obj.GetProperty("level"), Is.EqualTo(10));
         }
 
         // (on purpose: the runtime's exception of a default value outside

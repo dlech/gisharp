@@ -76,7 +76,8 @@ namespace GISharp.Runtime
         /// <remarks>
         /// The name is canonical, as GLib has it: with '-' for '_' (e.g.
         /// "my-prop" for <c>[GProperty("my_prop")]</c>), by which GLib sets
-        /// and gets the property.
+        /// and gets the property. Of a <c>[GProperty]</c> without a name, it
+        /// is derived from the C# name (e.g. "max-value" of <c>MaxValue</c>).
         /// </remarks>
         [RequiresUnreferencedCode(TrimMessage)]
         public static string? TryGetGPropertyName(this PropertyInfo info)
@@ -90,7 +91,7 @@ namespace GISharp.Runtime
                 is GPropertyAttribute interfaceAttribute
             )
             {
-                return (interfaceAttribute.Name ?? interfaceProperty.Name).Replace('_', '-');
+                return GPropertyName.Of(interfaceAttribute.Name, interfaceProperty.Name);
             }
             if (
                 info.TryGetOverriddenProperty() is PropertyInfo overridden
@@ -99,10 +100,10 @@ namespace GISharp.Runtime
             {
                 return overridden.TryGetGPropertyName();
             }
-            var name = info.GetCustomAttribute<GPropertyAttribute>(true)?.Name
-                ?? interfaceProperty?.Name
-                ?? info.Name;
-            return name.Replace('_', '-');
+            return GPropertyName.Of(
+                info.GetCustomAttribute<GPropertyAttribute>(true)?.Name,
+                interfaceProperty?.Name ?? info.Name
+            );
         }
 
         // the property of a parent that the property overrides (the nearest
