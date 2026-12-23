@@ -57,9 +57,10 @@ public sealed partial class Counter : Object
 - Its parent is `Object` or another GObject class: a binding (as
   `GISharp.Lib.Gtk.Widget`) or a class defined in C#.
 - GLib knows the class once C# uses it (`typeof(Counter).ToGType()`, or creating an
-  object). A `GtkBuilder` called from C#, and a C# widget class that sets its
-  template, register every class of the assemblies in use first, so a UI definition
-  can name a class that C# hasn't used yet. C code that looks a class up by name
+  object). A `GtkBuilder` called from C# registers every class of the assemblies
+  in use first, so a UI definition can name a class that C# hasn't used yet. (A
+  class can't have a UI definition as its template: see [Writing a custom
+  widget](custom-widget.md).) C code that looks a class up by name
   before that (`g_type_from_name()`) needs `ObjectClass.RegisterManagedClasses()`
   called first.
 

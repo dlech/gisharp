@@ -3,26 +3,49 @@
 The bindings keep the names of the C libraries, so some of them are also
 names of .NET or of another binding. With `using` directives for both
 namespaces, C# reports CS0104 ("an ambiguous reference") for such a name.
-These are the ones that come up most:
+These are all of them, for the namespaces that a new project imports by itself
+(`ImplicitUsings`) and those of the bindings. (The class structs, e.g.
+`ApplicationClass`, which few programs use, clash like their classes.)
 
 | Name | Namespaces |
 |---|---|
 | `Action` | `GISharp.Lib.Gio`, `System` |
 | `Application` | `GISharp.Lib.Gio`, `GISharp.Lib.Gtk` |
 | `Array` | `GISharp.Lib.GLib`, `System` |
+| `Boolean` | `GISharp.Runtime`, `System` |
+| `DateTime` | `GISharp.Lib.GLib`, `System` |
 | `Enum` | `GISharp.Lib.GObject`, `System` |
 | `File` | `GISharp.Lib.Gio`, `System.IO` |
+| `FileInfo` | `GISharp.Lib.Gio`, `System.IO` |
+| `Func<T>` | `GISharp.Lib.GLib`, `System` |
+| `Gravity` | `GISharp.Lib.Gdk`, `GISharp.Lib.Pango` |
+| `GravityExtensions` | `GISharp.Lib.Gdk`, `GISharp.Lib.Pango` |
 | `IAsyncResult` | `GISharp.Lib.Gio`, `System` |
 | `List<T>` | `GISharp.Lib.GLib`, `System.Collections.Generic` |
-| `ListStore` | `GISharp.Lib.Gio`, `GISharp.Lib.Gtk` (deprecated) |
+| `ListStore` | `GISharp.Lib.Gio`, `GISharp.Lib.Gtk` |
 | `Object` | `GISharp.Lib.GObject`, `System` |
+| `Priority` | `GISharp.Lib.GLib`, `GISharp.Lib.Gtk` |
 | `Range` | `GISharp.Lib.Gtk`, `System` |
+| `Snapshot` | `GISharp.Lib.Gdk`, `GISharp.Lib.Gtk` |
 | `Task` | `GISharp.Lib.Gio`, `System.Threading.Tasks` |
 | `Timeout` | `GISharp.Lib.GLib`, `System.Threading` |
+| `TimeSpan` | `GISharp.Lib.GLib`, `System` |
+| `TimeZone` | `GISharp.Lib.GLib`, `System` |
+| `Utf8Extensions` | `GISharp.Lib.GLib`, `GISharp.Runtime` |
+| `Variant` | `GISharp.Lib.GLib`, `GISharp.Lib.Pango` |
 | `Version` | `GISharp.Lib.GLib`, `GISharp.Lib.Gtk`, `System` |
 
-Choose one with a `using` alias, and write the other one in full where you
-need it:
+Most of them are in `GISharp.Lib.GLib`, which a program needs few types of. So
+in practice, leave out `using GISharp.Lib.GLib;`, and give each type of it that
+you use an alias:
+
+```csharp
+using Error = GISharp.Lib.GLib.Error;
+using Variant = GISharp.Lib.GLib.Variant;
+```
+
+For the others, choose one with an alias, and write the other one in full where
+you need it:
 
 ```csharp
 using System;
