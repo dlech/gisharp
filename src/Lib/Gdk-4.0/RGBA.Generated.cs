@@ -193,7 +193,7 @@ namespace GISharp.Lib.Gdk
             var p_ = (GISharp.Lib.Gdk.Rgba.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_rgba_hash(p_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Int32)ret_;
+            var ret = unchecked((System.Int32)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }

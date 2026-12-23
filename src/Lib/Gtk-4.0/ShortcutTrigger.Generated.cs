@@ -306,7 +306,7 @@ namespace GISharp.Lib.Gtk
             var trigger_ = (GISharp.Lib.Gtk.ShortcutTrigger.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_shortcut_trigger_hash(trigger_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Int32)ret_;
+            var ret = unchecked((System.Int32)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }

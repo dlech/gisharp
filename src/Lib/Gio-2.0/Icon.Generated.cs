@@ -225,7 +225,7 @@ namespace GISharp.Lib.Gio
             var icon_ = (GISharp.Lib.Gio.Icon.UnmanagedStruct*)icon.UnsafeHandle;
             var ret_ = g_icon_hash(icon_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Int32)ret_;
+            var ret = unchecked((System.Int32)ret_);
             System.GC.KeepAlive(icon);
             return ret;
         }

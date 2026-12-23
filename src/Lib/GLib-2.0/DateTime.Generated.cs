@@ -2326,7 +2326,7 @@ namespace GISharp.Lib.GLib
             var datetime_ = (GISharp.Lib.GLib.DateTime.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_date_time_hash(datetime_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Int32)ret_;
+            var ret = unchecked((System.Int32)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }

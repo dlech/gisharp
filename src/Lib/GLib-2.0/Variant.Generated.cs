@@ -3190,7 +3190,7 @@ namespace GISharp.Lib.GLib
             var value_ = (GISharp.Lib.GLib.Variant.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_variant_hash(value_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Int32)ret_;
+            var ret = unchecked((System.Int32)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }

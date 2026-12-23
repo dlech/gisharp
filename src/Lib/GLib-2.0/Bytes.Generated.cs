@@ -642,7 +642,7 @@ namespace GISharp.Lib.GLib
             var bytes_ = (GISharp.Lib.GLib.Bytes.UnmanagedStruct*)UnsafeHandle;
             var ret_ = g_bytes_hash(bytes_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (System.Int32)ret_;
+            var ret = unchecked((System.Int32)ret_);
             System.GC.KeepAlive(this);
             return ret;
         }
