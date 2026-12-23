@@ -2056,7 +2056,7 @@ namespace GISharp.Test.Analyzers
         // |--------------------------------------------|-------------|
         // | empty                                      | GI1007 |
         // | with a [GProperty]                         | GI1007 |
-        // | Cls() : base(PropertyValues.Empty)         | GI1007 (C# 9 generates Cls(): CS0111) |
+        // | Cls() : base(PropertyValues.Empty)         | GI1007 (GI1102 as of C# 9: the generator writes Cls()) |
         // | Cls() : base() (Object())                  | GI1007 |
         // | generic                                    | GI1005 GI1102, as of C# 9 (GI1102 next to GI1005 is a duplicate of its own) |
         // | not partial                                | GI1007 (GI1001 as of C# 9) |

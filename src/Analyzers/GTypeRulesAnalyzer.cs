@@ -106,6 +106,17 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        // (GI1102 of a constructor of the parameters of one that the
+        // generator writes, which it then doesn't)
+        internal static readonly DiagnosticDescriptor CopyOfGeneratedConstructor = new(
+            "GI1102",
+            "A class whose constructors are generated must not declare one of theirs",
+            "This constructor of '{0}' has the parameters of {1}, which the generator writes for '{0}': remove it, and {2}",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor InvalidGTypeName = new(
             "GI1103",
             "A GType name must be valid",
@@ -596,6 +607,7 @@ namespace GISharp.Analyzers
             WrongBaseConstructor,
             NotChainedToGenerated,
             ChainedToHandleConstructor,
+            CopyOfGeneratedConstructor,
             WrappingConstructor,
             HandleConstructorNotWrapping,
             InvalidGTypeName,
@@ -1873,20 +1885,38 @@ namespace GISharp.Analyzers
             IConstructorBodyOperation body
         )
         {
-            // (a generated one, or one of the same parameters, which is
-            // CS0111)
-            if (
-                constructor.DeclaringSyntaxReferences.All(x => GTypeClassGenerator.IsGenerated(x))
-                || constructor.Parameters.Length == 0
-                || GTypeClassGenerator.IsHandleConstructor(constructor)
-                || GTypeClassGenerator.IsValuesConstructor(constructor) && !type.IsSealed
-                || constructor.Parameters.Length == 1
-                    && constructor.Parameters[0].Type
-                        is INamedTypeSymbol { Name: "ConstructProperties" } p
-                    && SymbolEqualityComparer.Default.Equals(p.ContainingType, type)
-                    && !GTypeClassGenerator.HasOwnStruct(type)
-            )
+            // (a generated one)
+            if (constructor.DeclaringSyntaxReferences.All(x => GTypeClassGenerator.IsGenerated(x)))
             {
+                return;
+            }
+            // (one of the parameters of one that the generator writes, which
+            // it then doesn't)
+            var copy =
+                !GTypeClassGenerator.IsByValue(constructor) ? null
+                : constructor.Parameters.Length == 0
+                    ? "the constructor without parameters, which creates the object"
+                : GTypeClassGenerator.IsHandleConstructor(constructor)
+                    ? $"the constructor for a handle, by which GLib makes the proxies of objects of '{type.Name}'"
+                : GTypeClassGenerator.IsValuesConstructor(constructor) && !type.IsSealed
+                    ? "the constructor with PropertyValues, by which subclasses create objects"
+                : GTypeClassGenerator.IsStructConstructor(constructor)
+                && !GTypeClassGenerator.HasOwnStruct(type)
+                    ? "the constructor with ConstructProperties, which creates the object"
+                : null;
+            if (copy is not null)
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        CopyOfGeneratedConstructor,
+                        constructor.Locations[0],
+                        type.Name,
+                        copy,
+                        GTypeClassGenerator.IsHandleConstructor(constructor)
+                            ? "put any code of it in member initializers, which run in it"
+                            : $"put its code in an override of DoConstructed() that calls base.DoConstructed() first, which runs for each object of '{type.Name}' (also one that GLib creates), or in member initializers"
+                    )
+                );
                 return;
             }
             IMethodSymbol? target = null;

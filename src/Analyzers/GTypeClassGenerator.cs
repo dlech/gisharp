@@ -441,7 +441,7 @@ namespace GISharp.Analyzers
             sb.AppendLine("{");
             AppendModuleInitializer(sb, type, model, generateConstructors, containing.Count == 0);
 
-            if (generateConstructors)
+            if (generateConstructors && !DeclaresConstructor(type, IsHandleConstructor))
             {
                 sb.AppendLine(
                     $$"""
@@ -456,6 +456,9 @@ namespace GISharp.Analyzers
 
                     """
                 );
+            }
+            if (generateConstructors)
+            {
                 if (!type.IsAbstract && HasRequiredMembers(type))
                 {
                     sb.AppendLine(
@@ -482,7 +485,11 @@ namespace GISharp.Analyzers
 
             // (a sealed class has no subclass to call one with PropertyValues)
             var chain = type.IsSealed ? "base" : "this";
-            if (generateConstructors && !type.IsSealed)
+            if (
+                generateConstructors
+                && !type.IsSealed
+                && !DeclaresConstructor(type, IsValuesConstructor)
+            )
             {
                 sb.AppendLine(
                     $$"""
@@ -503,7 +510,11 @@ namespace GISharp.Analyzers
             // (of an abstract class: for its own constructors, and for those
             // of its subclasses)
             var access = type.IsAbstract ? "protected" : "public";
-            if (generateConstructors && !hasOwnStruct)
+            if (
+                generateConstructors
+                && !hasOwnStruct
+                && !DeclaresConstructor(type, IsStructConstructor)
+            )
             {
                 var structAccess =
                     (
@@ -527,7 +538,7 @@ namespace GISharp.Analyzers
                     """
                 );
             }
-            if (generateConstructors)
+            if (generateConstructors && !DeclaresConstructor(type, x => x.Parameters.Length == 0))
             {
                 sb.AppendLine(
                     $$"""
@@ -2200,6 +2211,76 @@ namespace GISharp.Analyzers
             constructor.Parameters.Length == 2
             && constructor.Parameters[0].Type.SpecialType == SpecialType.System_IntPtr
             && constructor.Parameters[1].Type.ToDisplayString() == "GISharp.Runtime.Transfer";
+
+        /// <summary>
+        /// The class declares a constructor (not the generator) of the
+        /// parameters of one that the generator writes, which it then
+        /// doesn't (CS0111): GI1102 of it.
+        /// </summary>
+        internal static bool DeclaresConstructor(
+            INamedTypeSymbol type,
+            System.Func<IMethodSymbol, bool> parameters
+        ) =>
+            type.InstanceConstructors.Any(x =>
+                !x.IsImplicitlyDeclared
+                && x.DeclaringSyntaxReferences.Any(r => !IsGenerated(r))
+                && IsByValue(x)
+                && parameters(x)
+            );
+
+        // (by value, or in: C# overloads a constructor of ref or out
+        // parameters with the generated one, which then calls it, CS1620,
+        // without the generated one)
+        internal static bool IsByValue(IMethodSymbol constructor) =>
+            constructor.Parameters.All(x => x.RefKind is RefKind.None or RefKind.In);
+
+        // (with the generated struct ConstructProperties: of the generator's
+        // input, which doesn't have it, an error type, or another type of
+        // that name, of a parent or the namespace, which the generated one
+        // hides, by its name as written: ConstructProperties, C.Construct-
+        // Properties of the class's name in it, or of the class's full name,
+        // or the end of it, e.g. Outer.C or global::Ns.C; not of another
+        // class of that name, e.g. GISharp.Lib.Gtk.Window.ConstructProperties
+        // in a class Window)
+        internal static bool IsStructConstructor(IMethodSymbol constructor) =>
+            constructor.Parameters.Length == 1
+            && constructor.Parameters[0].Type is { Name: "ConstructProperties" } p
+            && (
+                p.TypeKind == TypeKind.Error
+                || SymbolEqualityComparer.Default.Equals(
+                    p.ContainingType,
+                    constructor.ContainingType
+                )
+                || constructor
+                    .Parameters[0]
+                    .DeclaringSyntaxReferences.Select(x => x.GetSyntax())
+                    .OfType<ParameterSyntax>()
+                    .Any(x =>
+                        x.Type switch
+                        {
+                            IdentifierNameSyntax => true,
+                            QualifiedNameSyntax q => NamesClass(q.Left, constructor.ContainingType),
+                            _ => false,
+                        }
+                    )
+            );
+
+        // (the class itself: its name, in it; or its full name, or the end of
+        // it, with any global::)
+        static bool NamesClass(NameSyntax name, INamedTypeSymbol type)
+        {
+            if (name is IdentifierNameSyntax identifier)
+            {
+                return identifier.Identifier.ValueText == type.Name;
+            }
+            var written = name.ToString().Replace(" ", "");
+            if (written.StartsWith("global::", System.StringComparison.Ordinal))
+            {
+                written = written.Substring("global::".Length);
+            }
+            var full = type.ToDisplayString();
+            return full == written || full.EndsWith("." + written, System.StringComparison.Ordinal);
+        }
 
         internal static bool IsValuesConstructor(IMethodSymbol constructor) =>
             constructor.Parameters.Length == 1 && IsPropertyValues(constructor.Parameters[0].Type);

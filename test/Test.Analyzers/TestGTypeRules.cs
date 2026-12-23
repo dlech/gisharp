@@ -1277,7 +1277,7 @@ namespace GISharp.Test.Analyzers
         // handle has default values (not partial, GI1001); Named has a
         // named [GType]. Of a class with [GType] whose constructors are
         // generated, the generator declares the one for a handle, and one
-        // that the class declares is CS0111, of TestOwnConstructor: the
+        // that the class declares gets GI1102, of TestOwnConstructor: the
         // rows are of classes whose constructors are not generated, by a
         // primary constructor, type parameters, a parent without [GType] of
         // its own, or a parent without an accessible one for a handle.)
@@ -7283,16 +7283,20 @@ namespace GISharp.Test.Analyzers
 
         // The constructors of a class whose constructors are generated (for
         // a handle, without parameters, with ConstructProperties and, unless
-        // it is sealed, with PropertyValues): the class can't declare those
-        // (CS0111), and any other chains with this(…) to a generated one, or
-        // to another of its own that does (GI1102).
+        // it is sealed, with PropertyValues): one of those that the class
+        // declares gets GI1102 ("copy"), and the generator leaves it out (no
+        // CS0111, nor CS0121 of a this() to it); any other chains with
+        // this(…) to a generated one, or to another of its own that does
+        // (GI1102). No CS error in any row.
         //
         // | C declares                                              | result |
         // |---------------------------------------------------------|--------|
-        // | (IntPtr, Transfer) : base(handle, ownership)            | CS0111 |
-        // | () : base(PropertyValues.Empty)                         | CS0111 |
-        // | (ConstructProperties) : base(…)                         | CS0111 |
-        // | (PropertyValues) : base(…), not sealed                  | CS0111 |
+        // | (IntPtr, Transfer) : base(handle, ownership)            | GI1102: copy |
+        // | () : base(PropertyValues.Empty)                         | GI1102: copy |
+        // | (ConstructProperties) : base(…)                         | GI1102: copy |
+        // | (PropertyValues) : base(…), not sealed                  | GI1102: copy |
+        // | () : base(…), and (int) : this()                        | GI1102: copy, of () only |
+        // | () : base(…), of a sealed class                         | GI1102: copy |
         // | (PropertyValues) : base(…), sealed                      | GI1102: not with this() |
         // | (int) : this()                                          | none |
         // | (int) : this(new ConstructProperties())                 | none |
@@ -7305,26 +7309,58 @@ namespace GISharp.Test.Analyzers
         // | (int) : this(IntPtr.Zero, Transfer.None)                | GI1102: to the one for a handle |
         // | (int) : this(x, 0), and (int, int) : base(…)            | GI1102 of the second only |
         // | (ConstructProperties) : base(…), of its own class ConstructProperties | GI1102: not with this() (none is generated) |
+        // | (ref IntPtr, Transfer) : this(), (out IntPtr, Transfer) : this() | none (C# overloads it with the generated one) |
+        // | (ref PropertyValues) : this(), not sealed               | none (the same) |
         static readonly object[][] ownConstructorCases =
         [
+            [
+                "RefHandle",
+                "partial",
+                "public C(ref IntPtr handle, Transfer ownership) : this() { }",
+                "",
+            ],
+            [
+                "OutHandle",
+                "partial",
+                "public C(out IntPtr handle, Transfer ownership) : this() { handle = default; }",
+                "",
+            ],
+            ["RefValues", "partial", "protected C(ref PropertyValues values) : this() { }", ""],
             [
                 "Handle",
                 "partial",
                 "public C(IntPtr handle, Transfer ownership) : base(handle, ownership) { }",
-                "CS0111",
+                "GI1102: copy",
             ],
-            ["Parameterless", "partial", "public C() : base(PropertyValues.Empty) { }", "CS0111"],
+            [
+                "Parameterless",
+                "partial",
+                "public C() : base(PropertyValues.Empty) { }",
+                "GI1102: copy",
+            ],
+            [
+                "ParameterlessAndThis",
+                "partial",
+                "public C() : base(PropertyValues.Empty) { } public C(int x) : this() { }",
+                "GI1102: copy",
+            ],
+            [
+                "ParameterlessOfSealed",
+                "sealed partial",
+                "public C() : base(PropertyValues.Empty) { }",
+                "GI1102: copy",
+            ],
             [
                 "Struct",
                 "partial",
                 "public C(ConstructProperties properties) : base(properties.GetValues()) { }",
-                "CS0111",
+                "GI1102: copy",
             ],
             [
                 "Values",
                 "partial",
                 "protected C(PropertyValues values) : base(values) { }",
-                "CS0111",
+                "GI1102: copy",
             ],
             [
                 "ValuesOfSealed",
@@ -7375,6 +7411,71 @@ namespace GISharp.Test.Analyzers
             ],
         ];
 
+        // (the message of a copy, by its parameters, and following it: the
+        // code in DoConstructed(), which builds, without GI1102)
+        [TestCase(
+            "public Cls() : base(PropertyValues.Empty) { Count = 1; }",
+            "the constructor without parameters, which creates the object",
+            "put its code in an override of DoConstructed() that calls base.DoConstructed() first, which runs for each object of 'Cls' (also one that GLib creates), or in member initializers"
+        )]
+        [TestCase(
+            "public Cls(IntPtr handle, Transfer ownership) : base(handle, ownership) { Count = 1; }",
+            "the constructor for a handle, by which GLib makes the proxies of objects of 'Cls'",
+            "put any code of it in member initializers, which run in it"
+        )]
+        public void TestCopyOfGeneratedConstructor(string constructor, string copy, string fix)
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    [GType]
+                    partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        public int Count { get; private set; }
+
+                        {{constructor}}
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.StartsWith("GI1102", StringComparison.Ordinal)
+                    || x.StartsWith("CS", StringComparison.Ordinal)
+                ),
+                Is.EqualTo(
+                    new[]
+                    {
+                        $"GI1102: This constructor of 'Cls' has the parameters of {copy}, which the generator writes for 'Cls': remove it, and {fix}",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            var fixedDiagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class Cls : GISharp.Lib.GObject.Object
+                    {
+                        public int Count { get; private set; }
+
+                        protected override void DoConstructed()
+                        {
+                            base.DoConstructed();
+                            Count = 1;
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                fixedDiagnostics.Where(x =>
+                    x.StartsWith("GI", StringComparison.Ordinal)
+                    || x.StartsWith("CS", StringComparison.Ordinal)
+                ),
+                Is.Empty,
+                string.Join("\n", fixedDiagnostics)
+            );
+        }
+
         [TestCaseSource(nameof(ownConstructorCases))]
         public void TestOwnConstructor(
             string row,
@@ -7395,11 +7496,13 @@ namespace GISharp.Test.Analyzers
             );
             var actual = diagnostics
                 .Where(x =>
-                    x.StartsWith("CS0111:", StringComparison.Ordinal)
+                    x.StartsWith("CS", StringComparison.Ordinal)
                     || x.StartsWith("GI1102:", StringComparison.Ordinal)
                 )
                 .Select(x =>
                     x.StartsWith("CS", StringComparison.Ordinal) ? x[..6]
+                    : x.Contains("which the generator writes for", StringComparison.Ordinal)
+                        ? "GI1102: copy"
                     : x.Contains("which wraps the handle", StringComparison.Ordinal)
                         ? "GI1102: handle"
                     : x.Contains("that the generator writes", StringComparison.Ordinal)
@@ -7410,6 +7513,112 @@ namespace GISharp.Test.Analyzers
                 string.Join("\n", actual),
                 Is.EqualTo(expected),
                 row + "\n" + string.Join("\n", diagnostics)
+            );
+        }
+
+        // (a constructor with ConstructProperties by that name, of another
+        // type of the generator's input, a parent's or the namespace's,
+        // which the generated struct hides: a copy, GI1102 only, not
+        // CS0111; by its full name, not)
+        [TestCase(
+            "GISharp.Lib.Gtk.Window",
+            "public Cls(ConstructProperties p) : base(p.GetValues()) { }",
+            "",
+            "GI1102: copy"
+        )]
+        [TestCase(
+            "GISharp.Lib.Gio.SimpleActionGroup",
+            "public Cls(ConstructProperties p) : this() { }",
+            "",
+            "GI1102: copy"
+        )]
+        [TestCase(
+            "GISharp.Lib.GObject.Object",
+            "public Cls(ConstructProperties p) : this() { }",
+            "struct ConstructProperties { }",
+            "GI1102: copy"
+        )]
+        [TestCase(
+            "GISharp.Lib.GObject.Object",
+            "public Cls(Cls.ConstructProperties p) : this() { }",
+            "struct ConstructProperties { }",
+            "GI1102: copy"
+        )]
+        [TestCase(
+            "GISharp.Lib.Gtk.Window",
+            "public Cls(GISharp.Lib.Gtk.Window.ConstructProperties p) : this() { }",
+            "",
+            ""
+        )]
+        [TestCase(
+            "GISharp.Lib.Gtk.Window",
+            "public Cls(global::Cls.ConstructProperties p) : this() { }",
+            "",
+            "GI1102: copy"
+        )]
+        public void TestCopyOfStructConstructorByName(
+            string parent,
+            string member,
+            string other,
+            string expected
+        )
+        {
+            var diagnostics = Run(
+                Usings
+                    + $$"""
+                    {{other}}
+
+                    [GType]
+                    partial class Cls : {{parent}}
+                    {
+                        {{member}}
+                    }
+                    """
+            );
+            var actual = diagnostics
+                .Where(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal)
+                    || x.StartsWith("GI1102:", StringComparison.Ordinal)
+                )
+                .Select(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal) ? x[..6]
+                    : x.Contains("which the generator writes for", StringComparison.Ordinal)
+                        ? "GI1102: copy"
+                    : x
+                );
+            Assert.That(
+                string.Join("\n", actual),
+                Is.EqualTo(expected),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestStructConstructorOfParentOfTheName()
+        {
+            // (Nn.Window's constructor with Gtk.Window's struct, by its full
+            // name, which the generated Nn.Window.ConstructProperties doesn't
+            // hide: not a copy, and the generator writes its own)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    namespace Nn
+                    {
+                        [GType]
+                        partial class Window : GISharp.Lib.Gtk.Window
+                        {
+                            public Window(GISharp.Lib.Gtk.Window.ConstructProperties p) : this() { }
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal)
+                    || x.StartsWith("GI1102", StringComparison.Ordinal)
+                ),
+                Is.Empty,
+                string.Join("\n", diagnostics)
             );
         }
 
