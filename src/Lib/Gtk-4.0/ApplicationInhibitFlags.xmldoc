@@ -33,7 +33,7 @@ Types of user actions that may be blocked by `GtkApplication`.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.Application.inhibit</c>.
+See <see cref="Application.Inhibit(GISharp.Lib.Gtk.Window,GISharp.Lib.Gtk.ApplicationInhibitFlags,string)"/>.
 </para>
 </remarks>
 </member>

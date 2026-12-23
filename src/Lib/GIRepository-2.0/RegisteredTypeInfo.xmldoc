@@ -14,7 +14,7 @@ this instance cannot be called.
 Obtain the type init function for this instance. The type init function is the
 function which will register the GType within the GObject type system.
 Usually this is not called by langauge bindings or applications, use
-<see cref="RegisteredTypeInfo.GetGType()"/> directly instead.
+<see cref="RegisteredTypeInfo.GType"/> directly instead.
 </summary>
 </member>
 

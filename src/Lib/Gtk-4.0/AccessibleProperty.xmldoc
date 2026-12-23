@@ -18,9 +18,11 @@ Defines a string value that describes
 
 <member name='AccessibleProperty.HasPopup'>
 <summary>
-Indicates the availability and type of
-   interactive popup element, such as menu or dialog, that can be triggered
-   by an element.
+Indicates the availability of interactive
+   popup element, such as menu or popover, that can be triggered by an
+   element. Contrary to “aria-haspopup”, it doesn't indicate the type of the
+   element, as such it cannot be used to indicate the availability of more
+   complex elements such as dialog. Value type: boolean
 </summary>
 </member>
 
@@ -28,7 +30,16 @@ Indicates the availability and type of
 <summary>
 Indicates keyboard shortcuts that an
    author has implemented to activate or give focus to an element. Value type:
-   string
+   string. The format of the value is a space-separated list of shortcuts, with
+   each shortcut consisting of one or more modifiers (`Control`, `Alt` or `Shift`),
+   followed by a non-modifier key, all separated by `+`. The
+   [WAI-ARIA](https://www.w3.org/TR/wai-aria/#aria-keyshortcuts) reference
+   specifies how to build keyboard shortcuts strings, with specific values
+   for each key which are the same regardless of the language, so these
+   strings can't be built from localized key names. You can convert an
+   accelerator into the matching key shortcuts label with
+   <c>Gtk.accelerator_get_accessible_label</c>.
+   Examples: `F2`, `Alt+F`, `Control+Shift+N`
 </summary>
 </member>
 
@@ -137,13 +148,13 @@ Defines the current value for a range widget.
 <member name='AccessibleProperty.ValueText'>
 <summary>
 Defines the human readable text alternative
-   of aria-valuenow for a range widget. Value type: string
+   of <see cref="AccessibleProperty.ValueNow"/> for a range widget. Value type: string
 </summary>
 </member>
 
 <member name='AccessibleProperty'>
 <summary>
-The possible accessible properties of a <c>Accessible</c>.
+The possible accessible properties of a <see cref="IAccessible"/>.
 </summary>
 </member>
 

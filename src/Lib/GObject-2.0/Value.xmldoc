@@ -125,35 +125,40 @@ Get the contents of a variant <see cref="Value"/>.
 
 <member name='Value.TypeCompatible(GISharp.Runtime.GType,GISharp.Runtime.GType)'>
 <summary>
-Returns whether a <see cref="Value"/> of type <paramref name="srcType"/> can be copied into
-a <see cref="Value"/> of type <paramref name="destType"/>.
+Checks whether a <see cref="Value.Copy(ref GISharp.Lib.GObject.Value)"/> is able to copy values of type
+<paramref name="srcType"/> into values of type <paramref name="destType"/>.
 </summary>
 <param name="srcType">
-source type to be copied.
+source type to be copied
 </param>
 <param name="destType">
-destination type for copying.
+destination type for copying
 </param>
 <returns>
-<c>true</c> if <see cref="Value.Copy(ref GISharp.Lib.GObject.Value)"/> is possible with <paramref name="srcType"/> and <paramref name="destType"/>.
+true if the copy is possible; false otherwise
 </returns>
 </member>
 
 <member name='Value.TypeTransformable(GISharp.Runtime.GType,GISharp.Runtime.GType)'>
 <summary>
-Check whether <see cref="Value.Transform(ref GISharp.Lib.GObject.Value)"/> is able to transform values
-of type <paramref name="srcType"/> into values of type <paramref name="destType"/>. Note that for
-the types to be transformable, they must be compatible or a
-transformation function must be registered.
+Checks whether <see cref="Value.Transform(ref GISharp.Lib.GObject.Value)"/> is able to transform values
+of type <paramref name="srcType"/> into values of type <paramref name="destType"/>.
 </summary>
+<remarks>
+<para>
+Note that for the types to be transformable, they must be compatible or a
+transformation function must be registered using
+<c>GObject.Value.register_transform_func</c>.
+</para>
+</remarks>
 <param name="srcType">
-Source type.
+source type
 </param>
 <param name="destType">
-Target type.
+target type
 </param>
 <returns>
-<c>true</c> if the transformation is possible, <c>false</c> otherwise.
+true if the transformation is possible; false otherwise
 </returns>
 </member>
 
@@ -162,7 +167,8 @@ Target type.
 Copies the value of this instance into <paramref name="destValue"/>.
 </summary>
 <param name="destValue">
-An initialized <see cref="Value"/> structure of the same type as this instance.
+an initialized <see cref="Value"/> structure of the same type
+  as this instance
 </param>
 </member>
 
@@ -201,10 +207,14 @@ variant contents of this instance (may be <c>null</c>);
 <member name='Value.FitsPointer()'>
 <summary>
 Determines if this instance will fit inside the size of a pointer value.
-This is an internal function introduced mainly for C marshallers.
 </summary>
+<remarks>
+<para>
+This is an internal function introduced mainly for C marshallers.
+</para>
+</remarks>
 <returns>
-<c>true</c> if this instance will fit inside a pointer value.
+true if this instance will fit inside a pointer value; false otherwise
 </returns>
 </member>
 
@@ -255,29 +265,42 @@ the instance
 <member name='Value.Transform(GISharp.Lib.GObject.Value)'>
 <summary>
 Tries to cast the contents of this instance into a type appropriate
-to store in <paramref name="destValue"/>, e.g. to transform a %G_TYPE_INT value
-into a %G_TYPE_FLOAT value. Performing transformations between
-value types might incur precision lossage. Especially
-transformations into strings might reveal seemingly arbitrary
-results and shouldn't be relied upon for production code (such
-as rcfile value or object property serialization).
+to store in <paramref name="destValue"/>.
 </summary>
+<remarks>
+<para>
+If a transformation is not possible, <paramref name="destValue"/> is not modified.
+</para>
+<para>
+For example, this could transform a `G_TYPE_INT` value into a `G_TYPE_FLOAT`
+value.
+</para>
+<para>
+Performing transformations between value types might incur precision loss.
+Especially transformations into strings might reveal seemingly arbitrary
+results and the format of particular transformations to strings is not
+guaranteed over time.
+</para>
+</remarks>
 <param name="destValue">
-Target value.
+target value
 </param>
 <returns>
-Whether a transformation rule was found and could be applied.
- Upon failing transformations, <paramref name="destValue"/> is left untouched.
+true on success; false otherwise
 </returns>
 </member>
 
 <member name='Value.Unset()'>
 <summary>
-Clears the current value in this instance (if any) and "unsets" the type,
-this releases all resources associated with this GValue. An unset
-value is the same as an uninitialized (zero-filled) <see cref="Value"/>
-structure.
+Clears the current value in this instance (if any) and ‘unsets’ the type.
 </summary>
+<remarks>
+<para>
+This releases all resources associated with this <see cref="Value"/>. An
+unset value is the same as a cleared (zero-filled)
+<see cref="Value"/> structure set to `G_VALUE_INIT`.
+</para>
+</remarks>
 </member>
 
 <member name='Value'>

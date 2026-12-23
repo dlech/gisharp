@@ -99,7 +99,7 @@ Returns whether this image format is disabled.
 </summary>
 <remarks>
 <para>
-See <see cref="PixbufFormat.SetDisabled(bool)"/>.
+See <see cref="PixbufFormat.IsDisabled"/>.
 </para>
 </remarks>
 </member>

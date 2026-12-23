@@ -6,7 +6,7 @@ An opaque data structure that represents a keyed data list.
 </summary>
 <remarks>
 <para>
-See also: [Keyed data lists][glib-Keyed-Data-Lists].
+See also: [Keyed data lists](datalist-and-dataset.html).
 </para>
 </remarks>
 </member>

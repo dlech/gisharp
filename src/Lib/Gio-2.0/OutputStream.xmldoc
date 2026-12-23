@@ -1048,21 +1048,29 @@ On error
 
 <member name='OutputStream'>
 <summary>
-<see cref="OutputStream"/> has functions to write to a stream (<see cref="OutputStream.Write(System.ReadOnlySpan{byte},GISharp.Lib.Gio.Cancellable)"/>),
-to close a stream (<see cref="OutputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to flush pending writes
-(<see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancellable)"/>).
+`GOutputStream` is a base class for implementing streaming output.
 </summary>
 <remarks>
+<para>
+It has functions to write to a stream (<see cref="OutputStream.Write(System.ReadOnlySpan{byte},GISharp.Lib.Gio.Cancellable)"/>),
+to close a stream (<see cref="OutputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to flush pending
+writes (<see cref="OutputStream.Flush(GISharp.Lib.Gio.Cancellable)"/>).
+</para>
 <para>
 To copy the content of an input stream to an output stream without
 manually handling the reads and writes, use <see cref="OutputStream.Splice(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-See the documentation for <see cref="IOStream"/> for details of thread safety of
-streaming APIs.
+See the documentation for <see cref="IOStream"/> for details of thread safety
+of streaming APIs.
 </para>
 <para>
 All of these functions have async variants too.
+</para>
+<para>
+All classes derived from `GOutputStream` *should* implement synchronous
+writing, splicing, flushing and closing streams, but *may* implement
+asynchronous versions.
 </para>
 </remarks>
 </member>

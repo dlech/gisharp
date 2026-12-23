@@ -152,7 +152,7 @@ Gets a hash for an icon.
 </param>
 <returns>
 a #guint containing a hash for the <paramref name="icon"/>, suitable for
-use in a #GHashTable or similar data structure.
+  use in a #GHashTable or similar data structure.
 </returns>
 </member>
 

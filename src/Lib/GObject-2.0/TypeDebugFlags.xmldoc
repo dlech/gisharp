@@ -37,7 +37,7 @@ is now deprecated.
 </summary>
 <remarks>
 <para>
-If you need to enable debugging features, use the GOBJECT_DEBUG
+If you need to enable debugging features, use the `GOBJECT_DEBUG`
 environment variable.
 </para>
 </remarks>

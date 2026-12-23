@@ -2,7 +2,7 @@
 
 <member name='UnmanagedStruct.GTypeInstance'>
 <summary>
-private <see cref="TypeInstance"/> portion
+private `GTypeInstance` portion
 </summary>
 </member>
 
@@ -14,19 +14,19 @@ name of this parameter: always an interned string
 
 <member name='UnmanagedStruct.Flags'>
 <summary>
-<see cref="ParamFlags"/> flags for this parameter
+`GParamFlags` flags for this parameter
 </summary>
 </member>
 
 <member name='UnmanagedStruct.ValueType'>
 <summary>
-the <see cref="Value"/> type for this parameter
+the `GValue` type for this parameter
 </summary>
 </member>
 
 <member name='UnmanagedStruct.OwnerType'>
 <summary>
-#GType type that uses (introduces) this parameter
+`GType` type that uses (introduces) this parameter
 </summary>
 </member>
 
@@ -219,21 +219,20 @@ Compares <paramref name="value1"/> with <paramref name="value2"/> according to t
 
 <member name='ParamSpec'>
 <summary>
-<see cref="ParamSpec"/> is an object structure that encapsulates the metadata
-required to specify parameters, such as e.g. <see cref="Object"/> properties.
+`GParamSpec` encapsulates the metadata required to specify parameters, such as `GObject` properties.
 </summary>
 <remarks>
 <para>
-## Parameter names # {#canonical-parameter-names}
+## Parameter names
 </para>
 <para>
 A property name consists of one or more segments consisting of ASCII letters
 and digits, separated by either the `-` or `_` character. The first
 character of a property name must be a letter. These are the same rules as
-for signal naming (see g_signal_new()).
+for signal naming (see <c>GObject.signal_new</c>).
 </para>
 <para>
-When creating and looking up a <see cref="ParamSpec"/>, either separator can be
+When creating and looking up a `GParamSpec`, either separator can be
 used, but they cannot be mixed. Using `-` is considerably more
 efficient, and is the ‘canonical form’. Using `_` is discouraged.
 </para>

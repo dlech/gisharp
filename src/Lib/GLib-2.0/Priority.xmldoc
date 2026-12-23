@@ -31,7 +31,7 @@ Use this for high priority event sources.
 </summary>
 <remarks>
 <para>
-It is not used within GLib or GTK+.
+It is not used within GLib or GTK.
 </para>
 </remarks>
 </member>
@@ -42,7 +42,7 @@ Use this for high priority idle functions.
 </summary>
 <remarks>
 <para>
-GTK+ uses <see cref="Priority.HighIdle"/> + 10 for resizing operations,
+GTK uses <see cref="Priority.HighIdle"/> + 10 for resizing operations,
 and <see cref="Priority.HighIdle"/> + 20 for redrawing operations. (This is
 done to ensure that any pending resizes are processed before any
 pending redraws, so that widgets are not redrawn twice unnecessarily.)
@@ -56,7 +56,7 @@ Use this for very low priority background tasks.
 </summary>
 <remarks>
 <para>
-It is not used within GLib or GTK+.
+It is not used within GLib or GTK.
 </para>
 </remarks>
 </member>

@@ -187,12 +187,12 @@ On error
 
 <member name='FileOutputStream'>
 <summary>
-GFileOutputStream provides output streams that write their
+`GFileOutputStream` provides output streams that write their
 content to a file.
 </summary>
 <remarks>
 <para>
-GFileOutputStream implements <see cref="ISeekable"/>, which allows the output
+`GFileOutputStream` implements <see cref="ISeekable"/>, which allows the output
 stream to jump to arbitrary positions in the file and to truncate
 the file, provided the filesystem of the file supports these
 operations.

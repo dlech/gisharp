@@ -60,8 +60,8 @@ Identifies the element (or elements) that
 
 <member name='AccessibleRelation.ErrorMessage'>
 <summary>
-Identifies the element that provides
-   an error message for an object. Value type: reference
+Identifies the element (or elements) that
+   provide an error message for an object. Value type: reference
 </summary>
 </member>
 
@@ -115,7 +115,7 @@ Defines an element's row index or position
 <member name='AccessibleRelation.RowIndexText'>
 <summary>
 Defines a human readable text
-   alternative of aria-rowindex. Value type: string
+   alternative of <see cref="AccessibleRelation.RowIndex"/>. Value type: string
 </summary>
 </member>
 
@@ -135,7 +135,7 @@ Defines the number of items in the current
 
 <member name='AccessibleRelation'>
 <summary>
-The possible accessible relations of a <c>Accessible</c>.
+The possible accessible relations of a <see cref="IAccessible"/>.
 </summary>
 <remarks>
 <para>

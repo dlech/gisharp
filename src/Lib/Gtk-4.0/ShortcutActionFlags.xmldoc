@@ -10,7 +10,7 @@ The action is the only
 
 <member name='ShortcutActionFlags'>
 <summary>
-List of flags that can be passed to action activation.
+Flags that can be passed to action activation.
 </summary>
 <remarks>
 <para>

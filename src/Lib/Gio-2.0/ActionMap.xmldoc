@@ -80,7 +80,7 @@ The action map takes its own reference on <paramref name="action"/>.
 </para>
 </remarks>
 <param name="actionMap">
-a <see cref="IActionMap"/>
+an action map
 </param>
 <param name="action">
 a <see cref="IAction"/>

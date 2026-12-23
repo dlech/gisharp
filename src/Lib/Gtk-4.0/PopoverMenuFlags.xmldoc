@@ -2,9 +2,8 @@
 
 <member name='PopoverMenuFlags.Nested'>
 <summary>
-Create submenus as nested
-   popovers. Without this flag, submenus are created as
-   sliding pages that replace the main menu.
+Submenus are presented as traditional, nested
+  popovers.
 </summary>
 </member>
 

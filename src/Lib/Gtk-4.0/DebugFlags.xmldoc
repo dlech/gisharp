@@ -44,7 +44,7 @@ Information about printing
 
 <member name='DebugFlags.Builder'>
 <summary>
-Trace GtkBuilder operation
+Information about deprecated GtkBuilder features.
 </summary>
 </member>
 
@@ -68,7 +68,7 @@ Open the GTK inspector
 
 <member name='DebugFlags.Touchscreen'>
 <summary>
-Pretend the pointer is a touchscreen
+Show touch UI elements for pointer events.
 </summary>
 </member>
 

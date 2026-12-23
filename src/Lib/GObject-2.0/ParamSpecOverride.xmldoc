@@ -18,7 +18,7 @@ including accessing the nick and blurb, validating a value, and so
 forth.
 </para>
 <para>
-See <see cref="ParamSpec.GetRedirectTarget()"/> for retrieving the overridden
+See <see cref="ParamSpec.RedirectTarget"/> for retrieving the overridden
 property. <see cref="ParamSpecOverride"/> is used in implementing
 <see cref="ObjectClass.OverrideProperty(uint,string)"/>, and will not be directly useful
 unless you are implementing a new base type similar to GObject.

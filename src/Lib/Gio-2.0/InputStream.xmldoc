@@ -637,18 +637,21 @@ On error
 
 <member name='InputStream'>
 <summary>
-<see cref="InputStream"/> has functions to read from a stream (<see cref="InputStream.Read(System.Span{byte},GISharp.Lib.Gio.Cancellable)"/>),
-to close a stream (<see cref="InputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to skip some content
-(<see cref="InputStream.Skip(int,GISharp.Lib.Gio.Cancellable)"/>).
+`GInputStream` is a base class for implementing streaming input.
 </summary>
 <remarks>
+<para>
+It has functions to read from a stream (<see cref="InputStream.Read(System.Span{byte},GISharp.Lib.Gio.Cancellable)"/>),
+to close a stream (<see cref="InputStream.Close(GISharp.Lib.Gio.Cancellable)"/>) and to skip some content
+(<see cref="InputStream.Skip(int,GISharp.Lib.Gio.Cancellable)"/>).
+</para>
 <para>
 To copy the content of an input stream to an output stream without
 manually handling the reads and writes, use <see cref="OutputStream.Splice(GISharp.Lib.Gio.InputStream,GISharp.Lib.Gio.OutputStreamSpliceFlags,GISharp.Lib.Gio.Cancellable)"/>.
 </para>
 <para>
-See the documentation for <see cref="IOStream"/> for details of thread safety of
-streaming APIs.
+See the documentation for <see cref="IOStream"/> for details of thread safety
+of streaming APIs.
 </para>
 <para>
 All of these functions have async variants too.

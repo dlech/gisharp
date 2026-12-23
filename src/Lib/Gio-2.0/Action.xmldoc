@@ -25,14 +25,14 @@ the action once it has been added to a <see cref="IActionGroup"/>. It is immutab
 <member name='IAction.ParameterType'>
 <summary>
 The type of the parameter that must be given when activating the
-action. This is immutable, and may be <c>null</c> if no parameter is needed when
+action. This is immutable, and may be `NULL` if no parameter is needed when
 activating the action.
 </summary>
 </member>
 
 <member name='IAction.State'>
 <summary>
-The state of the action, or <c>null</c> if the action is stateless.
+The state of the action, or `NULL` if the action is stateless.
 </summary>
 </member>
 
@@ -362,10 +362,10 @@ Activates the action.
 <para>
 <paramref name="parameter"/> must be the correct type of parameter for the action (ie:
 the parameter type given at construction time).  If the parameter
-type was <c>null</c> then <paramref name="parameter"/> must also be <c>null</c>.
+type was `NULL` then <paramref name="parameter"/> must also be `NULL`.
 </para>
 <para>
-If the <paramref name="parameter"/> GVariant is floating, it is consumed.
+If the <paramref name="parameter"/> <see cref="GLib.Variant"/> is floating, it is consumed.
 </para>
 </remarks>
 <param name="action">
@@ -391,7 +391,7 @@ its state or may change its state to something other than <paramref name="value"
 See <see cref="Action.GetStateHint(GISharp.Lib.Gio.IAction)"/>.
 </para>
 <para>
-If the <paramref name="value"/> GVariant is floating, it is consumed.
+If the <paramref name="value"/> <see cref="GLib.Variant"/> is floating, it is consumed.
 </para>
 </remarks>
 <param name="action">
@@ -461,13 +461,13 @@ Queries the current state of <paramref name="action"/>.
 </summary>
 <remarks>
 <para>
-If the action is not stateful then <c>null</c> will be returned.  If the
+If the action is not stateful then `NULL` will be returned.  If the
 action is stateful then the type of the return value is the type
 given by <see cref="Action.GetStateType(GISharp.Lib.Gio.IAction)"/>.
 </para>
 <para>
-The return value (if non-<c>null</c>) should be freed with
-g_variant_unref() when it is no longer required.
+The return value (if non-`NULL`) should be freed with
+<c>GLib.Variant.unref</c> when it is no longer required.
 </para>
 </remarks>
 <param name="action">

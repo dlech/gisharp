@@ -42,14 +42,14 @@ GLib log levels that are considered fatal by default.
 <remarks>
 <para>
 This is not used if structured logging is enabled; see
-[Using Structured Logging][using-structured-logging].
+[Using Structured Logging](logging.html#using-structured-logging).
 </para>
 </remarks>
 </member>
 
 <member name='Log.levelUserShift'>
 <summary>
-Log levels below 1&lt;&lt;G_LOG_LEVEL_USER_SHIFT are used by GLib.
+Log levels below `1&lt;&lt;G_LOG_LEVEL_USER_SHIFT` are used by GLib.
 Higher bits can be used for user-defined log levels.
 </summary>
 </member>
@@ -60,13 +60,14 @@ Return whether debug output from the GLib logging system is enabled.
 </summary>
 <remarks>
 <para>
-Note that this should not be used to conditionalise calls to g_debug() or
-other logging functions; it should only be used from %GLogWriterFunc
+Note that this should not be used to conditionalise calls to <c>GLib.debug</c> or
+other logging functions; it should only be used from <see cref="LogWriterFunc"/>
 implementations.
 </para>
 <para>
-Note also that the value of this does not depend on `G_MESSAGES_DEBUG`; see
-the docs for <see cref="Log.SetDebugEnabled(bool)"/>.
+Note also that the value of this does not depend on `G_MESSAGES_DEBUG`, nor
+`DEBUG_INVOCATION`, nor <c>GLib.log_writer_default_set_debug_domains</c>; see
+the docs for <see cref="Log.DebugEnabled"/>.
 </para>
 </remarks>
 </member>
@@ -92,30 +93,32 @@ the id of the handler, which was returned
 <member name='Log.SetAlwaysFatal(GISharp.Lib.GLib.LogLevelFlags)'>
 <summary>
 Sets the message levels which are always fatal, in any log domain.
-When a message with any of these levels is logged the program terminates.
-You can only set the levels defined by GLib to be fatal.
-<see cref="LogLevelFlags.Error"/> is always fatal.
 </summary>
 <remarks>
 <para>
+When a message with any of these levels is logged the program terminates.
+You can only set the levels defined by GLib to be fatal.
+<see cref="LogLevelFlags.Error"/> is always fatal.
+</para>
+<para>
 You can also make some message levels fatal at runtime by setting
 the `G_DEBUG` environment variable (see
-[Running GLib Applications](glib-running.html)).
+[Running GLib Applications](running.html)).
 </para>
 <para>
 Libraries should not call this function, as it affects all messages logged
 by a process, including those from other libraries.
 </para>
 <para>
-Structured log messages (using g_log_structured() and
+Structured log messages (using <c>GLib.log_structured</c> and
 <see cref="Log.Structured(GISharp.Lib.GLib.LogLevelFlags,System.ReadOnlySpan{GISharp.Lib.GLib.LogField})"/>) are fatal only if the default log writer is used;
 otherwise it is up to the writer function to determine which log messages
-are fatal. See [Using Structured Logging][using-structured-logging].
+are fatal. See [Using Structured Logging](logging.html#using-structured-logging).
 </para>
 </remarks>
 <param name="fatalMask">
-the mask containing bits set for each level
-    of error which is to be fatal
+the mask containing bits set for each level of error which is
+  to be fatal
 </param>
 <returns>
 the old fatal mask

@@ -2,7 +2,7 @@
 
 <member name='FileMeasureProgressCallback'>
 <summary>
-This callback type is used by g_file_measure_disk_usage() to make
+This callback type is used by <see cref="File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback,out ulong,out ulong,out ulong,GISharp.Lib.Gio.Cancellable)"/> to make
 periodic progress reports when measuring the amount of disk spaced
 used by a directory.
 </summary>
@@ -20,7 +20,7 @@ all-zeros during the first (immediate) call.  In this way, you can
 know which type of progress UI to show without a delay.
 </para>
 <para>
-For g_file_measure_disk_usage() the callback is made directly.  For
+For <see cref="File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback,out ulong,out ulong,out ulong,GISharp.Lib.Gio.Cancellable)"/> the callback is made directly.  For
 g_file_measure_disk_usage_async() the callback is made via the
 default main context of the calling thread (ie: the same way that the
 final async result would be reported).

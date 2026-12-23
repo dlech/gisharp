@@ -18,7 +18,7 @@ Represents the orientation of widgets and other objects.
 </summary>
 <remarks>
 <para>
-Typical examples are <c>Box</c> or <c>GesturePan</c>.
+Typical examples are <see cref="Box"/> or <c>GesturePan</c>.
 </para>
 </remarks>
 </member>

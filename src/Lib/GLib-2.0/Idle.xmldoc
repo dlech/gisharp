@@ -35,10 +35,10 @@ the ID (greater than 0) of the event source.
 Removes the idle function with the given data.
 </summary>
 <param name="data">
-the data for the idle source's callback.
+the data for the idle source’s callback.
 </param>
 <returns>
-<c>true</c> if an idle source was found and removed.
+true if an idle source was found and removed, false otherwise
 </returns>
 </member>
 

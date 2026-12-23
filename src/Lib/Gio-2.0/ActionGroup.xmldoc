@@ -3,9 +3,13 @@
 <member name='ActionAddedSignalHandler'>
 <summary>
 Signals that a new action was just added to the group.
+</summary>
+<remarks>
+<para>
 This signal is emitted after the action has been added
 and is now visible.
-</summary>
+</para>
+</remarks>
 <param name="actionGroup">
 the instance on which the signal was invoked
 </param>
@@ -29,7 +33,7 @@ the instance on which the signal was invoked
 the name of the action in this instance
 </param>
 <param name="enabled">
-whether the action is enabled or not
+whether the action is enabled
 </param>
 </member>
 
@@ -40,9 +44,13 @@ whether the action is enabled or not
 <member name='ActionRemovedSignalHandler'>
 <summary>
 Signals that an action is just about to be removed from the group.
+</summary>
+<remarks>
+<para>
 This signal is emitted before the action is removed, so the action
 is still visible and can be queried from the signal handler.
-</summary>
+</para>
+</remarks>
 <param name="actionGroup">
 the instance on which the signal was invoked
 </param>
@@ -773,7 +781,7 @@ Lists the actions contained within <paramref name="actionGroup"/>.
 </summary>
 <remarks>
 <para>
-The caller is responsible for freeing the list with g_strfreev() when
+The caller is responsible for freeing the list with <c>GLib.strfreev</c> when
 it is no longer required.
 </para>
 </remarks>
@@ -781,8 +789,8 @@ it is no longer required.
 a <see cref="IActionGroup"/>
 </param>
 <returns>
-a <c>null</c>-terminated array of the names of the
-actions in the group
+a `NULL`-terminated array
+  of the names of the actions in the group
 </returns>
 </member>
 

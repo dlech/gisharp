@@ -21,7 +21,7 @@ The binding flag <see cref="BindingFlags.SyncCreate"/> is automatically specifie
 </summary>
 <remarks>
 <para>
-See <see cref="Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags)"/> for more information.
+See g_object_bind_property() for more information.
 </para>
 </remarks>
 <param name="sourceProperty">
@@ -52,7 +52,7 @@ g_binding_group_bind_property_full(), using #GClosures
 instead of function pointers.
 </para>
 <para>
-See <see cref="Object.BindProperty(string,GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.BindingFlags,GISharp.Lib.GObject.Closure,GISharp.Lib.GObject.Closure)"/> for more information.
+See g_object_bind_property_with_closures() for more information.
 </para>
 </remarks>
 <param name="sourceProperty">
@@ -107,7 +107,7 @@ the source <see cref="Object"/>,
 
 <member name='BindingGroup'>
 <summary>
-The <see cref="BindingGroup"/> can be used to bind multiple properties
+`GBindingGroup` can be used to bind multiple properties
 from an object collectively.
 </summary>
 <remarks>

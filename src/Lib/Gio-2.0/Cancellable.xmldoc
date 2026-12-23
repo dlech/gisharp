@@ -262,7 +262,7 @@ is on the top of the stack).
 <member name='Cancellable.PushCurrent()'>
 <summary>
 Pushes this instance onto the cancellable stack. The current
-cancellable can then be received using <see cref="Cancellable.GetCurrent()"/>.
+cancellable can then be received using <see cref="Cancellable.Current"/>.
 </summary>
 <remarks>
 <para>
@@ -310,6 +310,12 @@ is to drop the reference to a cancellable after cancelling it,
 and let it die with the outstanding async operations. You should
 create a fresh cancellable for further async operations.
 </para>
+<para>
+In the event that a <see cref="Cancellable.CancelledSignal"/> signal handler is currently
+running, this call will block until the handler has finished.
+Calling this function from a signal handler will therefore result in a
+deadlock.
+</para>
 </remarks>
 </member>
 
@@ -328,10 +334,15 @@ On error
 
 <member name='Cancellable'>
 <summary>
-GCancellable is a thread-safe operation cancellation stack used
+`GCancellable` allows operations to be cancelled.
+</summary>
+<remarks>
+<para>
+`GCancellable` is a thread-safe operation cancellation stack used
 throughout GIO to allow for cancellation of synchronous and
 asynchronous operations.
-</summary>
+</para>
+</remarks>
 </member>
 
 </declaration>

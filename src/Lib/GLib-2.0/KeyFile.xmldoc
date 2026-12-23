@@ -3,10 +3,14 @@
 <member name='KeyFile.DesktopGroup'>
 <summary>
 The name of the main group of a desktop entry file, as defined in the
-[Desktop Entry Specification](http://freedesktop.org/Standards/desktop-entry-spec).
+[Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/).
+</summary>
+<remarks>
+<para>
 Consult the specification for more
 details about the meanings of the keys below.
-</summary>
+</para>
+</remarks>
 </member>
 
 <member name='KeyFile.DesktopKeyActions'>
@@ -41,9 +45,13 @@ set to true if the application is D-Bus activatable.
 <member name='KeyFile.DesktopKeyExec'>
 <summary>
 A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
-giving the command line to execute. It is only valid for desktop
-entries with the `Application` type.
+giving the command line to execute.
 </summary>
+<remarks>
+<para>
+It is only valid for desktop entries with the `Application` type.
+</para>
+</remarks>
 </member>
 
 <member name='KeyFile.DesktopKeyGenericName'>
@@ -108,16 +116,20 @@ desktop entry.
 <member name='KeyFile.DesktopKeyPath'>
 <summary>
 A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
-containing the working directory to run the program in. It is only
-valid for desktop entries with the `Application` type.
+containing the working directory to run the program in.
 </summary>
+<remarks>
+<para>
+It is only valid for desktop entries with the `Application` type.
+</para>
+</remarks>
 </member>
 
 <member name='KeyFile.DesktopKeyStartupNotify'>
 <summary>
 A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a boolean
 stating whether the application supports the
-[Startup Notification Protocol Specification](http://www.freedesktop.org/Standards/startup-notification-spec).
+[Startup Notification Protocol Specification](https://specifications.freedesktop.org/startup-notification-spec/latest/).
 </summary>
 </member>
 
@@ -125,8 +137,9 @@ stating whether the application supports the
 <summary>
 A key under <see cref="KeyFile.DesktopGroup"/>, whose value is string
 identifying the WM class or name hint of a window that the application
-will create, which can be used to emulate Startup Notification with
-older applications.
+will create, which can be used to emulate
+[Startup Notification](https://specifications.freedesktop.org/startup-notification-spec/latest/)
+with older applications.
 </summary>
 </member>
 
@@ -146,9 +159,13 @@ It is only valid for desktop entries with the `Application` type.
 <summary>
 A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
 giving the file name of a binary on disk used to determine if the
-program is actually installed. It is only valid for desktop entries
-with the `Application` type.
+program is actually installed.
 </summary>
+<remarks>
+<para>
+It is only valid for desktop entries with the `Application` type.
+</para>
+</remarks>
 </member>
 
 <member name='KeyFile.DesktopKeyType'>
@@ -168,9 +185,13 @@ Usually <see cref="KeyFile.DesktopTypeApplication"/>,
 <member name='KeyFile.DesktopKeyUrl'>
 <summary>
 A key under <see cref="KeyFile.DesktopGroup"/>, whose value is a string
-giving the URL to access. It is only valid for desktop entries
-with the `Link` type.
+giving the URL to access.
 </summary>
+<remarks>
+<para>
+It is only valid for desktop entries with the `Link` type.
+</para>
+</remarks>
 </member>
 
 <member name='KeyFile.DesktopKeyVersion'>
@@ -1079,10 +1100,14 @@ an array of integer values
 
 <member name='KeyFile.SetListSeparator(sbyte)'>
 <summary>
-Sets the character which is used to separate
-values in lists. Typically ';' or ',' are used
-as separators. The default list separator is ';'.
+Sets the character which is used to separate values in lists.
 </summary>
+<remarks>
+<para>
+Typically `;` or `,` are used as separators. The default list separator
+is `;`.
+</para>
+</remarks>
 <param name="separator">
 the separator
 </param>
@@ -1271,9 +1296,171 @@ On error
 
 <member name='KeyFile'>
 <summary>
-The GKeyFile struct contains only private data
-and should not be accessed directly.
+`GKeyFile` parses .ini-like config files.
 </summary>
+<remarks>
+<para>
+`GKeyFile` lets you parse, edit or create files containing groups of
+key-value pairs, which we call ‘key files’ for lack of a better name.
+Several freedesktop.org specifications use key files. For example, the
+[Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/)
+and the [Icon Theme Specification](https://specifications.freedesktop.org/icon-theme-spec/latest/).
+</para>
+<para>
+The syntax of key files is described in detail in the
+[Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/),
+here is a quick summary: Key files consists of groups of key-value pairs, interspersed
+with comments.
+</para>
+<para>
+```txt
+# this is just an example
+# there can be comments before the first group
+</para>
+<para>
+[First Group]
+</para>
+<para>
+Name=Key File Example\tthis value shows\nescaping
+</para>
+<para>
+# localized strings are stored in multiple key-value pairs
+Welcome=Hello
+Welcome[de]=Hallo
+Welcome[fr_FR]=Bonjour
+Welcome[it]=Ciao
+</para>
+<para>
+[Another Group]
+</para>
+<para>
+Numbers=2;20;-200;0
+</para>
+<para>
+Booleans=true;false;true;true
+```
+</para>
+<para>
+Lines beginning with a `#` and blank lines are considered comments.
+</para>
+<para>
+Groups are started by a header line containing the group name enclosed
+in `[` and `]`, and ended implicitly by the start of the next group or
+the end of the file. Each key-value pair must be contained in a group.
+</para>
+<para>
+Key-value pairs generally have the form `key=value`, with the exception
+of localized strings, which have the form `key[locale]=value`, with a
+locale identifier of the form `lang_COUNTRY<c>modifier</c>` where `COUNTRY`
+and `MODIFIER` are optional. As a special case, the locale `C` is associated
+with the untranslated pair `key=value` (since GLib 2.84). Space before and
+after the `=` character is ignored. Newline, tab, carriage return and
+backslash characters in value are escaped as `\n`, `\t`, `\r`, and `\\\\`,
+respectively. To preserve leading spaces in values, these can also be escaped
+as `\s`.
+</para>
+<para>
+Key files can store strings (possibly with localized variants), integers,
+booleans and lists of these. Lists are separated by a separator character,
+typically `;` or `,`. To use the list separator character in a value in
+a list, it has to be escaped by prefixing it with a backslash.
+</para>
+<para>
+This syntax is obviously inspired by the .ini files commonly met
+on Windows, but there are some important differences:
+</para>
+<para>
+- .ini files use the `;` character to begin comments,
+  key files use the `#` character.
+</para>
+<para>
+- Key files do not allow for ungrouped keys meaning only
+  comments can precede the first group.
+</para>
+<para>
+- Key files are always encoded in UTF-8.
+</para>
+<para>
+- Key and Group names are case-sensitive. For example, a group called
+  `[GROUP]` is a different from `[group]`.
+</para>
+<para>
+- .ini files don’t have a strongly typed boolean entry type,
+   they only have `GetProfileInt()`. In key files, only
+   `true` and `false` (in lower case) are allowed.
+</para>
+<para>
+Note that in contrast to the
+[Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry-spec/latest/),
+groups in key files may contain the same key multiple times; the last entry wins.
+Key files may also contain multiple groups with the same name; they are merged
+together. Another difference is that keys and group names in key files are not
+restricted to ASCII characters.
+</para>
+<para>
+Here is an example of loading a key file and reading a value:
+</para>
+<para>
+```c
+g_autoptr(GError) error = NULL;
+g_autoptr(GKeyFile) key_file = g_key_file_new ();
+</para>
+<para>
+if (!g_key_file_load_from_file (key_file, "key-file.ini", flags, &amp;error))
+  {
+    if (!g_error_matches (error, G_FILE_ERROR, G_FILE_ERROR_NOENT))
+      g_warning ("Error loading key file: %s", error-&gt;message);
+    return;
+  }
+</para>
+<para>
+g_autofree gchar *val = g_key_file_get_string (key_file, "Group Name", "SomeKey", &amp;error);
+if (val == NULL &amp;&amp;
+    !g_error_matches (error, G_KEY_FILE_ERROR, G_KEY_FILE_ERROR_KEY_NOT_FOUND))
+  {
+    g_warning ("Error finding key in key file: %s", error-&gt;message);
+    return;
+  }
+else if (val == NULL)
+  {
+    // Fall back to a default value.
+    val = g_strdup ("default-value");
+  }
+```
+</para>
+<para>
+Here is an example of creating and saving a key file:
+</para>
+<para>
+```c
+g_autoptr(GKeyFile) key_file = g_key_file_new ();
+const gchar *val = …;
+g_autoptr(GError) error = NULL;
+</para>
+<para>
+g_key_file_set_string (key_file, "Group Name", "SomeKey", val);
+</para>
+<para>
+// Save as a file.
+if (!g_key_file_save_to_file (key_file, "key-file.ini", &amp;error))
+  {
+    g_warning ("Error saving key file: %s", error-&gt;message);
+    return;
+  }
+</para>
+<para>
+// Or store to a GBytes for use elsewhere.
+gsize data_len;
+g_autofree guint8 *data = (guint8 *) g_key_file_to_data (key_file, &amp;data_len, &amp;error);
+if (data == NULL)
+  {
+    g_warning ("Error saving key file: %s", error-&gt;message);
+    return;
+  }
+g_autoptr(GBytes) bytes = g_bytes_new_take (g_steal_pointer (&amp;data), data_len);
+```
+</para>
+</remarks>
 </member>
 
 </declaration>

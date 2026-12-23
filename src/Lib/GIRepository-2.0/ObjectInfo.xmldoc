@@ -34,7 +34,7 @@ Obtain the symbol name of the function that should be called to convert
 an object instance pointer of this object type to a GValue.
 I's mainly used fundamental types. The type signature for the symbol
 is %GIObjectInfoGetValueFunction, to fetch the function pointer
-see <see cref="ObjectInfo.GetGetValueFunction()"/>.
+see <see cref="ObjectInfo.GetValueFunction"/>.
 </summary>
 </member>
 
@@ -91,7 +91,7 @@ Obtain the parent of the object type.
 Obtain the symbol name of the function that should be called to ref this
 object type. It's mainly used fundamental types. The type signature for
 the symbol is %GIObjectInfoRefFunction, to fetch the function pointer
-see <see cref="ObjectInfo.GetRefFunction()"/>.
+see <see cref="ObjectInfo.RefFunction"/>.
 </summary>
 </member>
 
@@ -101,7 +101,7 @@ Obtain the symbol name of the function that should be called to convert
 set a GValue giving an object instance pointer of this object type.
 I's mainly used fundamental types. The type signature for the symbol
 is %GIObjectInfoSetValueFunction, to fetch the function pointer
-see <see cref="ObjectInfo.GetSetValueFunction()"/>.
+see <see cref="ObjectInfo.SetValueFunction"/>.
 </summary>
 </member>
 
@@ -123,7 +123,7 @@ Obtain the name of the objects class/type.
 Obtain the symbol name of the function that should be called to unref this
 object type. It's mainly used fundamental types. The type signature for
 the symbol is %GIObjectInfoUnrefFunction, to fetch the function pointer
-see <see cref="ObjectInfo.GetUnrefFunction()"/>.
+see <see cref="ObjectInfo.UnrefFunction"/>.
 </summary>
 </member>
 

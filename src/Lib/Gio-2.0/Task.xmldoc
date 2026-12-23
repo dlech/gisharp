@@ -9,7 +9,7 @@ Gets this instance's <see cref="Cancellable"/>
 <member name='Task.CheckCancellable'>
 <summary>
 Gets this instance's check-cancellable flag. See
-<see cref="Task.SetCheckCancellable(bool)"/> for more details.
+<see cref="Task.CheckCancellable"/> for more details.
 </summary>
 </member>
 
@@ -33,8 +33,8 @@ context as the task’s callback, immediately after that callback is invoked.
 <member name='Task.Context'>
 <summary>
 Gets the #GMainContext that this instance will return its result in (that
-is, the context that was the
-[thread-default main context][g-main-context-push-thread-default]
+is, the context that was the thread-default main context
+(see <see cref="GLib.MainContext.PushThreadDefault()"/>)
 at the point when this instance was created).
 </summary>
 <remarks>
@@ -82,7 +82,7 @@ Gets the source object from this instance. Like
 
 <member name='Task.SourceTag'>
 <summary>
-Gets this instance's source tag. See <see cref="Task.SetSourceTag(System.IntPtr)"/>.
+Gets this instance's source tag. See <see cref="Task.SourceTag"/>.
 </summary>
 </member>
 

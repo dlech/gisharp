@@ -158,7 +158,7 @@ from <paramref name="hashPointer"/>, depending on <paramref name="storageType"/>
 </para>
 </remarks>
 <param name="storageType">
-a <see cref="TypeTag"/> obtained from <see cref="TypeInfo.GetStorageType()"/>
+a <see cref="TypeTag"/> obtained from <see cref="TypeInfo.StorageType"/>
 </param>
 <param name="hashPointer">
 A pointer, such as a #GHashTable data pointer
@@ -187,7 +187,7 @@ depending on <paramref name="storageType"/>.
 </para>
 </remarks>
 <param name="storageType">
-a <see cref="TypeTag"/> obtained from <see cref="TypeInfo.GetStorageType()"/>
+a <see cref="TypeTag"/> obtained from <see cref="TypeInfo.StorageType"/>
 </param>
 <param name="arg">
 A <see cref="Argument"/> with the value to stuff into a pointer

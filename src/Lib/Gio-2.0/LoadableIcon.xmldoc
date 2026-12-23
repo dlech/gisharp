@@ -67,8 +67,8 @@ On error
 
 <member name='ILoadableIcon'>
 <summary>
-Extends the <see cref="IIcon"/> interface and adds the ability to
-load icons from streams.
+`GLoadableIcon` extends the <see cref="IIcon"/> interface and adds the ability
+to load icons from streams.
 </summary>
 </member>
 

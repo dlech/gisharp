@@ -3,10 +3,15 @@
 <member name='MainContext.IsOwner'>
 <summary>
 Determines whether this thread holds the (recursive)
-ownership of this <see cref="MainContext"/>. This is useful to
+ownership of this <see cref="MainContext"/>.
+</summary>
+<remarks>
+<para>
+This is useful to
 know before waiting on another thread that may be
 blocking to get ownership of this instance.
-</summary>
+</para>
+</remarks>
 </member>
 
 <member name='MainContext.IsPending'>
@@ -168,34 +173,36 @@ Creates a new <see cref="MainContext"/> structure.
 Creates a new <see cref="MainContext"/> structure.
 </summary>
 <param name="flags">
-a bitwise-OR combination of <see cref="MainContextFlags"/> flags that can only be
-        set at creation time.
+a bitwise-OR combination of flags that can only be set at creation
+  time
 </param>
 </member>
 
 <member name='MainContext.Acquire()'>
 <summary>
 Tries to become the owner of the specified context.
-If some other thread is the owner of the context,
-returns <c>false</c> immediately. Ownership is properly
-recursive: the owner can require ownership again
-and will release ownership when <see cref="MainContext.Release()"/>
-is called as many times as <see cref="MainContext.Acquire()"/>.
 </summary>
 <remarks>
 <para>
-You must be the owner of a context before you
-can call <see cref="MainContext.TryPrepare(out int)"/>, <see cref="MainContext.Query(int,out int,System.Span{GISharp.Lib.GLib.PollFD})"/>,
-<see cref="MainContext.Check(int,System.ReadOnlySpan{GISharp.Lib.GLib.PollFD})"/>, <see cref="MainContext.Dispatch()"/>.
+If some other thread is the owner of the context,
+returns false immediately. Ownership is properly
+recursive: the owner can require ownership again
+and will release ownership when <see cref="MainContext.Release()"/>
+is called as many times as <see cref="MainContext.Acquire()"/>.
 </para>
 <para>
-Since 2.76 this instance can be <c>null</c> to use the global-default
+You must be the owner of a context before you
+can call <see cref="MainContext.TryPrepare(out int)"/>, <c>GLib.MainContext.query</c>,
+<c>GLib.MainContext.check</c>, <see cref="MainContext.Dispatch()"/>,
+<see cref="MainContext.Release()"/>.
+</para>
+<para>
+Since 2.76 this instance can be `NULL` to use the global-default
 main context.
 </para>
 </remarks>
 <returns>
-<c>true</c> if the operation succeeded, and
-  this thread is now the owner of this instance.
+true if this thread is now the owner of this instance, false otherwise
 </returns>
 </member>
 
@@ -209,7 +216,7 @@ You must have successfully acquired the context with
 <see cref="MainContext.Acquire()"/> before you may call this function.
 </para>
 <para>
-Since 2.76 this instance can be <c>null</c> to use the global-default
+Since 2.76 this instance can be `NULL` to use the global-default
 main context.
 </para>
 </remarks>
@@ -217,18 +224,23 @@ main context.
 
 <member name='MainContext.FindSourceByFuncsUserData(GISharp.Lib.GLib.SourceFuncs,System.IntPtr)'>
 <summary>
-Finds a source with the given source functions and user data.  If
-multiple sources exist with the same source function and user data,
-the first one found will be returned.
+Finds a source with the given source functions and user data.
 </summary>
+<remarks>
+<para>
+If multiple sources exist with the same source function and user data,
+the first one found will be returned.
+</para>
+</remarks>
 <param name="funcs">
-the <c>sourceFuncs</c> passed to <see cref="Source.Source(ref GISharp.Lib.GLib.SourceFuncs,uint)"/>.
+the <c>sourceFuncs</c> passed to <see cref="Source.Source(ref GISharp.Lib.GLib.SourceFuncs,uint)"/>
 </param>
 <param name="userData">
-the user data from the callback.
+the user data from the callback
 </param>
 <returns>
-the source, if one was found, otherwise <c>null</c>
+the source, if one was found,
+  otherwise `NULL`
 </returns>
 </member>
 
@@ -244,7 +256,7 @@ It is a programmer error to attempt to look up a non-existent source.
 More specifically: source IDs can be reissued after a source has been
 destroyed and therefore it is never valid to use this function with a
 source ID which may have already been removed.  An example is when
-scheduling an idle to run in another thread with g_idle_add(): the
+scheduling an idle to run in another thread with <c>GLib.idle_add</c>: the
 idle may already have run and been removed by the time this function
 is called on its (now invalid) source ID.  This source ID may have
 been reissued, leading to the operation being performed against the
@@ -252,24 +264,29 @@ wrong source.
 </para>
 </remarks>
 <param name="sourceId">
-the source ID, as returned by <see cref="Source.GetId()"/>.
+the source ID, as returned by <see cref="Source.Id"/>
 </param>
 <returns>
-the <see cref="Source"/>
+the source
 </returns>
 </member>
 
 <member name='MainContext.FindSourceByUserData(System.IntPtr)'>
 <summary>
-Finds a source with the given user data for the callback.  If
-multiple sources exist with the same user data, the first
-one found will be returned.
+Finds a source with the given user data for the callback.
 </summary>
+<remarks>
+<para>
+If multiple sources exist with the same user data, the first
+one found will be returned.
+</para>
+</remarks>
 <param name="userData">
-the user_data for the callback.
+the user_data for the callback
 </param>
 <returns>
-the source, if one was found, otherwise <c>null</c>
+the source, if one was found,
+  otherwise `NULL`
 </returns>
 </member>
 
@@ -288,27 +305,29 @@ the priority at which to run <paramref name="function"/>
 
 <member name='MainContext.Iteration(bool)'>
 <summary>
-Runs a single iteration for the given main loop. This involves
-checking to see if any event sources are ready to be processed,
-then if no events sources are ready and <paramref name="mayBlock"/> is <c>true</c>, waiting
-for a source to become ready, then dispatching the highest priority
-events sources that are ready. Otherwise, if <paramref name="mayBlock"/> is <c>false</c>
-sources are not waited to become ready, only those highest priority
-events sources will be dispatched (if any), that are ready at this
-given moment without further waiting.
+Runs a single iteration for the given main loop.
 </summary>
 <remarks>
 <para>
-Note that even when <paramref name="mayBlock"/> is <c>true</c>, it is still possible for
-<see cref="MainContext.Iteration(bool)"/> to return <c>false</c>, since the wait may
+This involves
+checking to see if any event sources are ready to be processed,
+then if no events sources are ready and <paramref name="mayBlock"/> is true, waiting
+for a source to become ready, then dispatching the highest priority
+events sources that are ready. Otherwise, if <paramref name="mayBlock"/> is false,
+this function does not wait for sources to become ready, and only the highest
+priority sources which are already ready (if any) will be dispatched.
+</para>
+<para>
+Note that even when <paramref name="mayBlock"/> is true, it is still possible for
+<see cref="MainContext.Iteration(bool)"/> to return false, since the wait may
 be interrupted for other reasons than an event source becoming ready.
 </para>
 </remarks>
 <param name="mayBlock">
-whether the call may block.
+whether the call may block
 </param>
 <returns>
-<c>true</c> if events were dispatched.
+true if events were dispatched, false otherwise
 </returns>
 </member>
 
@@ -321,10 +340,13 @@ it was on the top of the stack).
 
 <member name='MainContext.TryPrepare(int)'>
 <summary>
-Prepares to poll sources within a main loop. The resulting information
-for polling is determined by calling g_main_context_query ().
+Prepares to poll sources within a main loop.
 </summary>
 <remarks>
+<para>
+The resulting information
+for polling is determined by calling <c>GLib.MainContext.query</c>.
+</para>
 <para>
 You must have successfully acquired the context with
 <see cref="MainContext.Acquire()"/> before you may call this function.
@@ -332,11 +354,11 @@ You must have successfully acquired the context with
 </remarks>
 <param name="priority">
 location to store priority of highest priority
-           source already ready.
+  source already ready
 </param>
 <returns>
-<c>true</c> if some source is ready to be dispatched
-              prior to polling.
+true if some source is ready to be dispatched prior to polling,
+  false otherwise
 </returns>
 </member>
 
@@ -392,20 +414,33 @@ see g_file_supports_thread_contexts().
 <member name='MainContext.Release()'>
 <summary>
 Releases ownership of a context previously acquired by this thread
-with <see cref="MainContext.Acquire()"/>. If the context was acquired multiple
+with <see cref="MainContext.Acquire()"/>.
+</summary>
+<remarks>
+<para>
+If the context was acquired multiple
 times, the ownership will be released only when <see cref="MainContext.Release()"/>
 is called as many times as it was acquired.
-</summary>
+</para>
+<para>
+You must have successfully acquired the context with
+<see cref="MainContext.Acquire()"/> before you may call this function.
+</para>
+</remarks>
 </member>
 
 <member name='MainContext.WakeUp()'>
 <summary>
-If this instance is currently blocking in <see cref="MainContext.Iteration(bool)"/>
-waiting for a source to become ready, cause it to stop blocking
-and return.  Otherwise, cause the next invocation of
-<see cref="MainContext.Iteration(bool)"/> to return without blocking.
+Wake up this instance if it’s currently blocking in
+<see cref="MainContext.Iteration(bool)"/>, causing it to stop blocking.
 </summary>
 <remarks>
+<para>
+This instance could be blocking waiting for a source to become ready.
+Otherwise, if this instance is not currently blocking, this function causes the
+next invocation of <see cref="MainContext.Iteration(bool)"/> to return without
+blocking.
+</para>
 <para>
 This API is useful for low-level control over <see cref="MainContext"/>; for
 example, integrating it with main loop implementations such as
@@ -416,23 +451,23 @@ Another related use for this function is when implementing a main
 loop with a termination condition, computed from multiple threads:
 </para>
 <para>
-|[&lt;!-- language="C" --&gt;
+```c
   #define NUM_TASKS 10
   static gint tasks_remaining = NUM_TASKS;  // (atomic)
   ...
  
   while (g_atomic_int_get (&amp;tasks_remaining) != 0)
     g_main_context_iteration (NULL, TRUE);
-]|
+```
  
 Then in a thread:
-|[&lt;!-- language="C" --&gt;
-  perform_work();
+```c
+  perform_work ();
 </para>
 <para>
   if (g_atomic_int_dec_and_test (&amp;tasks_remaining))
     g_main_context_wakeup (NULL);
-]|
+```
 </para>
 </remarks>
 </member>

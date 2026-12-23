@@ -8,7 +8,7 @@ time zone.
 <remarks>
 <para>
 This is equivalent to calling <see cref="DateTime.GetNow(GISharp.Lib.GLib.TimeZone)"/> with the time
-zone returned by <see cref="TimeZone.GetLocal()"/>.
+zone returned by <see cref="TimeZone.Local"/>.
 </para>
 </remarks>
 </member>
@@ -20,7 +20,7 @@ Creates a <see cref="DateTime"/> corresponding to this exact instant in UTC.
 <remarks>
 <para>
 This is equivalent to calling <see cref="DateTime.GetNow(GISharp.Lib.GLib.TimeZone)"/> with the time
-zone returned by <see cref="TimeZone.GetUtc()"/>.
+zone returned by <see cref="TimeZone.Utc"/>.
 </para>
 </remarks>
 </member>
@@ -128,13 +128,13 @@ this instance falls.
 </summary>
 <remarks>
 <para>
-This function, taken together with <see cref="DateTime.GetWeekOfYear()"/> and
-<see cref="DateTime.GetDayOfWeek()"/> can be used to determine the full ISO
+This function, taken together with <see cref="DateTime.WeekOfYear"/> and
+<see cref="DateTime.DayOfWeek"/> can be used to determine the full ISO
 week date on which this instance falls.
 </para>
 <para>
 This is usually equal to the normal Gregorian year (as returned by
-<see cref="DateTime.GetYear()"/>), except as detailed below:
+<see cref="DateTime.Year"/>), except as detailed below:
 </para>
 <para>
 For Thursday, the week-numbering year is always equal to the usual
@@ -952,8 +952,38 @@ the newly created <see cref="DateTime"/> which or <c>null</c>
 
 <member name='DateTime'>
 <summary>
-An opaque structure that represents a date and time, including a time zone.
+`GDateTime` is a structure that combines a Gregorian date and time
+into a single structure.
 </summary>
+<remarks>
+<para>
+`GDateTime` provides many conversion and methods to manipulate dates and times.
+Time precision is provided down to microseconds and the time can range
+(proleptically) from 0001-01-01 00:00:00 to 9999-12-31 23:59:59.999999.
+`GDateTime` follows POSIX time in the sense that it is oblivious to leap
+seconds.
+</para>
+<para>
+`GDateTime` is an immutable object; once it has been created it cannot
+be modified further. All modifiers will create a new `GDateTime`.
+Nearly all such functions can fail due to the date or time going out
+of range, in which case <c>null</c> will be returned.
+</para>
+<para>
+`GDateTime` is reference counted: the reference count is increased by calling
+<c>GLib.DateTime.ref</c> and decreased by calling <c>GLib.DateTime.unref</c>.
+When the reference count drops to 0, the resources allocated by the `GDateTime`
+structure are released.
+</para>
+<para>
+Many parts of the API may produce non-obvious results. As an
+example, adding two months to January 31st will yield March 31st
+whereas adding one month and then one month again will yield either
+March 28th or March 29th.  Also note that adding 24 hours is not
+always the same as adding one day (since days containing daylight
+savings time transitions are either 23 or 25 hours in length).
+</para>
+</remarks>
 </member>
 
 <member name='DateTime.FromUnixLocalUsec(long)'>

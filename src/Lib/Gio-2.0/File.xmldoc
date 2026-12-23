@@ -205,7 +205,7 @@ Template for the file
   name, as in g_dir_make_tmp(), or <c>null</c> for a default template
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object, <c>null</c> to ignore
@@ -2974,7 +2974,7 @@ g_unlink().
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3046,9 +3046,19 @@ Checks if the two given #GFiles refer to the same file.
 </summary>
 <remarks>
 <para>
+This function can be used with <see cref="File.GetHashCode(GISharp.Lib.Gio.IFile)"/> to insert
+<see cref="IFile"/>s efficiently in a hash table.
+</para>
+<para>
 Note that two #GFiles that differ can still refer to the same
 file on the filesystem due to various forms of filename
-aliasing.
+aliasing. For local files, this function essentially compares the file paths,
+so two <see cref="IFile"/>s which point to different hard or soft links will not
+be considered equal, despite pointing to the same content.
+</para>
+<para>
+For determining whether two files are hardlinked, see
+<see cref="FileAttribute.IdFile"/>.
 </para>
 <para>
 This call does no blocking I/O.
@@ -3469,7 +3479,7 @@ Asynchronously creates a directory.
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -3550,7 +3560,7 @@ a string with the path for the target
   of the new symlink
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,
@@ -4937,8 +4947,8 @@ On error
 
 <member name='File.SupportsThreadContexts(GISharp.Lib.Gio.IFile)'>
 <summary>
-Checks if <paramref name="file"/> supports
-[thread-default contexts][g-main-context-push-thread-default-context].
+Checks if <paramref name="file"/> supports thread-default main contexts
+(see <see cref="GLib.MainContext.PushThreadDefault()"/>)
 If this returns <c>false</c>, you cannot perform asynchronous operations on
 <paramref name="file"/> in a thread that has a thread-default context.
 </summary>
@@ -4986,7 +4996,7 @@ Asynchronously sends <paramref name="file"/> to the Trash location, if possible.
 input <see cref="IFile"/>
 </param>
 <param name="ioPriority">
-the [I/O priority][io-priority] of the request
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
 </param>
 <param name="cancellable">
 optional <see cref="Cancellable"/> object,

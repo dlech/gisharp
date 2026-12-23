@@ -2,24 +2,28 @@
 
 <member name='Strv.Equal(GISharp.Lib.GLib.Strv,GISharp.Lib.GLib.Strv)'>
 <summary>
-Checks if <paramref name="strv1"/> and <paramref name="strv2"/> contain exactly the same elements in exactly the
-same order. Elements are compared using g_str_equal(). To match independently
-of order, sort the arrays first (using g_qsort_with_data() or similar).
+Checks if two arrays of strings contain exactly the same elements in
+exactly the same order.
 </summary>
 <remarks>
 <para>
-Two empty arrays are considered equal. Neither <paramref name="strv1"/> not <paramref name="strv2"/> may be
-<c>null</c>.
+Elements are compared using <c>GLib.str_equal</c>. To match independently
+of order, sort the arrays first (using <c>GLib.qsort_with_data</c>
+or similar).
+</para>
+<para>
+Two empty arrays are considered equal. Neither <paramref name="strv1"/> nor <paramref name="strv2"/> may be
+`NULL`.
 </para>
 </remarks>
 <param name="strv1">
-a <c>null</c>-terminated array of strings
+an array of strings to compare to <paramref name="strv2"/>
 </param>
 <param name="strv2">
-another <c>null</c>-terminated array of strings
+an array of strings to compare to <paramref name="strv1"/>
 </param>
 <returns>
-<c>true</c> if <paramref name="strv1"/> and <paramref name="strv2"/> are equal
+true if <paramref name="strv1"/> and <paramref name="strv2"/> are equal
 </returns>
 </member>
 
@@ -38,7 +42,7 @@ a string
 <member name='Strv'>
 <summary>
 A typedef alias for gchar**. This is mostly useful when used together with
-g_auto().
+`g_auto()`.
 </summary>
 </member>
 

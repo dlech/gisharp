@@ -515,15 +515,19 @@ the type of the character.
 
 <member name='Unichar.Validate(System.Text.Rune)'>
 <summary>
-Checks whether <paramref name="ch"/> is a valid Unicode character. Some possible
-integer values of <paramref name="ch"/> will not be valid. 0 is considered a valid
-character, though it's normally a string terminator.
+Checks whether <paramref name="ch"/> is a valid Unicode character.
 </summary>
+<remarks>
+<para>
+Some possible integer values of <paramref name="ch"/> will not be valid. U+0000 is considered a
+valid character, though it’s normally a string terminator.
+</para>
+</remarks>
 <param name="ch">
 a Unicode character
 </param>
 <returns>
-<c>true</c> if <paramref name="ch"/> is a valid Unicode character
+`TRUE` if <paramref name="ch"/> is a valid Unicode character
 </returns>
 </member>
 

@@ -20,6 +20,9 @@ Tally usage based on apparent file
   sizes.  Normally, the block-size is used, if available, as this is a
   more accurate representation of disk space used.
   Compare with `du --apparent-size`.
+  Since GLib 2.78. and similarly to `du` since GNU Coreutils 9.2, this will
+  ignore the sizes of file types other than regular files and links, as the
+  sizes of other file types are not specified in a standard way.
 </summary>
 </member>
 
@@ -32,7 +35,7 @@ Do not cross mount point boundaries.
 
 <member name='FileMeasureFlags'>
 <summary>
-Flags that can be used with g_file_measure_disk_usage().
+Flags that can be used with <see cref="File.MeasureDiskUsage(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMeasureFlags,GISharp.Lib.Gio.FileMeasureProgressCallback,out ulong,out ulong,out ulong,GISharp.Lib.Gio.Cancellable)"/>.
 </summary>
 </member>
 

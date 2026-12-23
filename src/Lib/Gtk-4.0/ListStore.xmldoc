@@ -336,7 +336,7 @@ enum {
 </para>
 <para>
 `GtkListStore` is deprecated since GTK 4.10, and should not be used in newly
-written code. You should use <c>Gio.ListStore</c> instead, and the various
+written code. You should use <see cref="Gio.ListStore"/> instead, and the various
 list models provided by GTK.
 </para>
 <para>

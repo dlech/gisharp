@@ -80,7 +80,7 @@ values, this means that <c>null</c> may be returned.
 </summary>
 <remarks>
 <para>
-See also <see cref="ArgInfo.GetIsOptional()"/>.
+See also <see cref="ArgInfo.IsOptional"/>.
 </para>
 </remarks>
 </member>

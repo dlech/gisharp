@@ -2,9 +2,13 @@
 
 <member name='Initialize.IsInitialized'>
 <summary>
-Use this function to check if GTK has been initialized with <see cref="Initialize.Init()"/>
-or <see cref="Initialize.TryInit()"/>.
+Returns whether GTK has been initialized.
 </summary>
+<remarks>
+<para>
+See <see cref="Initialize.Init()"/>.
+</para>
+</remarks>
 </member>
 
 <member name='Initialize.DisableSetlocale()'>

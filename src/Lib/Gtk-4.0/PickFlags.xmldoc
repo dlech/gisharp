@@ -14,13 +14,13 @@ Include widgets that are insensitive
 
 <member name='PickFlags.NonTargetable'>
 <summary>
-Include widgets that are marked as non-targetable. See <c>Widget:can-target</c>
+Include widgets that are marked as non-targetable. See <see cref="Widget.CanTarget"/>
 </summary>
 </member>
 
 <member name='PickFlags'>
 <summary>
-Flags that influence the behavior of <c>Widget.pick</c>.
+Flags that influence the behavior of <see cref="Widget.Pick(double,double,GISharp.Lib.Gtk.PickFlags)"/>.
 </summary>
 </member>
 

@@ -47,7 +47,7 @@ Used for when other page types are not
 
 <member name='AssistantPageType'>
 <summary>
-Determines the page role inside a `GtkAssistant`.
+Determines the role of a page inside a `GtkAssistant`.
 </summary>
 <remarks>
 <para>

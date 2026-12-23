@@ -8,7 +8,8 @@ Returns the <see cref="MainContext"/> of this instance.
 
 <member name='MainLoop.IsRunning'>
 <summary>
-Checks to see if the main loop is currently being run via <see cref="MainLoop.Run()"/>.
+Checks to see if the main loop is currently being run via
+<c>GLib.MainLoop.run</c>.
 </summary>
 </member>
 
@@ -17,20 +18,20 @@ Checks to see if the main loop is currently being run via <see cref="MainLoop.Ru
 Creates a new <see cref="MainLoop"/> structure.
 </summary>
 <param name="context">
-a <see cref="MainContext"/>  (if <c>null</c>, the global-default
+a main context  (if `NULL`, the global-default
   main context will be used).
 </param>
 <param name="isRunning">
-set to <c>true</c> to indicate that the loop is running. This
-is not very important since calling <see cref="MainLoop.Run()"/> will set this to
-<c>true</c> anyway.
+set to true to indicate that the loop is running. This
+  is not very important since calling <c>GLib.MainLoop.run</c> will set this
+  to true anyway.
 </param>
 </member>
 
 <member name='MainLoop.Quit()'>
 <summary>
-Stops a <see cref="MainLoop"/> from running. Any calls to <see cref="MainLoop.Run()"/>
-for the loop will return.
+Stops a <see cref="MainLoop"/> from running. Any calls to
+<c>GLib.MainLoop.run</c> for the loop will return.
 </summary>
 <remarks>
 <para>
@@ -43,7 +44,7 @@ Note that sources that have already been dispatched when
 <member name='MainLoop'>
 <summary>
 The `GMainLoop` struct is an opaque data type
-representing the main event loop of a GLib or GTK+ application.
+representing the main event loop of a GLib or GTK application.
 </summary>
 </member>
 
