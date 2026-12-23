@@ -83,13 +83,18 @@ namespace GISharp.Runtime
         static extern void g_free(IntPtr mem);
 
         // copies elements of containers (e.g. List<Filename>)
-        [PtrArrayCopyFunc]
         static IntPtr CopyElement(IntPtr str) => (IntPtr)g_strdup((byte*)str);
 
         // frees elements of containers (e.g. CPtrArray<Filename>)
-        [PtrArrayFreeFunc]
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void FreeElement(IntPtr mem) => g_free(mem);
+
+        // (the functions of an element of a container, of Filename too)
+#pragma warning disable CA2255 // before a container of the type is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterByteStringElementFunctions() =>
+            GMarshal.AddElementFunctions(typeof(ByteString), &CopyElement, &FreeElement);
 
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)

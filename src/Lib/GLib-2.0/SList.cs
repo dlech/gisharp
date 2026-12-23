@@ -663,24 +663,22 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class SList<T> : SList, IEnumerable<T>
         where T : IOpaque?
     {
-        // managed delegate: the copy functions are managed methods or P/Invokes
-        private static readonly Func<IntPtr, IntPtr>? copyFunc;
+        // (managed: the copy functions are managed methods or P/Invokes)
+        private static readonly delegate* <IntPtr, IntPtr> copyFunc;
         private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> freeFunc;
 
         static SList()
         {
-            // optional: only needed for adding elements
-            var copyMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayCopyFuncAttribute>(
-                typeof(T)
-            );
-            copyFunc = (Func<IntPtr, IntPtr>?)
-                copyMethodInfo?.CreateDelegate(typeof(Func<IntPtr, IntPtr>));
-
-            var freeMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
-                typeof(T)
-            ) ?? throw new NotSupportedException($"{typeof(T)} has no [PtrArrayFreeFunc]");
-            freeFunc = (delegate* unmanaged[Cdecl]<IntPtr, void>)
-                GMarshal.GetUnmanagedFunctionPointer(freeMethodInfo);
+            // (copy: optional, only needed for adding elements)
+            if (
+                !GMarshal.TryGetElementFunctions(typeof(T), out copyFunc, out freeFunc)
+                || freeFunc is null
+            )
+            {
+                throw new NotSupportedException(
+                    $"{typeof(T)} has no registered element functions (GMarshal.AddElementFunctions()) of free"
+                );
+            }
         }
 
         /// <summary>

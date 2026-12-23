@@ -403,21 +403,25 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class PtrArray<T> : PtrArray, IReadOnlyList<T>, IList<T>
         where T : Opaque
     {
-        static readonly Func<IntPtr, IntPtr> elementCopyFunc;
+        static readonly delegate* <IntPtr, IntPtr> elementCopyFunc;
         static readonly delegate* unmanaged[Cdecl]<IntPtr, void> elementFreeFunc;
 
         static PtrArray()
         {
-            var copyMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayCopyFuncAttribute>(
-                typeof(T)
-            ) ?? throw new NotSupportedException($"{typeof(T)} has no [PtrArrayCopyFunc]");
-            elementCopyFunc = copyMethodInfo.CreateDelegate<Func<IntPtr, IntPtr>>();
-
-            var freeMethodInfo = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
-                typeof(T)
-            ) ?? throw new NotSupportedException($"{typeof(T)} has no [PtrArrayFreeFunc]");
-            elementFreeFunc = (delegate* unmanaged[Cdecl]<IntPtr, void>)
-                GMarshal.GetUnmanagedFunctionPointer(freeMethodInfo);
+            if (
+                !GMarshal.TryGetElementFunctions(
+                    typeof(T),
+                    out elementCopyFunc,
+                    out elementFreeFunc
+                )
+                || elementCopyFunc is null
+                || elementFreeFunc is null
+            )
+            {
+                throw new NotSupportedException(
+                    $"{typeof(T)} has no registered element functions (GMarshal.AddElementFunctions()) of copy and free"
+                );
+            }
         }
 
         private ReadOnlySpan<IntPtr> Data => new(Data_, (int)Len);

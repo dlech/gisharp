@@ -18,12 +18,17 @@ namespace GISharp.Runtime
     /// </remarks>
     public sealed class OpaqueInt : Opaque
     {
-        [PtrArrayCopyFunc]
         static IntPtr DummyCopyFunc(IntPtr handle) => handle;
 
-        [PtrArrayFreeFunc]
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void DummyFreeFunc(IntPtr handle) { }
+
+        // (the functions of an element of a container)
+#pragma warning disable CA2255 // before a container of the type is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static unsafe void RegisterOpaqueIntElementFunctions() =>
+            GMarshal.AddElementFunctions(typeof(OpaqueInt), &DummyCopyFunc, &DummyFreeFunc);
 
         /// <summary>
         /// Gets the integer value.

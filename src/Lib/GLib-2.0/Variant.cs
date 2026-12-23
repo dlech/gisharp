@@ -34,7 +34,6 @@ namespace GISharp.Lib.GLib
             }
         }
 
-        [PtrArrayCopyFunc]
         static IntPtr Copy(IntPtr value) => (IntPtr)g_variant_ref((UnmanagedStruct*)value);
 
         [DllImport(
@@ -45,9 +44,15 @@ namespace GISharp.Lib.GLib
         static extern void Free(UnmanagedStruct* value);
 
         // called by GLib (e.g. g_list_free_full()) to free container elements
-        [PtrArrayFreeFunc]
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void FreeElement(IntPtr value) => Free((UnmanagedStruct*)value);
+
+        // (the functions of an element of a container)
+#pragma warning disable CA2255 // before a container of the type is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterVariantElementFunctions() =>
+            GMarshal.AddElementFunctions(typeof(Variant), &Copy, &FreeElement);
 
         /// <summary>
         /// Reads a child item out of a container <see cref="Variant"/> instance.  This

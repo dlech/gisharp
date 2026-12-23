@@ -764,8 +764,14 @@ namespace GISharp.Runtime
         [DllImport("glib-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern byte* g_strdup(byte* str);
 
-        [PtrArrayCopyFunc]
         static IntPtr Copy(IntPtr str) => (IntPtr)g_strdup((byte*)str);
+
+        // (the functions of an element of a container)
+#pragma warning disable CA2255 // before a container of the type is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterUtf8ElementFunctions() =>
+            GMarshal.AddElementFunctions(typeof(Utf8), &Copy, &FreeElement);
 
         /// <summary>
         /// Creates a new <see cref="Utf8"/> from <paramref name="value"/>.
@@ -860,7 +866,6 @@ namespace GISharp.Runtime
         static extern void g_free(void* ptr);
 
         // called by GLib (e.g. g_list_free_full()) to free container elements
-        [PtrArrayFreeFunc]
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void FreeElement(IntPtr str) => g_free((void*)str);
 

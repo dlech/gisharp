@@ -262,30 +262,70 @@ namespace GISharp.Runtime
             return method.MethodHandle.GetFunctionPointer();
         }
 
+        // the functions that copy and free an element of a container (e.g.
+        // PtrArray<T>, List<T>), by the type of the element, which the
+        // type registers (not found by reflection, which NativeAOT can
+        // break); weakly of the type, which a collectible
+        // AssemblyLoadContext can unload
+        static readonly ConditionalWeakTable<
+            Type,
+            StrongBox<(IntPtr Copy, IntPtr Free)>
+        > elementFunctions = new();
+
         /// <summary>
-        /// Finds the static method of <paramref name="type"/> or the nearest
-        /// base class that has <typeparamref name="TAttribute"/> (e.g.
-        /// <see cref="PtrArrayFreeFuncAttribute"/>).
+        /// Registers the functions that copy (e.g. ref) and free (e.g. unref)
+        /// an element of <paramref name="type"/> (or of a subclass, which
+        /// doesn't register its own) in a container, e.g.
+        /// <c>PtrArray&lt;T&gt;</c> or <c>List&lt;T&gt;</c>.
         /// </summary>
-        /// <returns>The method or <c>null</c> if there is none.</returns>
-        [EditorBrowsable(EditorBrowsableState.Never)]
-        public static MethodInfo? FindStaticMethodWithAttribute<TAttribute>(Type type)
-            where TAttribute : Attribute
+        /// <param name="type">The type of the elements.</param>
+        /// <param name="copy">Copies an element, or <c>null</c> if the
+        /// containers can't copy one (they then can't add one).</param>
+        /// <param name="free">Frees an element, which GLib calls (e.g.
+        /// <c>g_list_free_full()</c>), or <c>null</c> if an element needs
+        /// none.</param>
+        public static void AddElementFunctions(
+            Type type,
+            delegate* <IntPtr, IntPtr> copy,
+            delegate* unmanaged[Cdecl]<IntPtr, void> free
+        )
         {
-            // the methods are private, so they must be looked up on the type
-            // that declares them
-            const BindingFlags flags =
-                BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
-            for (var t = type; t is not null; t = t.BaseType)
+            ArgumentNullException.ThrowIfNull(type);
+            elementFunctions.AddOrUpdate(type, new(((IntPtr)copy, (IntPtr)free)));
+        }
+
+        /// <summary>
+        /// Gets the functions that copy and free an element of
+        /// <paramref name="type"/> in a container, of it or of its nearest
+        /// parent that has them (see <see cref="AddElementFunctions"/>).
+        /// </summary>
+        /// <returns><c>false</c> if neither has them.</returns>
+        public static bool TryGetElementFunctions(
+            Type type,
+            out delegate* <IntPtr, IntPtr> copy,
+            out delegate* unmanaged[Cdecl]<IntPtr, void> free
+        )
+        {
+            ArgumentNullException.ThrowIfNull(type);
+            for (var pass = 0; pass < 2; pass++)
             {
-                var method = t.GetMethods(flags)
-                    .SingleOrDefault(m => m.IsDefined(typeof(TAttribute), false));
-                if (method is not null)
+                for (var t = type; t is not null; t = t.BaseType)
                 {
-                    return method;
+                    if (elementFunctions.TryGetValue(t, out var functions))
+                    {
+                        copy = (delegate* <IntPtr, IntPtr>)functions.Value.Copy;
+                        free = (delegate* unmanaged[Cdecl]<IntPtr, void>)functions.Value.Free;
+                        return true;
+                    }
                 }
+                // (registered by a module initializer of the type's
+                // assembly, which CoreCLR runs only when code of the assembly
+                // first runs)
+                RuntimeHelpers.RunModuleConstructor(type.Module.ModuleHandle);
             }
-            return null;
+            copy = null;
+            free = null;
+            return false;
         }
 
         // Exceptions that have not been raised yet. More than one if several

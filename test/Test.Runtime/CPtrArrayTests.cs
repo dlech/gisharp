@@ -28,9 +28,11 @@ namespace GISharp.Test.Runtime
             protected Counted(IntPtr handle, Transfer ownership)
                 : base(handle, ownership) { }
 
-            [PtrArrayFreeFunc]
             [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
             static void FreeElement(IntPtr element) => Freed.Add(element);
+
+            public static unsafe void Register() =>
+                GMarshal.AddElementFunctions(typeof(Counted), null, &FreeElement);
         }
 
         // inherits the free function of the base class
@@ -56,6 +58,9 @@ namespace GISharp.Test.Runtime
             }
             return (IntPtr)array;
         }
+
+        [OneTimeSetUp]
+        public void RegisterElementFunctions() => Counted.Register();
 
         [SetUp]
         public void SetUp()

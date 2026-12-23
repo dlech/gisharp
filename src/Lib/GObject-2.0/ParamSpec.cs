@@ -58,7 +58,6 @@ namespace GISharp.Lib.GObject
 
         uint RefCount => ((UnmanagedStruct*)UnsafeHandle)->RefCount;
 
-        [PtrArrayCopyFunc]
         [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
         static extern IntPtr g_param_spec_ref(IntPtr pspec);
 
@@ -66,9 +65,15 @@ namespace GISharp.Lib.GObject
         static extern void g_param_spec_unref(IntPtr pspec);
 
         // called by GLib (e.g. g_list_free_full()) to free container elements
-        [PtrArrayFreeFunc]
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void FreeElement(IntPtr pspec) => g_param_spec_unref(pspec);
+
+        // (the functions of an element of a container)
+#pragma warning disable CA2255 // before a container of the type is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterParamSpecElementFunctions() =>
+            GMarshal.AddElementFunctions(typeof(ParamSpec), &g_param_spec_ref, &FreeElement);
 
         /// <summary>
         /// For internal runtime use only.

@@ -189,20 +189,27 @@ namespace GISharp.Test.Runtime
         }
 
         [Test]
-        public void TestFindStaticMethodWithAttribute()
+        public void TestElementFunctions()
         {
-            // Filename inherits the private methods of ByteString
-            var free = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
-                typeof(Filename)
+            // (registered by the type, Filename's by its parent, ByteString)
+            Assert.That(
+                GMarshal.TryGetElementFunctions(typeof(Filename), out var copy, out var free),
+                Is.True
             );
-            Assert.That(free?.DeclaringType, Is.EqualTo(typeof(ByteString)));
+            Assert.That(
+                GMarshal.TryGetElementFunctions(typeof(ByteString), out var copy2, out var free2)
+            );
+            Assert.That((IntPtr)copy, Is.EqualTo((IntPtr)copy2).And.Not.EqualTo(IntPtr.Zero));
+            Assert.That((IntPtr)free, Is.EqualTo((IntPtr)free2).And.Not.EqualTo(IntPtr.Zero));
+            Assert.That(GMarshal.TryGetElementFunctions(typeof(Utf8), out _, out _), Is.True);
+            Assert.That(GMarshal.TryGetElementFunctions(typeof(OpaqueInt), out _, out _), Is.True);
 
             Assert.That(
-                GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
-                    typeof(GMarshalTests)
-                ),
-                Is.Null
+                GMarshal.TryGetElementFunctions(typeof(GMarshalTests), out copy, out free),
+                Is.False
             );
+            Assert.That((IntPtr)copy, Is.EqualTo(IntPtr.Zero));
+            Assert.That((IntPtr)free, Is.EqualTo(IntPtr.Zero));
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]

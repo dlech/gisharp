@@ -82,19 +82,14 @@ namespace GISharp.Runtime
     public unsafe class CPtrArray<T> : CPtrArray, IReadOnlyList<T>
         where T : IOpaque?
     {
-        // frees the elements, from [PtrArrayFreeFunc] of T or a base class
+        // frees the elements, of T or a base class (or none)
         static readonly delegate* unmanaged[Cdecl]<IntPtr, void> elementFreeFunc =
             GetElementFreeFunc();
 
         static delegate* unmanaged[Cdecl]<IntPtr, void> GetElementFreeFunc()
         {
-            var method = GMarshal.FindStaticMethodWithAttribute<PtrArrayFreeFuncAttribute>(
-                typeof(T)
-            );
-            return method is null
-                ? null
-                : (delegate* unmanaged[Cdecl]<IntPtr, void>)
-                    GMarshal.GetUnmanagedFunctionPointer(method);
+            GMarshal.TryGetElementFunctions(typeof(T), out _, out var free);
+            return free;
         }
 
         /// <summary>
