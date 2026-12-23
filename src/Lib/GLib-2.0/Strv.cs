@@ -214,12 +214,12 @@ namespace GISharp.Lib.GLib
 
         IEnumerator<T> GetIEnumerator()
         {
-            IntPtr ptr,
-                str_;
+            // (the handle each time: the array can be disposed in between)
+            IntPtr str_;
             for (
-                ptr = UnsafeHandle;
-                (str_ = Marshal.ReadIntPtr(ptr)) != IntPtr.Zero;
-                ptr += IntPtr.Size
+                var i = 0;
+                (str_ = Marshal.ReadIntPtr(UnsafeHandle, i * IntPtr.Size)) != IntPtr.Zero;
+                i++
             )
             {
                 var str = GetInstance<T>(str_, Transfer.None);

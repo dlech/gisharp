@@ -330,5 +330,86 @@ namespace GISharp.Test.GLib
             Assert.That(reference.IsAlive, Is.True);
             System.GC.KeepAlive(enumerator);
         }
+
+        [Test]
+        public void TestDisposeWhileEnumerating([Values] bool isWeak)
+        {
+            using var one = new Variant(1);
+            using var two = new Variant(2);
+            List list;
+            if (isWeak)
+            {
+                var weak = new WeakList<Variant>();
+                weak.Append(one);
+                weak.Append(two);
+                list = weak;
+            }
+            else
+            {
+                var strong = new List<Variant>();
+                strong.Append(one);
+                strong.Append(two);
+                list = strong;
+            }
+            var enumerator = ((System.Collections.IEnumerable)list).GetEnumerator();
+            Assert.That(enumerator.MoveNext(), Is.True);
+            Assert.That(enumerator.Current, Is.EqualTo(one));
+            list.Dispose();
+            Assert.That(() => enumerator.Current, Throws.TypeOf<System.ObjectDisposedException>());
+            Assert.That(enumerator.MoveNext, Throws.TypeOf<System.ObjectDisposedException>());
+        }
+
+        [Test]
+        public void TestRemoveAllWhileEnumerating()
+        {
+            // (a list that became empty is not a disposed one)
+            using var one = new Variant(1);
+            using var two = new Variant(2);
+            using var list = new WeakList<Variant>();
+            list.Append(one);
+            list.Append(two);
+            var count = 0;
+            foreach (var item in list)
+            {
+                list.Remove(item!);
+                count++;
+            }
+            Assert.That(count, Is.EqualTo(2));
+            Assert.That(list, Is.Empty);
+        }
+
+        [Test]
+        public void TestEnumerateWhileDisposing()
+        {
+            // (e.g. by a callback that freeing an element runs)
+            var element = new ElementWithFreeCallback();
+            var list = new List<ElementWithFreeCallback>();
+            list.Append(element);
+            list.Append(element);
+            using var enumerator = (
+                (System.Collections.Generic.IEnumerable<ElementWithFreeCallback>)list
+            ).GetEnumerator();
+            var thrown = 0;
+            ElementWithFreeCallback.OnFree = () =>
+            {
+                try
+                {
+                    enumerator.MoveNext();
+                }
+                catch (System.ObjectDisposedException)
+                {
+                    thrown++;
+                }
+            };
+            try
+            {
+                list.Dispose();
+            }
+            finally
+            {
+                ElementWithFreeCallback.OnFree = null;
+            }
+            Assert.That(thrown, Is.EqualTo(2));
+        }
     }
 }

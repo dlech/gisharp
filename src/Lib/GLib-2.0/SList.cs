@@ -26,6 +26,11 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);
 
+        // (the handle doesn't tell: it is also null for an empty list, and
+        // after Take(), when the nodes still exist; set before the nodes are
+        // freed, which can run callbacks)
+        internal bool IsDisposed { get; private protected set; }
+
         private protected SList(IntPtr handle, Transfer ownership)
             : base(handle)
         {
@@ -365,6 +370,15 @@ namespace GISharp.Lib.GLib
             Reset();
         }
 
+        // (its nodes are freed then)
+        void ThrowIfDisposed()
+        {
+            if (list is not null)
+            {
+                ObjectDisposedException.ThrowIf(list.IsDisposed, list);
+            }
+        }
+
         /// <inheritdoc/>
         public void Reset() => next = start;
 
@@ -373,6 +387,7 @@ namespace GISharp.Lib.GLib
         {
             get
             {
+                ThrowIfDisposed();
                 var ret = GetInstance<T>(
                     ((SList.UnmanagedStruct*)UnsafeHandle)->Data,
                     Transfer.None
@@ -387,6 +402,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         public bool MoveNext()
         {
+            ThrowIfDisposed();
             if (next == IntPtr.Zero)
             {
                 return false;
@@ -453,6 +469,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
+            IsDisposed = true;
             Free();
             // zero the handle first so that it is not freed again (by the
             // finalizer) if this throws
@@ -755,6 +772,7 @@ namespace GISharp.Lib.GLib
         /// <inheritdoc/>
         protected override void Dispose(bool disposing)
         {
+            IsDisposed = true;
             FreeFull(freeFunc);
             // zero the handle first so that it is not freed again (by the
             // finalizer) if this throws

@@ -81,5 +81,122 @@ namespace GISharp.Test.GLib
             Assert.That(ptrArray[1].ToString(), Is.EqualTo("two"));
             GC.KeepAlive(ptrArray.Owner);
         }
+
+        [Test]
+        public void TestDisposeWhileEnumerating()
+        {
+            var strv = new Strv<Utf8>("one", "two");
+            using var enumerator = (
+                (System.Collections.Generic.IEnumerable<Utf8>)strv
+            ).GetEnumerator();
+            Assert.That(enumerator.MoveNext(), Is.True);
+            strv.Dispose();
+            Assert.That(enumerator.MoveNext, Throws.TypeOf<ObjectDisposedException>());
+        }
+
+        [Test]
+        public void TestDisposeWhileEnumeratingUnownedArray()
+        {
+            // (ref structs, so not in lambdas)
+            var strv = new Strv<Utf8>("one", "two");
+            var enumerator = ((UnownedZeroTerminatedCPtrArray<Utf8>)strv).GetEnumerator();
+            Assert.That(enumerator.MoveNext(), Is.True);
+            strv.Dispose();
+            var thrown = 0;
+            try
+            {
+                _ = enumerator.Current;
+            }
+            catch (ObjectDisposedException)
+            {
+                thrown++;
+            }
+            try
+            {
+                enumerator.MoveNext();
+            }
+            catch (ObjectDisposedException)
+            {
+                thrown++;
+            }
+            Assert.That(thrown, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TestDisposeWhileEnumeratingUnownedArrayWithLength()
+        {
+            var array = new PtrArray<Utf8> { new Utf8("one"), new Utf8("two") };
+            var enumerator = ((UnownedCPtrArray<Utf8>)array).GetEnumerator();
+            Assert.That(enumerator.MoveNext(), Is.True);
+            array.Dispose();
+            var thrown = 0;
+            try
+            {
+                _ = enumerator.Current;
+            }
+            catch (ObjectDisposedException)
+            {
+                thrown++;
+            }
+            try
+            {
+                enumerator.MoveNext();
+            }
+            catch (ObjectDisposedException)
+            {
+                thrown++;
+            }
+            Assert.That(thrown, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TestUnownedArrayOfDisposedOwner()
+        {
+            // (ref structs, so not in lambdas)
+            var strv = new Strv<Utf8>("one", "two");
+            UnownedZeroTerminatedCPtrArray<Utf8> array = strv;
+            var arrayWithLength = array.ToUnownedCPtrArray();
+            strv.Dispose();
+            var thrown = 0;
+            try
+            {
+                array.ToStringArray();
+            }
+            catch (ObjectDisposedException)
+            {
+                thrown++;
+            }
+            try
+            {
+                _ = arrayWithLength[0];
+            }
+            catch (ObjectDisposedException)
+            {
+                thrown++;
+            }
+            Assert.That(thrown, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TestLengthOfUnownedArrayOfDisposedOwner()
+        {
+            // (its length isn't known yet)
+            using var strv = new Strv<Utf8>("one", "two");
+            var data = GMarshal.Alloc0(3 * IntPtr.Size);
+            System.Runtime.InteropServices.Marshal.WriteIntPtr(data, strv.UnsafeHandle);
+            var weak = new WeakZeroTerminatedCPtrArray<Utf8>(data, Transfer.Container);
+            var array = weak.AsUnowned();
+            weak.Dispose();
+            var isThrown = false;
+            try
+            {
+                _ = array.Length;
+            }
+            catch (ObjectDisposedException)
+            {
+                isThrown = true;
+            }
+            Assert.That(isThrown, Is.True);
+        }
     }
 }

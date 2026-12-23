@@ -403,6 +403,7 @@ namespace GISharp.Runtime
                 {
                     throw new ArgumentOutOfRangeException(nameof(index));
                 }
+                CPtrArrayExtensions.ThrowIfDisposed(Owner);
                 var ret = Opaque.GetInstance<T>(Data[index], Transfer.None);
                 GC.KeepAlive(Owner);
                 return ret;
@@ -449,6 +450,7 @@ namespace GISharp.Runtime
             /// </summary>
             public bool MoveNext()
             {
+                CPtrArrayExtensions.ThrowIfDisposed(array.Owner);
                 index++;
                 return index < array.Data.Length;
             }
@@ -486,6 +488,7 @@ namespace GISharp.Runtime
             {
                 if (length < 0)
                 {
+                    CPtrArrayExtensions.ThrowIfDisposed(Owner);
                     for (length = 0; handle[length] != IntPtr.Zero; length++) { }
                     GC.KeepAlive(Owner);
                 }
@@ -573,6 +576,7 @@ namespace GISharp.Runtime
             {
                 get
                 {
+                    CPtrArrayExtensions.ThrowIfDisposed(array.Owner);
                     var ret = Opaque.GetInstance<T>(*current, Transfer.None);
                     GC.KeepAlive(array.Owner);
                     return ret;
@@ -585,6 +589,7 @@ namespace GISharp.Runtime
             /// </summary>
             public bool MoveNext()
             {
+                CPtrArrayExtensions.ThrowIfDisposed(array.Owner);
                 if (current == null)
                 {
                     current = array.handle;
@@ -619,6 +624,16 @@ namespace GISharp.Runtime
     /// </summary>
     public static unsafe class CPtrArrayExtensions
     {
+        // The data is freed with the owner of an unowned array.
+        internal static void ThrowIfDisposed(object? owner)
+        {
+            if (owner is IOpaque opaque)
+            {
+                // (throws ObjectDisposedException)
+                _ = opaque.UnsafeHandle;
+            }
+        }
+
         /// <summary>
         /// Gets a managed copy of an array of strings (empty for
         /// <c>NULL</c>).
@@ -629,6 +644,7 @@ namespace GISharp.Runtime
             {
                 return [];
             }
+            ThrowIfDisposed(array.Owner);
             var array_ = (IntPtr*)array.UnsafeHandle;
             var strings = new string[array.Length];
             for (var i = 0; i < strings.Length; i++)
