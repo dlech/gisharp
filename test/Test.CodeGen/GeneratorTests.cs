@@ -870,6 +870,38 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <method name="get_tags" c:identifier="test_loader_get_tags">
+                        <return-value transfer-ownership="none"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></return-value>
+                        <parameters>
+                          <instance-parameter name="loader" transfer-ownership="none"><type name="Loader" c:type="TestLoader*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="set_tags" c:identifier="test_loader_set_tags">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="loader" transfer-ownership="none"><type name="Loader" c:type="TestLoader*"/></instance-parameter>
+                          <parameter name="tags" transfer-ownership="none"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></parameter>
+                        </parameters>
+                      </method>
+                      <method name="get_marks" c:identifier="test_loader_get_marks">
+                        <return-value transfer-ownership="none" nullable="1"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></return-value>
+                        <parameters>
+                          <instance-parameter name="loader" transfer-ownership="none"><type name="Loader" c:type="TestLoader*"/></instance-parameter>
+                        </parameters>
+                      </method>
+                      <method name="set_marks" c:identifier="test_loader_set_marks">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <instance-parameter name="loader" transfer-ownership="none"><type name="Loader" c:type="TestLoader*"/></instance-parameter>
+                          <parameter name="marks" transfer-ownership="none" nullable="1"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></parameter>
+                        </parameters>
+                      </method>
+                      <method name="get_rules" c:identifier="test_loader_get_rules">
+                        <return-value transfer-ownership="none"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></return-value>
+                        <parameters>
+                          <instance-parameter name="loader" transfer-ownership="none"><type name="Loader" c:type="TestLoader*"/></instance-parameter>
+                        </parameters>
+                      </method>
                       <constructor name="new" c:identifier="test_loader_new">
                         <return-value transfer-ownership="full"><type name="Loader" c:type="TestLoader*"/></return-value>
                         <parameters>
@@ -2283,6 +2315,27 @@ namespace GISharp.Test.CodeGen
                 $"{Priority} public Loader(string[]? names) : this(names is null ? default({Unowned}) : {Strv}(names))"
             );
             Assert.That(members, Does.Not.Contain(strip("void Skip(string[] words)")));
+        }
+
+        [Test]
+        public void TestStringArrayProperties()
+        {
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            var members = strip(GetMembersOfLoader());
+            void contains(string code) => Assert.That(members, Does.Contain(strip(code)));
+
+            const string Unowned =
+                "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>";
+            const string Strv = "new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>";
+            contains(
+                $"public string[] Tags {{ get => GISharp.Runtime.CPtrArrayExtensions.ToStringArray(GetTags()); set => SetTags({Strv}(value ?? throw new System.ArgumentNullException(nameof(value)))); }}"
+            );
+            contains(
+                $"public string[]? Marks {{ get => GetMarks() is {{ UnsafeHandle: not 0 }} array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null; set => SetMarks(value is null ? default : ({Unowned}){Strv}(value)); }}"
+            );
+            contains("a copy of the strings");
+            // (one that can't be set)
+            contains($"public {Unowned} Rules {{ get => GetRules(); }}");
         }
 
         [Test]

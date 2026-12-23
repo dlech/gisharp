@@ -1,0 +1,27 @@
+# AboutDialog
+
+# NULL until it is set, and NULL can be set (by the source of GTK 4.22.4)
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AboutDialog']/gi:method[@name='get_artists']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AboutDialog']/gi:method[@name='set_artists']/gi:parameters/gi:parameter[@name='artists']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AboutDialog']/gi:method[@name='get_authors']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AboutDialog']/gi:method[@name='set_authors']/gi:parameters/gi:parameter[@name='authors']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AboutDialog']/gi:method[@name='get_documenters']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AboutDialog']/gi:method[@name='set_documenters']/gi:parameters/gi:parameter[@name='documenters']

@@ -21,6 +21,21 @@ namespace GISharp.CodeGen.Syntax
         public static PropertyDeclarationSyntax GetDeclaration(this ManagedProperty property)
         {
             var type = property.Getter.ReturnValue.GetManagedTypeName();
+            // (a string[] for an array of strings that can be set, as in
+            // ConstructProperties, so that a collection expression can be
+            // assigned)
+            var arrayType = type.ToString().TrimEnd('?');
+            var isStringArray =
+                property.Setter is not null
+                && arrayType
+                    is "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>"
+                        or "GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>";
+            if (isStringArray)
+            {
+                type = ParseTypeName(
+                    property.Getter.ReturnValue.IsNullable ? "string[]?" : "string[]"
+                );
+            }
 
             var syntax = PropertyDeclaration(type, property.ManagedName)
                 .WithModifiers(property.GetCommonAccessModifiers())
@@ -47,7 +62,16 @@ namespace GISharp.CodeGen.Syntax
             var receiverPrefix = receiver is null ? "" : $"{receiver}, ";
 
             var @ref = getter.ReturnValue.IsRefReturn() ? "ref " : "";
-            var getterExpression = ParseExpression($"{@ref}{getter.ManagedName}({receiverArg})");
+            var getterCall = $"{getter.ManagedName}({receiverArg})";
+            var getterExpression = ParseExpression(
+                !isStringArray ? $"{@ref}{getterCall}"
+                : getter.ReturnValue.IsNullable
+                    ? $"{getterCall} is {{ UnsafeHandle: not 0 }} array ? GISharp.Runtime.CPtrArrayExtensions.ToStringArray(array) : null"
+                : arrayType.StartsWith("GISharp.Lib.GLib.Strv<", StringComparison.Ordinal)
+                    ? $"{getterCall}.ToStringArray()"
+                // (an extension method, whose namespace isn't imported)
+                : $"GISharp.Runtime.CPtrArrayExtensions.ToStringArray({getterCall})"
+            );
             var getAccessor = AccessorDeclaration(GetAccessorDeclaration)
                 .WithExpressionBody(ArrowExpressionClause(getterExpression))
                 .WithSemicolonToken(Token(SemicolonToken));
@@ -88,8 +112,16 @@ namespace GISharp.CodeGen.Syntax
                     );
                 }
 
+                var valueExpression = $"value{nullForgiving}";
+                if (isStringArray)
+                {
+                    const string Strv = "new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>";
+                    valueExpression = setter.Parameters.Last().IsNullable
+                        ? $"value is null ? default : (GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>){Strv}(value)"
+                        : $"{Strv}(value ?? throw new System.ArgumentNullException(nameof(value)))";
+                }
                 var setterExpression = ParseExpression(
-                    $"{setter.ManagedName}({receiverPrefix}value{nullForgiving})"
+                    $"{setter.ManagedName}({receiverPrefix}{valueExpression})"
                 );
                 var setAccessor = AccessorDeclaration(SetAccessorDeclaration)
                     .WithExpressionBody(ArrowExpressionClause(setterExpression))
@@ -127,8 +159,20 @@ namespace GISharp.CodeGen.Syntax
                     .AddModifiers(Token(ReadOnlyKeyword));
             }
 
+            var trivia = property.Doc.GetDocCommentTrivia();
+            if (isStringArray)
+            {
+                trivia = trivia.AddRange(
+                    ParseLeadingTrivia(
+                        "/// <value>\n"
+                            + "/// a copy of the strings: changing an element of the array has no\n"
+                            + "/// effect until the array is assigned to the property\n"
+                            + "/// </value>\n"
+                    )
+                );
+            }
             syntax = syntax
-                .WithLeadingTrivia(property.Doc.GetDocCommentTrivia())
+                .WithLeadingTrivia(trivia)
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
 
             return syntax;
