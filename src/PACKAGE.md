@@ -8,11 +8,16 @@ For a GTK 4 application, reference `GISharp.Lib.Gtk.4.0` only: the bindings of
 GDK, GdkPixbuf, Gio, GObject and GLib, the source generator and the analyzer
 come with it.
 
+The bindings cover a part of GTK and Gio, which grows. The article "What is
+bound" (`doc/articles/bound-types.md` in the source) lists the types.
+
 | Package | Library |
 |---|---|
 | `GISharp.Lib.Gtk.4.0` | GTK 4 |
 | `GISharp.Lib.Gdk.4.0` | GDK 4 |
 | `GISharp.Lib.GdkPixbuf.2.0` | GdkPixbuf |
+| `GISharp.Lib.Pango.1.0` | Pango: only descriptions of fonts |
+| `GISharp.Lib.Cairo.1.0` | cairo: only the context, for drawing |
 | `GISharp.Lib.Gio.2.0` | Gio |
 | `GISharp.Lib.GObject.2.0` | GObject, with the source generator and analyzer |
 | `GISharp.Lib.GLib.2.0` | GLib |

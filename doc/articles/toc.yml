@@ -1,5 +1,7 @@
 - name: Introduction
   href: intro.md
+- name: What is bound
+  href: bound-types.md
 - name: Getting started
   href: getting-started.md
 - name: Writing an application

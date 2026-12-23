@@ -1,0 +1,75 @@
+# What is bound
+
+The bindings cover a part of GTK and of the libraries below it, which grows.
+These are the classes and interfaces that you can use, without the deprecated
+ones; their enumerations and callbacks are bound with them. A member that
+needs a type that isn't listed is left out, e.g. `Label.Attributes`, which is
+a `PangoAttrList`.
+
+A type that is missing can be used with a proxy of your own: see [Registering
+types with the runtime](registration.md).
+
+## Widgets
+
+`AboutDialog`, `ActionBar`, `ApplicationWindow`, `AspectFrame`, `Box`,
+`Button`, `Calendar`, `CenterBox`, `CheckButton`, `ColorDialogButton`,
+`ColumnView`, `DrawingArea`, `DropDown`, `EditableLabel`, `Entry`, `Expander`,
+`FlowBox`, `FlowBoxChild`, `FontDialogButton`, `Frame`, `Grid`, `GridView`,
+`HeaderBar`, `Image`, `Label`, `LevelBar`, `LinkButton`, `ListBase`,
+`ListBox`, `ListBoxRow`, `ListView`, `MenuButton`, `Notebook`, `Overlay`,
+`Paned`, `PasswordEntry`, `Picture`, `Popover`, `PopoverMenu`,
+`PopoverMenuBar`, `ProgressBar`, `Range`, `Revealer`, `Scale`, `ScaleButton`,
+`Scrollbar`, `ScrolledWindow`, `SearchBar`, `SearchEntry`, `Separator`,
+`SpinButton`, `Spinner`, `Stack`, `StackSidebar`, `StackSwitcher`, `Switch`,
+`Text`, `TextView`, `ToggleButton`, `Video`, `Viewport`, `Widget`, `Window`,
+`WindowControls`, `WindowHandle`
+
+## Other types of GTK
+
+`Adjustment`, `AlertDialog`, `Application`, `Bitset`, `Builder`,
+`CallbackAction`, `ColorDialog`, `ColumnViewColumn`, `CssProvider`,
+`CssSection`, `CustomFilter`, `CustomSorter`, `DragSource`, `DropTarget`,
+`DropTargetAsync`, `EntryBuffer`, `EventController`, `EventControllerFocus`,
+`EventControllerKey`, `EventControllerMotion`, `EventControllerScroll`,
+`Expression`, `FileDialog`, `FileFilter`, `FileLauncher`, `Filter`,
+`FilterListModel`, `FontDialog`, `Gesture`, `GestureClick`, `GestureDrag`,
+`GestureLongPress`, `GestureSingle`, `IAccessible`, `IAccessibleHypertext`,
+`IAccessibleRange`, `IAccessibleText`, `IActionable`, `IBuildable`,
+`IBuilderScope`, `IConstraintTarget`, `IEditable`, `INative`, `IOrientable`,
+`IPrintOperationPreview`, `IRoot`, `IScrollable`, `ISectionModel`,
+`ISelectionModel`, `IShortcutManager`, `IStyleProvider`, `ISymbolicPaintable`,
+`IconPaintable`, `KeyvalTrigger`, `ListItem`, `ListItemFactory`, `MediaFile`,
+`MediaStream`, `MultiSelection`, `NamedAction`, `NoSelection`, `NotebookPage`,
+`PrintContext`, `PrintOperation`, `PropertyExpression`, `RecentInfo`,
+`RecentManager`, `ScrollInfo`, `Settings`, `Shortcut`, `ShortcutAction`,
+`ShortcutController`, `ShortcutTrigger`, `SignalListItemFactory`,
+`SingleSelection`, `SizeGroup`, `Snapshot`, `SortListModel`, `Sorter`,
+`StackPage`, `StringFilter`, `StringList`, `StringObject`, `Svg`,
+`TextBuffer`, `TextChildAnchor`, `TextMark`, `TextTag`, `TextTagTable`,
+`Tooltip`, `UriLauncher`, `WidgetPaintable`
+
+## GDK
+
+`Clipboard`, `ContentFormats`, `ContentProvider`, `Cursor`, `Display`, `Drag`,
+`Drop`, `EventSequence`, `FileList`, `IPaintable`, `MemoryTexture`, `Rgba`,
+`Snapshot`, `Surface`, `Texture`
+
+## Gio
+
+`Application`, `ApplicationCommandLine`, `Cancellable`,
+`FileAttributeInfoList`, `FileAttributeMatcher`, `FileIOStream`, `FileInfo`,
+`FileInputStream`, `FileOutputStream`, `IAction`, `IActionGroup`,
+`IActionMap`, `IAsyncInitable`, `IAsyncResult`, `IConverter`,
+`IDebugController`, `IFile`, `IIcon`, `IInitable`, `IListModel`,
+`ILoadableIcon`, `IOStream`, `ISeekable`, `InputStream`, `ListStore`, `Menu`,
+`MenuAttributeIter`, `MenuItem`, `MenuLinkIter`, `MenuModel`, `OutputStream`,
+`Permission`, `PropertyAction`, `Resource`, `SimpleAction`,
+`SimpleActionGroup`, `Task`, `ThemedIcon`
+
+## Pango
+
+`FontDescription`
+
+## cairo
+
+`Context`

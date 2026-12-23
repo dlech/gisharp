@@ -5,6 +5,9 @@ from GObject introspection data, with a source generator and analyzer for
 defining GObject classes in C#. A program that uses it can be published
 ahead of time (`PublishAot`).
 
+The bindings cover a part of GTK and Gio: [What is bound](bound-types.md) lists
+the types.
+
 Start here:
 
 - [Getting started](getting-started.md): installing GTK, the NuGet packages,
