@@ -16,12 +16,11 @@ namespace GISharp.Lib.GObject
         [Since("2.38")]
         public void Unbind()
         {
-            // Note: this releases a reference to handle
-            var binding_ = (UnmanagedStruct*)UnsafeHandle;
-            g_binding_unbind(binding_);
+            // (this releases the binding's own reference, not the one of this
+            // instance, which Dispose() does)
+            g_binding_unbind((UnmanagedStruct*)UnsafeHandle);
             GMarshal.PopUnhandledException();
-            handle = IntPtr.Zero;
-            GC.SuppressFinalize(this);
+            Dispose();
         }
     }
 }

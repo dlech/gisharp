@@ -264,11 +264,17 @@ namespace GISharp.Lib.GObject
         // the object keeps itself (e.g. a GtkWindow sinks its own in its
         // init, which GTK keeps until it is destroyed: gtk_window_new() is
         // transfer none), so not the caller's, which takes one of its own
-        // (g_object_ref_sink()); of another object, the caller's.
+        // (g_object_ref_sink()); of a GBinding, the binding's own, which it
+        // releases when it is unbound, also because its source or target is
+        // gone; of another object, the caller's.
         internal static Transfer GetOwnershipOfNew(UnmanagedStruct* handle)
         {
             var gtype = ((TypeInstance.UnmanagedStruct*)handle)->GClass->GType;
-            return gtype.IsA(typeof(InitiallyUnowned).ToGType()) ? Transfer.None : Transfer.Full;
+            return
+                gtype.IsA(typeof(InitiallyUnowned).ToGType())
+                || gtype.IsA(typeof(Binding).ToGType())
+                ? Transfer.None
+                : Transfer.Full;
         }
 
         // the GType of the class defined in C# whose class constructor
@@ -1206,6 +1212,8 @@ namespace GISharp.Lib.GObject
             {
                 SinkNew(handle);
             }
+            // (see Object(PropertyValues))
+            GC.KeepAlive(parameters);
 
             return instance;
         }
@@ -1300,6 +1308,7 @@ namespace GISharp.Lib.GObject
                 {
                     SinkNew(handle_);
                 }
+                GC.KeepAlive(properties);
                 return;
             }
             handle = (IntPtr)handle_;
@@ -1317,6 +1326,9 @@ namespace GISharp.Lib.GObject
                 }
                 throw;
             }
+            // (a GBinding keeps itself until its source or target is gone,
+            // which must not be before this C# object has a reference)
+            GC.KeepAlive(properties);
         }
 
         // the C# object of a class defined in C# that Object(PropertyValues)

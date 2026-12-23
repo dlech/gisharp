@@ -226,6 +226,110 @@ namespace GISharp.Test.GObject
             Assert.That(ex!.ParamName, Is.EqualTo("sourceProperty"));
         }
 
+        [System.Runtime.CompilerServices.MethodImpl(
+            System.Runtime.CompilerServices.MethodImplOptions.NoInlining
+        )]
+        static WeakReference BindAndUnbind(TestObject obj1, TestObject obj2)
+        {
+            var binding = obj1.BindProperty("int-value", obj2, "int-value", BindingFlags.Default);
+            // (which GLib frees with the GBinding)
+            var ofHandler = new object();
+            binding.NotifySignal += (_, _) => GC.KeepAlive(ofHandler);
+            binding.Unbind();
+            Assert.Throws<ObjectDisposedException>(binding.Unbind);
+            return new(ofHandler);
+        }
+
+        static Binding NewBinding(TestObject obj1, TestObject obj2) =>
+            new(
+                new()
+                {
+                    Source = obj1,
+                    SourceProperty = "int-value",
+                    Target = obj2,
+                    TargetProperty = "int-value",
+                }
+            );
+
+        [System.Runtime.CompilerServices.MethodImpl(
+            System.Runtime.CompilerServices.MethodImplOptions.NoInlining
+        )]
+        static WeakReference NewAndUnbind(TestObject obj1, TestObject obj2)
+        {
+            var binding = NewBinding(obj1, obj2);
+            var ofHandler = new object();
+            binding.NotifySignal += (_, _) => GC.KeepAlive(ofHandler);
+            obj1.IntValue = 3;
+            Assert.That(obj2.IntValue, Is.EqualTo(3));
+            binding.Unbind();
+            obj1.IntValue = 4;
+            Assert.That(obj2.IntValue, Is.EqualTo(3));
+            return new(ofHandler);
+        }
+
+        // (as one of BindProperty(): the reference that it is created with is
+        // the binding's own)
+        [Test]
+        public void TestUnbindOfNew()
+        {
+            using var obj1 = TestObject.New();
+            using var obj2 = TestObject.New();
+            var ofHandler = NewAndUnbind(obj1, obj2);
+            for (var i = 0; i < 5 && ofHandler.IsAlive; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            Assert.That(ofHandler.IsAlive, Is.False);
+        }
+
+        [Test]
+        public void TestNewOfDisposedSource()
+        {
+            using var obj2 = TestObject.New();
+            var obj1 = TestObject.New();
+            using var binding = NewBinding(obj1, obj2);
+            obj1.Dispose();
+            Assert.That(binding.TargetProperty.ToString(), Is.EqualTo("int-value"));
+            binding.Unbind();
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(
+            System.Runtime.CompilerServices.MethodImplOptions.NoInlining
+        )]
+        static WeakReference NewAndDrop(TestObject obj1, TestObject obj2) =>
+            new(NewBinding(obj1, obj2));
+
+        // (it lasts as long as its source and target)
+        [Test]
+        public void TestNewWithoutReference()
+        {
+            using var obj1 = TestObject.New();
+            using var obj2 = TestObject.New();
+            NewAndDrop(obj1, obj2);
+            for (var i = 0; i < 5; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            obj1.IntValue = 5;
+            Assert.That(obj2.IntValue, Is.EqualTo(5));
+        }
+
+        [Test]
+        public void TestUnbindFreesBinding()
+        {
+            using var obj1 = TestObject.New();
+            using var obj2 = TestObject.New();
+            var ofHandler = BindAndUnbind(obj1, obj2);
+            for (var i = 0; i < 5 && ofHandler.IsAlive; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            Assert.That(ofHandler.IsAlive, Is.False);
+        }
+
         static bool Plus5(Binding binding, in Value fromValue, ref Value toValue)
         {
             toValue.Set((int)fromValue + 5);
