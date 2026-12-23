@@ -68,11 +68,14 @@ namespace GISharp.Runtime
         ~Opaque()
         {
             // (once GTK is initialized: on the default main context)
-            if (!MainContextFinalizer.TryDefer(() => Dispose(false)))
+            if (!MainContextFinalizer.TryDefer(FinalizeNow))
             {
-                Dispose(false);
+                FinalizeNow();
             }
         }
+
+        // (on the thread of the finalizer, or of the main context)
+        internal virtual void FinalizeNow() => Dispose(false);
 
         /// <summary>
         /// Take unmanaged handle from this object

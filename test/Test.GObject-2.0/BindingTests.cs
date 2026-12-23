@@ -191,6 +191,41 @@ namespace GISharp.Test.GObject
             Assert.That(obj2.IntValue, Is.EqualTo(1));
         }
 
+        // (GLib would only log a critical)
+        [Test]
+        public void TestBindPropertyOfNoSuchProperty()
+        {
+            using var obj1 = TestObject.New();
+            using var obj2 = TestObject.New();
+            var ex = Assert.Throws<ArgumentException>(() =>
+                obj1.BindProperty(
+                    nameof(TestObject.IntValue),
+                    obj2,
+                    "int-value",
+                    BindingFlags.Default
+                )
+            );
+            Assert.That(ex!.ParamName, Is.EqualTo("sourceProperty"));
+            Assert.That(
+                ex.Message,
+                Does.StartWith(
+                    "No such property \"IntValue\": the GObject name of the property is \"int-value\""
+                )
+            );
+            ex = Assert.Throws<ArgumentException>(() =>
+                obj1.BindProperty("int-value", obj2, "nope", BindingFlags.Default, Plus5, null)
+            );
+            Assert.That(ex!.ParamName, Is.EqualTo("targetProperty"));
+            Assert.That(ex.Message, Does.StartWith("No such property \"nope\" ("));
+            // (which Notify() takes)
+            var name = $"{obj1.GetGType().Name}::int-value";
+            obj1.Notify(name);
+            ex = Assert.Throws<ArgumentException>(() =>
+                obj1.BindProperty(name, obj2, "int-value", BindingFlags.Default)
+            );
+            Assert.That(ex!.ParamName, Is.EqualTo("sourceProperty"));
+        }
+
         static bool Plus5(Binding binding, in Value fromValue, ref Value toValue)
         {
             toValue.Set((int)fromValue + 5);

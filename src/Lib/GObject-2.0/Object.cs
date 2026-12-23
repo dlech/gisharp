@@ -571,7 +571,39 @@ namespace GISharp.Lib.GObject
                     proxy = target;
                     return true;
                 }
+                // (not if a new proxy has replaced it meanwhile)
+                if (
+                    finalizing is { } current
+                    && current.handle == handle
+                    && current.weakHandle.IsAllocated
+                    && GCHandle.ToIntPtr(current.weakHandle) == qdata
+                )
+                {
+                    proxy = current;
+                    return true;
+                }
                 return false;
+            }
+        }
+
+        // the object that this thread is finalizing, which its weakHandle
+        // doesn't have any more
+        [ThreadStatic]
+        static Object? finalizing;
+
+        // (Dispose(false) of a subclass can use the object, e.g. its
+        // properties by name, for which GLib calls back)
+        internal override void FinalizeNow()
+        {
+            var outer = finalizing;
+            finalizing = this;
+            try
+            {
+                base.FinalizeNow();
+            }
+            finally
+            {
+                finalizing = outer;
             }
         }
 
@@ -992,7 +1024,12 @@ namespace GISharp.Lib.GObject
                         !alternatives.Any(p => first.TryGetValue(p, out var v) && IsSet(p, v))
                     )
                     .Select(alternatives =>
-                        string.Join(" or ", alternatives.Select(p => $"'{p}' ({MemberName(p)})"))
+                        string.Join(
+                            " or ",
+                            alternatives.Select(p =>
+                                p == "color-state" ? $"'{p}'" : $"'{p}' ({MemberName(p)})"
+                            )
+                        )
                     )
                     .ToArray();
                 if (missing.Length > 0)
@@ -1100,7 +1137,8 @@ namespace GISharp.Lib.GObject
                     var paramSpec = objClass.FindProperty(name);
                     if (paramSpec is null)
                     {
-                        var message = $"Could not find property '{name}'";
+                        var message =
+                            $"A '{gtype.Name}' can't be created with '{name}': {ObjectClass.NoSuchProperty((ObjectClass.UnmanagedStruct*)objClass.UnsafeHandle, name)}";
                         throw new ArgumentException(message, nameof(values));
                     }
                     var value = new Value(paramSpec.ValueType);
@@ -1354,9 +1392,7 @@ namespace GISharp.Lib.GObject
             BindingTransformFunc? transformFrom
         )
         {
-            ArgumentNullException.ThrowIfNull(sourceProperty);
-            ArgumentNullException.ThrowIfNull(target);
-            ArgumentNullException.ThrowIfNull(targetProperty);
+            CheckBind(sourceProperty, target, targetProperty);
             var userData = new BindDataUserData();
             var source_ = (UnmanagedStruct*)UnsafeHandle;
             using var sourcePropertyCopy = new TemporaryUtf8(
@@ -1530,17 +1566,64 @@ namespace GISharp.Lib.GObject
             }
         }
 
-        // a value of the type of a property
-        Value NewPropertyValue(string propertyName)
+        // the ParamSpec of a property (GLib only logs a critical of a name
+        // that is no property's)
+        ParamSpec.UnmanagedStruct* FindProperty(string name, string paramName)
         {
-            var pspec = objectClass.FindProperty(propertyName);
-            if (pspec is null)
+            var class_ = *(ObjectClass.UnmanagedStruct**)UnsafeHandle;
+            ArgumentNullException.ThrowIfNull(name, paramName);
+            var pspec_ = ObjectClass.FindProperty(class_, name);
+            if (pspec_ is null)
             {
-                var message = $"No such property \"{propertyName}\"";
-                throw new ArgumentException(message, nameof(propertyName));
+                throw new ArgumentException(ObjectClass.NoSuchProperty(class_, name), paramName);
             }
-            return new Value(pspec.ValueType);
+            GC.KeepAlive(this);
+            return pspec_;
         }
+
+        partial void CheckNotifyArgs(string propertyName) =>
+            FindProperty(propertyName, nameof(propertyName));
+
+        void CheckBind(string sourceProperty, Object target, string targetProperty)
+        {
+            FindProperty(sourceProperty, nameof(sourceProperty));
+            ArgumentNullException.ThrowIfNull(target);
+            target.FindProperty(targetProperty, nameof(targetProperty));
+            CheckBindName(sourceProperty, nameof(sourceProperty));
+            CheckBindName(targetProperty, nameof(targetProperty));
+        }
+
+        // (GLib finds a property by "Type::name" too, but doesn't bind it)
+        static void CheckBindName(string name, string paramName)
+        {
+            if (name.Contains("::", StringComparison.Ordinal))
+            {
+                throw new ArgumentException(
+                    $"A binding takes the name of a property without its type, not \"{name}\"",
+                    paramName
+                );
+            }
+        }
+
+        partial void CheckBindPropertyArgs(
+            string sourceProperty,
+            Object target,
+            string targetProperty,
+            BindingFlags flags
+        ) => CheckBind(sourceProperty, target, targetProperty);
+
+        partial void CheckBindPropertyArgs(
+            string sourceProperty,
+            Object target,
+            string targetProperty,
+            BindingFlags flags,
+            Closure transformTo,
+            Closure transformFrom
+        ) => CheckBind(sourceProperty, target, targetProperty);
+
+        // a value of the type of a property
+        Value NewPropertyValue(string propertyName) =>
+            new(FindProperty(propertyName, nameof(propertyName))->ValueType);
 
         /// <summary>
         /// Sets a property on an object.
@@ -1556,13 +1639,7 @@ namespace GISharp.Lib.GObject
         /// </exception>
         public void SetProperty(string propertyName, object? value)
         {
-            var pspec = objectClass.FindProperty(propertyName);
-            if (pspec is null)
-            {
-                var message = $"No such property \"{propertyName}\"";
-                throw new ArgumentException(message, nameof(propertyName));
-            }
-            var value_ = new Value(pspec.ValueType);
+            var value_ = NewPropertyValue(propertyName);
             try
             {
                 value_.Set(value);

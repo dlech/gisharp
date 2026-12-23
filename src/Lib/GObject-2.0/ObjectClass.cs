@@ -429,6 +429,30 @@ namespace GISharp.Lib.GObject
             GC.KeepAlive(pspec);
         }
 
+        // (of the unmanaged class, null for no property: an ObjectClass can
+        // be finalized before an object that uses it, in whose finalizer
+        // this is called)
+        internal static ParamSpec.UnmanagedStruct* FindProperty(
+            UnmanagedStruct* class_,
+            string name
+        )
+        {
+            using var nameCopy = new TemporaryUtf8(name, stackalloc byte[TemporaryUtf8.BufferSize]);
+            return g_object_class_find_property(class_, nameCopy.Pointer);
+        }
+
+        // the message of a name that is no property's
+        internal static string NoSuchProperty(UnmanagedStruct* class_, string name)
+        {
+            // (e.g. nameof(MaxValue) for "max-value")
+            var derived = GPropertyName.Derive(name);
+            var hint =
+                derived != name && FindProperty(class_, derived) is not null
+                    ? $": the GObject name of the property is \"{derived}\""
+                    : "";
+            return $"No such property \"{name}\"{hint}";
+        }
+
         /// <summary>
         /// For generated code only: overrides a property of a parent or an
         /// interface by its name, in the class init of a class defined in C#.

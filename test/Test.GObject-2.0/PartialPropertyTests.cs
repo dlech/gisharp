@@ -118,6 +118,20 @@ namespace GISharp.Test.GObject
             Assert.That(obj.GetProperty("number"), Is.EqualTo(21.0));
         }
 
+        // (GLib would only log a critical, and notify of nothing)
+        [Test]
+        public void TestNotifyOfNoSuchProperty()
+        {
+            using var obj = new Partials();
+            var ex = Assert.Throws<System.ArgumentException>(() => obj.Notify(nameof(obj.Number)));
+            Assert.That(
+                ex!.Message,
+                Does.StartWith(
+                    "No such property \"Number\": the GObject name of the property is \"number\""
+                )
+            );
+        }
+
         [Test]
         public void TestNotify()
         {

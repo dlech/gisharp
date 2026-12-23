@@ -38,7 +38,7 @@ namespace GISharp.Test.Gdk
             var ex = Assert.Throws<ArgumentException>(() =>
                 new TestTexture(new() { Width = 2, Height = 3 })
             );
-            Assert.That(ex!.Message, Does.Contain("without 'color-state'"));
+            Assert.That(ex!.Message, Does.Contain("without 'color-state' (the library"));
 
             using var bytes = new Bytes(new byte[2 * 3 * 4]);
             using var other = new MemoryTexture(2, 3, MemoryFormat.R8g8b8a8, bytes, 2 * 4);
