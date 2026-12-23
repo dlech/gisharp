@@ -190,24 +190,57 @@ namespace GISharp.CodeGen.Syntax
             {
                 try
                 {
-                    list = list.Add(signal.GetSignalHandlerDelegateDeclaration());
-                    if (forInterface)
-                    {
-                        list = list.Add(signal.GetInterfaceEventDeclaration());
-                    }
-                    else
-                    {
-                        list = list.Add(signal.GetEventDeclaration());
-                    }
-                    list = list.Add(signal.GetManagedSignalCallbackDeclaration());
+                    // (all of a signal's members or none)
+                    var members = List<MemberDeclarationSyntax>()
+                        .Add(signal.GetSignalHandlerDelegateDeclaration())
+                        .Add(
+                            forInterface
+                                ? signal.GetInterfaceEventDeclaration()
+                                : signal.GetEventDeclaration()
+                        )
+                        .Add(signal.GetManagedSignalCallbackDeclaration());
+                    list = list.AddRange(members);
                 }
                 catch (Exception ex)
                 {
                     signal.LogException(ex);
+                    list = list.Add(signal.GetUnboundEventDeclaration());
                 }
             }
 
             return list;
+        }
+
+        /// <summary>
+        /// Generates, of a signal that failed to generate, an event that
+        /// can't be used, with its <c>[GSignal]</c>, so that the analyzer
+        /// knows the signal's name (GI1210: GLib refuses a subclass's signal
+        /// of the name):
+        /// <code>
+        /// [Obsolete("...", true)]
+        /// [EditorBrowsable(EditorBrowsableState.Never)]
+        /// [GSignal("some-thing", When = ...)]
+        /// public event System.Action? SomeThingSignal { add { } remove { } }
+        /// </code>
+        /// </summary>
+        static EventDeclarationSyntax GetUnboundEventDeclaration(this Signal signal)
+        {
+            var declaration = (EventDeclarationSyntax)
+                ParseMemberDeclaration(
+                    $$"""
+                    [System.Obsolete("GISharp doesn't bind the signal \"{{signal.GirName}}\" (its parameter or return types)", true)]
+                    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+                    public event System.Action? {{signal.ManagedName}} { add { } remove { } }
+                    """
+                )!;
+            return declaration
+                .AddAttributeLists(signal.GetGSignalAttributeList())
+                .WithTrailingTrivia(LineFeed, LineFeed)
+                .WithLeadingTrivia(
+                    ParseLeadingTrivia(
+                        $"/// <summary>The signal \"{signal.GirName}\", which GISharp doesn't bind (its name only).</summary>\n"
+                    )
+                );
         }
 
         private static MethodDeclarationSyntax GetManagedSignalCallbackDeclaration(
