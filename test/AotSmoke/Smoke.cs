@@ -13,6 +13,7 @@ using GISharp.Lib.Gtk;
 using GISharp.Runtime;
 using Action = System.Action;
 using Application = GISharp.Lib.Gtk.Application;
+using ListStore = GISharp.Lib.Gio.ListStore;
 using Object = GISharp.Lib.GObject.Object;
 using Task = System.Threading.Tasks.Task;
 
@@ -167,6 +168,7 @@ public sealed partial class SmokeApp : Application
             Try("virtual methods", VirtualMethods);
             Try("arrays", Arrays);
             Try("errors", Errors);
+            Try("list view", ListViewRows);
             try
             {
                 await Async();
@@ -295,6 +297,46 @@ public sealed partial class SmokeApp : Application
         {
             Check("GError thrown", ex.Error.Matches(IOErrorEnum.NotFound));
         }
+    }
+
+    // (objects of a C# class in a list model, shown by a factory's typed
+    // events, in rows that GTK asks for)
+    void ListViewRows()
+    {
+        var store = new ListStore(typeof(Gauge).ToGType());
+        store.Append(new Gauge(new() { Label = "b" }));
+        store.Splice(1, 0, new Gauge(new() { Label = "c" }), new Gauge(new() { Label = "a" }));
+        store.Sort<Gauge>((x, y) => string.CompareOrdinal(x.Label, y.Label));
+        Equal(
+            "ListStore, sorted by a C# comparison",
+            "a b c",
+            string.Join(
+                " ",
+                Enumerable.Range(0, 3).Select(i => ((Gauge)store.GetItem((uint)i)!).Label)
+            )
+        );
+        var shown = new SortedDictionary<uint, string>();
+        var factory = new SignalListItemFactory();
+        factory.SetupSignal += (_, item) => ((ListItem)item).Child = new Label("");
+        factory.BindSignal += (_, item) =>
+        {
+            var listItem = (ListItem)item;
+            var label = (Label)listItem.Child!;
+            label.Text = ((Gauge)listItem.Item!).Label;
+            shown[listItem.Position] = label.Text;
+        };
+        var selection = new SingleSelection(store);
+        var window = new Window(new() { Child = new ListView(selection, factory) });
+        window.Present();
+        var time = System.Diagnostics.Stopwatch.StartNew();
+        while (shown.Count < 3 && time.ElapsedMilliseconds < 10000)
+        {
+            MainContext.Default.Iteration(false);
+        }
+        Equal("ListView's rows (SetupSignal, BindSignal)", "a b c", string.Join(" ", shown.Values));
+        selection.Selected = 2;
+        Equal("SelectedItem", "c", (selection.SelectedItem as Gauge)?.Label);
+        window.Destroy();
     }
 
     async Task Async()
