@@ -319,5 +319,44 @@ namespace GISharp.Test.CodeGen
             // by the free-function attribute, since it is not named "free"
             Assert.That(specialFunc("destroy"), Is.EqualTo("free"));
         }
+
+        // (a reference counted type is copied by ref: its copy, which makes
+        // a new object, is a method like any other)
+        [Test]
+        public void TestCopyOfReferenceCountedType()
+        {
+            static string method(string name) => $"""
+                <method name="{name}" c:identifier="test_set_{name}">
+                  <return-value transfer-ownership="full"><type name="Set"/></return-value>
+                  <parameters>
+                    <instance-parameter name="self" transfer-ownership="none"><type name="Set"/></instance-parameter>
+                  </parameters>
+                </method>
+                """;
+            // (like GtkBitset, whose copy comes before its ref)
+            var gir = XDocument.Parse(
+                $"""
+                <repository xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                  <namespace name="Test" shared-library="libtest.so.0">
+                    <record name="Set" c:type="TestSet" glib:type-name="TestSet" glib:get-type="test_set_get_type">
+                      {method("copy")}
+                      {method("ref")}
+                      {method("unref")}
+                    </record>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+
+            XNamespace gs = "http://gisharp.org/introspection/gisharp/1.0";
+            XElement find(string name) =>
+                gir.Descendants(gi + "method").Single(x => x.Attribute("name")!.Value == name);
+            Assert.That(find("ref").Attribute(gs + "special-func")?.Value, Is.EqualTo("ref"));
+            Assert.That(find("copy").Attribute(gs + "special-func"), Is.Null);
+            Assert.That(find("copy").Attribute(gs + "pinvoke-only"), Is.Null);
+        }
     }
 }

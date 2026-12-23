@@ -1526,6 +1526,12 @@ namespace GISharp.CodeGen
                     d.Attribute("name").Value == "copy"
                     && !d.Element(gi + "parameters").Elements(gi + "parameter").Any()
                     && !d.Ancestors(gi + "class").Any()
+                    // (of a reference counted type, e.g. GtkBitset, a new
+                    // reference is taken by ref, and copy is a method like
+                    // any other)
+                    && !d
+                        .Parent.Elements(gi + "method")
+                        .Any(x => x.Attribute(gs + "special-func")?.Value == "ref")
                 );
             foreach (var element in elementsWithCopyMethod)
             {
