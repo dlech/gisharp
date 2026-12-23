@@ -3963,7 +3963,7 @@ namespace GISharp.Test.Analyzers
         // | the same, Par's not virtual, Kid declares it with new   | implementing parent: don't implement |
         // | Par's int "number"                                      | none |
         // | Kid : Box (which implements it), declares Orientation   | bound parent |
-        // | Kid : Box, declares none                                | bound parent (C# finds no implementation) |
+        // | Kid : Box, declares none                                | bound parent |
         // | Kid : Par : Box, Par declares Orientation, lists none   | bound parent, of Kid |
         // | Kid : Box, IBuildable (methods only)                    | none (GLib takes the class's; InterfacePropertyOfParentTests) |
         static readonly object[][] interfacePropertyOfParentCases =
@@ -4147,7 +4147,7 @@ namespace GISharp.Test.Analyzers
             $"'{self}' implements 'IOrientable.Orientation', the GObject property 'orientation' of a GType interface, which its parent implements by 'Par.Orientation', but doesn't override 'Par.Orientation', so 'Par.Orientation' doesn't see what GLib and '{self}' set: {fix}";
 
         static string BoundParent(string parent) =>
-            $"'Kid' implements 'IOrientable' again, which its bound parent '{parent}' implements, with the GObject properties 'orientation': of a property of 'Kid' that implements one, '{parent}' doesn't see what GLib sets, and of one that it doesn't, C# finds no implementation: don't implement 'IOrientableImplementation' in 'Kid', and remove the properties of 'Kid' that implement those of 'IOrientable'";
+            $"'Kid' implements 'IOrientable' again, which its bound parent '{parent}' implements, with the GObject properties 'orientation': a property of 'Kid' that implements one takes its place in GLib, so that '{parent}' doesn't see what is set: don't implement 'IOrientableImplementation' in 'Kid', and remove the properties of 'Kid' that implement those of 'IOrientable'";
 
         [TestCaseSource(nameof(interfacePropertyOfParentCases))]
         public void TestInterfacePropertyOfParent(string row, string source, string[] expected)
@@ -4168,6 +4168,8 @@ namespace GISharp.Test.Analyzers
                     x.Severity >= DiagnosticSeverity.Warning
                     && x.Id != "GI1219"
                     && !(row == "UnregisteredParent" && x.Id == "GI1201")
+                    // (of the bound parent's public property, without new)
+                    && !(row.StartsWith("Bound", StringComparison.Ordinal) && x.Id == "CS0108")
                 ),
                 Is.Empty,
                 row + "\n" + string.Join("\n", diagnostics)

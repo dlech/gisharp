@@ -576,7 +576,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor InterfaceOfBoundParent = new(
             "GI1219",
             "A class must not implement a GType interface with GObject properties again that a bound parent implements",
-            "'{0}' implements '{1}' again, which its bound parent '{2}' implements, with the GObject properties {3}: of a property of '{0}' that implements one, '{2}' doesn't see what GLib sets, and of one that it doesn't, C# finds no implementation: don't implement '{4}' in '{0}', and remove the properties of '{0}' that implement those of '{1}'",
+            "'{0}' implements '{1}' again, which its bound parent '{2}' implements, with the GObject properties {3}: a property of '{0}' that implements one takes its place in GLib, so that '{2}' doesn't see what is set: don't implement '{4}' in '{0}', and remove the properties of '{0}' that implement those of '{1}'",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
