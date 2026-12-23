@@ -223,6 +223,9 @@ public sealed partial class SmokeApp : Application
         ((INotifyPropertyChanged)gauge).PropertyChanged += (_, e) => changed.Add(e.PropertyName!);
         gauge.Level = Level.High;
         Equal("PropertyChanged", "Level", string.Join(",", changed));
+        // (of an interface, which the class has as its own)
+        var box = new Box(Orientation.Horizontal, 0) { Orientation = Orientation.Vertical };
+        Equal("interface property", Orientation.Vertical, ((IOrientable)box).Orientation);
     }
 
     void Signals()

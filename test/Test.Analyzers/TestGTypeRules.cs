@@ -3963,6 +3963,7 @@ namespace GISharp.Test.Analyzers
         // | the same, Par's not virtual, Kid declares it with new   | implementing parent: don't implement |
         // | Par's int "number"                                      | none |
         // | Kid : Box (which implements it), declares Orientation   | bound parent |
+        // | the same, with new (no CS0108)                          | bound parent |
         // | Kid : Box, declares none                                | bound parent |
         // | Kid : Par : Box, Par declares Orientation, lists none   | bound parent, of Kid |
         // | Kid : Box, IBuildable (methods only)                    | none (GLib takes the class's; InterfacePropertyOfParentTests) |
@@ -4118,6 +4119,11 @@ namespace GISharp.Test.Analyzers
             [
                 "BoundParentImplements",
                 "[GType] sealed partial class Kid : Box, IOrientableImplementation { public partial Orientation Orientation { get; set; } }",
+                new[] { BoundParent("Box") },
+            ],
+            [
+                "NewOfBoundParentImplements",
+                "[GType] sealed partial class Kid : Box, IOrientableImplementation { public new partial Orientation Orientation { get; set; } }",
                 new[] { BoundParent("Box") },
             ],
             [
@@ -6104,7 +6110,9 @@ namespace GISharp.Test.Analyzers
         // | [GProperty] override Foo              | A.Foo, derived           | none            |
         // | [GProperty] TooltipText               | Widget's (a binding's)   | GI1205 (parent) |
         // | [GProperty("tooltip-text")] TooltipText | Widget's               | none (given)    |
-        // | [GProperty] Orientation               | IOrientable's, of a Box  | GI1205 (parent) |
+        // | [GProperty] Orientation               | Box's, of IOrientable    | GI1205 (parent) |
+        // | [GProperty] new Orientation           | Box's, of IOrientable    | GI1205 (parent) |
+        // | [GProperty("orientation")] new Orientation | Box's, of IOrientable | none (given)  |
         // | [GProperty] Orientation, implementing | IOrientable's            | none            |
         // | [GProperty] Foo                       | none                     | none            |
         // | [GProperty("foo")] Limit              | A.Foo, derived           | GI1205 (parent) |
@@ -6143,6 +6151,16 @@ namespace GISharp.Test.Analyzers
             null
         )]
         [TestCase("GISharp.Lib.Gtk.Box", "public int Orientation", "Orientation: Box.Orientation")]
+        [TestCase(
+            "GISharp.Lib.Gtk.Box",
+            "public new GISharp.Lib.Gtk.Orientation Orientation",
+            "Orientation: Box.Orientation"
+        )]
+        [TestCase(
+            "GISharp.Lib.Gtk.Box",
+            "public int X_ { get; set; } [GProperty(\"orientation\")] public new GISharp.Lib.Gtk.Orientation Orientation",
+            null
+        )]
         [TestCase(
             "Object, GISharp.Lib.Gtk.IOrientableImplementation",
             "public GISharp.Lib.Gtk.Orientation Orientation",
