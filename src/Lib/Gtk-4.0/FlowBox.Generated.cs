@@ -567,6 +567,12 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <summary>The signal "child-activated", which GISharp doesn't bind (its name only).</summary>
+        [System.Obsolete("GISharp doesn't bind the signal \"child-activated\" (its parameter or return types)", true)]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.GSignalAttribute("child-activated", When = GISharp.Runtime.EmissionStage.Last)]
+        public event System.Action? ChildActivatedSignal { add { } remove { } }
+
         /// <include file="FlowBox.xmldoc" path="declaration/member[@name='MoveCursorSignalHandler']/*" />
         public delegate bool MoveCursorSignalHandler(GISharp.Lib.Gtk.FlowBox flowBox, GISharp.Lib.Gtk.MovementStep step, int count, bool extend, bool modify);
 

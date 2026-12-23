@@ -442,6 +442,12 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <summary>The signal "get-child-position", which GISharp doesn't bind (its name only).</summary>
+        [System.Obsolete("GISharp doesn't bind the signal \"get-child-position\" (its parameter or return types)", true)]
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.GSignalAttribute("get-child-position", When = GISharp.Runtime.EmissionStage.Last)]
+        public event System.Action? GetChildPositionSignal { add { } remove { } }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
