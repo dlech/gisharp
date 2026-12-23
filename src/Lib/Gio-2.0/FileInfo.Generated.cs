@@ -2528,6 +2528,13 @@ namespace GISharp.Lib.Gio
             }
         }
 
+        /// <include file="FileInfo.xmldoc" path="declaration/member[@name='FileInfo.SetAttributeStringv(string,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void SetAttributeStringv(string attribute, string[] attrValue)
+        {
+            SetAttributeStringv(attribute, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(attrValue ?? throw new System.ArgumentNullException(nameof(attrValue))));
+        }
+
         /// <summary>
         /// Sets the @attribute to contain the given @attr_value,
         /// if possible.

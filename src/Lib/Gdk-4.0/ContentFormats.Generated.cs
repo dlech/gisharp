@@ -92,6 +92,12 @@ namespace GISharp.Lib.Gdk
         {
         }
 
+        /// <include file="ContentFormats.xmldoc" path="declaration/member[@name='ContentFormats.ContentFormats(string[]?)']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public ContentFormats(string[]? mimeTypes) : this(mimeTypes is null ? default(GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>) : (GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(mimeTypes))
+        {
+        }
+
         /// <summary>
         /// Creates a new `GdkContentFormats` for a given `GType`.
         /// </summary>

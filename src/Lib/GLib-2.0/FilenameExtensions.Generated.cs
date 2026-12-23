@@ -57,6 +57,14 @@ namespace GISharp.Lib.GLib
             }
         }
 
+        /// <include file="FilenameExtensions.xmldoc" path="declaration/member[@name='FilenameExtensions.Build(string[])']/*" />
+        [GISharp.Runtime.SinceAttribute("2.8")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public static GISharp.Runtime.Filename Build(string[] args)
+        {
+            return Build(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>(args ?? throw new System.ArgumentNullException(nameof(args))));
+        }
+
         /// <summary>
         /// Converts an escaped ASCII-encoded URI to a local filename in the
         /// encoding used for filenames.

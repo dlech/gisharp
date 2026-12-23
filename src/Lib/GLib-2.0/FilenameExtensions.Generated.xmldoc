@@ -25,6 +25,31 @@ the newly allocated path
 </returns>
 </member>
 
+<member name='FilenameExtensions.Build(string[])'>
+<summary>
+Creates a filename from a vector of elements using the correct
+separator for the current platform.
+</summary>
+<remarks>
+<para>
+This function behaves exactly like g_build_filename(), but takes the path
+elements as a string array, instead of varargs. This function is mainly
+meant for language bindings.
+</para>
+<para>
+If you are building a path programmatically you may want to use
+#GPathBuf instead.
+</para>
+</remarks>
+<param name="args">
+<c>null</c>-terminated
+  array of strings containing the path elements.
+</param>
+<returns>
+the newly allocated path
+</returns>
+</member>
+
 <member name='FilenameExtensions.FromUri(string,string?)'>
 <summary>
 Converts an escaped ASCII-encoded URI to a local filename in the

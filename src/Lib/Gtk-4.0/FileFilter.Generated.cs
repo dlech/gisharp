@@ -283,6 +283,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="FileFilter.xmldoc" path="declaration/member[@name='FileFilter.AddMimeTypes(string[])']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void AddMimeTypes(string[] mimeTypes)
+        {
+            AddMimeTypes(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(mimeTypes ?? throw new System.ArgumentNullException(nameof(mimeTypes))));
+        }
+
         /// <summary>
         /// Adds a rule allowing a shell style glob pattern.
         /// </summary>

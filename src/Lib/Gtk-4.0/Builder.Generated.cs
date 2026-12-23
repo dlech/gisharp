@@ -605,6 +605,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromFile(GISharp.Runtime.Filename,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void AddObjectsFromFile(GISharp.Runtime.Filename filename, string[] objectIds)
+        {
+            AddObjectsFromFile(filename, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(objectIds ?? throw new System.ArgumentNullException(nameof(objectIds))));
+        }
+
         /// <summary>
         /// Parses a resource file containing a UI definition, building
         /// only the requested objects and merges them with the current
@@ -688,6 +695,13 @@ namespace GISharp.Lib.Gtk
                     resourcePathMarshaller_.Free();
                 }
             }
+        }
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromResource(string,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void AddObjectsFromResource(string resourcePath, string[] objectIds)
+        {
+            AddObjectsFromResource(resourcePath, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(objectIds ?? throw new System.ArgumentNullException(nameof(objectIds))));
         }
 
         /// <summary>
@@ -781,10 +795,24 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromString(System.ReadOnlySpan&lt;byte&gt;,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void AddObjectsFromString(System.ReadOnlySpan<byte> buffer, string[] objectIds)
+        {
+            AddObjectsFromString(buffer, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(objectIds ?? throw new System.ArgumentNullException(nameof(objectIds))));
+        }
+
         /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromString(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)']/*" />
         public void AddObjectsFromString(string buffer, GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8> objectIds)
         {
             AddObjectsFromString(System.Text.Encoding.UTF8.GetBytes(buffer ?? throw new System.ArgumentNullException(nameof(buffer))), objectIds);
+        }
+
+        /// <include file="Builder.xmldoc" path="declaration/member[@name='Builder.AddObjectsFromString(string,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void AddObjectsFromString(string buffer, string[] objectIds)
+        {
+            AddObjectsFromString(buffer, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(objectIds ?? throw new System.ArgumentNullException(nameof(objectIds))));
         }
 
         /// <summary>

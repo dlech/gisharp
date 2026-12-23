@@ -20,6 +20,26 @@ a new <see cref="IFile"/>
 </returns>
 </member>
 
+<member name='IFile.NewBuildFilenamev(string[])'>
+<summary>
+Constructs a <see cref="IFile"/> from a vector of elements using the correct
+separator for filenames.
+</summary>
+<remarks>
+<para>
+Using this function is equivalent to calling g_build_filenamev(),
+followed by <see cref="IFile.NewForPath(GISharp.Runtime.Filename)"/> on the result.
+</para>
+</remarks>
+<param name="args">
+<c>null</c>-terminated
+  array of strings containing the path elements.
+</param>
+<returns>
+a new <see cref="IFile"/>
+</returns>
+</member>
+
 <member name='IFile.NewForCommandlineArg(GISharp.Runtime.Filename)'>
 <summary>
 Creates a <see cref="IFile"/> with the given argument from the command line.

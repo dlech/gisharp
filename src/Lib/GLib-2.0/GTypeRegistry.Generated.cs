@@ -40,6 +40,7 @@ namespace GISharp.Lib.GLib
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Data), static (handle, ownership) => new GISharp.Lib.GLib.Data(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.OptionContext), static (handle, ownership) => new GISharp.Lib.GLib.OptionContext(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.ByteString>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.ByteString>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.VariantIter), static (handle, ownership) => new GISharp.Lib.GLib.VariantIter(handle, ownership));
         }

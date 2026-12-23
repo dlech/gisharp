@@ -2051,6 +2051,14 @@ namespace GISharp.Lib.GLib
             }
         }
 
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.LoadFromDirs(GISharp.Runtime.Filename,string[],GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.14")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void LoadFromDirs(GISharp.Runtime.Filename file, string[] searchDirs, out GISharp.Runtime.Filename fullPath, GISharp.Lib.GLib.KeyFileFlags flags)
+        {
+            LoadFromDirs(file, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>(searchDirs ?? throw new System.ArgumentNullException(nameof(searchDirs))), out fullPath, flags);
+        }
+
         /// <summary>
         /// Loads a key file into an empty [struct@GLib.KeyFile] structure.
         /// </summary>
@@ -3239,6 +3247,14 @@ namespace GISharp.Lib.GLib
             }
         }
 
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetLocaleStringList(string,string,string,string[])']/*" />
+        [GISharp.Runtime.SinceAttribute("2.6")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void SetLocaleStringList(string groupName, string key, string locale, string[] list)
+        {
+            SetLocaleStringList(groupName, key, locale, (GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(list ?? throw new System.ArgumentNullException(nameof(list))));
+        }
+
         /// <summary>
         /// Associates a new string value with @key under @group_name.
         /// </summary>
@@ -3393,6 +3409,14 @@ namespace GISharp.Lib.GLib
                     keyMarshaller_.Free();
                 }
             }
+        }
+
+        /// <include file="KeyFile.xmldoc" path="declaration/member[@name='KeyFile.SetStringList(string,string,string[])']/*" />
+        [GISharp.Runtime.SinceAttribute("2.6")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void SetStringList(string groupName, string key, string[] list)
+        {
+            SetStringList(groupName, key, (GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(list ?? throw new System.ArgumentNullException(nameof(list))));
         }
 
         /// <summary>

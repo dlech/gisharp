@@ -48,6 +48,7 @@ namespace GISharp.Lib.GObject
             GISharp.Runtime.GTypeRegistry.Register("GParamVariant", typeof(GISharp.Lib.GObject.ParamSpecVariant), null, static (handle, ownership) => new GISharp.Lib.GObject.ParamSpecVariant(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GSignalGroup", typeof(GISharp.Lib.GObject.SignalGroup), static () => GISharp.Lib.GObject.SignalGroup._GType, static (handle, ownership) => new GISharp.Lib.GObject.SignalGroup(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GValue", typeof(GISharp.Lib.GObject.Value), static () => GISharp.Lib.GObject.Value._GType, null);
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GObject.CClosure), static (handle, ownership) => new GISharp.Lib.GObject.CClosure(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GObject.EnumClass), static (handle, ownership) => new GISharp.Lib.GObject.EnumClass(handle, ownership));

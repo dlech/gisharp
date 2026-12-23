@@ -47,6 +47,23 @@ Pointer to an
 </param>
 </member>
 
+<member name='ContentFormats.ContentFormats(string[]?)'>
+<summary>
+Creates a new `GdkContentFormats` from an array of mime types.
+</summary>
+<remarks>
+<para>
+The mime types must be valid and different from each other or the
+behavior of the return value is undefined. If you cannot guarantee
+this, use <c>Gdk.ContentFormatsBuilder</c> instead.
+</para>
+</remarks>
+<param name="mimeTypes">
+Pointer to an
+  array of mime types
+</param>
+</member>
+
 <member name='ContentFormats.ContentFormats(GISharp.Runtime.GType)'>
 <summary>
 Creates a new `GdkContentFormats` for a given `GType`.

@@ -946,6 +946,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.SetAccelsForAction(string,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void SetAccelsForAction(string detailedActionName, string[] accels)
+        {
+            SetAccelsForAction(detailedActionName, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(accels ?? throw new System.ArgumentNullException(nameof(accels))));
+        }
+
         /// <summary>
         /// Sets or unsets the menubar for windows of the application.
         /// </summary>

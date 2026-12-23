@@ -144,6 +144,18 @@ the people who belong to that section
 </param>
 </member>
 
+<member name='AboutDialog.AddCreditSection(string,string[])'>
+<summary>
+Creates a new section in the "Credits" page.
+</summary>
+<param name="sectionName">
+The name of the section
+</param>
+<param name="people">
+the people who belong to that section
+</param>
+</member>
+
 <member name='AboutDialog'>
 <summary>
 Displays information about a program.

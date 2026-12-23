@@ -1114,6 +1114,13 @@ namespace GISharp.Lib.GLib
         {
         }
 
+        /// <include file="Variant.xmldoc" path="declaration/member[@name='Variant.Variant(string[])']/*" />
+        [GISharp.Runtime.SinceAttribute("2.24")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public Variant(string[] strv) : this((GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(strv ?? throw new System.ArgumentNullException(nameof(strv))))
+        {
+        }
+
         /// <summary>
         /// Creates a new tuple #GVariant out of the items in @children.  The
         /// type is determined from the types of @children.  No entry in the

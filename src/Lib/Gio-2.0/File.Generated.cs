@@ -57,6 +57,14 @@ namespace GISharp.Lib.Gio
             }
         }
 
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFile.NewBuildFilenamev(string[])']/*" />
+        [GISharp.Runtime.SinceAttribute("2.78")]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public static GISharp.Lib.Gio.IFile NewBuildFilenamev(string[] args)
+        {
+            return NewBuildFilenamev(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>(args ?? throw new System.ArgumentNullException(nameof(args))));
+        }
+
         /// <summary>
         /// Creates a #GFile with the given argument from the command line.
         /// The value of @arg can be either a URI, an absolute path or a

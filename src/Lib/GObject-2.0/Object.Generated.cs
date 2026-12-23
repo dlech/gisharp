@@ -835,6 +835,15 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        /// <include file="Object.xmldoc" path="declaration/member[@name='Object.GetProperties(string[],System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.54")]
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void GetProperties(string[] names, System.ReadOnlySpan<GISharp.Lib.GObject.Value> values)
+        {
+            GetProperties((GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Utf8>)new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(names ?? throw new System.ArgumentNullException(nameof(names))), values);
+        }
+
         /// <summary>
         /// Checks whether @object has a [floating](floating-refs.html) reference.
         /// </summary>

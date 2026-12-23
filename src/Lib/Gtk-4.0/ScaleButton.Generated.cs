@@ -562,6 +562,12 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <include file="ScaleButton.xmldoc" path="declaration/member[@name='ScaleButton.ScaleButton(double,double,double,string[]?)']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public ScaleButton(double min, double max, double step, string[]? icons) : this(min, max, step, icons is null ? default(GISharp.Runtime.UnownedZeroTerminatedCPtrArray<GISharp.Runtime.Utf8>) : new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(icons))
+        {
+        }
+
         /// <include file="ScaleButton.xmldoc" path="declaration/member[@name='PopdownSignalHandler']/*" />
         public delegate void PopdownSignalHandler(GISharp.Lib.Gtk.ScaleButton scaleButton);
 
@@ -976,6 +982,13 @@ namespace GISharp.Lib.Gtk
                 System.GC.KeepAlive(this);
                 System.GC.KeepAlive(icons.Owner);
             }
+        }
+
+        /// <include file="ScaleButton.xmldoc" path="declaration/member[@name='ScaleButton.SetIcons(string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void SetIcons(string[] icons)
+        {
+            SetIcons(new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(icons ?? throw new System.ArgumentNullException(nameof(icons))));
         }
 
         /// <summary>

@@ -999,6 +999,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        /// <include file="AboutDialog.xmldoc" path="declaration/member[@name='AboutDialog.AddCreditSection(string,string[])']/*" />
+        [System.Runtime.CompilerServices.OverloadResolutionPriority(-1)]
+        public void AddCreditSection(string sectionName, string[] people)
+        {
+            AddCreditSection(sectionName, new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(people ?? throw new System.ArgumentNullException(nameof(people))));
+        }
+
         /// <summary>
         /// Returns the names of the artists which are displayed
         /// in the credits page.

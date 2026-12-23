@@ -708,6 +708,21 @@ an array of strings
 </param>
 </member>
 
+<member name='Variant.Variant(string[])'>
+<summary>
+Constructs an array of strings <see cref="Variant"/> from the given array of
+strings.
+</summary>
+<remarks>
+<para>
+If the length of <paramref name="strv"/> is -1 then <paramref name="strv"/> is <c>null</c>-terminated.
+</para>
+</remarks>
+<param name="strv">
+an array of strings
+</param>
+</member>
+
 <member name='Variant.Variant(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Lib.GLib.Variant&gt;)'>
 <summary>
 Creates a new tuple <see cref="Variant"/> out of the items in <paramref name="children"/>.  The

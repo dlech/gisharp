@@ -183,6 +183,31 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestAccelsForAction()
+        {
+            using var app = new Application(null, default);
+            app.SetAccelsForAction("win.new", ["<Control>n", "<Control>t"]);
+            Assert.That(
+                app.GetAccelsForAction("win.new").ToStringArray(),
+                Is.EqualTo(new[] { "<Control>n", "<Control>t" })
+            );
+            // (none, as before with a default array)
+            app.SetAccelsForAction("win.new", []);
+            Assert.That(app.GetAccelsForAction("win.new"), Is.Empty);
+        }
+
+        [Test]
+        public void TestObjectsOfBuilder()
+        {
+            const string Ui =
+                "<interface><object class='GtkLabel' id='a'/><object class='GtkLabel' id='b'/></interface>";
+            using var builder = new Builder();
+            builder.AddObjectsFromString(Ui, ["a"]);
+            Assert.That(builder.GetObject("a"), Is.Not.Null);
+            Assert.That(builder.GetObject("b"), Is.Null);
+        }
+
+        [Test]
         public void TextDirectionGType()
         {
             var gtype = typeof(TextDirection).ToGType();

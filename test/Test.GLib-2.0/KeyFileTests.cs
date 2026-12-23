@@ -187,6 +187,25 @@ namespace GISharp.Test.GLib
         }
 
         [Test]
+        public void TestStringListOfStrings()
+        {
+            using var keyFile = new KeyFile();
+            keyFile.SetStringList(TestGroup, TestKey1, ["Item 1", "Itém 2"]);
+            var list = keyFile.GetStringList(TestGroup, TestKey1).ToStringArray();
+            Assert.That(list, Is.EqualTo(new[] { "Item 1", "Itém 2" }));
+            keyFile.SetStringList(TestGroup, TestKey1, []);
+            Assert.That(keyFile.GetStringList(TestGroup, TestKey1), Is.Empty);
+            Assert.That(
+                () => keyFile.SetStringList(TestGroup, TestKey1, (string[])null!),
+                Throws.ArgumentNullException
+            );
+            Assert.That(
+                () => keyFile.SetStringList(TestGroup, TestKey1, ["a", null!]),
+                Throws.ArgumentException
+            );
+        }
+
+        [Test]
         public void TestStringList()
         {
             using var keyFile = new KeyFile();

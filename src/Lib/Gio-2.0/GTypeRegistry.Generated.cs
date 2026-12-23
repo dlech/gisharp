@@ -86,6 +86,7 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GTypeRegistry.Register("GThemedIcon", typeof(GISharp.Lib.Gio.ThemedIcon), static () => GISharp.Lib.Gio.ThemedIcon._GType, static (handle, ownership) => new GISharp.Lib.Gio.ThemedIcon(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant>), static (handle, ownership) => new GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel>), static (handle, ownership) => new GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ActionGroupInterface), static (handle, ownership) => new GISharp.Lib.Gio.ActionGroupInterface(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ActionInterface), static (handle, ownership) => new GISharp.Lib.Gio.ActionInterface(handle, ownership));

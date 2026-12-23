@@ -40,6 +40,17 @@ namespace GISharp.Test.GLib
         }
 
         [Test]
+        public void TestToStringArray()
+        {
+            using var strv = new Strv<Utf8>("a", "ü");
+            Assert.That(strv.ToStringArray(), Is.EqualTo(new[] { "a", "ü" }));
+            UnownedZeroTerminatedCPtrArray<Utf8> array = strv;
+            Assert.That(array.ToStringArray(), Is.EqualTo(new[] { "a", "ü" }));
+            // (NULL)
+            Assert.That(default(UnownedZeroTerminatedCPtrArray<Utf8>).ToStringArray(), Is.Empty);
+        }
+
+        [Test]
         public void TestUnownedArrayKeepsItsOwner()
         {
             // (else a temporary Strv can be finalized while its strings are used)
