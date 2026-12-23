@@ -179,6 +179,32 @@ namespace GISharp.Lib.GObject
                     {
                         gtype = entry.GetGType();
                     }
+                    // (of a generic type, as PtrArray<T>, by the registry's
+                    // getter of its parent's GType)
+                    else if (
+                        type.IsGenericType
+                        && type.BaseType != typeof(Boxed)
+                        && type.BaseType is Type parent
+                        && GTypeRegistry.TryGet(parent, out var parentEntry)
+                        && parentEntry.GetGType is not null
+                    )
+                    {
+                        gtype = parentEntry.GetGType();
+                        isParentGType = true;
+                    }
+                    // (of one in the registry without a getter, whose GType
+                    // GLib registers itself, as the ParamSpecs that GObject
+                    // registers when it initializes, or GVariant: by its name,
+                    // without the reflection below, which NativeAOT's trimming
+                    // breaks)
+                    else if (
+                        entry is not null
+                        && GType.FromName(entry.Name) is var named
+                        && named != GType.Invalid
+                    )
+                    {
+                        gtype = named;
+                    }
                     else
                     {
                         // enums and interfaces can't have method implementations,
