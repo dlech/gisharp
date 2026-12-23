@@ -4,6 +4,7 @@ using System;
 using System.Globalization;
 using System.Linq;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 using NUnit.Framework;
 
 namespace GISharp.Test.Analyzers
@@ -54,6 +55,17 @@ namespace GISharp.Test.Analyzers
 
                     public static Gen<int> WrapGen(IntPtr handle) => new Gen<int>(handle, Transfer.None);
                 }
+
+                static partial class Outer
+                {
+                    [GType("TestHandleCallNested")]
+                    public sealed partial class N : GISharp.Lib.GObject.Object { }
+                }
+
+                static class C
+                {
+                    public static Outer.N WrapN(IntPtr handle) => new Outer.N(handle, Transfer.None);
+                }
                 """
             );
             Assert.That(
@@ -64,6 +76,402 @@ namespace GISharp.Test.Analyzers
                         "GI1301new A(handle, ownership)",
                         "GI1301new Binding(handle, ownership)",
                         "GI1301new Gen<int>(handle, ownership)",
+                        "GI1301new Outer.N(handle, ownership)",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            // (the fix, of the constructors that the class has, which builds:
+            // TestHandleConstructorFix)
+            Assert.That(
+                diagnostics.Select(x => x.Split(" ownership must match the handle's; ")[1]),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "use Opaque.GetInstance<A>(handle, ownership) for a handle from C, or new A() or new A(new() { … }) to create an object",
+                        "use Opaque.GetInstance<Binding>(handle, ownership) for a handle from C, or new Binding(new() { … }) to create an object",
+                        "use Opaque.GetInstance<Gen<int>>(handle, ownership) for a handle from C",
+                        "use Opaque.GetInstance<Outer.N>(handle, ownership) for a handle from C, or new Outer.N() or new Outer.N(new() { … }) to create an object",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        // (the fixes of GI1301 and GI1302, followed literally, of a class
+        // nested in another: they build, with no diagnostic)
+        [Test]
+        public void TestHandleConstructorFix()
+        {
+            var (_, all) = TestGTypeClassGenerator.RunWithRules(
+                """
+                using System;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                static partial class Outer
+                {
+                    [GType("TestHandleFixNested")]
+                    public sealed partial class N : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty("x", Construct = GPropertyConstruct.Only)]
+                        public partial int X { get; init; }
+                    }
+                }
+
+                static class C
+                {
+                    public static Outer.N Wrap(IntPtr handle) =>
+                        Opaque.GetInstance<Outer.N>(handle, Transfer.None);
+
+                    public static Outer.N Make() => new Outer.N();
+
+                    public static Outer.N MakeX() => new Outer.N(new() { X = 1 });
+
+                    public static GISharp.Lib.GObject.Binding B(IntPtr handle) =>
+                        Opaque.GetInstance<GISharp.Lib.GObject.Binding>(handle, Transfer.None);
+
+                    public static GISharp.Lib.GObject.Binding MakeB() =>
+                        new GISharp.Lib.GObject.Binding(new() { });
+
+                    public static GISharp.Lib.Gtk.Label MakeL() => new GISharp.Lib.Gtk.Label(new() { });
+
+                    public static GISharp.Lib.Gio.SimpleAction MakeS() =>
+                        new GISharp.Lib.Gio.SimpleAction(new() { });
+                }
+
+                namespace X
+                {
+                    class GISharp { }
+
+                    static class C
+                    {
+                        static global::GISharp.Lib.Gtk.Window M(IntPtr h) =>
+                            Opaque.GetInstance<global::GISharp.Lib.Gtk.Window>(h, Transfer.None);
+
+                        static global::GISharp.Lib.Gtk.Window N() => new global::GISharp.Lib.Gtk.Window();
+
+                        static global::GISharp.Lib.Gtk.Window T() =>
+                            new global::GISharp.Lib.Gtk.Window(new() { Title = "x" });
+                    }
+                }
+                """
+            );
+            Assert.That(
+                all.Where(x => x.Severity >= DiagnosticSeverity.Warning).Select(x => x.ToString()),
+                Is.Empty
+            );
+        }
+
+        // GI1301's ways to create an object, each only if it binds at the
+        // call site to one constructor of the class:
+        //
+        // | class, call site                                        | new X() | new X(new() { … }) |
+        // |---------------------------------------------------------|---------|--------------------|
+        // | [GType] class                                           | yes     | yes                |
+        // | no constructor without parameters (Binding, Label)      | no      | yes                |
+        // | ThemedIcon (params string[], which throws of none)      | no      | yes                |
+        // | a constructor of optional parameters only (not params)  | yes     | yes                |
+        // | a handle constructor only (Gen<T>)                      | no      | no                 |
+        // | a parent's protected constructor, in a subclass         | no      | (if public) yes    |
+        // | a constructor [Obsolete] as an error (CS0619)           | no      | no                 |
+        // | a required member [Obsolete] as an error (CS0619)       | no      | no                 |
+        // | a required member named as a keyword                    | with { @class = … } | with { @class = … } |
+        // | required members, no [SetsRequiredMembers]              | with { Q = … } | with { Q = … } |
+        // | C# 12, another constructor of one argument (Label)      | –       | new X(new X.ConstructProperties { … }) |
+        // | a member named Opaque in scope                          | global::GISharp.Runtime.Opaque.GetInstance |
+        static readonly object[][] handleConstructorFormCases =
+        [
+            [
+                "ProtectedInSubclass",
+                "[GType(\"RvProt\")] partial class Prot : GISharp.Lib.GObject.Object { protected Prot() : base(PropertyValues.Empty) { } } [GType(\"RvSub\")] sealed partial class Sub : Prot { public static Prot InSub(IntPtr h, Transfer o) => new Prot(h, o); }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<Prot>(handle, ownership) for a handle from C, or new Prot(new() { … }) to create an object",
+            ],
+            [
+                "Params",
+                "static class C { static ThemedIcon W(IntPtr h) => new ThemedIcon(h, Transfer.None); }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<ThemedIcon>(handle, ownership) for a handle from C, or new ThemedIcon(new() { … }) to create an object",
+            ],
+            [
+                "Required",
+                "[GType(\"RvReq\")] sealed partial class Req : GISharp.Lib.GObject.Object { public required int Q { get; init; } } static class C { static object M(IntPtr h, Transfer o) => new Req(h, o) { Q = 1 }; }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<Req>(handle, ownership) for a handle from C, or new Req() { Q = … } or new Req(new() { … }) { Q = … } to create an object",
+            ],
+            [
+                "Obsolete",
+                "[GType(\"RvObs\")] sealed partial class Obs : GISharp.Lib.GObject.Object { [Obsolete(\"no\", true)] public Obs() : this(new ConstructProperties()) { } } static class C { static object M(IntPtr h, Transfer o) => new Obs(h, o); }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<Obs>(handle, ownership) for a handle from C, or new Obs(new() { … }) to create an object",
+            ],
+            [
+                "RequiredObsolete",
+                "[GType(\"RvObsReq\")] sealed partial class ObsReq : GISharp.Lib.GObject.Object { [Obsolete(\"q\", true)] public required int Q { get; init; } } static class C { static object M(IntPtr h, Transfer o) => new ObsReq(h, o); }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<ObsReq>(handle, ownership) for a handle from C",
+            ],
+            [
+                "RequiredKeyword",
+                "[GType(\"RvKw\")] sealed partial class RKw : GISharp.Lib.GObject.Object { public required int @class { get; init; } } static class C { static object M(IntPtr h, Transfer o) => new RKw(h, o) { @class = 1 }; }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<RKw>(handle, ownership) for a handle from C, or new RKw() { @class = … } or new RKw(new() { … }) { @class = … } to create an object",
+            ],
+            [
+                "Optional",
+                "[GType(\"RvOpt\")] sealed partial class Opt : GISharp.Lib.GObject.Object { private Opt() : this(new ConstructProperties()) { } public Opt(int a = 0) : this() { } } static class C { static object M(IntPtr h, Transfer o) => new Opt(h, o); }",
+                LanguageVersion.Preview,
+                "use Opaque.GetInstance<Opt>(handle, ownership) for a handle from C, or new Opt() or new Opt(new() { … }) to create an object",
+            ],
+            [
+                "OpaqueMember",
+                "static class C { static int Opaque => 0; static SimpleAction W(IntPtr h) => new SimpleAction(h, Transfer.None); }",
+                LanguageVersion.Preview,
+                "use global::GISharp.Runtime.Opaque.GetInstance<SimpleAction>(handle, ownership) for a handle from C, or new SimpleAction(new() { … }) to create an object",
+            ],
+            [
+                "AmbiguousBelowCSharp13",
+                "static class C { static ThemedIcon W(IntPtr h) => new ThemedIcon(h, Transfer.None); }",
+                LanguageVersion.CSharp12,
+                "use Opaque.GetInstance<ThemedIcon>(handle, ownership) for a handle from C, or new ThemedIcon(new ThemedIcon.ConstructProperties { … }) to create an object",
+            ],
+        ];
+
+        [TestCaseSource(nameof(handleConstructorFormCases))]
+        public void TestHandleConstructorForms(
+            string row,
+            string source,
+            LanguageVersion version,
+            string expected
+        )
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using System;
+                    using GISharp.Lib.Gio;
+                    using GISharp.Lib.GObject;
+                    using GISharp.Runtime;
+
+                    """ + source,
+                    version
+                )
+                .Diagnostics.Where(x => x.Id == "GI1301")
+                .Select(x =>
+                    x.GetMessage(CultureInfo.InvariantCulture)
+                        .Split(" ownership must match the handle's; ")[1]
+                );
+            Assert.That(diagnostics, Is.EqualTo(new[] { expected }), row);
+        }
+
+        // (GI1302 not of a member [Obsolete] as an error, which code can't
+        // set (CS0619), which CreateInstance can)
+        [Test]
+        public void TestCreateInstanceByNameObsolete()
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    """
+                    using System;
+                    using GISharp.Lib.GObject;
+                    using GISharp.Runtime;
+
+                    [GType("RvOb4")]
+                    sealed partial class Ob4 : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty("x", Construct = GPropertyConstruct.Only)]
+                        [Obsolete("member", true)]
+                        public partial int X { get; init; }
+                    }
+
+                    static class C
+                    {
+                        static Ob4 M() => GISharp.Lib.GObject.Object.CreateInstance<Ob4>("x", 1);
+                    }
+                    """
+                )
+                .Diagnostics.Where(x => x.Id == "GI1302");
+            Assert.That(diagnostics.Select(x => x.ToString()), Is.Empty);
+        }
+
+        // (GI1302 of a class with required members, whose form sets them,
+        // and builds)
+        [Test]
+        public void TestCreateInstanceByNameRequired()
+        {
+            const string source = """
+                using System;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                [GType("RvReqC")]
+                sealed partial class Req : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("x", Construct = GPropertyConstruct.Only)]
+                    public partial int X { get; init; }
+
+                    public required int Q { get; init; }
+                }
+
+                static class C
+                {
+                    static Req M() => GISharp.Lib.GObject.Object.CreateInstance<Req>("x", 1);
+                }
+                """;
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(source)
+                .Diagnostics.Where(x => x.Id == "GI1302")
+                .Select(x => x.GetMessage(CultureInfo.InvariantCulture));
+            Assert.That(
+                diagnostics,
+                Is.EqualTo(
+                    new[]
+                    {
+                        "The property \"x\" of 'Req' has a typed member, Req.ConstructProperties.X: create the object with new Req(new() { X = value }) { Q = value } instead of by the name with CreateInstance",
+                    }
+                )
+            );
+            var fixedDiagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    source.Replace(
+                        "GISharp.Lib.GObject.Object.CreateInstance<Req>(\"x\", 1)",
+                        "new Req(new() { X = 1 }) { Q = 2 }",
+                        StringComparison.Ordinal
+                    )
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning);
+            Assert.That(fixedDiagnostics.Select(x => x.ToString()), Is.Empty);
+        }
+
+        // (GI1302 below C# 13, where new X(new() { … }) is ambiguous; and
+        // its fix, which builds)
+        [Test]
+        public void TestCreateInstanceByNameBelowCSharp13()
+        {
+            const string source = """
+                using System;
+                using GISharp.Lib.Gio;
+                using GISharp.Lib.GObject;
+
+                static class C
+                {
+                    static ThemedIcon M() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<ThemedIcon>("name", "x");
+                }
+                """;
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(source, LanguageVersion.CSharp12)
+                .Diagnostics.Where(x => x.Id == "GI1302")
+                .Select(x => x.GetMessage(CultureInfo.InvariantCulture));
+            Assert.That(
+                diagnostics,
+                Is.EqualTo(
+                    new[]
+                    {
+                        "The property \"name\" of 'ThemedIcon' has a typed member, ThemedIcon.ConstructProperties.Name: create the object with new ThemedIcon(new ThemedIcon.ConstructProperties { Name = value }) instead of by the name with CreateInstance",
+                    }
+                )
+            );
+            var fixedDiagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    source.Replace(
+                        "GISharp.Lib.GObject.Object.CreateInstance<ThemedIcon>(\"name\", \"x\")",
+                        "new ThemedIcon(new ThemedIcon.ConstructProperties { Name = \"x\" })",
+                        StringComparison.Ordinal
+                    ),
+                    LanguageVersion.CSharp12
+                )
+                .Diagnostics.Where(x => x.Severity >= DiagnosticSeverity.Warning);
+            Assert.That(fixedDiagnostics.Select(x => x.ToString()), Is.Empty);
+        }
+
+        // (the names, as the call site can write them: of a namespace without
+        // a using, with global:: where a name hides it, without the ? of a
+        // nullable type argument)
+        [Test]
+        public void TestHandleConstructorNames()
+        {
+            var diagnostics = Run(
+                """
+                #nullable enable
+                namespace X
+                {
+                    class GISharp { }
+
+                    static class C
+                    {
+                        static global::GISharp.Lib.Gtk.Window M(IntPtr h) =>
+                            new global::GISharp.Lib.Gtk.Window(h, global::GISharp.Runtime.Transfer.None);
+
+                        static global::GISharp.Lib.Gtk.Window N() =>
+                            global::GISharp.Lib.GObject.Object.CreateInstance<global::GISharp.Lib.Gtk.Window>("title", "x");
+                    }
+                }
+
+                static class D
+                {
+                    static GISharp.Lib.Gtk.Label L(IntPtr h) => new GISharp.Lib.Gtk.Label(h, Transfer.None);
+
+                    static SimpleAction S(IntPtr h) => new SimpleAction(h, Transfer.None);
+
+                    #pragma warning disable CS8631
+                    static GISharp.Lib.Gtk.Window? W() =>
+                        GISharp.Lib.GObject.Object.CreateInstance<GISharp.Lib.Gtk.Window?>("title", "x");
+                }
+                """
+            );
+            Assert.That(
+                diagnostics.Select(x =>
+                    x.StartsWith("GI1301", StringComparison.Ordinal)
+                        ? x.Split(" ownership must match the handle's; ")[1]
+                        : x
+                ),
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "use Opaque.GetInstance<global::GISharp.Lib.Gtk.Window>(handle, ownership) for a handle from C, or new global::GISharp.Lib.Gtk.Window() or new global::GISharp.Lib.Gtk.Window(new() { … }) to create an object",
+                        "GI1302: The property \"title\" of 'global::GISharp.Lib.Gtk.Window' has a typed member, global::GISharp.Lib.Gtk.Window.ConstructProperties.Title: create the object with new global::GISharp.Lib.Gtk.Window(new() { Title = value }) instead of by the name with CreateInstance",
+                        "use Opaque.GetInstance<GISharp.Lib.Gtk.Label>(handle, ownership) for a handle from C, or new GISharp.Lib.Gtk.Label(new() { … }) to create an object",
+                        "use Opaque.GetInstance<SimpleAction>(handle, ownership) for a handle from C, or new SimpleAction(new() { … }) to create an object",
+                        "GI1302: The property \"title\" of 'GISharp.Lib.Gtk.Window' has a typed member, GISharp.Lib.Gtk.Window.ConstructProperties.Title: create the object with new GISharp.Lib.Gtk.Window(new() { Title = value }) instead of by the name with CreateInstance",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
+        public void TestCreateInstanceByNameNested()
+        {
+            // (GI1302 names the class as the call site does)
+            var diagnostics = Run(
+                """
+                static partial class Outer
+                {
+                    [GType("TestByNameNested")]
+                    public sealed partial class N : GISharp.Lib.GObject.Object
+                    {
+                        [GProperty("x", Construct = GPropertyConstruct.Only)]
+                        public partial int X { get; init; }
+
+                        public static N Make() => CreateInstance<N>("x", 1);
+                    }
+                }
+
+                static class C
+                {
+                    public static Outer.N Make() => Outer.N.CreateInstance<Outer.N>("x", 1);
+                }
+                """
+            );
+            Assert.That(
+                diagnostics,
+                Is.EquivalentTo(
+                    new[]
+                    {
+                        "GI1302: The property \"x\" of 'N' has a typed member, N.ConstructProperties.X: create the object with new N(new() { X = value }) instead of by the name with CreateInstance",
+                        "GI1302: The property \"x\" of 'Outer.N' has a typed member, Outer.N.ConstructProperties.X: create the object with new Outer.N(new() { X = value }) instead of by the name with CreateInstance",
                     }
                 ),
                 string.Join("\n", diagnostics)
@@ -376,32 +784,37 @@ namespace GISharp.Test.Analyzers
         // below)
         static readonly object?[][] createInstanceByMemberName =
         [
-            ["BindingSameName", "Gtk.Window", "title", "title Window.ConstructProperties.Title"],
+            [
+                "BindingSameName",
+                "Gtk.Window",
+                "title",
+                "title Gtk.Window.ConstructProperties.Title",
+            ],
             [
                 "BindingRenamed",
                 "Gtk.Window",
                 "maximized",
-                "maximized Window.ConstructProperties.IsMaximized",
+                "maximized Gtk.Window.ConstructProperties.IsMaximized",
             ],
             [
                 "BindingRenamedOtherName",
                 "Gtk.Window",
                 "focus-widget",
-                "focus-widget Window.ConstructProperties.Focus",
+                "focus-widget Gtk.Window.ConstructProperties.Focus",
             ],
             [
                 "BindingUnderscore",
                 "Gtk.Window",
                 "focus_widget",
-                "focus_widget Window.ConstructProperties.Focus",
+                "focus_widget Gtk.Window.ConstructProperties.Focus",
             ],
             [
                 "BindingOfInterface",
                 "Gtk.Entry",
                 "xalign",
-                "xalign Entry.ConstructProperties.Alignment",
+                "xalign Gtk.Entry.ConstructProperties.Alignment",
             ],
-            ["BindingLabel", "Gtk.Label", "label", "label Label.ConstructProperties.LabelText"],
+            ["BindingLabel", "Gtk.Label", "label", "label Gtk.Label.ConstructProperties.LabelText"],
             [
                 "BindingSuffix",
                 "ApplicationCommandLine",
@@ -415,13 +828,13 @@ namespace GISharp.Test.Analyzers
                 "LibraryCopied",
                 "L.LibWindow",
                 "maximized",
-                "maximized LibWindow.ConstructProperties.IsMaximized",
+                "maximized L.LibWindow.ConstructProperties.IsMaximized",
             ],
             [
                 "LibraryOwn",
                 "L.LibWindow",
                 "lib-value",
-                "lib-value LibWindow.ConstructProperties.Renamed",
+                "lib-value L.LibWindow.ConstructProperties.Renamed",
             ],
             ["LibraryNoSuchName", "L.LibWindow", "renamed", null],
             [
@@ -434,7 +847,7 @@ namespace GISharp.Test.Analyzers
                 "LibraryCopiedOfInterface",
                 "L.LibEntry",
                 "xalign",
-                "xalign LibEntry.ConstructProperties.Alignment",
+                "xalign L.LibEntry.ConstructProperties.Alignment",
             ],
             ["CompilationUnderscore", "A", "x_y", "x_y A.ConstructProperties.Other"],
             ["CompilationNoSuchName", "A", "other", null],
@@ -450,7 +863,7 @@ namespace GISharp.Test.Analyzers
                 "LibraryUnderscore",
                 "L.LibWindow",
                 "u-score",
-                "u-score LibWindow.ConstructProperties.UScore",
+                "u-score L.LibWindow.ConstructProperties.UScore",
             ],
         ];
 

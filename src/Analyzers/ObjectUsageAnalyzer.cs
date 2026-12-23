@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Microsoft.CodeAnalysis;
@@ -23,7 +24,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor HandleConstructorCall = new(
             "GI1301",
             "Don't call the constructor for a handle",
-            "'new {0}(handle, ownership)' makes another C# object for a GObject that may already have one, and the ownership must match the handle's; use Opaque.GetInstance<{0}>() for a handle from C",
+            "'new {0}(handle, ownership)' makes another C# object for a GObject that may already have one, and the ownership must match the handle's; use {1}.GetInstance<{0}>(handle, ownership) for a handle from C{2}",
             Category,
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -32,7 +33,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor UntypedPropertyName = new(
             "GI1302",
             "Set a property by its typed ConstructProperties member",
-            "The property \"{0}\" of '{1}' has a typed member, {1}.ConstructProperties.{2}: create the object with new {1}(new() {{ {2} = value }}) instead of by the name with CreateInstance",
+            "The property \"{0}\" of '{1}' has a typed member, {1}.ConstructProperties.{2}: create the object with {3} instead of by the name with CreateInstance",
             Category,
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true
@@ -87,16 +88,243 @@ namespace GISharp.Analyzers
                 creation.Constructor is IMethodSymbol constructor
                 && GTypeClassGenerator.IsHandleConstructor(constructor)
                 && IsObject(creation.Type, objectType)
+                && creation.Type is INamedTypeSymbol type
             )
             {
+                var model = creation.SemanticModel!;
+                var position = creation.Syntax.SpanStart;
+                var name = CallSiteName(type, model, position);
+                // (the code that creates an object, of the forms that bind at
+                // the call site to the constructor without parameters, or to
+                // the one of ConstructProperties)
+                var plain = BindsToConstructor(
+                    model,
+                    position,
+                    type,
+                    $"new {name}()",
+                    properties: false
+                )
+                    is string required
+                    ? $"new {name}(){required}"
+                    : null;
+                var typed = TypedCreation(model, position, type, name, "…", "…");
+                var create = (plain, typed) switch
+                {
+                    (string p, string t) => $", or {p} or {t} to create an object",
+                    (string p, null) => $", or {p} to create an object",
+                    (null, string t) => $", or {t} to create an object",
+                    _ => "",
+                };
+                var opaque = ctx.Compilation.GetTypeByMetadataName("GISharp.Runtime.Opaque");
                 ctx.ReportDiagnostic(
                     Diagnostic.Create(
                         HandleConstructorCall,
                         creation.Syntax.GetLocation(),
-                        creation.Type!.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat)
+                        name,
+                        opaque is null ? "Opaque" : OpaqueName(opaque, model, position),
+                        create
                     )
                 );
             }
+        }
+
+        // new X(new() { … }), or of a call site where it is ambiguous (C# 12
+        // or earlier, of another constructor of one argument), new X(new
+        // X.ConstructProperties { … }), if either binds to the constructor
+        // of ConstructProperties
+        static string? TypedCreation(
+            SemanticModel model,
+            int position,
+            INamedTypeSymbol type,
+            string name,
+            string members,
+            string value
+        )
+        {
+            if (
+                BindsToConstructor(
+                    model,
+                    position,
+                    type,
+                    $"new {name}(new() {{ }})",
+                    properties: true,
+                    value
+                )
+                is string required
+            )
+            {
+                return $"new {name}(new() {{ {members} }}){required}";
+            }
+            if (
+                BindsToConstructor(
+                    model,
+                    position,
+                    type,
+                    $"new {name}(new {name}.ConstructProperties {{ }})",
+                    properties: true,
+                    value
+                )
+                is string explicitRequired
+            )
+            {
+                return $"new {name}(new {name}.ConstructProperties {{ {members} }}){explicitRequired}";
+            }
+            return null;
+        }
+
+        // whether code, bound at the call site, calls one constructor of the
+        // type, without parameters (or of optional ones, not params) or of
+        // its ConstructProperties, that isn't [Obsolete] as an error
+        // (CS0619): if so, the object initializer of the required members
+        // that it leaves unset (CS9035), as " { Q = value }", or "" (null
+        // if the call site can't set one)
+        static string? BindsToConstructor(
+            SemanticModel model,
+            int position,
+            INamedTypeSymbol type,
+            string code,
+            bool properties,
+            string value = "…"
+        )
+        {
+            if (
+                model
+                    .GetSpeculativeSymbolInfo(
+                        position,
+                        SyntaxFactory.ParseExpression(code),
+                        SpeculativeBindingOption.BindAsExpression
+                    )
+                    .Symbol
+                    is not IMethodSymbol { MethodKind: MethodKind.Constructor } constructor
+                || !SymbolEqualityComparer.Default.Equals(constructor.ContainingType, type)
+            )
+            {
+                return null;
+            }
+            var shape = properties
+                ? constructor.Parameters.Length == 1
+                    && constructor.Parameters[0].Type
+                        is INamedTypeSymbol { Name: "ConstructProperties" } p
+                    && SymbolEqualityComparer.Default.Equals(p.ContainingType, type)
+                : constructor.Parameters.All(x => x.IsOptional && !x.IsParams);
+            if (!shape || IsObsoleteError(constructor))
+            {
+                return null;
+            }
+            return Required(model, position, type, constructor, value);
+        }
+
+        // (whether a member, or a property's set accessor, is [Obsolete] as
+        // an error, which code that uses it can't (CS0619))
+        static bool IsObsoleteError(ISymbol member) =>
+            (member is IPropertySymbol { SetMethod: { } set } ? new[] { member, set } : [member])
+                .SelectMany(x => x.GetAttributes())
+                .Any(x =>
+                    x.AttributeClass?.ToDisplayString() == "System.ObsoleteAttribute"
+                    && x.ConstructorArguments.Length == 2
+                    && x.ConstructorArguments[1].Value is true
+                );
+
+        // (a name as code writes it: with @ of a keyword)
+        static string Escaped(string name) =>
+            SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None ? name : "@" + name;
+
+        // " { Q = value, … }" of the required members that the constructor
+        // leaves unset, "" if none, null if the call site can't set one
+        static string? Required(
+            SemanticModel model,
+            int position,
+            INamedTypeSymbol type,
+            IMethodSymbol constructor,
+            string value
+        )
+        {
+            if (
+                constructor
+                    .GetAttributes()
+                    .Any(x =>
+                        x.AttributeClass?.ToDisplayString()
+                        == "System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute"
+                    )
+            )
+            {
+                return "";
+            }
+            var names = new List<string>();
+            var types = new List<INamedTypeSymbol>();
+            for (INamedTypeSymbol? t = type; t is not null; t = t.BaseType)
+            {
+                types.Insert(0, t);
+            }
+            foreach (var t in types)
+            {
+                foreach (var member in t.GetMembers())
+                {
+                    if (
+                        member
+                            is not (
+                                IPropertySymbol { IsRequired: true }
+                                or IFieldSymbol { IsRequired: true }
+                            )
+                        || names.Contains(member.Name)
+                    )
+                    {
+                        continue;
+                    }
+                    var setter = member is IPropertySymbol { SetMethod: { } set } ? set : member;
+                    if (
+                        !model.IsAccessible(position, member)
+                        || !model.IsAccessible(position, setter)
+                        || IsObsoleteError(member)
+                    )
+                    {
+                        return null;
+                    }
+                    names.Add(member.Name);
+                }
+            }
+            return names.Count == 0
+                ? ""
+                : " { " + string.Join(", ", names.Select(x => $"{Escaped(x)} = {value}")) + " }";
+        }
+
+        // the name of Opaque as an expression at a place can write it (a
+        // member of the name hides the type there), else with global::
+        static string OpaqueName(INamedTypeSymbol opaque, SemanticModel model, int position)
+        {
+            var name = CallSiteName(opaque, model, position);
+            var bound = model
+                .GetSpeculativeSymbolInfo(
+                    position,
+                    SyntaxFactory.ParseExpression(name),
+                    SpeculativeBindingOption.BindAsExpression
+                )
+                .Symbol;
+            return SymbolEqualityComparer.Default.Equals(bound, opaque)
+                ? name
+                : opaque.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        }
+
+        // the name of a type as the code at a place can write it: the
+        // shortest that binds to it there, else with global::; without the
+        // ? of a nullable reference type (new T?() is no code)
+        static string CallSiteName(ITypeSymbol type, SemanticModel model, int position)
+        {
+            type = type.WithNullableAnnotation(NullableAnnotation.NotAnnotated);
+            var name = type.ToMinimalDisplayString(model, position);
+            var bound = model
+                .GetSpeculativeTypeInfo(
+                    position,
+                    SyntaxFactory.ParseTypeName(name),
+                    SpeculativeBindingOption.BindAsTypeOrNamespace
+                )
+                .Type;
+            return SymbolEqualityComparer.Default.Equals(
+                bound?.WithNullableAnnotation(NullableAnnotation.NotAnnotated),
+                type
+            )
+                ? name
+                : type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         }
 
         // the names and values passed to CreateInstance(), expanded, as an
@@ -283,15 +511,39 @@ namespace GISharp.Analyzers
                         && Sets(member, canonical)
                     )
                     {
-                        ctx.ReportDiagnostic(
-                            Diagnostic.Create(
-                                UntypedPropertyName,
-                                element.Syntax.GetLocation(),
-                                name,
-                                type.Name,
-                                member.Name
+                        // (not of a member that code can't set, CS0619)
+                        if (IsObsoleteError(member))
+                        {
+                            break;
+                        }
+                        // (as the code at the call site names it and can
+                        // create it)
+                        var model = element.SemanticModel!;
+                        var position = element.Syntax.SpanStart;
+                        var typeName = CallSiteName(type, model, position);
+                        if (
+                            TypedCreation(
+                                model,
+                                position,
+                                type,
+                                typeName,
+                                $"{Escaped(member.Name)} = value",
+                                "value"
                             )
-                        );
+                            is string typed
+                        )
+                        {
+                            ctx.ReportDiagnostic(
+                                Diagnostic.Create(
+                                    UntypedPropertyName,
+                                    element.Syntax.GetLocation(),
+                                    name,
+                                    typeName,
+                                    Escaped(member.Name),
+                                    typed
+                                )
+                            );
+                        }
                         break;
                     }
                 }
