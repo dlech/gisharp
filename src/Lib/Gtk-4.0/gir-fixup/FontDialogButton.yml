@@ -1,0 +1,7 @@
+# FontDialogButton
+
+# NULL can be set (by the source of GTK 4.22.4), as in the constructor
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='FontDialogButton']/gi:method[@name='set_dialog']/gi:parameters/gi:parameter[@name='dialog']

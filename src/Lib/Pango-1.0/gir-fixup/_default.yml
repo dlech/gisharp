@@ -3,3 +3,10 @@
 # added here.
 - !generate
   names:
+    - FontDescription
+    - FontMask
+    - Gravity
+    - Stretch
+    - Style
+    - Variant
+    - Weight
