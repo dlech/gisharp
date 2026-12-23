@@ -13,61 +13,63 @@ using Object = GISharp.Lib.GObject.Object; // (not System.Object)
 
 namespace GISharp.Test.Gtk.Docs.RegistrationGuide;
 
-// GTK's GtkBitset, which the bindings don't have
-[GType("GtkBitset", IsProxyForUnmanagedType = true)]
-public sealed unsafe class Bitset : Boxed
+// GTK's GtkScrollInfo, which the bindings don't have
+[GType("GtkScrollInfo", IsProxyForUnmanagedType = true)]
+public sealed unsafe class ScrollInfo : Boxed
 {
     [DllImport("gtk-4")]
-    static extern GType gtk_bitset_get_type();
+    static extern GType gtk_scroll_info_get_type();
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_bitset_new_empty();
+    static extern IntPtr gtk_scroll_info_new();
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_bitset_ref(IntPtr self);
+    static extern IntPtr gtk_scroll_info_ref(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_bitset_unref(IntPtr self);
+    static extern void gtk_scroll_info_unref(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_bitset_add(IntPtr self, uint value);
+    static extern void gtk_scroll_info_set_enable_horizontal(IntPtr self, int horizontal);
 
     [DllImport("gtk-4")]
-    static extern ulong gtk_bitset_get_size(IntPtr self);
+    static extern int gtk_scroll_info_get_enable_horizontal(IntPtr self);
 
-    public Bitset(IntPtr handle, Transfer ownership)
-        : base(ownership == Transfer.None ? gtk_bitset_ref(handle) : handle) { }
+    public ScrollInfo(IntPtr handle, Transfer ownership)
+        : base(ownership == Transfer.None ? gtk_scroll_info_ref(handle) : handle) { }
 
-    public Bitset()
-        : this(gtk_bitset_new_empty(), Transfer.Full) { }
+    public ScrollInfo()
+        : this(gtk_scroll_info_new(), Transfer.Full) { }
 
-    public void Add(uint value) => gtk_bitset_add(UnsafeHandle, value);
-
-    public ulong Size => gtk_bitset_get_size(UnsafeHandle);
+    public bool EnableHorizontal
+    {
+        get => gtk_scroll_info_get_enable_horizontal(UnsafeHandle) != 0;
+        set => gtk_scroll_info_set_enable_horizontal(UnsafeHandle, value ? 1 : 0);
+    }
 
     protected override void Dispose(bool disposing)
     {
         if (handle != IntPtr.Zero)
         {
-            gtk_bitset_unref(handle);
+            gtk_scroll_info_unref(handle);
         }
         base.Dispose(disposing);
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    static void FreeElement(IntPtr self) => gtk_bitset_unref(self);
+    static void FreeElement(IntPtr self) => gtk_scroll_info_unref(self);
 
     // once, before it is used
     public static void Register()
     {
         GTypeRegistry.Register(
-            "GtkBitset",
-            typeof(Bitset),
-            static () => gtk_bitset_get_type(),
-            static (handle, ownership) => new Bitset(handle, ownership)
+            "GtkScrollInfo",
+            typeof(ScrollInfo),
+            static () => gtk_scroll_info_get_type(),
+            static (handle, ownership) => new ScrollInfo(handle, ownership)
         );
-        // (to be an element of PtrArray<Bitset>, List<Bitset> …)
-        GMarshal.AddElementFunctions(typeof(Bitset), &gtk_bitset_ref, &FreeElement);
+        // (to be an element of PtrArray<ScrollInfo>, List<ScrollInfo> …)
+        GMarshal.AddElementFunctions(typeof(ScrollInfo), &gtk_scroll_info_ref, &FreeElement);
     }
 }
 
@@ -104,7 +106,7 @@ public static class Containers
 {
     // a closed generic container that no binding names
     public static void Register() =>
-        Opaque.AddFactory(typeof(PtrArray<Bitset>), static (handle, ownership) =>
-            new PtrArray<Bitset>(handle, ownership)
+        Opaque.AddFactory(typeof(PtrArray<ScrollInfo>), static (handle, ownership) =>
+            new PtrArray<ScrollInfo>(handle, ownership)
         );
 }

@@ -15,7 +15,7 @@ public class RegistrationGuideTests
     [OneTimeSetUp]
     public void Register()
     {
-        Bitset.Register();
+        ScrollInfo.Register();
         NotifyHandlerCallback.Register();
         Containers.Register();
     }
@@ -23,33 +23,31 @@ public class RegistrationGuideTests
     [Test]
     public void TestHandWrittenProxy()
     {
-        Assert.That(typeof(Bitset).ToGType().Name, Is.EqualTo("GtkBitset"));
-        using var bitset = new Bitset();
-        bitset.Add(3);
-        bitset.Add(5);
+        Assert.That(typeof(ScrollInfo).ToGType().Name, Is.EqualTo("GtkScrollInfo"));
+        using var info = new ScrollInfo { EnableHorizontal = true };
         // (a GValue of it: wrapped by its factory)
-        var value = new Value(typeof(Bitset).ToGType());
-        value.Set(bitset);
-        using var got = value.Get<Bitset>();
-        Assert.That(got.Size, Is.EqualTo(2));
+        var value = new Value(typeof(ScrollInfo).ToGType());
+        value.Set(info);
+        using var got = value.Get<ScrollInfo>();
+        Assert.That(got.EnableHorizontal, Is.True);
         value.Unset();
         // (an element of a container, by its element functions)
-        using var array = new PtrArray<Bitset>();
-        array.Add(bitset);
-        Assert.That(array[0].Size, Is.EqualTo(2));
+        using var array = new PtrArray<ScrollInfo>();
+        array.Add(info);
+        Assert.That(array[0].EnableHorizontal, Is.True);
     }
 
     [Test]
     public void TestClosedGenericContainer()
     {
-        // (a GValue of a GPtrArray, read as a PtrArray<Bitset>, by the
+        // (a GValue of a GPtrArray, read as a PtrArray<ScrollInfo>, by the
         // registered factory)
-        using var array = new PtrArray<Bitset>();
-        using var bitset = new Bitset();
-        array.Add(bitset);
+        using var array = new PtrArray<ScrollInfo>();
+        using var info = new ScrollInfo();
+        array.Add(info);
         var value = new Value(typeof(PtrArray).ToGType());
         value.Set(array);
-        using var got = value.Get<PtrArray<Bitset>>();
+        using var got = value.Get<PtrArray<ScrollInfo>>();
         Assert.That(got, Has.Count.EqualTo(1));
         value.Unset();
     }

@@ -9,6 +9,7 @@ using GISharp.Lib.Gio;
 using GISharp.Lib.GObject;
 using GISharp.Lib.Gtk;
 using GISharp.Runtime;
+using ListStore = GISharp.Lib.Gtk.ListStore;
 using Object = GISharp.Lib.GObject.Object;
 
 namespace GISharp.Test.Gtk.Docs.GValueGuide;

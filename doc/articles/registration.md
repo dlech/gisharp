@@ -11,66 +11,68 @@ without it; the error message says which call to add.
 
 ## A hand-written proxy
 
-A class for a C type that the bindings don't have, here GTK's `GtkBitset`,
+A class for a C type that the bindings don't have, here GTK's `GtkScrollInfo`,
 registers its GType name, its GType and its factory with
 `GTypeRegistry.Register()`:
 
 ```csharp
-// GTK's GtkBitset, which the bindings don't have
-[GType("GtkBitset", IsProxyForUnmanagedType = true)]
-public sealed unsafe class Bitset : Boxed
+// GTK's GtkScrollInfo, which the bindings don't have
+[GType("GtkScrollInfo", IsProxyForUnmanagedType = true)]
+public sealed unsafe class ScrollInfo : Boxed
 {
     [DllImport("gtk-4")]
-    static extern GType gtk_bitset_get_type();
+    static extern GType gtk_scroll_info_get_type();
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_bitset_new_empty();
+    static extern IntPtr gtk_scroll_info_new();
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_bitset_ref(IntPtr self);
+    static extern IntPtr gtk_scroll_info_ref(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_bitset_unref(IntPtr self);
+    static extern void gtk_scroll_info_unref(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_bitset_add(IntPtr self, uint value);
+    static extern void gtk_scroll_info_set_enable_horizontal(IntPtr self, int horizontal);
 
     [DllImport("gtk-4")]
-    static extern ulong gtk_bitset_get_size(IntPtr self);
+    static extern int gtk_scroll_info_get_enable_horizontal(IntPtr self);
 
-    public Bitset(IntPtr handle, Transfer ownership)
-        : base(ownership == Transfer.None ? gtk_bitset_ref(handle) : handle) { }
+    public ScrollInfo(IntPtr handle, Transfer ownership)
+        : base(ownership == Transfer.None ? gtk_scroll_info_ref(handle) : handle) { }
 
-    public Bitset()
-        : this(gtk_bitset_new_empty(), Transfer.Full) { }
+    public ScrollInfo()
+        : this(gtk_scroll_info_new(), Transfer.Full) { }
 
-    public void Add(uint value) => gtk_bitset_add(UnsafeHandle, value);
-
-    public ulong Size => gtk_bitset_get_size(UnsafeHandle);
+    public bool EnableHorizontal
+    {
+        get => gtk_scroll_info_get_enable_horizontal(UnsafeHandle) != 0;
+        set => gtk_scroll_info_set_enable_horizontal(UnsafeHandle, value ? 1 : 0);
+    }
 
     protected override void Dispose(bool disposing)
     {
         if (handle != IntPtr.Zero)
         {
-            gtk_bitset_unref(handle);
+            gtk_scroll_info_unref(handle);
         }
         base.Dispose(disposing);
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    static void FreeElement(IntPtr self) => gtk_bitset_unref(self);
+    static void FreeElement(IntPtr self) => gtk_scroll_info_unref(self);
 
     // once, before it is used
     public static void Register()
     {
         GTypeRegistry.Register(
-            "GtkBitset",
-            typeof(Bitset),
-            static () => gtk_bitset_get_type(),
-            static (handle, ownership) => new Bitset(handle, ownership)
+            "GtkScrollInfo",
+            typeof(ScrollInfo),
+            static () => gtk_scroll_info_get_type(),
+            static (handle, ownership) => new ScrollInfo(handle, ownership)
         );
-        // (to be an element of PtrArray<Bitset>, List<Bitset> …)
-        GMarshal.AddElementFunctions(typeof(Bitset), &gtk_bitset_ref, &FreeElement);
+        // (to be an element of PtrArray<ScrollInfo>, List<ScrollInfo> …)
+        GMarshal.AddElementFunctions(typeof(ScrollInfo), &gtk_scroll_info_ref, &FreeElement);
     }
 }
 ```
@@ -78,12 +80,12 @@ public sealed unsafe class Bitset : Boxed
 - `GTypeRegistry.Register(gtypeName, type, getGType, factory)` is the exact
   call: the GType name (as `[GType]` gives it), the class, a function that
   returns the GType (the C type's `_get_type()` function), and the factory
-  that wraps a handle. Without it, `typeof(Bitset).ToGType()`, a `Value`
+  that wraps a handle. Without it, `typeof(ScrollInfo).ToGType()`, a `Value`
   of it or a property of its type fails with an error that names the class
   and this call.
 - A proxy of an interface also passes the class that wraps the objects of
   the interface's private classes, as the last argument, if it has one.
-- The analyzer reports `new Bitset(handle, ownership)` as GI1301 (use
+- The analyzer reports `new ScrollInfo(handle, ownership)` as GI1301 (use
   `GetInstance()` for a handle from C), except in a factory registered with
   the runtime, as here, whose job is to create the proxy.
 
@@ -106,21 +108,21 @@ stays unusable for the rest of the process: register them before.
 type: a proxy of your own that isn't a GType (for one that is,
 `GTypeRegistry.Register()` registers the factory), or a closed
 generic container that no binding names, nor a property or signal of a
-`[GType]` class, as `PtrArray<Bitset>`:
+`[GType]` class, as `PtrArray<ScrollInfo>`:
 
 ```csharp
 public static class Containers
 {
     // a closed generic container that no binding names
     public static void Register() =>
-        Opaque.AddFactory(typeof(PtrArray<Bitset>), static (handle, ownership) =>
-            new PtrArray<Bitset>(handle, ownership)
+        Opaque.AddFactory(typeof(PtrArray<ScrollInfo>), static (handle, ownership) =>
+            new PtrArray<ScrollInfo>(handle, ownership)
         );
 }
 ```
 
-Without it, getting a `PtrArray<Bitset>` from a handle (e.g.
-`value.Get<PtrArray<Bitset>>()`) fails with an error that gives the call.
+Without it, getting a `PtrArray<ScrollInfo>` from a handle (e.g.
+`value.Get<PtrArray<ScrollInfo>>()`) fails with an error that gives the call.
 
 ## Signal callbacks of your own delegate types
 
