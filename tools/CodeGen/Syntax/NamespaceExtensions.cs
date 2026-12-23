@@ -16,13 +16,8 @@ namespace GISharp.CodeGen.Syntax
         /// <summary>
         /// Gets the C# namespace declaration for a GIR namespace
         /// </summary>
-        public static NamespaceDeclarationSyntax GetDeclaration(this Namespace @namespace)
-        {
-            var rootNamespace = ParseName("GISharp.Lib");
-            var namespaceName = IdentifierName(@namespace.Name);
-            var fullName = QualifiedName(rootNamespace, namespaceName);
-            return NamespaceDeclaration(fullName);
-        }
+        public static NamespaceDeclarationSyntax GetDeclaration(this Namespace @namespace) =>
+            NamespaceDeclaration(ParseName(@namespace.ManagedNamespace));
 
         static IEnumerable<MemberDeclarationSyntax> GetDeclarations(GIBase type)
         {

@@ -70,7 +70,7 @@ namespace GISharp.CodeGen.Gir
                 if (IsGTypeStructForType is Class @class)
                 {
                     var parent = @class.ParentType;
-                    return $"GISharp.Lib.{parent.Namespace.Name}.{parent.GTypeStruct}";
+                    return $"{parent.Namespace.ManagedNamespace}.{parent.GTypeStruct}";
                 }
                 // or an interface whose struct is opaque (e.g. GtkRootInterface)
                 if (IsGTypeStructForType is Interface)

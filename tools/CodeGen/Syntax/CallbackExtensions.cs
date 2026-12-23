@@ -271,7 +271,7 @@ namespace GISharp.CodeGen.Syntax
 
         static QualifiedNameSyntax GetQualifiedName(this Callback callback, bool unmanged = false)
         {
-            var @namespace = ParseName($"GISharp.Lib.{callback.Namespace.Name}");
+            var @namespace = ParseName(callback.Namespace.ManagedNamespace);
             var prefix = unmanged ? "Unmanaged" : "";
             var name = IdentifierName(prefix + callback.ManagedName);
             return QualifiedName(@namespace, name);

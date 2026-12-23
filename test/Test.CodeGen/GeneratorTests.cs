@@ -2586,7 +2586,8 @@ namespace GISharp.Test.CodeGen
             ["Kid", "Par", "", "method", ""],
             ["Kid2", "Par", "Again", "", "yes"],
             ["Kid3", "Par", "Scaled", "", "scale"],
-            ["Size", "", "Sized", "", "ISized: Size"],
+            // (the class's own name: left out, but no error)
+            ["Size", "", "Sized", "", ""],
             // two interfaces
             ["Two", "", "Sized Scaled", "", "ISized: IScaled.Size, IScaled: ISized.Size"],
             ["TwoAgain", "Two", "Again", "", "yes"],

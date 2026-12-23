@@ -21,6 +21,17 @@ namespace GISharp.CodeGen.Gir
         public string Name { get; }
 
         /// <summary>
+        /// The C# namespace, e.g. <c>GISharp.Lib.Cairo</c> for <c>cairo</c>
+        /// </summary>
+        public string ManagedNamespace { get; }
+
+        /// <summary>
+        /// Gets the C# namespace of the name of a GIR namespace.
+        /// </summary>
+        public static string GetManagedNamespace(string name) =>
+            $"GISharp.Lib.{char.ToUpperInvariant(name[0])}{name[1..]}";
+
+        /// <summary>
         /// Gets the shared libraries for this namespace (as file paths)
         /// </summary>
         public IReadOnlyCollection<string> SharedLibraries { get; }
@@ -112,6 +123,7 @@ namespace GISharp.CodeGen.Gir
             }
 
             Name = element.Attribute("name").Value;
+            ManagedNamespace = GetManagedNamespace(Name);
             Version = element.Attribute("version").Value;
             SharedLibraries = element
                 .Attribute("shared-library")

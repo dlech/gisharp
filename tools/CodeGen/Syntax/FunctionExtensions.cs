@@ -210,7 +210,7 @@ namespace GISharp.CodeGen.Syntax
                 .WithLeadingTrivia(
                     ParseLeadingTrivia(
                         $@"/// <inheritdoc/>
-                /// <seealso cref=""GISharp.Lib.{function.Namespace.Name}.{declaringType.ManagedName}.{function.ManagedName}""/>
+                /// <seealso cref=""{function.Namespace.ManagedNamespace}.{declaringType.ManagedName}.{function.ManagedName}""/>
                 "
                     )
                 );

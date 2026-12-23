@@ -187,7 +187,7 @@ namespace GISharp.CodeGen
         }
 
         public static string GetManagedType(this GIRegisteredType type) =>
-            $"GISharp.Lib.{type.Namespace.Name}.{type.ManagedName}";
+            $"{type.Namespace.ManagedNamespace}.{type.ManagedName}";
 
         /// <summary>
         /// Gets the fully qualified name of the declaration of a type of a
@@ -208,7 +208,7 @@ namespace GISharp.CodeGen
             var @namespace = dot < 0 ? type.Namespace.Name : type.GirName[..dot];
             var name = type.Interface?.GetDeclarationName(staticClass: unmanagedStruct)
                 ?? type.GirName[(dot + 1)..];
-            return $"GISharp.Lib.{@namespace}.{name}";
+            return $"{Namespace.GetManagedNamespace(@namespace)}.{name}";
         }
 
         /// <summary>

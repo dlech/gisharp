@@ -20,7 +20,9 @@ namespace GISharp.CodeGen.Syntax
     /// default implementation, so <c>((IOrientable)box).Orientation</c>
     /// works. CodeGen logs that as an error (which doesn't stop it), because
     /// a clash that comes with a new version of a library takes a public
-    /// property away. (CodeGen doesn't see hand-written members, or subclasses
+    /// property away; but not a clash with the name of the class itself
+    /// (<c>Gtk.Text</c>), which no version of the class can have as a property.
+    /// (CodeGen doesn't see hand-written members, or subclasses
     /// in other projects: the compiler reports those, by CS0102 and CS0108.)
     /// </remarks>
     public static class InterfacePropertyExtensions
@@ -49,7 +51,7 @@ namespace GISharp.CodeGen.Syntax
             from @class in repository.Namespace.Classes
             where !@class.IsNotGenerated()
             from x in @class.GetInterfaceProperties()
-            where x.Clash is not null
+            where x.Clash is not null && x.Property.ManagedName != @class.ManagedName
             select $"{x.Property.GetFullName()} is not a public property of {@class.GetManagedType()}: it clashes with {x.Clash}";
 
         static IEnumerable<Property> GetPublicInterfaceProperties(this Class @class) =>
