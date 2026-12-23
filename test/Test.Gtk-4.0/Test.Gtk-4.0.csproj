@@ -15,5 +15,7 @@
     <!-- (the Main() of the example of doc/articles/application.md instead
          of the generated one, which the test host doesn't need) -->
     <GenerateProgramFile>false</GenerateProgramFile>
+    <!-- (that of getting-started.md is one too) -->
+    <StartupObject>GISharp.Test.Gtk.Docs.ApplicationGuide.Program</StartupObject>
   </PropertyGroup>
 </Project>

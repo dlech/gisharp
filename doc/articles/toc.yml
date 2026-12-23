@@ -1,5 +1,7 @@
 - name: Introduction
   href: intro.md
+- name: Getting started
+  href: getting-started.md
 - name: Writing an application
   href: application.md
 - name: Defining a GObject class in C#

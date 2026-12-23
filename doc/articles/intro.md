@@ -7,6 +7,8 @@ ahead of time (`PublishAot`).
 
 Start here:
 
+- [Getting started](getting-started.md): installing GTK, the NuGet packages,
+  and a first program.
 - [Writing an application](application.md): a subclass of
   `Gtk.Application`, its startup and activation, awaiting on the main
   thread, and what happens to exceptions in overrides and signal handlers.
@@ -27,6 +29,7 @@ Start here:
 
 Every example in these articles is copied from the source files of the
 tests (`test/Test.Gtk-4.0/Docs`, and `DefineAClassGuide.cs` of
-`test/Test.GObject-2.0`), where the tests compile it and run or load it,
+`test/Test.GObject-2.0`), where the tests compile it and run or load it
+(`test/package-smoke.sh` does, for those of Getting started),
 and a test checks that each C# and XML code block is in one of those
 files (not that a test runs it).
