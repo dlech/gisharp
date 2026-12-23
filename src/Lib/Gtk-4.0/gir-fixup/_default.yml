@@ -59,6 +59,8 @@
     - ButtonClass
     - ButtonsType
     - Calendar
+    - CallbackAction
+    - CallbackActionClass
     - CellAllocCallback
     - CellArea
     - CellAreaClass
@@ -117,6 +119,8 @@
     - DragSource
     - DragSourceClass
     - DropTarget
+    - DropTargetAsync
+    - DropTargetAsyncClass
     - DropTargetClass
     - Editable
     - EditableInterface
@@ -128,6 +132,14 @@
     - EntryIconPosition
     - EventController
     - EventControllerClass
+    - EventControllerFocus
+    - EventControllerFocusClass
+    - EventControllerKey
+    - EventControllerKeyClass
+    - EventControllerMotion
+    - EventControllerMotionClass
+    - EventControllerScroll
+    - EventControllerScrollClass
     - EventControllerScrollFlags
     - EventSequenceState
     - Expander
@@ -156,6 +168,10 @@
     - GestureClass
     - GestureClick
     - GestureClickClass
+    - GestureDrag
+    - GestureDragClass
+    - GestureLongPress
+    - GestureLongPressClass
     - GestureSingle
     - GestureSingleClass
     - get_binary_age
@@ -316,6 +332,7 @@
     - ShortcutClass
     - ShortcutController
     - ShortcutControllerClass
+    - ShortcutFunc
     - ShortcutManager
     - ShortcutManagerInterface
     - ShortcutScope
