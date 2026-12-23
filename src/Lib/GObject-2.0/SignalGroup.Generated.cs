@@ -176,6 +176,13 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterSignalGroupSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(BindSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.SignalGroup.UnmanagedStruct*, GISharp.Lib.GObject.Object.UnmanagedStruct*, System.IntPtr, void>)&ManagedBindSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnbindSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.SignalGroup.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnbindSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

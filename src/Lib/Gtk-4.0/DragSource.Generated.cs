@@ -300,6 +300,15 @@ namespace GISharp.Lib.Gtk
             return default(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*);
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterDragSourceSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DragBeginSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DragSource.UnmanagedStruct*, GISharp.Lib.Gdk.Drag.UnmanagedStruct*, System.IntPtr, void>)&ManagedDragBeginSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DragCancelSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DragSource.UnmanagedStruct*, GISharp.Lib.Gdk.Drag.UnmanagedStruct*, GISharp.Lib.Gdk.DragCancelReason, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedDragCancelSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DragEndSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DragSource.UnmanagedStruct*, GISharp.Lib.Gdk.Drag.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedDragEndSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PrepareSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DragSource.UnmanagedStruct*, double, double, System.IntPtr, GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*>)&ManagedPrepareSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

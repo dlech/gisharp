@@ -804,6 +804,15 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterLabelSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateCurrentLinkSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Label.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateCurrentLinkSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateLinkSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Label.UnmanagedStruct*, byte*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedActivateLinkSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CopyClipboardSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Label.UnmanagedStruct*, System.IntPtr, void>)&ManagedCopyClipboardSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Label.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedMoveCursorSignalHandler);
+        }
+
         /// <summary>
         /// Creates a new label with the given text inside it, and a mnemonic.
         /// </summary>

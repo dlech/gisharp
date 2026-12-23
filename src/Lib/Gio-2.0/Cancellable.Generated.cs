@@ -142,6 +142,12 @@ namespace GISharp.Lib.Gio
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterCancellableSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CancelledSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, System.IntPtr, void>)&ManagedCancelledSignalHandler);
+        }
+
         /// <summary>
         /// Gets the top cancellable from the stack.
         /// </summary>

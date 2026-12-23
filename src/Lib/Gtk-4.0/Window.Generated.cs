@@ -890,6 +890,16 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterWindowSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateDefaultSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateDefaultSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateFocusSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateFocusSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CloseRequestSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedCloseRequestSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EnableDebuggingSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedEnableDebuggingSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(KeysChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, void>)&ManagedKeysChangedSignalHandler);
+        }
+
         /// <summary>
         /// Returns the fallback icon name for windows.
         /// </summary>

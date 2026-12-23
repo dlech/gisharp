@@ -180,6 +180,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterCellAreaSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ApplyAttributesSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedApplyAttributesSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(FocusChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedFocusChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RemoveEditableSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellArea.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct*, System.IntPtr, void>)&ManagedRemoveEditableSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

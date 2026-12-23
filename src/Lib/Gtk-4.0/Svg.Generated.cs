@@ -274,6 +274,12 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterSvgSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ErrorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Svg.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct*, System.IntPtr, void>)&ManagedErrorSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gdk.IPaintable.InvalidateContentsSignalHandler InvalidateContentsSignal { add => AddEventSignalHandler("invalidate-contents", value); remove => RemoveEventSignalHandler("invalidate-contents", value); }
 

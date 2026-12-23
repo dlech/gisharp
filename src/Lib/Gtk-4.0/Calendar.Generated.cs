@@ -659,6 +659,16 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterCalendarSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DaySelectedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Calendar.UnmanagedStruct*, System.IntPtr, void>)&ManagedDaySelectedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(NextMonthSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Calendar.UnmanagedStruct*, System.IntPtr, void>)&ManagedNextMonthSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(NextYearSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Calendar.UnmanagedStruct*, System.IntPtr, void>)&ManagedNextYearSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PrevMonthSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Calendar.UnmanagedStruct*, System.IntPtr, void>)&ManagedPrevMonthSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PrevYearSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Calendar.UnmanagedStruct*, System.IntPtr, void>)&ManagedPrevYearSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

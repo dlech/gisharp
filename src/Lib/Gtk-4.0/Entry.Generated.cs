@@ -1102,6 +1102,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterEntrySignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Entry.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(IconPressSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Entry.UnmanagedStruct*, GISharp.Lib.Gtk.EntryIconPosition, System.IntPtr, void>)&ManagedIconPressSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(IconReleaseSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Entry.UnmanagedStruct*, GISharp.Lib.Gtk.EntryIconPosition, System.IntPtr, void>)&ManagedIconReleaseSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.ICellEditable.EditingDoneSignalHandler EditingDoneSignal { add => AddEventSignalHandler("editing-done", value); remove => RemoveEventSignalHandler("editing-done", value); }
 

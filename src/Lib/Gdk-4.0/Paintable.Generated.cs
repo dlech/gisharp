@@ -58,6 +58,13 @@ namespace GISharp.Lib.Gdk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterIPaintableSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InvalidateContentsSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, System.IntPtr, void>)&ManagedInvalidateContentsSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InvalidateSizeSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, System.IntPtr, void>)&ManagedInvalidateSizeSignalHandler);
+        }
+
         /// <summary>
         /// Returns a paintable that has the given intrinsic size and draws nothing.
         /// </summary>

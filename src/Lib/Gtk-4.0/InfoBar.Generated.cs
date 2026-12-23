@@ -533,6 +533,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterInfoBarSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CloseSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.InfoBar.UnmanagedStruct*, System.IntPtr, void>)&ManagedCloseSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ResponseSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.InfoBar.UnmanagedStruct*, int, System.IntPtr, void>)&ManagedResponseSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

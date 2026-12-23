@@ -112,6 +112,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterIEditableSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, System.IntPtr, void>)&ManagedChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DeleteTextSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, int, int, System.IntPtr, void>)&ManagedDeleteTextSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertTextSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Editable.UnmanagedStruct*, byte*, int, int*, System.IntPtr, void>)&ManagedInsertTextSignalHandler);
+        }
+
         /// <summary>
         /// Gets a property of the `GtkEditable` delegate for @object.
         /// </summary>

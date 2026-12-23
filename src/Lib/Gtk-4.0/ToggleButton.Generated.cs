@@ -592,6 +592,12 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterToggleButtonSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggledSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggledSignalHandler);
+        }
+
         /// <summary>
         /// Creates a new `GtkToggleButton` containing a label.
         /// </summary>

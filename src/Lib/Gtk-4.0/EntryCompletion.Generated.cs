@@ -421,6 +421,15 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterEntryCompletionSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CursorOnMatchSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedCursorOnMatchSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertPrefixSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, byte*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedInsertPrefixSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MatchSelectedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMatchSelectedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(NoMatchesSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, System.IntPtr, void>)&ManagedNoMatchesSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

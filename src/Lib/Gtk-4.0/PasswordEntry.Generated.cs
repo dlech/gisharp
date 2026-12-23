@@ -559,6 +559,12 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterPasswordEntrySignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PasswordEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IEditable.ChangedSignalHandler ChangedSignal { add => AddEventSignalHandler("changed", value); remove => RemoveEventSignalHandler("changed", value); }
 

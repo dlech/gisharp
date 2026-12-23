@@ -954,6 +954,24 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterWidgetSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DestroySignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedDestroySignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DirectionChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.TextDirection, System.IntPtr, void>)&ManagedDirectionChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(HideSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedHideSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(KeynavFailedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.DirectionType, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedKeynavFailedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MapSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedMapSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MnemonicActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMnemonicActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveFocusSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.DirectionType, System.IntPtr, void>)&ManagedMoveFocusSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(QueryTooltipSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, int, int, GISharp.Runtime.Boolean, GISharp.Lib.Gtk.Tooltip.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedQueryTooltipSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RealizeSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedRealizeSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ShowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedShowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StateFlagsChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gtk.StateFlags, System.IntPtr, void>)&ManagedStateFlagsChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnmapSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnmapSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnrealizeSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnrealizeSignalHandler);
+        }
+
         /// <summary>
         /// Obtains the default reading direction.
         /// </summary>

@@ -772,6 +772,15 @@ namespace GISharp.Lib.Gtk
             return default(GISharp.Runtime.Boolean);
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterScrolledWindowSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EdgeOvershotSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct*, GISharp.Lib.Gtk.PositionType, System.IntPtr, void>)&ManagedEdgeOvershotSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EdgeReachedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct*, GISharp.Lib.Gtk.PositionType, System.IntPtr, void>)&ManagedEdgeReachedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveFocusOutSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct*, GISharp.Lib.Gtk.DirectionType, System.IntPtr, void>)&ManagedMoveFocusOutSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ScrollChildSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedScrollChildSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

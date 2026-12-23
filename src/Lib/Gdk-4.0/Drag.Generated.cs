@@ -182,6 +182,14 @@ namespace GISharp.Lib.Gdk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterDragSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CancelSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Drag.UnmanagedStruct*, GISharp.Lib.Gdk.DragCancelReason, System.IntPtr, void>)&ManagedCancelSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DndFinishedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Drag.UnmanagedStruct*, System.IntPtr, void>)&ManagedDndFinishedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DropPerformedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Drag.UnmanagedStruct*, System.IntPtr, void>)&ManagedDropPerformedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

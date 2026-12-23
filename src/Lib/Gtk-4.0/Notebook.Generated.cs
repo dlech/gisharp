@@ -794,6 +794,21 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterNotebookSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangeCurrentPageSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, int, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedChangeCurrentPageSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CreateWindowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, GISharp.Lib.Gtk.Notebook.UnmanagedStruct*>)&ManagedCreateWindowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(FocusTabSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.NotebookTab, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedFocusTabSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveFocusOutSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.DirectionType, System.IntPtr, void>)&ManagedMoveFocusOutSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PageAddedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, uint, System.IntPtr, void>)&ManagedPageAddedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PageRemovedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, uint, System.IntPtr, void>)&ManagedPageRemovedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PageReorderedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, uint, System.IntPtr, void>)&ManagedPageReorderedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ReorderTabSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.DirectionType, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedReorderTabSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectPageSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedSelectPageSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SwitchPageSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Notebook.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, uint, System.IntPtr, void>)&ManagedSwitchPageSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

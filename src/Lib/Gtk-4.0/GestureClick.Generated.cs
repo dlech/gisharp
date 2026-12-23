@@ -264,6 +264,15 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterGestureClickSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PressedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.GestureClick.UnmanagedStruct*, int, double, double, System.IntPtr, void>)&ManagedPressedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ReleasedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.GestureClick.UnmanagedStruct*, int, double, double, System.IntPtr, void>)&ManagedReleasedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StoppedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.GestureClick.UnmanagedStruct*, System.IntPtr, void>)&ManagedStoppedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnpairedReleaseSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.GestureClick.UnmanagedStruct*, double, double, uint, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnpairedReleaseSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

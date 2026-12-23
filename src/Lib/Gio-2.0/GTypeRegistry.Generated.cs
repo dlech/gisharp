@@ -10,6 +10,12 @@ namespace GISharp.Lib.Gio
 #pragma warning restore CA2255
         internal static void Register()
         {
+            GISharp.Lib.Gio.Application.__RegisterApplicationSignalCallbacks();
+            GISharp.Lib.Gio.Cancellable.__RegisterCancellableSignalCallbacks();
+            GISharp.Lib.Gio.IActionGroup.__RegisterIActionGroupSignalCallbacks();
+            GISharp.Lib.Gio.IListModel.__RegisterIListModelSignalCallbacks();
+            GISharp.Lib.Gio.MenuModel.__RegisterMenuModelSignalCallbacks();
+            GISharp.Lib.Gio.SimpleAction.__RegisterSimpleActionSignalCallbacks();
             GISharp.Runtime.GTypeRegistry.Register("GAction", typeof(GISharp.Lib.Gio.IAction), static () => GISharp.Lib.Gio.IAction._GType, static (handle, ownership) => new GISharp.Lib.Gio.IAction.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GActionGroup", typeof(GISharp.Lib.Gio.IActionGroup), static () => GISharp.Lib.Gio.IActionGroup._GType, static (handle, ownership) => new GISharp.Lib.Gio.IActionGroup.Proxy(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GActionMap", typeof(GISharp.Lib.Gio.IActionMap), static () => GISharp.Lib.Gio.IActionMap._GType, static (handle, ownership) => new GISharp.Lib.Gio.IActionMap.Proxy(handle, ownership));

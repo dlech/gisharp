@@ -119,6 +119,15 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GSignalAttribute("rows-reordered", When = GISharp.Runtime.EmissionStage.First)]
         public event System.Action? RowsReorderedSignal { add { } remove { } }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterITreeModelSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&ManagedRowChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowDeletedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, void>)&ManagedRowDeletedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowHasChildToggledSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&ManagedRowHasChildToggledSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowInsertedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&ManagedRowInsertedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

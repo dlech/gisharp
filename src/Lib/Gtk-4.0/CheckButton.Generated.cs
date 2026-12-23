@@ -612,6 +612,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterCheckButtonSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CheckButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggledSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CheckButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggledSignalHandler);
+        }
+
         /// <summary>
         /// Creates a new `GtkCheckButton` with the given text and a mnemonic.
         /// </summary>

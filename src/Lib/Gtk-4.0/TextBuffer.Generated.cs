@@ -530,6 +530,25 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterTextBufferSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ApplyTagSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, System.IntPtr, void>)&ManagedApplyTagSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(BeginUserActionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedBeginUserActionSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DeleteRangeSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, System.IntPtr, void>)&ManagedDeleteRangeSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EndUserActionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedEndUserActionSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertPaintableSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gdk.Paintable.UnmanagedStruct*, System.IntPtr, void>)&ManagedInsertPaintableSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertTextSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, byte*, int, System.IntPtr, void>)&ManagedInsertTextSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MarkDeletedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, System.IntPtr, void>)&ManagedMarkDeletedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MarkSetSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextMark.UnmanagedStruct*, System.IntPtr, void>)&ManagedMarkSetSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ModifiedChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedModifiedChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PasteDoneSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct*, System.IntPtr, void>)&ManagedPasteDoneSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RedoSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedRedoSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RemoveTagSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, System.IntPtr, void>)&ManagedRemoveTagSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UndoSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextBuffer.UnmanagedStruct*, System.IntPtr, void>)&ManagedUndoSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

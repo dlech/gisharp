@@ -413,6 +413,18 @@ namespace GISharp.Lib.Gio
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterApplicationSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CommandLineSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.Gio.ApplicationCommandLine.UnmanagedStruct*, System.IntPtr, int>)&ManagedCommandLineSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(HandleLocalOptionsSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.GLib.VariantDict.UnmanagedStruct*, System.IntPtr, int>)&ManagedHandleLocalOptionsSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(NameLostSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedNameLostSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(OpenSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, GISharp.Lib.Gio.File.UnmanagedStruct**, int, byte*, System.IntPtr, void>)&ManagedOpenSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ShutdownSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, System.IntPtr, void>)&ManagedShutdownSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StartupSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.Application.UnmanagedStruct*, System.IntPtr, void>)&ManagedStartupSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gio.IActionGroup.ActionAddedSignalHandler ActionAddedSignal { add => AddEventSignalHandler("action-added", value); remove => RemoveEventSignalHandler("action-added", value); }
 

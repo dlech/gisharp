@@ -358,6 +358,16 @@ namespace GISharp.Lib.Gtk
             return default(GISharp.Lib.Gdk.DragAction);
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterDropTargetSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(AcceptSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*, GISharp.Lib.Gdk.Drop.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedAcceptSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DropSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*, GISharp.Lib.GObject.Value*, double, double, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedDropSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EnterSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*, double, double, System.IntPtr, GISharp.Lib.Gdk.DragAction>)&ManagedEnterSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(LeaveSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*, System.IntPtr, void>)&ManagedLeaveSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MotionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.DropTarget.UnmanagedStruct*, double, double, System.IntPtr, GISharp.Lib.Gdk.DragAction>)&ManagedMotionSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

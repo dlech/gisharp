@@ -591,6 +591,20 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GSignalAttribute("update-custom-widget", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? UpdateCustomWidgetSignal { add { } remove { } }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterPrintOperationSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(BeginPrintSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*, System.IntPtr, void>)&ManagedBeginPrintSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CreateCustomWidgetSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, System.IntPtr, GISharp.Lib.GObject.Object.UnmanagedStruct*>)&ManagedCreateCustomWidgetSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CustomWidgetApplySignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.Widget.UnmanagedStruct*, System.IntPtr, void>)&ManagedCustomWidgetApplySignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DoneSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.PrintOperationResult, System.IntPtr, void>)&ManagedDoneSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DrawPageSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*, int, System.IntPtr, void>)&ManagedDrawPageSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(EndPrintSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*, System.IntPtr, void>)&ManagedEndPrintSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PaginateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedPaginateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PreviewSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct*, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*, GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedPreviewSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StatusChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct*, System.IntPtr, void>)&ManagedStatusChangedSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IPrintOperationPreview.ReadySignalHandler ReadySignal { add => AddEventSignalHandler("ready", value); remove => RemoveEventSignalHandler("ready", value); }
 

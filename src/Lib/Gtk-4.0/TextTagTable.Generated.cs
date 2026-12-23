@@ -172,6 +172,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterTextTagTableSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(TagAddedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextTagTable.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, System.IntPtr, void>)&ManagedTagAddedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(TagChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextTagTable.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedTagChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(TagRemovedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextTagTable.UnmanagedStruct*, GISharp.Lib.Gtk.TextTag.UnmanagedStruct*, System.IntPtr, void>)&ManagedTagRemovedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

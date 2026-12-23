@@ -713,6 +713,17 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterSearchEntrySignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SearchEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(NextMatchSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SearchEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedNextMatchSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PreviousMatchSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SearchEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedPreviousMatchSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SearchChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SearchEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedSearchChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SearchStartedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SearchEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedSearchStartedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StopSearchSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SearchEntry.UnmanagedStruct*, System.IntPtr, void>)&ManagedStopSearchSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IEditable.ChangedSignalHandler ChangedSignal { add => AddEventSignalHandler("changed", value); remove => RemoveEventSignalHandler("changed", value); }
 

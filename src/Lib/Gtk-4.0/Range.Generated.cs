@@ -608,6 +608,15 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterRangeSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(AdjustBoundsSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, double, System.IntPtr, void>)&ManagedAdjustBoundsSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangeValueSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, double, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedChangeValueSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveSliderSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, System.IntPtr, void>)&ManagedMoveSliderSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ValueChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Range.UnmanagedStruct*, System.IntPtr, void>)&ManagedValueChangedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

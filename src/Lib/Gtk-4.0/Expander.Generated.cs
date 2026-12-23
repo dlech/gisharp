@@ -542,6 +542,12 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterExpanderSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Expander.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+        }
+
         /// <summary>
         /// Creates a new expander using @label as the text of the label.
         /// </summary>

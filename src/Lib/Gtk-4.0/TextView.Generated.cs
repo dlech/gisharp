@@ -1171,6 +1171,26 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterTextViewSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(BackspaceSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedBackspaceSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CopyClipboardSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedCopyClipboardSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CutClipboardSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedCutClipboardSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(DeleteFromCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.DeleteType, int, System.IntPtr, void>)&ManagedDeleteFromCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ExtendSelectionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.TextExtendSelection, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, GISharp.Lib.Gtk.TextIter*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedExtendSelectionSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertAtCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedInsertAtCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InsertEmojiSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedInsertEmojiSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedMoveCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveViewportSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollStep, int, System.IntPtr, void>)&ManagedMoveViewportSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PasteClipboardSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedPasteClipboardSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PreeditChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedPreeditChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedSelectAllSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SetAnchorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedSetAnchorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleCursorVisibleSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggleCursorVisibleSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleOverwriteSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TextView.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggleOverwriteSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

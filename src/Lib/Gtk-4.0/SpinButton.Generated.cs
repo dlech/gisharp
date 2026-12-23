@@ -845,6 +845,17 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterSpinButtonSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SpinButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangeValueSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SpinButton.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, System.IntPtr, void>)&ManagedChangeValueSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(InputSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SpinButton.UnmanagedStruct*, double*, System.IntPtr, int>)&ManagedInputSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(OutputSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SpinButton.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedOutputSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ValueChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SpinButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedValueChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(WrappedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.SpinButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedWrappedSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.ICellEditable.EditingDoneSignalHandler EditingDoneSignal { add => AddEventSignalHandler("editing-done", value); remove => RemoveEventSignalHandler("editing-done", value); }
 

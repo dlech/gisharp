@@ -189,6 +189,14 @@ namespace GISharp.Lib.Gdk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterDisplaySignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ClosedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Display.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedClosedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(OpenedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Display.UnmanagedStruct*, System.IntPtr, void>)&ManagedOpenedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SettingChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Display.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedSettingChangedSignalHandler);
+        }
+
         /// <summary>
         /// Gets the default `GdkDisplay`.
         /// </summary>

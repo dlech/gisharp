@@ -799,6 +799,17 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterComboBoxSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(FormatEntryTextSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, byte*, System.IntPtr, byte*>)&ManagedFormatEntryTextSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveActiveSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, System.IntPtr, void>)&ManagedMoveActiveSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PopdownSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedPopdownSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PopupSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ComboBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedPopupSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.ICellEditable.EditingDoneSignalHandler EditingDoneSignal { add => AddEventSignalHandler("editing-done", value); remove => RemoveEventSignalHandler("editing-done", value); }
 

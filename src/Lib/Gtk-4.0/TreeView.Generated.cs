@@ -1180,6 +1180,26 @@ namespace GISharp.Lib.Gtk
             return default(GISharp.Runtime.Boolean);
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterTreeViewSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ColumnsChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, void>)&ManagedColumnsChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CursorChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, void>)&ManagedCursorChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ExpandCollapseCursorRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedExpandCollapseCursorRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMoveCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowActivatedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, System.IntPtr, void>)&ManagedRowActivatedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowCollapsedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, void>)&ManagedRowCollapsedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowExpandedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, void>)&ManagedRowExpandedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedSelectAllSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectCursorParentSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedSelectCursorParentSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectCursorRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedSelectCursorRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(StartInteractiveSearchSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedStartInteractiveSearchSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(TestCollapseRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedTestCollapseRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(TestExpandRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedTestExpandRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleCursorRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedToggleCursorRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnselectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedUnselectAllSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

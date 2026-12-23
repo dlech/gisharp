@@ -1048,6 +1048,19 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterIconViewSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateCursorItemSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedActivateCursorItemSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ItemActivatedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, void>)&ManagedItemActivatedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMoveCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectAllSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectCursorItemSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectCursorItemSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectionChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectionChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleCursorItemSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggleCursorItemSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnselectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnselectAllSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

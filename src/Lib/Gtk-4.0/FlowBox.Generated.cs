@@ -696,6 +696,17 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterFlowBoxSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateCursorChildSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateCursorChildSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMoveCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectAllSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectedChildrenChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectedChildrenChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleCursorChildSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggleCursorChildSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnselectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnselectAllSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

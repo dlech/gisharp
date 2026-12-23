@@ -738,6 +738,17 @@ namespace GISharp.Lib.Gtk
             return default(GISharp.Runtime.Boolean);
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterPanedSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(AcceptPositionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Paned.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedAcceptPositionSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CancelPositionSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Paned.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedCancelPositionSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CycleChildFocusSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Paned.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedCycleChildFocusSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(CycleHandleFocusSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Paned.UnmanagedStruct*, GISharp.Runtime.Boolean, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedCycleHandleFocusSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveHandleSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Paned.UnmanagedStruct*, GISharp.Lib.Gtk.ScrollType, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedMoveHandleSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleHandleFocusSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Paned.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&ManagedToggleHandleFocusSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

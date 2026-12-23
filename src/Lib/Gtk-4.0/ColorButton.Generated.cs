@@ -616,6 +616,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterColorButtonSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ColorButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ColorSetSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ColorButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedColorSetSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IColorChooser.ColorActivatedSignalHandler ColorActivatedSignal { add => AddEventSignalHandler("color-activated", value); remove => RemoveEventSignalHandler("color-activated", value); }
 

@@ -120,16 +120,22 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterObjectSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(NotifySignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.GObject.ParamSpec.UnmanagedStruct*, System.IntPtr, void>)&ManagedNotifySignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gobject-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="gsize" type="gsize" /> */
         /* transfer-ownership:none direction:in */
         private static extern nuint g_object_compat_control(
-/* <type name="gsize" type="gsize" /> */
-/* transfer-ownership:none direction:in */
-nuint what,
-/* <type name="gpointer" type="gpointer" is-pointer="1" /> */
-/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
-System.IntPtr data);
+        /* <type name="gsize" type="gsize" /> */
+        /* transfer-ownership:none direction:in */
+        nuint what,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr data);
         static partial void CheckCompatControlArgs(int what, System.IntPtr data);
 
         /// <include file="Object.xmldoc" path="declaration/member[@name='Object.CompatControl(int,System.IntPtr)']/*" />

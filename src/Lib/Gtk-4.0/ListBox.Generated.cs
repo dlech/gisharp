@@ -682,6 +682,19 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterListBoxSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateCursorRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateCursorRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(MoveCursorSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, GISharp.Lib.Gtk.MovementStep, int, GISharp.Runtime.Boolean, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedMoveCursorSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowActivatedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, void>)&ManagedRowActivatedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(RowSelectedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, void>)&ManagedRowSelectedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectAllSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(SelectedRowsChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedSelectedRowsChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ToggleCursorRowSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedToggleCursorRowSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(UnselectAllSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBox.UnmanagedStruct*, System.IntPtr, void>)&ManagedUnselectAllSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

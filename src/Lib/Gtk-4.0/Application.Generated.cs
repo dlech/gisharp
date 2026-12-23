@@ -300,6 +300,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterApplicationSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(QueryEndSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Application.UnmanagedStruct*, System.IntPtr, void>)&ManagedQueryEndSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(WindowAddedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Application.UnmanagedStruct*, GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, void>)&ManagedWindowAddedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(WindowRemovedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Application.UnmanagedStruct*, GISharp.Lib.Gtk.Window.UnmanagedStruct*, System.IntPtr, void>)&ManagedWindowRemovedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

@@ -631,6 +631,14 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterScaleButtonSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PopdownSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedPopdownSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(PopupSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedPopupSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ValueChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct*, double, System.IntPtr, void>)&ManagedValueChangedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */

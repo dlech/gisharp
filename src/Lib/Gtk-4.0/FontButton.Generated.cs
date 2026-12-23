@@ -653,6 +653,13 @@ namespace GISharp.Lib.Gtk
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterFontButtonSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActivateSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FontButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedActivateSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(FontSetSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FontButton.UnmanagedStruct*, System.IntPtr, void>)&ManagedFontSetSignalHandler);
+        }
+
         /// <inheritdoc />
         public event GISharp.Lib.Gtk.IFontChooser.FontActivatedSignalHandler FontActivatedSignal { add => AddEventSignalHandler("font-activated", value); remove => RemoveEventSignalHandler("font-activated", value); }
 

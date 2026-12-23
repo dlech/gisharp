@@ -149,6 +149,12 @@ namespace GISharp.Lib.Gdk
         [GISharp.Runtime.GSignalAttribute("render", When = GISharp.Runtime.EmissionStage.Last)]
         public event System.Action? RenderSignal { add { } remove { } }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterSurfaceSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(LayoutSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gdk.Surface.UnmanagedStruct*, int, int, System.IntPtr, void>)&ManagedLayoutSignalHandler);
+        }
+
         /// <summary>
         /// Create a new popup surface.
         /// </summary>

@@ -10,6 +10,12 @@ namespace GISharp.Lib.Gdk
 #pragma warning restore CA2255
         internal static void Register()
         {
+            GISharp.Lib.Gdk.Clipboard.__RegisterClipboardSignalCallbacks();
+            GISharp.Lib.Gdk.ContentProvider.__RegisterContentProviderSignalCallbacks();
+            GISharp.Lib.Gdk.Display.__RegisterDisplaySignalCallbacks();
+            GISharp.Lib.Gdk.Drag.__RegisterDragSignalCallbacks();
+            GISharp.Lib.Gdk.IPaintable.__RegisterIPaintableSignalCallbacks();
+            GISharp.Lib.Gdk.Surface.__RegisterSurfaceSignalCallbacks();
             GISharp.Runtime.GTypeRegistry.Register("GdkAnchorHints", typeof(GISharp.Lib.Gdk.AnchorHints), static () => GISharp.Lib.Gdk.AnchorHintsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkAxisFlags", typeof(GISharp.Lib.Gdk.AxisFlags), static () => GISharp.Lib.Gdk.AxisFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkAxisUse", typeof(GISharp.Lib.Gdk.AxisUse), static () => GISharp.Lib.Gdk.AxisUseExtensions._GType, null);

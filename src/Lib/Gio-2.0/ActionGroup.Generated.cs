@@ -114,6 +114,15 @@ namespace GISharp.Lib.Gio
             }
         }
 
+        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+        internal static void __RegisterIActionGroupSignalCallbacks()
+        {
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActionAddedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedActionAddedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActionEnabledChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Runtime.Boolean, System.IntPtr, void>)&ManagedActionEnabledChangedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActionRemovedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, System.IntPtr, void>)&ManagedActionRemovedSignalHandler);
+            GISharp.Runtime.GMarshal.AddSignalCallback(typeof(ActionStateChangedSignalHandler), (System.IntPtr)(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.ActionGroup.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, System.IntPtr, void>)&ManagedActionStateChangedSignalHandler);
+        }
+
         [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
