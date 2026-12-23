@@ -89,6 +89,10 @@
     - ColorChooser
     - ColorChooserInterface
     - ColorChooserWidget
+    - ColumnView
+    - ColumnViewClass
+    - ColumnViewColumn
+    - ColumnViewColumnClass
     - ComboBox
     - ComboBoxClass
     - ComboBoxText
@@ -107,6 +111,11 @@
     - CssProvider
     - CssProviderClass
     - CssSection
+    - CustomFilter
+    - CustomFilterClass
+    - CustomFilterFunc
+    - CustomSorter
+    - CustomSorterClass
     - DebugFlags
     - DeleteType
     - Dialog
@@ -118,6 +127,8 @@
     - disable_setlocale
     - DragSource
     - DragSourceClass
+    - DropDown
+    - DropDownClass
     - DropTarget
     - DropTargetAsync
     - DropTargetAsyncClass
@@ -143,6 +154,7 @@
     - EventControllerScrollFlags
     - EventSequenceState
     - Expander
+    - Expression
     - file_chooser_error_quark
     - FileChooserAction
     - FileChooserError
@@ -152,6 +164,8 @@
     - Filter
     - FilterChange
     - FilterClass
+    - FilterListModel
+    - FilterListModelClass
     - FilterMatch
     - FlowBox
     - FlowBoxChild
@@ -182,6 +196,8 @@
     - get_minor_version
     - Grid
     - GridClass
+    - GridView
+    - GridViewClass
     - HeaderBar
     - icon_theme_error_quark
     - IconLookupFlags
@@ -221,6 +237,7 @@
     - ListItemClass
     - ListItemFactory
     - ListItemFactoryClass
+    - ListScrollFlags
     - ListStore
     - ListStoreClass
     - ListTabBehavior
@@ -295,6 +312,7 @@
     - ProgressBar
     - PropagationLimit
     - PropagationPhase
+    - PropertyExpression
     - Range
     - RangeClass
     - recent_manager_error_quark
@@ -312,6 +330,7 @@
     - ScrollableInterface
     - ScrollablePolicy
     - ScrolledWindow
+    - ScrollInfo
     - ScrollStep
     - ScrollType
     - SearchBar
@@ -348,8 +367,12 @@
     - SizeRequestMode
     - Snapshot
     - SnapshotClass
+    - Sorter
     - SorterChange
+    - SorterClass
     - SorterOrder
+    - SortListModel
+    - SortListModelClass
     - SortType
     - SpinButton
     - SpinButtonUpdatePolicy
@@ -362,7 +385,13 @@
     - StackTransitionType
     - StateFlags
     - Statusbar
+    - StringFilter
+    - StringFilterClass
     - StringFilterMatchMode
+    - StringList
+    - StringListClass
+    - StringObject
+    - StringObjectClass
     - STYLE_PROVIDER_PRIORITY_APPLICATION
     - STYLE_PROVIDER_PRIORITY_FALLBACK
     - STYLE_PROVIDER_PRIORITY_SETTINGS

@@ -5,3 +5,9 @@
   name: name
   value: area
   xpath: gi:repository/gi:namespace/gi:class[@name='CellArea']/glib:signal[@name='add-editable']/gi:parameters/gi:parameter[@name='cell_area']
+
+# (NULL if there is no cell at the position: gtkcellarea.c)
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='CellArea']/gi:method[@name='get_cell_at_position']/gi:return-value

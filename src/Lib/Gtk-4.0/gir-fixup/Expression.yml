@@ -1,0 +1,11 @@
+# Expression
+
+# (written by hand)
+- !set-attribute
+  name: gs:custom-default-constructor
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='Expression']
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='Expression']/gi:method[@name='evaluate']

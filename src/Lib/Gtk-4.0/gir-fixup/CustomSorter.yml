@@ -1,0 +1,30 @@
+# CustomSorter
+
+# the items are objects (GCompareDataFunc has untyped pointers)
+- !add-element
+  xml: >-
+    <callback name="CustomSorterFunc" c:type="GCompareDataFunc">
+    <doc xml:space="preserve">Compares two items of a list model, for a GtkCustomSorter.</doc>
+    <return-value transfer-ownership="none">
+    <doc xml:space="preserve">negative if @a comes before @b, 0 if they are equal, and positive if @a comes after @b</doc>
+    <type name="gint" c:type="gint"/>
+    </return-value>
+    <parameters>
+    <parameter name="a" transfer-ownership="none">
+    <doc xml:space="preserve">an item</doc>
+    <type name="GObject.Object" c:type="gconstpointer"/>
+    </parameter>
+    <parameter name="b" transfer-ownership="none">
+    <doc xml:space="preserve">the item to compare it with</doc>
+    <type name="GObject.Object" c:type="gconstpointer"/>
+    </parameter>
+    <parameter name="user_data" transfer-ownership="none" nullable="1" closure="2">
+    <type name="gpointer" c:type="gpointer"/>
+    </parameter>
+    </parameters>
+    </callback>
+  xpath: gi:repository/gi:namespace
+- !set-attribute
+  name: name
+  value: CustomSorterFunc
+  xpath: gi:repository/gi:namespace/gi:class[@name='CustomSorter']/*/gi:parameters/gi:parameter[@name='sort_func']/gi:type
