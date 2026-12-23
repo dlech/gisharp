@@ -852,9 +852,104 @@ namespace GISharp.Analyzers
                     """
                 );
             }
+            // (of each closed type of a generic container, e.g.
+            // PtrArray<Utf8>, of its properties and signals, its factory:
+            // the runtime wraps a handle in one by it, not by reflection,
+            // which NativeAOT can break)
+            foreach (var container in GetGenericContainers(model, properties))
+            {
+                var containerName = container.ToDisplayString(typeofFormat);
+                sb.AppendLine(
+                    $"global::GISharp.Runtime.Opaque.AddFactory(typeof({containerName}), static (handle, ownership) => new {containerName}(handle, ownership));"
+                );
+            }
             sb.AppendLine("}");
             sb.AppendLine();
         }
+
+        // the closed types of generic containers (an Opaque with a public
+        // constructor of a handle, e.g. PtrArray<Utf8>) of the types of the
+        // properties and of the signals' return values and parameters, and of
+        // their type arguments, once each, in order
+        static IEnumerable<INamedTypeSymbol> GetGenericContainers(
+            GTypeModel model,
+            List<GPropertyModel> properties
+        )
+        {
+            var types = properties
+                .Select(p => p.Symbol.Type)
+                .Concat(
+                    model.Signals.SelectMany(s =>
+                        s.Symbol.Type is INamedTypeSymbol { DelegateInvokeMethod: { } invoke }
+                            ? invoke.Parameters.Select(x => x.Type).Prepend(invoke.ReturnType)
+                            : []
+                    )
+                );
+            var found = new List<INamedTypeSymbol>();
+            void Visit(ITypeSymbol type)
+            {
+                if (
+                    type
+                    is not INamedTypeSymbol
+                    {
+                        IsGenericType: true,
+                        IsUnboundGenericType: false
+                    } named
+                )
+                {
+                    return;
+                }
+                foreach (var argument in named.TypeArguments)
+                {
+                    Visit(argument);
+                }
+                if (
+                    !found.Contains(named, SymbolEqualityComparer.Default)
+                    && IsGenericContainer(named)
+                )
+                {
+                    found.Add(named);
+                }
+            }
+            foreach (var type in types)
+            {
+                Visit(type);
+            }
+            return found;
+        }
+
+        static bool IsGenericContainer(INamedTypeSymbol type)
+        {
+            if (type.TypeArguments.Any(ContainsTypeParameter))
+            {
+                return false;
+            }
+            var isOpaque = false;
+            for (var t = type.BaseType; t is not null; t = t.BaseType)
+            {
+                if (t.ToDisplayString() == "GISharp.Runtime.Opaque")
+                {
+                    isOpaque = true;
+                    break;
+                }
+            }
+            return isOpaque
+                && type.InstanceConstructors.Any(c =>
+                    c.DeclaredAccessibility == Accessibility.Public
+                    && c.Parameters.Length == 2
+                    && c.Parameters[0].Type.SpecialType == SpecialType.System_IntPtr
+                    && c.Parameters[1].Type.ToDisplayString() == "GISharp.Runtime.Transfer"
+                );
+        }
+
+        static bool ContainsTypeParameter(ITypeSymbol type) =>
+            type switch
+            {
+                ITypeParameterSymbol => true,
+                INamedTypeSymbol named => named.TypeArguments.Any(ContainsTypeParameter),
+                IArrayTypeSymbol array => ContainsTypeParameter(array.ElementType),
+                _ => false,
+            };
 
         // the code that registers the class with GLib (__RegisterGType_*()),
         // and its class init and interface init, from the model: what

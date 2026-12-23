@@ -456,6 +456,56 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // (of each closed type of a generic container of its properties and
+        // signals, its factory, once; not of a type that isn't one)
+        [Test]
+        public void TestGenericFactories()
+        {
+            var (source, diagnostics) = Run(
+                """
+                using System;
+                using GISharp.Lib.GLib;
+                using GISharp.Lib.GObject;
+                using GISharp.Runtime;
+
+                [GType]
+                sealed partial class C : GISharp.Lib.GObject.Object
+                {
+                    [GProperty("names")]
+                    public partial Strv<Utf8>? Names { get; set; }
+
+                    [GProperty("count")]
+                    public partial int Count { get; set; }
+
+                    [GSignal]
+                    public event Action<PtrArray<Utf8>, Strv<Utf8>>? Got;
+
+                    [GSignal]
+                    public event System.Func<HashTable<Utf8, PtrArray<Variant>>>? Ask;
+                }
+                """
+            );
+            Assert.That(diagnostics, Is.Empty);
+            var stripped = Strip(source);
+            foreach (
+                var type in new[]
+                {
+                    "global::GISharp.Lib.GLib.Strv<global::GISharp.Runtime.Utf8>",
+                    "global::GISharp.Lib.GLib.PtrArray<global::GISharp.Runtime.Utf8>",
+                    "global::GISharp.Lib.GLib.PtrArray<global::GISharp.Lib.GLib.Variant>",
+                    "global::GISharp.Lib.GLib.HashTable<global::GISharp.Runtime.Utf8, global::GISharp.Lib.GLib.PtrArray<global::GISharp.Lib.GLib.Variant>>",
+                }
+            )
+            {
+                var line = Strip(
+                    $"global::GISharp.Runtime.Opaque.AddFactory(typeof({type}), static (handle, ownership) => new {type}(handle, ownership));"
+                );
+                Assert.That(stripped, Does.Contain(line));
+                Assert.That(stripped.Split(line).Length, Is.EqualTo(2), type);
+            }
+            Assert.That(stripped.Split("AddFactory(").Length, Is.EqualTo(5));
+        }
+
         [Test]
         public void TestDispatchByUnsafeAccessor()
         {
