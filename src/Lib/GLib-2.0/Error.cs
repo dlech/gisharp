@@ -2,6 +2,8 @@
 // Copyright (c) 2016-2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Collections.Concurrent;
+using System.ComponentModel;
 using System.Globalization;
 using GISharp.Runtime;
 
@@ -9,6 +11,28 @@ namespace GISharp.Lib.GLib
 {
     unsafe partial class Error
     {
+        static readonly ConcurrentQueue<Func<Error, string?>> messageHints = new();
+
+        /// <summary>
+        /// For bindings only: adds a function that gives more of the
+        /// message of an error (or <c>null</c>), which
+        /// <see cref="Exception"/> appends to its message, e.g. what to do.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddMessageHint(Func<Error, string?> hint) =>
+            messageHints.Enqueue(hint ?? throw new ArgumentNullException(nameof(hint)));
+
+        // (its message, with the hints of bindings)
+        static string MessageOf(Error error)
+        {
+            var message = error.Message;
+            foreach (var hint in messageHints)
+            {
+                message += hint(error);
+            }
+            return message;
+        }
+
         /// <summary>
         /// Gets the error domain (aka error quark).
         /// </summary>
@@ -101,7 +125,7 @@ namespace GISharp.Lib.GLib
             /// The <see cref="Error"/>.
             /// </param>
             public Exception(Error error)
-                : base(error.Message)
+                : base(MessageOf(error))
             {
                 Error = error;
             }

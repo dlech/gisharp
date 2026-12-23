@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Threading;
 using GISharp.Lib.GLib;
 using GISharp.Runtime;
 using static System.Reflection.BindingFlags;
@@ -165,6 +166,69 @@ namespace GISharp.Lib.GObject
                 var message =
                     $"The GType name '{name}' of '{type}' is also the name of '{other.Type}': GLib registers a name only once (GI1104)";
                 return () => throw new GTypeException(message);
+            }
+        }
+
+        // the number of managedClasses that RegisterManagedClasses() registered
+        static int registeredCount;
+
+        // RegisterManagedClasses() on the thread (of a class init that it
+        // runs, which can call it, e.g. by setting a template)
+        [ThreadStatic]
+        static bool registering;
+
+        /// <summary>
+        /// Registers with GLib each class defined in C# (of an assembly in
+        /// use, whose module initializer has run) that GLib doesn't know yet,
+        /// so that GLib finds it by its GType name, as GtkBuilder does of a
+        /// UI definition. The Gtk binding calls it before a builder parses
+        /// one, or a class sets its template.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// A class that fails to register is skipped: its error is thrown
+        /// when it is used, as before.
+        /// </para>
+        /// <para>
+        /// Registering a class also runs its class init, so the first call
+        /// runs the class init of every class defined in C# of the
+        /// assemblies in use, not only of those that the UI definition
+        /// names. A class whose class init throws (which a suppressed or
+        /// missed analyzer error allows) is still known to GLib by its
+        /// GType name, so GtkBuilder creates it, and GLib logs criticals
+        /// (as "Custom constructor … returned NULL") instead of reporting
+        /// an invalid object type. This is a known limit.
+        /// </para>
+        /// </remarks>
+        public static void RegisterManagedClasses()
+        {
+            if (registering || managedClasses.Count == Volatile.Read(ref registeredCount))
+            {
+                return;
+            }
+            registering = true;
+            try
+            {
+                Type[] types;
+                lock (managedClasses)
+                {
+                    types = [.. managedClasses.Keys];
+                }
+                foreach (var type in types)
+                {
+                    try
+                    {
+                        type.ToGType();
+                    }
+#pragma warning disable CA1031 // (its own error, when it is used)
+                    catch (System.Exception) { }
+#pragma warning restore CA1031
+                }
+                Volatile.Write(ref registeredCount, types.Length);
+            }
+            finally
+            {
+                registering = false;
             }
         }
 

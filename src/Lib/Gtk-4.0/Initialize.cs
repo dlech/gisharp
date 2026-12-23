@@ -88,6 +88,13 @@ namespace GISharp.Lib.Gtk
             MainContextFinalizer.SetRequiredCheck(&IsInitializedForFinalizers);
         }
 
+        // (what to do of GtkBuilder's "Invalid object type")
+        [ModuleInitializer]
+        internal static void AddBuilderErrorHint()
+        {
+            GISharp.Lib.GLib.Error.AddMessageHint(Builder.InvalidObjectTypeHint);
+        }
+
         // Called by finalizers on any thread, so it only reads flags (e.g.
         // nothing from GDK, which creates its display manager lazily, not
         // thread-safe).
