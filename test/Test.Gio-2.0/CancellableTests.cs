@@ -14,6 +14,18 @@ namespace GISharp.Test.Gio
     public class CancellableTests
     {
         [Test]
+        public void TestSourceWithNullCallback()
+        {
+            using var cancellable = new Cancellable();
+            using var source = CancellableSource.New(cancellable);
+            // (not the method of Source with the same name)
+            Assert.That(
+                () => CancellableSource.SetCallback(source, null!),
+                Throws.ArgumentNullException
+            );
+        }
+
+        [Test]
         public void TestIsCancelled()
         {
             using var c = new Cancellable();

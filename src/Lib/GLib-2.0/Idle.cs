@@ -37,6 +37,7 @@ namespace GISharp.Lib.GLib
             int priority = Priority.DefaultIdle
         )
         {
+            ArgumentNullException.ThrowIfNull(function);
             var function_ = (delegate* unmanaged[Cdecl]<IntPtr, Runtime.Boolean>)
                 &SourceFuncMarshal.Callback;
             var functionHandle = GCHandle.Alloc((function, CallbackScope.Notified));

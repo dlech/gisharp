@@ -31,6 +31,7 @@ namespace GISharp.Lib.GLib
         [Since("2.50")]
         public static void SetFunc(LogWriterFunc func)
         {
+            ArgumentNullException.ThrowIfNull(func);
             if (isFuncSet)
             {
                 throw new InvalidOperationException("Log writer function can only be set once.");

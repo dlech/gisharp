@@ -13,6 +13,12 @@ namespace GISharp.Test.GLib
     public class LogWriterTests
     {
         [Test]
+        public void TestSetFuncNull()
+        {
+            Assert.That(() => LogWriter.SetFunc(null!), Throws.ArgumentNullException);
+        }
+
+        [Test]
         public void TestFormatFields()
         {
             // support for structured logs was added in v2.50

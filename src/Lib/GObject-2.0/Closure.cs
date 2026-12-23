@@ -246,6 +246,7 @@ namespace GISharp.Lib.GObject
             Type?[]? parameterTypes
         )
         {
+            ArgumentNullException.ThrowIfNull(callback);
             var sizeofClosure_ = (uint)sizeof(UnmanagedStruct);
             var dataHandle = GCHandle.Alloc(new ManagedData(callback, parameterTypes));
             var data_ = (IntPtr)dataHandle;

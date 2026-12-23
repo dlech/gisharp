@@ -24,6 +24,7 @@ namespace GISharp.Lib.Gio
         /// </summary>
         public static void SetCallback(this Source source, CancellableSourceFunc func)
         {
+            ArgumentNullException.ThrowIfNull(func);
             var source_ = (Source.UnmanagedStruct*)source.UnsafeHandle;
             var func_ = (delegate* unmanaged[Cdecl]<
                 Cancellable.UnmanagedStruct*,

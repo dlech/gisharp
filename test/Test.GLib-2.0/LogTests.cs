@@ -12,6 +12,12 @@ namespace GISharp.Test.GLib
     public class LogTests
     {
         [Test]
+        public void TestSetDefaultHandlerNull()
+        {
+            Assert.That(() => Log.SetDefaultHandler(null!), Throws.ArgumentNullException);
+        }
+
+        [Test]
         public void TestMessage()
         {
             Log.Message("test message");

@@ -10,6 +10,15 @@ namespace GISharp.Test.GObject
     public class ClosureTests
     {
         [Test]
+        public void TestNullCallback()
+        {
+            Assert.That(
+                () => new Closure((Func<object?[], object?>)null!),
+                Throws.ArgumentNullException
+            );
+        }
+
+        [Test]
         public void TestInvoke()
         {
             var callbackInvoked = false;

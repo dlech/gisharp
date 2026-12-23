@@ -332,6 +332,7 @@ namespace GISharp.Lib.GLib
         [Since("2.6")]
         public static void SetDefaultHandler(LogFunc logFunc)
         {
+            ArgumentNullException.ThrowIfNull(logFunc);
             var oldHandler = defaultHandler;
             if (logFunc == DefaultHandler)
             {

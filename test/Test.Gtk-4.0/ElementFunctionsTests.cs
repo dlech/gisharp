@@ -13,6 +13,9 @@ namespace GISharp.Test.Gtk
     // of an element registers
     public class ElementFunctionsTests
     {
+        [SetUp]
+        public void SetUp() => GtkDisplay.InitOrIgnore();
+
         static readonly Type[] containers =
         [
             .. new[]

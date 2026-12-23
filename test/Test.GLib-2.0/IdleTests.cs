@@ -10,6 +10,12 @@ namespace GISharp.Test.GLib
     public class IdleTests
     {
         [Test]
+        public void TestAddNull()
+        {
+            Assert.That(() => Idle.Add(null!, out _), Throws.ArgumentNullException);
+        }
+
+        [Test]
         public void TestAdd()
         {
             // Idle.Add() can only attach sources to the global main context,
