@@ -1,0 +1,187 @@
+<declaration>
+
+<member name='GridView.EnableRubberband'>
+<summary>
+Returns whether rows can be selected by dragging with the mouse.
+</summary>
+</member>
+
+<member name='GridView.Factory'>
+<summary>
+Gets the factory that's currently used to populate list items.
+</summary>
+</member>
+
+<member name='GridView.MaxColumns'>
+<summary>
+Gets the maximum number of columns that the grid will use.
+</summary>
+<remarks>
+<para>
+The default value is 7.
+</para>
+</remarks>
+</member>
+
+<member name='GridView.MinColumns'>
+<summary>
+Gets the minimum number of columns that the grid will use.
+</summary>
+<remarks>
+<para>
+The default value is 1.
+</para>
+</remarks>
+</member>
+
+<member name='GridView.Model'>
+<summary>
+Gets the model that's currently used to read the items displayed.
+</summary>
+</member>
+
+<member name='GridView.SingleClickActivate'>
+<summary>
+Returns whether items will be activated on single click and
+selected on hover.
+</summary>
+</member>
+
+<member name='GridView.TabBehavior'>
+<summary>
+Gets the behavior set for the &lt;kbd&gt;Tab&lt;/kbd&gt; key.
+</summary>
+</member>
+
+<member name='GridView.GridView(GISharp.Lib.Gtk.ISelectionModel?,GISharp.Lib.Gtk.ListItemFactory?)'>
+<summary>
+Creates a new `GtkGridView` that uses the given <paramref name="factory"/> for
+mapping items to widgets.
+</summary>
+<remarks>
+<para>
+The function takes ownership of the
+arguments, so you can write code like
+```c
+grid_view = gtk_grid_view_new (create_model (),
+  gtk_builder_list_item_factory_new_from_resource ("/resource.ui"));
+```
+</para>
+</remarks>
+<param name="model">
+the model to use
+</param>
+<param name="factory">
+The factory to populate items with
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when a cell has been activated by the user,
+usually via activating the GtkGridView|list.activate-item action.
+</summary>
+<remarks>
+<para>
+This allows for a convenient way to handle activation in a gridview.
+See <see cref="ListItem.Activatable"/> for details on how to use
+this signal.
+</para>
+</remarks>
+<param name="gridView">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+position of item to activate
+</param>
+</member>
+
+<member name='GridView.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='GridView.ScrollTo(uint,GISharp.Lib.Gtk.ListScrollFlags,GISharp.Lib.Gtk.ScrollInfo?)'>
+<summary>
+Scrolls to the item at the given position and performs the actions
+specified in <paramref name="flags"/>.
+</summary>
+<remarks>
+<para>
+This function works no matter if the gridview is shown or focused.
+If it isn't, then the changes will take effect once that happens.
+</para>
+</remarks>
+<param name="pos">
+position of the item. Must be less than the number of
+  items in the view.
+</param>
+<param name="flags">
+actions to perform
+</param>
+<param name="scroll">
+details of how to perform
+  the scroll operation or <c>null</c> to scroll into view
+</param>
+</member>
+
+<member name='GridView'>
+<summary>
+Presents a large dynamic grid of items.
+</summary>
+<remarks>
+<para>
+`GtkGridView` uses its factory to generate one child widget for each
+visible item and shows them in a grid. The orientation of the grid view
+determines if the grid reflows vertically or horizontally.
+</para>
+<para>
+`GtkGridView` allows the user to select items according to the selection
+characteristics of the model. For models that allow multiple selected items,
+it is possible to turn on _rubberband selection_, using
+<see cref="GridView.EnableRubberband"/>.
+</para>
+<para>
+To learn more about the list widget framework, see the
+[overview](section-list-widget.html).
+</para>
+<para>
+# Actions
+</para>
+<para>
+`GtkGridView` defines a set of built-in actions:
+</para>
+<para>
+- `list.activate-item` activates the item at given position by emitting the
+  the <see cref="GridView.ActivateSignal"/> signal.
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+gridview
+├── child[.activatable]
+│
+├── child[.activatable]
+│
+┊
+╰── [rubberband]
+```
+</para>
+<para>
+`GtkGridView` uses a single CSS node with name `gridview`. Each child uses
+a single CSS node with name `child`. If the <see cref="ListItem.Activatable"/>
+property is set, the corresponding row will have the `.activatable` style
+class. For rubberband selection, a subnode with name `rubberband` is used.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkGridView` uses the <see cref="AccessibleRole.Grid"/> role, and the items
+use the <see cref="AccessibleRole.GridCell"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

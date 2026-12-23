@@ -272,7 +272,65 @@ On error
 </exception>
 </member>
 
+<member name='Builder.AddObjectsFromFile(GISharp.Runtime.Filename,string[])'>
+<summary>
+Parses a file containing a UI definition building only the
+requested objects and merges them with the current contents
+of this instance.
+</summary>
+<remarks>
+<para>
+Upon errors, 0 will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or %G_FILE_ERROR
+domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="filename">
+the name of the file to parse
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 <member name='Builder.AddObjectsFromResource(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Parses a resource file containing a UI definition, building
+only the requested objects and merges them with the current
+contents of this instance.
+</summary>
+<remarks>
+<para>
+Upon errors, 0 will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR, %G_MARKUP_ERROR or %G_RESOURCE_ERROR
+domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="resourcePath">
+the path of the resource file to parse
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddObjectsFromResource(string,string[])'>
 <summary>
 Parses a resource file containing a UI definition, building
 only the requested objects and merges them with the current
@@ -329,7 +387,63 @@ On error
 </exception>
 </member>
 
+<member name='Builder.AddObjectsFromString(System.ReadOnlySpan&lt;byte&gt;,string[])'>
+<summary>
+Parses a string containing a UI definition, building only the
+requested objects and merges them with the current contents of
+this instance.
+</summary>
+<remarks>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR or %G_MARKUP_ERROR domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="buffer">
+the string to parse
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 <member name='Builder.AddObjectsFromString(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Parses a string containing a UI definition, building only the
+requested objects and merges them with the current contents of
+this instance.
+</summary>
+<remarks>
+<para>
+Upon errors <c>false</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will be assigned a
+`GError` from the %GTK_BUILDER_ERROR or %G_MARKUP_ERROR domain.
+</para>
+<para>
+If you are adding an object that depends on an object that is not
+its child (for instance a `GtkTreeView` that depends on its
+`GtkTreeModel`), you have to explicitly list all of them in <paramref name="objectIds"/>.
+</para>
+</remarks>
+<param name="buffer">
+the string to parse
+</param>
+<param name="objectIds">
+nul-terminated array of objects to build
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='Builder.AddObjectsFromString(string,string[])'>
 <summary>
 Parses a string containing a UI definition, building only the
 requested objects and merges them with the current contents of

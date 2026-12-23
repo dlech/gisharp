@@ -125,7 +125,7 @@ true if the filter matches the item
 
 <member name='Filter'>
 <summary>
-Describes the filtering to be performed by a <c>Gtk.FilterListModel</c>.
+Describes the filtering to be performed by a <see cref="FilterListModel"/>.
 </summary>
 <remarks>
 <para>

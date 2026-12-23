@@ -187,6 +187,32 @@ the `GdkEventSequence` that was updated
 <seealso cref="UpdateSignalHandler"/>
 </member>
 
+<member name='Gesture.TryGetBoundingBox(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+If there are touch sequences being currently handled by this instance,
+returns <c>true</c> and fills in <paramref name="rect"/> with the bounding box containing
+all active touches.
+</summary>
+<remarks>
+<para>
+Otherwise, <c>false</c> will be returned.
+</para>
+<para>
+Note: This function will yield unexpected results on touchpad
+gestures. Since there is no correlation between physical and
+pixel distances, these will look as if constrained in an
+infinitely small area, <paramref name="rect"/> width and height will thus be 0
+regardless of the number of touchpoints.
+</para>
+</remarks>
+<param name="rect">
+bounding box containing all active touches.
+</param>
+<returns>
+<c>true</c> if there are active touches, <c>false</c> otherwise
+</returns>
+</member>
+
 <member name='Gesture.TryGetBoundingBoxCenter(double,double)'>
 <summary>
 If there are touch sequences being currently handled by this instance,

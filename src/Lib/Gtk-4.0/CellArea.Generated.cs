@@ -1124,7 +1124,7 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
         [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="CellRenderer" type="GtkCellRenderer*" is-pointer="1" /> */
-        /* transfer-ownership:none direction:in */
+        /* transfer-ownership:none nullable:1 direction:in */
         private static extern GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* gtk_cell_area_get_cell_at_position(
         /* <type name="CellArea" type="GtkCellArea*" is-pointer="1" /> */
         /* transfer-ownership:none direction:in */
@@ -1152,7 +1152,7 @@ namespace GISharp.Lib.Gtk
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='CellArea.GetCellAtPosition(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,int,int,GISharp.Lib.Gdk.Rectangle)']/*" />
         [System.ObsoleteAttribute]
         [GISharp.Runtime.DeprecatedSinceAttribute("4.10")]
-        public GISharp.Lib.Gtk.CellRenderer GetCellAtPosition(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, in GISharp.Lib.Gdk.Rectangle cellArea, int x, int y, out GISharp.Lib.Gdk.Rectangle allocArea)
+        public GISharp.Lib.Gtk.CellRenderer? GetCellAtPosition(GISharp.Lib.Gtk.CellAreaContext context, GISharp.Lib.Gtk.Widget widget, in GISharp.Lib.Gdk.Rectangle cellArea, int x, int y, out GISharp.Lib.Gdk.Rectangle allocArea)
         {
             fixed (GISharp.Lib.Gdk.Rectangle* allocArea_ = &allocArea)
             {
@@ -1167,7 +1167,7 @@ namespace GISharp.Lib.Gtk
                     System.Runtime.CompilerServices.Unsafe.SkipInit(out allocArea);
                     var ret_ = gtk_cell_area_get_cell_at_position(area_,context_,widget_,cellArea_,x_,y_,allocArea_);
                     GISharp.Runtime.GMarshal.PopUnhandledException();
-                    var ret = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+                    var ret = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
                     System.GC.KeepAlive(this);
                     System.GC.KeepAlive(context);
                     System.GC.KeepAlive(widget);

@@ -1,0 +1,9 @@
+<declaration>
+
+<member name='CustomSorterFunc'>
+<summary>
+Compares two items of a list model, for a GtkCustomSorter.
+</summary>
+</member>
+
+</declaration>

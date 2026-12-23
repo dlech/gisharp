@@ -670,6 +670,25 @@ a <c>null</c> terminated array of UTF-8 strings.
 </param>
 </member>
 
+<member name='FileInfo.SetAttributeStringv(string,string[])'>
+<summary>
+Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,
+if possible.
+</summary>
+<remarks>
+<para>
+Sinze: 2.22
+</para>
+</remarks>
+<param name="attribute">
+a file attribute key
+</param>
+<param name="attrValue">
+a <c>null</c>
+  terminated array of UTF-8 strings.
+</param>
+</member>
+
 <member name='FileInfo.SetAttributeUint32(string,uint)'>
 <summary>
 Sets the <paramref name="attribute"/> to contain the given <paramref name="attrValue"/>,

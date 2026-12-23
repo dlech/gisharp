@@ -71,6 +71,50 @@ Returns a newly created `GtkCssProvider`.
 </summary>
 </member>
 
+<member name='ParsingErrorSignalHandler'>
+<summary>
+Signals that a parsing error occurred.
+</summary>
+<remarks>
+<para>
+The expected error values are in the <see cref="CssParserError"/>
+and <see cref="CssParserWarning"/> enumerations.
+</para>
+<para>
+The <c>path</c>, <c>line</c> and <c>position</c> describe the actual location of
+the error as accurately as possible.
+</para>
+<para>
+Parsing errors are never fatal, so the parsing will resume after
+the error. Errors may however cause parts of the given data or
+even all of it to not be parsed at all. So it is a useful idea
+to check that the parsing succeeds by connecting to this signal.
+</para>
+<para>
+Errors in the <see cref="CssParserWarning"/> enumeration should not
+be treated as fatal errors.
+</para>
+<para>
+Note that this signal may be emitted at any time as the css provider
+may opt to defer parsing parts or all of the input to a later time
+than when a loading function was called.
+</para>
+</remarks>
+<param name="cssProvider">
+the instance on which the signal was invoked
+</param>
+<param name="section">
+section the error happened in
+</param>
+<param name="error">
+The parsing error
+</param>
+</member>
+
+<member name='CssProvider.ParsingErrorSignal'>
+<seealso cref="ParsingErrorSignalHandler"/>
+</member>
+
 <member name='CssProvider.LoadFromBytes(GISharp.Lib.GLib.Bytes)'>
 <summary>
 Loads <paramref name="data"/> into this instance.
@@ -242,7 +286,7 @@ current version, GTK tries older versions all the way back to 4.0.
 </para>
 <para>
 To track errors while loading CSS, connect to the
-<c>Gtk.CssProvider::parsing-error</c> signal.
+<see cref="CssProvider.ParsingErrorSignal"/> signal.
 </para>
 </remarks>
 </member>

@@ -1,0 +1,318 @@
+<declaration>
+
+<member name='ColumnView.Columns'>
+<summary>
+Gets the list of columns in this column view.
+</summary>
+<remarks>
+<para>
+This list is constant over the lifetime of this instance and can be used to
+monitor changes to the columns of this instance by connecting to the
+<see cref="Gio.IListModel.ItemsChangedSignal"/> signal.
+</para>
+</remarks>
+</member>
+
+<member name='ColumnView.EnableRubberband'>
+<summary>
+Returns whether rows can be selected by dragging with the mouse.
+</summary>
+</member>
+
+<member name='ColumnView.HeaderFactory'>
+<summary>
+Gets the factory that's currently used to populate section headers.
+</summary>
+</member>
+
+<member name='ColumnView.Model'>
+<summary>
+Gets the model that's currently used to read the items displayed.
+</summary>
+</member>
+
+<member name='ColumnView.Reorderable'>
+<summary>
+Returns whether columns are reorderable.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ColumnView.RowFactory'>
+<summary>
+Gets the factory set via <see cref="ColumnView.RowFactory"/>.
+</summary>
+</member>
+
+<member name='ColumnView.ShowColumnSeparators'>
+<summary>
+Returns whether the list should show separators between columns.
+</summary>
+</member>
+
+<member name='ColumnView.ShowRowSeparators'>
+<summary>
+Returns whether the list should show separators between rows.
+</summary>
+</member>
+
+<member name='ColumnView.SingleClickActivate'>
+<summary>
+Returns whether rows will be activated on single click and
+selected on hover.
+</summary>
+</member>
+
+<member name='ColumnView.Sorter'>
+<summary>
+Returns a special sorter that reflects the users sorting
+choices in the column view.
+</summary>
+<remarks>
+<para>
+To allow users to customizable sorting by clicking on column
+headers, this sorter needs to be set on the sort model underneath
+the model that is displayed by the view.
+</para>
+<para>
+See <see cref="ColumnViewColumn.Sorter"/> for setting up
+per-column sorting.
+</para>
+<para>
+Here is an example:
+```c
+gtk_column_view_column_set_sorter (column, sorter);
+gtk_column_view_append_column (view, column);
+sorter = g_object_ref (gtk_column_view_get_sorter (view)));
+model = gtk_sort_list_model_new (store, sorter);
+selection = gtk_no_selection_new (model);
+gtk_column_view_set_model (view, selection);
+```
+</para>
+</remarks>
+</member>
+
+<member name='ColumnView.TabBehavior'>
+<summary>
+Gets the behavior set for the &lt;kbd&gt;Tab&lt;/kbd&gt; key.
+</summary>
+</member>
+
+<member name='ColumnView.ColumnView(GISharp.Lib.Gtk.ISelectionModel?)'>
+<summary>
+Creates a new `GtkColumnView`.
+</summary>
+<remarks>
+<para>
+You most likely want to call <see cref="ColumnView.AppendColumn(GISharp.Lib.Gtk.ColumnViewColumn)"/>
+to add columns next.
+</para>
+</remarks>
+<param name="model">
+the list model to use
+</param>
+</member>
+
+<member name='ActivateSignalHandler'>
+<summary>
+Emitted when a row has been activated by the user, usually via activating
+the GtkListBase|list.activate-item action.
+</summary>
+<remarks>
+<para>
+This allows for a convenient way to handle activation in a columnview.
+See <see cref="ListItem.Activatable"/> for details on how to use this
+signal.
+</para>
+</remarks>
+<param name="columnView">
+the instance on which the signal was invoked
+</param>
+<param name="position">
+position of item to activate
+</param>
+</member>
+
+<member name='ColumnView.ActivateSignal'>
+<seealso cref="ActivateSignalHandler"/>
+</member>
+
+<member name='ColumnView.AppendColumn(GISharp.Lib.Gtk.ColumnViewColumn)'>
+<summary>
+Appends the <paramref name="column"/> to the end of the columns in this instance.
+</summary>
+<param name="column">
+a column that hasn't been added to a `GtkColumnView` yet
+</param>
+</member>
+
+<member name='ColumnView.InsertColumn(uint,GISharp.Lib.Gtk.ColumnViewColumn)'>
+<summary>
+Inserts a column at the given position in the columns of this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="column"/> is already a column of this instance, it will be repositioned.
+</para>
+</remarks>
+<param name="position">
+the position to insert <paramref name="column"/> at
+</param>
+<param name="column">
+the column to insert
+</param>
+</member>
+
+<member name='ColumnView.RemoveColumn(GISharp.Lib.Gtk.ColumnViewColumn)'>
+<summary>
+Removes the <paramref name="column"/> from the list of columns of this instance.
+</summary>
+<param name="column">
+a column that's part of this instance
+</param>
+</member>
+
+<member name='ColumnView.ScrollTo(uint,GISharp.Lib.Gtk.ColumnViewColumn?,GISharp.Lib.Gtk.ListScrollFlags,GISharp.Lib.Gtk.ScrollInfo?)'>
+<summary>
+Scroll to the row at the given position - or cell if a column is
+given - and performs the actions specified in <paramref name="flags"/>.
+</summary>
+<remarks>
+<para>
+This function works no matter if the columnview is shown or focused.
+If it isn't, then the changes will take effect once that happens.
+</para>
+</remarks>
+<param name="pos">
+position of the item. Must be less than the number of
+  items in the view.
+</param>
+<param name="column">
+The column to scroll to
+  or `NULL` to not scroll columns
+</param>
+<param name="flags">
+actions to perform
+</param>
+<param name="scroll">
+details of how to perform
+  the scroll operation or <c>null</c> to scroll into view
+</param>
+</member>
+
+<member name='ColumnView.SortByColumn(GISharp.Lib.Gtk.ColumnViewColumn?,GISharp.Lib.Gtk.SortType)'>
+<summary>
+Sets the sorting of the view.
+</summary>
+<remarks>
+<para>
+This function should be used to set up the initial sorting.
+At runtime, users can change the sorting of a column view
+by clicking on the list headers.
+</para>
+<para>
+This call only has an effect if the sorter returned by
+<see cref="ColumnView.Sorter"/> is set on a sort model,
+and <see cref="ColumnViewColumn.Sorter"/> has been called
+on <paramref name="column"/> to associate a sorter with the column.
+</para>
+<para>
+If <paramref name="column"/> is unset, the view will be unsorted.
+</para>
+</remarks>
+<param name="column">
+the column to sort by
+</param>
+<param name="direction">
+the direction to sort in
+</param>
+</member>
+
+<member name='ColumnView'>
+<summary>
+Presents a large dynamic list of items using multiple columns with headers.
+</summary>
+<remarks>
+<para>
+`GtkColumnView` uses the factories of its columns to generate a cell widget for
+each column, for each visible item and displays them together as the row for
+this item.
+</para>
+<para>
+The <see cref="ColumnView.ShowRowSeparators"/> and
+<see cref="ColumnView.ShowColumnSeparators"/> properties offer a simple way
+to display separators between the rows or columns.
+</para>
+<para>
+`GtkColumnView` allows the user to select items according to the selection
+characteristics of the model. For models that allow multiple selected items,
+it is possible to turn on *rubberband selection*, using
+<see cref="ColumnView.EnableRubberband"/>.
+</para>
+<para>
+The column view supports sorting that can be customized by the user by
+clicking on column headers. To set this up, the `GtkSorter` returned by
+<see cref="ColumnView.Sorter"/> must be attached to a sort model for the
+data that the view is showing, and the columns must have sorters attached to
+them by calling <see cref="ColumnViewColumn.Sorter"/>. The initial sort
+order can be set with <see cref="ColumnView.SortByColumn(GISharp.Lib.Gtk.ColumnViewColumn,GISharp.Lib.Gtk.SortType)"/>.
+</para>
+<para>
+The column view also supports interactive resizing and reordering of
+columns, via Drag-and-Drop of the column headers. This can be enabled or
+disabled with the <see cref="ColumnView.Reorderable"/> and
+<see cref="ColumnViewColumn.Resizable"/> properties.
+</para>
+<para>
+To learn more about the list widget framework, see the
+[overview](section-list-widget.html).
+</para>
+<para>
+# CSS nodes
+</para>
+<para>
+```
+columnview[.column-separators][.rich-list][.navigation-sidebar][.data-table]
+├── header
+│   ├── &lt;column header&gt;
+┊   ┊
+│   ╰── &lt;column header&gt;
+│
+├── listview
+│
+┊
+╰── [rubberband]
+```
+</para>
+<para>
+`GtkColumnView` uses a single CSS node named columnview. It may carry the
+.column-separators style class, when <see cref="ColumnView.ShowColumnSeparators"/>
+property is set. Header widgets appear below a node with name header.
+The rows are contained in a `GtkListView` widget, so there is a listview
+node with the same structure as for a standalone `GtkListView` widget.
+If <see cref="ColumnView.ShowRowSeparators"/> is set, it will be passed
+on to the list view, causing its CSS node to carry the .separators style class.
+For rubberband selection, a node with name rubberband is used.
+</para>
+<para>
+The main columnview node may also carry style classes to select
+the style of [list presentation](section-list-widget.html#list-styles):
+.rich-list, .navigation-sidebar or .data-table.
+</para>
+<para>
+# Accessibility
+</para>
+<para>
+`GtkColumnView` uses the <see cref="AccessibleRole.TreeGrid"/> role, header title
+widgets are using the <see cref="AccessibleRole.ColumnHeader"/> role. The row widgets
+are using the <see cref="AccessibleRole.Row"/> role, and individual cells are using
+the <see cref="AccessibleRole.GridCell"/> role
+</para>
+</remarks>
+</member>
+
+</declaration>

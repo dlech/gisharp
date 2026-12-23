@@ -742,6 +742,17 @@ loads the file into this instance and returns the file's full path in
 <paramref name="fullPath"/>.  If the file could not be loaded then an %error is
 set to either a #GFileError or <see cref="KeyFileError"/>.
 </summary>
+<remarks>
+<para>
+The search algorithm from <see cref="KeyFile.LoadFromDirs(GISharp.Runtime.Filename,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Filename},out GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)"/> is used. If
+<paramref name="file"/> is found, it’s loaded into this instance and its full path is returned in
+<paramref name="fullPath"/>.
+</para>
+<para>
+If the file could not be loaded then either a <see cref="FileError"/> or
+<see cref="KeyFileError"/> is returned.
+</para>
+</remarks>
 <param name="file">
 a relative path to a filename to open and parse
 </param>
@@ -768,8 +779,49 @@ returns the file's full path in <paramref name="fullPath"/>.
 If the file could not be found in any of the <paramref name="searchDirs"/>,
 <see cref="KeyFileError.NotFound"/> is returned. If
 the file is found but the OS returns an error when opening or reading the
-file, a %G_FILE_ERROR is returned. If there is a problem parsing the file, a
-%G_KEY_FILE_ERROR is returned.
+file, a <see cref="FileError"/> is returned. If there is a problem parsing the
+file, a <see cref="KeyFileError"/> is returned.
+</para>
+</remarks>
+<param name="file">
+a relative path to a filename to open and parse
+</param>
+<param name="searchDirs">
+`NULL`-terminated
+   array of directories to search
+</param>
+<param name="fullPath">
+return location for a string
+   containing the full path of the file, or `NULL` to ignore
+</param>
+<param name="flags">
+flags from <see cref="KeyFileFlags"/>
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='KeyFile.LoadFromDirs(GISharp.Runtime.Filename,string[],GISharp.Runtime.Filename,GISharp.Lib.GLib.KeyFileFlags)'>
+<summary>
+Looks for a key file named <paramref name="file"/> in the paths specified in <paramref name="searchDirs"/>,
+loads the file into this instance and returns the file’s full path in <paramref name="fullPath"/>.
+</summary>
+<remarks>
+<para>
+<paramref name="searchDirs"/> are checked in the order listed in the array, with the highest
+priority directory listed first. Within each directory, <paramref name="file"/> is looked for.
+If it’s not found, `-` characters in <paramref name="file"/> are progressively replaced with
+directory separators to search subdirectories of the search directory. If the
+file has not been found after all `-` characters have been replaced, the next
+search directory in <paramref name="searchDirs"/> is checked.
+</para>
+<para>
+If the file could not be found in any of the <paramref name="searchDirs"/>,
+<see cref="KeyFileError.NotFound"/> is returned. If
+the file is found but the OS returns an error when opening or reading the
+file, a <see cref="FileError"/> is returned. If there is a problem parsing the
+file, a <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
 <param name="file">
@@ -797,12 +849,12 @@ Loads a key file into an empty <see cref="KeyFile"/> structure.
 <remarks>
 <para>
 If the OS returns an error when opening or reading the file, a
-%G_FILE_ERROR is returned. If there is a problem parsing the file, a
-%G_KEY_FILE_ERROR is returned.
+<see cref="FileError"/> is returned. If there is a problem parsing the file,
+a <see cref="KeyFileError"/> is returned.
 </para>
 <para>
-This function will never return a <see cref="KeyFileError.NotFound"/> error. If the
-<paramref name="file"/> is not found, %G_FILE_ERROR_NOENT is returned.
+This function will never return a <see cref="KeyFileError.NotFound"/>
+error. If the <paramref name="file"/> is not found, <see cref="FileError.Noent"/> is returned.
 </para>
 </remarks>
 <param name="file">
@@ -862,7 +914,7 @@ On error
 </exception>
 </member>
 
-<member name='KeyFile.SaveToFile(string)'>
+<member name='KeyFile.SaveToFile(GISharp.Runtime.Filename)'>
 <summary>
 Writes the contents of this instance to <paramref name="filename"/> using
 g_file_set_contents(). If you need stricter guarantees about durability of
@@ -1075,6 +1127,34 @@ a <c>null</c>-terminated array of locale string values
 </param>
 </member>
 
+<member name='KeyFile.SetLocaleStringList(string,string,string,string[])'>
+<summary>
+Associates a list of string values for <paramref name="key"/> and <paramref name="locale"/> under
+<paramref name="groupName"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="locale"/> is `C` then the untranslated value is set (since GLib 2.84).
+</para>
+<para>
+If the translation for <paramref name="key"/> cannot be found then it is created.
+</para>
+</remarks>
+<param name="groupName">
+a group name
+</param>
+<param name="key">
+a key
+</param>
+<param name="locale">
+a locale identifier
+</param>
+<param name="list">
+a `NULL`-terminated array of
+   locale string values
+</param>
+</member>
+
 <member name='KeyFile.SetString(string,string,string)'>
 <summary>
 Associates a new string value with <paramref name="key"/> under <paramref name="groupName"/>.
@@ -1108,6 +1188,28 @@ a key
 </param>
 <param name="list">
 an array of string values
+</param>
+</member>
+
+<member name='KeyFile.SetStringList(string,string,string[])'>
+<summary>
+Associates a list of string values for <paramref name="key"/> under <paramref name="groupName"/>.
+</summary>
+<remarks>
+<para>
+If <paramref name="key"/> cannot be found then it is created.
+If <paramref name="groupName"/> cannot be found then it is created.
+</para>
+</remarks>
+<param name="groupName">
+a group name
+</param>
+<param name="key">
+a key
+</param>
+<param name="list">
+an array
+   of string values
 </param>
 </member>
 

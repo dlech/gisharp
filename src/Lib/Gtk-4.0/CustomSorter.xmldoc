@@ -1,0 +1,46 @@
+<declaration>
+
+<member name='CustomSorter.CustomSorter(GISharp.Lib.Gtk.CustomSorterFunc?)'>
+<summary>
+Creates a new `GtkSorter` that works by calling
+<paramref name="sortFunc"/> to compare items.
+</summary>
+<remarks>
+<para>
+If <paramref name="sortFunc"/> is <c>null</c>, all items are considered equal.
+</para>
+</remarks>
+<param name="sortFunc">
+the `GCompareDataFunc` to use for sorting
+</param>
+</member>
+
+<member name='CustomSorter.SetSortFunc(GISharp.Lib.Gtk.CustomSorterFunc?)'>
+<summary>
+Sets (or unsets) the function used for sorting items.
+</summary>
+<remarks>
+<para>
+If <paramref name="sortFunc"/> is <c>null</c>, all items are considered equal.
+</para>
+<para>
+If the sort func changes its sorting behavior,
+<see cref="Sorter.Changed(GISharp.Lib.Gtk.SorterChange)"/> needs to be called.
+</para>
+<para>
+If a previous function was set, its <c>userDestroy</c> will be
+called now.
+</para>
+</remarks>
+<param name="sortFunc">
+function to sort items
+</param>
+</member>
+
+<member name='CustomSorter'>
+<summary>
+Sorts items via a callback function.
+</summary>
+</member>
+
+</declaration>

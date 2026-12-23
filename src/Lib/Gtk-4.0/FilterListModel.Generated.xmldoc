@@ -1,0 +1,108 @@
+<declaration>
+
+<member name='FilterListModel.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='FilterListModel.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='FilterListModel.Filter'>
+<summary>
+Gets the `GtkFilter` currently set on this instance.
+</summary>
+</member>
+
+<member name='FilterListModel.Incremental'>
+<summary>
+Returns whether incremental filtering is enabled.
+</summary>
+<remarks>
+<para>
+See <see cref="FilterListModel.Incremental"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FilterListModel.Model'>
+<summary>
+Gets the model currently filtered or <c>null</c> if none.
+</summary>
+</member>
+
+<member name='FilterListModel.Pending'>
+<summary>
+Returns the number of items that have not been filtered yet.
+</summary>
+<remarks>
+<para>
+You can use this value to check if this instance is busy filtering by
+comparing the return value to 0 or you can compute the percentage
+of the filter remaining by dividing the return value by the total
+number of items in the underlying model:
+</para>
+<para>
+```c
+pending = gtk_filter_list_model_get_pending (self);
+model = gtk_filter_list_model_get_model (self);
+percentage = pending / (double) g_list_model_get_n_items (model);
+```
+</para>
+<para>
+If no filter operation is ongoing - in particular when
+<see cref="FilterListModel.Incremental"/> is <c>false</c> - this
+function returns 0.
+</para>
+</remarks>
+</member>
+
+<member name='FilterListModel.WatchItems'>
+<summary>
+Returns whether watching items is enabled.
+</summary>
+<remarks>
+<para>
+See <see cref="FilterListModel.WatchItems"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FilterListModel.FilterListModel(GISharp.Lib.Gio.IListModel?,GISharp.Lib.Gtk.Filter?)'>
+<summary>
+Creates a new `GtkFilterListModel` that will filter <paramref name="model"/> using the given
+<paramref name="filter"/>.
+</summary>
+<param name="model">
+the model to sort
+</param>
+<param name="filter">
+filter
+</param>
+</member>
+
+<member name='FilterListModel'>
+<summary>
+A list model that filters the elements of another model.
+</summary>
+<remarks>
+<para>
+It hides some elements from the underlying model according to
+criteria given by a `GtkFilter`.
+</para>
+<para>
+The model can be set up to do incremental filtering, so that
+filtering long lists doesn't block the UI. See
+<see cref="FilterListModel.Incremental"/> for details.
+</para>
+<para>
+`GtkFilterListModel` passes through sections from the underlying model.
+</para>
+</remarks>
+</member>
+
+</declaration>

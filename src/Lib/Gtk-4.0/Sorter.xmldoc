@@ -1,0 +1,192 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Sorter.Order'>
+<summary>
+Gets the order that this instance conforms to.
+</summary>
+<remarks>
+<para>
+See <see cref="SorterOrder"/> for details
+of the possible return values.
+</para>
+<para>
+This function is intended to allow optimizations.
+</para>
+</remarks>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted whenever the sorter changed.
+</summary>
+<remarks>
+<para>
+Users of the sorter should then update the sort order
+again via <see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/>.
+</para>
+<para>
+<see cref="SortListModel"/> handles this signal automatically.
+</para>
+<para>
+Depending on the <paramref name="change"/> parameter, it may be possible to update
+the sort order without a full resorting. Refer to the
+<see cref="SorterChange"/> documentation for details.
+</para>
+</remarks>
+<param name="sorter">
+the instance on which the signal was invoked
+</param>
+<param name="change">
+how the sorter changed
+</param>
+</member>
+
+<member name='Sorter.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='Sorter.Changed(GISharp.Lib.Gtk.SorterChange)'>
+<summary>
+Notifies all users of the sorter that it has changed.
+</summary>
+<remarks>
+<para>
+This emits the <see cref="Sorter.ChangedSignal"/> signal. Users
+of the sorter should then update the sort order via
+<see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/>.
+</para>
+<para>
+Depending on the <paramref name="change"/> parameter, it may be possible to
+update the sort order without a full resorting. Refer to
+the <see cref="SorterChange"/> documentation for details.
+</para>
+<para>
+This function is intended for implementers of `GtkSorter`
+subclasses and should not be called from other functions.
+</para>
+</remarks>
+<param name="change">
+How the sorter changed
+</param>
+</member>
+
+<member name='Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)'>
+<summary>
+Compares two given items according to the sort order implemented
+by the sorter.
+</summary>
+<remarks>
+<para>
+Sorters implement a partial order:
+</para>
+<para>
+* It is reflexive, ie a = a
+* It is antisymmetric, ie if a &lt; b and b &lt; a, then a = b
+* It is transitive, ie given any 3 items with a ≤ b and b ≤ c,
+  then a ≤ c
+</para>
+<para>
+The sorter may signal it conforms to additional constraints
+via the return value of <see cref="Sorter.Order"/>.
+</para>
+</remarks>
+<param name="item1">
+first item to compare
+</param>
+<param name="item2">
+second item to compare
+</param>
+<returns>
+<see cref="Ordering.Equal"/> if <paramref name="item1"/> == <paramref name="item2"/>,
+  <see cref="Ordering.Smaller"/> if <paramref name="item1"/> &lt; <paramref name="item2"/>,
+  <see cref="Ordering.Larger"/> if <paramref name="item1"/> &gt; <paramref name="item2"/>
+</returns>
+</member>
+
+<member name='Sorter.DoCompare(GISharp.Lib.GObject.Object?,GISharp.Lib.GObject.Object?)'>
+<summary>
+Compares two given items according to the sort order implemented
+by the sorter.
+</summary>
+<remarks>
+<para>
+Sorters implement a partial order:
+</para>
+<para>
+* It is reflexive, ie a = a
+* It is antisymmetric, ie if a &lt; b and b &lt; a, then a = b
+* It is transitive, ie given any 3 items with a ≤ b and b ≤ c,
+  then a ≤ c
+</para>
+<para>
+The sorter may signal it conforms to additional constraints
+via the return value of <see cref="Sorter.Order"/>.
+</para>
+</remarks>
+<param name="item1">
+first item to compare
+</param>
+<param name="item2">
+second item to compare
+</param>
+<returns>
+<see cref="Ordering.Equal"/> if <paramref name="item1"/> == <paramref name="item2"/>,
+  <see cref="Ordering.Smaller"/> if <paramref name="item1"/> &lt; <paramref name="item2"/>,
+  <see cref="Ordering.Larger"/> if <paramref name="item1"/> &gt; <paramref name="item2"/>
+</returns>
+</member>
+
+<member name='Sorter.DoGetOrder()'>
+<summary>
+Gets the order that this instance conforms to.
+</summary>
+<remarks>
+<para>
+See <see cref="SorterOrder"/> for details
+of the possible return values.
+</para>
+<para>
+This function is intended to allow optimizations.
+</para>
+</remarks>
+<returns>
+The order
+</returns>
+</member>
+
+<member name='Sorter'>
+<summary>
+Describes sorting criteria for a <see cref="SortListModel"/>.
+</summary>
+<remarks>
+<para>
+Its primary user is <see cref="SortListModel"/>
+</para>
+<para>
+The model will use a sorter to determine the order in which
+its items should appear by calling <see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/>
+for pairs of items.
+</para>
+<para>
+Sorters may change their sorting behavior through their lifetime.
+In that case, they will emit the <see cref="Sorter.ChangedSignal"/> signal
+to notify that the sort order is no longer valid and should be updated
+by calling <see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/> again.
+</para>
+<para>
+GTK provides various pre-made sorter implementations for common sorting
+operations. <see cref="ColumnView"/> has built-in support for sorting lists
+via the <see cref="ColumnViewColumn.Sorter"/> property, where the user can
+change the sorting by clicking on list headers.
+</para>
+<para>
+Of course, in particular for large lists, it is also possible to subclass
+`GtkSorter` and provide one's own sorter.
+</para>
+</remarks>
+</member>
+
+</declaration>

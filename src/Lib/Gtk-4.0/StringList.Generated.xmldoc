@@ -1,0 +1,203 @@
+<declaration>
+
+<member name='StringList.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='StringList.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='StringList.StringList(GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Creates a new `GtkStringList` with the given <paramref name="strings"/>.
+</summary>
+<param name="strings">
+The strings to put in the model
+</param>
+</member>
+
+<member name='StringList.StringList(string[]?)'>
+<summary>
+Creates a new `GtkStringList` with the given <paramref name="strings"/>.
+</summary>
+<param name="strings">
+The strings to put in the model
+</param>
+</member>
+
+<member name='StringList.Append(string)'>
+<summary>
+Appends <paramref name="string"/> to this instance.
+</summary>
+<remarks>
+<para>
+The <paramref name="string"/> will be copied. See
+<c>Gtk.StringList.take</c> for a way to avoid that.
+</para>
+</remarks>
+<param name="string">
+the string to insert
+</param>
+</member>
+
+<member name='StringList.Find(string)'>
+<summary>
+Gets the position of the <paramref name="string"/> in this instance.
+</summary>
+<remarks>
+<para>
+If this instance does not contain <paramref name="string"/> item, `G_MAXUINT` is returned.
+</para>
+</remarks>
+<param name="string">
+the string to find
+</param>
+<returns>
+the position of the string
+</returns>
+</member>
+
+<member name='StringList.GetString(uint)'>
+<summary>
+Gets the string that is at <paramref name="position"/> in this instance.
+</summary>
+<remarks>
+<para>
+If this instance does not contain <paramref name="position"/> items, <c>null</c> is returned.
+</para>
+<para>
+This function returns the const char *. To get the
+object wrapping it, use g_list_model_get_item().
+</para>
+</remarks>
+<param name="position">
+the position to get the string for
+</param>
+<returns>
+the string at the given position
+</returns>
+</member>
+
+<member name='StringList.Remove(uint)'>
+<summary>
+Removes the string at <paramref name="position"/> from this instance.
+</summary>
+<remarks>
+<para>
+<paramref name="position"/> must be smaller than the current
+length of the list.
+</para>
+</remarks>
+<param name="position">
+the position of the string that is to be removed
+</param>
+</member>
+
+<member name='StringList.Splice(uint,uint,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Changes this instance by removing <paramref name="nRemovals"/> strings and adding <paramref name="additions"/>
+to it.
+</summary>
+<remarks>
+<para>
+This function is more efficient than <see cref="StringList.Append(string)"/>
+and <see cref="StringList.Remove(uint)"/>, because it only emits the
+::items-changed signal once for the change.
+</para>
+<para>
+This function copies the strings in <paramref name="additions"/>.
+</para>
+<para>
+The parameters <paramref name="position"/> and <paramref name="nRemovals"/> must be correct (ie:
+<paramref name="position"/> + <paramref name="nRemovals"/> must be less than or equal to the length
+of the list at the time this function is called).
+</para>
+</remarks>
+<param name="position">
+the position at which to make the change
+</param>
+<param name="nRemovals">
+the number of strings to remove
+</param>
+<param name="additions">
+The strings to add
+</param>
+</member>
+
+<member name='StringList.Splice(uint,uint,string[]?)'>
+<summary>
+Changes this instance by removing <paramref name="nRemovals"/> strings and adding <paramref name="additions"/>
+to it.
+</summary>
+<remarks>
+<para>
+This function is more efficient than <see cref="StringList.Append(string)"/>
+and <see cref="StringList.Remove(uint)"/>, because it only emits the
+::items-changed signal once for the change.
+</para>
+<para>
+This function copies the strings in <paramref name="additions"/>.
+</para>
+<para>
+The parameters <paramref name="position"/> and <paramref name="nRemovals"/> must be correct (ie:
+<paramref name="position"/> + <paramref name="nRemovals"/> must be less than or equal to the length
+of the list at the time this function is called).
+</para>
+</remarks>
+<param name="position">
+the position at which to make the change
+</param>
+<param name="nRemovals">
+the number of strings to remove
+</param>
+<param name="additions">
+The strings to add
+</param>
+</member>
+
+<member name='StringList'>
+<summary>
+A list model that wraps an array of strings.
+</summary>
+<remarks>
+<para>
+The objects in the model are of type <see cref="StringObject"/> and have
+a "string" property that can be used inside expressions.
+</para>
+<para>
+`GtkStringList` is well-suited for any place where you would
+typically use a `char*[]`, but need a list model.
+</para>
+<para>
+## GtkStringList as GtkBuildable
+</para>
+<para>
+The `GtkStringList` implementation of the `GtkBuildable` interface
+supports adding items directly using the `&lt;items&gt;` element and
+specifying `&lt;item&gt;` elements for each item. Each `&lt;item&gt;` element
+supports the regular translation attributes “translatable”,
+“context” and “comments”.
+</para>
+<para>
+Here is a UI definition fragment specifying a `GtkStringList`
+</para>
+<para>
+```xml
+&lt;object class="GtkStringList"&gt;
+  &lt;items&gt;
+    &lt;item translatable="yes"&gt;Factory&lt;/item&gt;
+    &lt;item translatable="yes"&gt;Home&lt;/item&gt;
+    &lt;item translatable="yes"&gt;Subway&lt;/item&gt;
+  &lt;/items&gt;
+&lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

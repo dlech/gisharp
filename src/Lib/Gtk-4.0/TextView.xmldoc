@@ -635,6 +635,18 @@ the instance on which the signal was invoked
 <seealso cref="ToggleOverwriteSignalHandler"/>
 </member>
 
+<member name='TextView.AddChildAtAnchor(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.TextChildAnchor)'>
+<summary>
+Adds a child widget in the text buffer, at the given <paramref name="anchor"/>.
+</summary>
+<param name="child">
+a `GtkWidget`
+</param>
+<param name="anchor">
+a `GtkTextChildAnchor` in the `GtkTextBuffer` for this instance
+</param>
+</member>
+
 <member name='TextView.AddOverlay(GISharp.Lib.Gtk.Widget,int,int)'>
 <summary>
 Adds <paramref name="child"/> at a fixed coordinate in the `GtkTextView`'s text window.
@@ -642,7 +654,7 @@ Adds <paramref name="child"/> at a fixed coordinate in the `GtkTextView`'s text 
 <remarks>
 <para>
 The <paramref name="xpos"/> and <paramref name="ypos"/> must be in buffer coordinates (see
-<c>Gtk.TextView.get_iter_location</c> to convert to
+<see cref="TextView.GetIterLocation(in GISharp.Lib.Gtk.TextIter,out GISharp.Lib.Gdk.Rectangle)"/> to convert to
 buffer coordinates).
 </para>
 <para>
@@ -777,6 +789,46 @@ a `GtkTextIter`
 </returns>
 </member>
 
+<member name='TextView.GetCursorLocations(GISharp.Lib.Gtk.TextIter?,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Determine the positions of the strong and weak cursors if the
+insertion point is at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The position of each cursor is stored as a zero-width rectangle.
+The strong cursor location is the location where characters of
+the directionality equal to the base direction of the paragraph
+are inserted. The weak cursor location is the location where
+characters of the directionality opposite to the base direction
+of the paragraph are inserted.
+</para>
+<para>
+If <paramref name="iter"/> is <c>null</c>, the actual cursor position is used.
+</para>
+<para>
+Note that if <paramref name="iter"/> happens to be the actual cursor position, and
+there is currently an IM preedit sequence being entered, the
+returned locations will be adjusted to account for the preedit
+cursor’s offset within the preedit sequence.
+</para>
+<para>
+The rectangle position is in buffer coordinates; use
+<see cref="TextView.BufferToWindowCoords(GISharp.Lib.Gtk.TextWindowType,int,int,out int,out int)"/> to convert these
+coordinates to coordinates for one of the windows in the text view.
+</para>
+</remarks>
+<param name="iter">
+a `GtkTextIter`
+</param>
+<param name="strong">
+location to store the strong cursor position
+</param>
+<param name="weak">
+location to store the weak cursor position
+</param>
+</member>
+
 <member name='TextView.GetGutter(GISharp.Lib.Gtk.TextWindowType)'>
 <summary>
 Gets a `GtkWidget` that has previously been set as gutter.
@@ -861,6 +913,25 @@ y position, in buffer coordinates
 </returns>
 </member>
 
+<member name='TextView.GetIterLocation(GISharp.Lib.Gtk.TextIter,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Gets a rectangle which roughly contains the character at <paramref name="iter"/>.
+</summary>
+<remarks>
+<para>
+The rectangle position is in buffer coordinates; use
+<see cref="TextView.BufferToWindowCoords(GISharp.Lib.Gtk.TextWindowType,int,int,out int,out int)"/> to convert these
+coordinates to coordinates for one of the windows in the text view.
+</para>
+</remarks>
+<param name="iter">
+a `GtkTextIter`
+</param>
+<param name="location">
+bounds of the character at <paramref name="iter"/>
+</param>
+</member>
+
 <member name='TextView.GetLineAtY(GISharp.Lib.Gtk.TextIter,int,int)'>
 <summary>
 Gets the `GtkTextIter` at the start of the line containing
@@ -915,7 +986,7 @@ the textview's text contents.
 <remarks>
 <para>
 This allows for more-precise positioning than what is provided by
-<c>Gtk.TextView.get_visible_rect</c> as you can discover what
+<see cref="TextView.GetVisibleRect(out GISharp.Lib.Gdk.Rectangle)"/> as you can discover what
 device pixel is being quantized for text positioning.
 </para>
 <para>
@@ -928,6 +999,22 @@ a location for the X offset
 </param>
 <param name="yOffset">
 a location for the Y offset
+</param>
+</member>
+
+<member name='TextView.GetVisibleRect(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Fills <paramref name="visibleRect"/> with the currently-visible
+region of the buffer, in buffer coordinates.
+</summary>
+<remarks>
+<para>
+Convert to window coordinates with
+<see cref="TextView.BufferToWindowCoords(GISharp.Lib.Gtk.TextWindowType,int,int,out int,out int)"/>.
+</para>
+</remarks>
+<param name="visibleRect">
+rectangle to fill
 </param>
 </member>
 

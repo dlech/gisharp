@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='CustomFilterFunc'>
+<summary>
+User function that is called to determine if the <paramref name="item"/> should be matched.
+</summary>
+<remarks>
+<para>
+If the filter matches the item, this function must return true.
+If the item should be filtered out, false must be returned.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,29 @@
+<declaration>
+
+<member name='ListScrollFlags.None'>
+<summary>
+Don't do anything extra
+</summary>
+</member>
+
+<member name='ListScrollFlags.Focus'>
+<summary>
+Focus the target item
+</summary>
+</member>
+
+<member name='ListScrollFlags.Select'>
+<summary>
+Select the target item and
+  unselect all other items.
+</summary>
+</member>
+
+<member name='ListScrollFlags'>
+<summary>
+List of actions to perform when scrolling to items in
+a list widget.
+</summary>
+</member>
+
+</declaration>

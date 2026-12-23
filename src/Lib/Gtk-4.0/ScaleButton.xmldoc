@@ -109,6 +109,33 @@ a <c>null</c>-terminated
 </param>
 </member>
 
+<member name='ScaleButton.ScaleButton(double,double,double,string[]?)'>
+<summary>
+Creates a `GtkScaleButton`.
+</summary>
+<remarks>
+<para>
+The new scale button has a range between <paramref name="min"/> and <paramref name="max"/>,
+with a stepping of <paramref name="step"/>.
+</para>
+</remarks>
+<param name="min">
+the minimum value of the scale (usually 0)
+</param>
+<param name="max">
+the maximum value of the scale (usually 100)
+</param>
+<param name="step">
+the stepping of value when a scroll-wheel event,
+  or up/down arrow event occurs (usually 2)
+</param>
+<param name="icons">
+a <c>null</c>-terminated
+  array of icon names, or <c>null</c> if you want to set the list
+  later with <see cref="ScaleButton.SetIcons(GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Utf8})"/>
+</param>
+</member>
+
 <member name='PopdownSignalHandler'>
 <summary>
 Emitted to dismiss the popup.
@@ -169,6 +196,15 @@ the new value
 </member>
 
 <member name='ScaleButton.SetIcons(GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;)'>
+<summary>
+Sets the icons to be used by the scale button.
+</summary>
+<param name="icons">
+a <c>null</c>-terminated array of icon names
+</param>
+</member>
+
+<member name='ScaleButton.SetIcons(string[])'>
 <summary>
 Sets the icons to be used by the scale button.
 </summary>

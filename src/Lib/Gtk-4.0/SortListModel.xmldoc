@@ -1,0 +1,125 @@
+<declaration>
+
+<member name='SortListModel.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='SortListModel.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='SortListModel.Incremental'>
+<summary>
+Returns whether incremental sorting is enabled.
+</summary>
+<remarks>
+<para>
+See <see cref="SortListModel.Incremental"/>.
+</para>
+</remarks>
+</member>
+
+<member name='SortListModel.Model'>
+<summary>
+Gets the model currently sorted or <c>null</c> if none.
+</summary>
+</member>
+
+<member name='SortListModel.Pending'>
+<summary>
+Estimates progress of an ongoing sorting operation.
+</summary>
+<remarks>
+<para>
+The estimate is the number of items that would still need to be
+sorted to finish the sorting operation if this was a linear
+algorithm. So this number is not related to how many items are
+already correctly sorted.
+</para>
+<para>
+If you want to estimate the progress, you can use code like this:
+```c
+pending = gtk_sort_list_model_get_pending (self);
+model = gtk_sort_list_model_get_model (self);
+progress = 1.0 - pending / (double) MAX (1, g_list_model_get_n_items (model));
+```
+</para>
+<para>
+If no sort operation is ongoing - in particular when
+<see cref="SortListModel.Incremental"/> is <c>false</c> - this
+function returns 0.
+</para>
+</remarks>
+</member>
+
+<member name='SortListModel.SectionSorter'>
+<summary>
+Gets the section sorter that is used to sort items of this instance into
+sections.
+</summary>
+</member>
+
+<member name='SortListModel.Sorter'>
+<summary>
+Gets the sorter that is used to sort this instance.
+</summary>
+</member>
+
+<member name='SortListModel.SortListModel(GISharp.Lib.Gio.IListModel?,GISharp.Lib.Gtk.Sorter?)'>
+<summary>
+Creates a new sort list model that uses the <paramref name="sorter"/> to sort <paramref name="model"/>.
+</summary>
+<param name="model">
+the model to sort
+</param>
+<param name="sorter">
+the `GtkSorter` to sort <paramref name="model"/> with,
+</param>
+</member>
+
+<member name='SortListModel'>
+<summary>
+A list model that sorts the elements of another model.
+</summary>
+<remarks>
+<para>
+The elements are sorted according to a `GtkSorter`.
+</para>
+<para>
+The model is a stable sort. If two items compare equal according
+to the sorter, the one that appears first in the original model will
+also appear first after sorting.
+</para>
+<para>
+Note that if you change the sorter, the previous order will have no
+influence on the new order. If you want that, consider using a
+`GtkMultiSorter` and appending the previous sorter to it.
+</para>
+<para>
+The model can be set up to do incremental sorting, so that
+sorting long lists doesn't block the UI. See
+<see cref="SortListModel.Incremental"/> for details.
+</para>
+<para>
+`GtkSortListModel` is a generic model and because of that it
+cannot take advantage of any external knowledge when sorting.
+If you run into performance issues with `GtkSortListModel`,
+it is strongly recommended that you write your own sorting list
+model.
+</para>
+<para>
+`GtkSortListModel` allows sorting the items into sections. It
+implements `GtkSectionModel` and when <see cref="SortListModel.SectionSorter"/>
+is set, it will sort all items with that sorter and items comparing
+equal with it will be put into the same section.
+The <see cref="SortListModel.Sorter"/> will then be used to sort items
+inside their sections.
+</para>
+</remarks>
+</member>
+
+</declaration>

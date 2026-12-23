@@ -398,6 +398,35 @@ a list of accelerators in the format
 </param>
 </member>
 
+<member name='Application.SetAccelsForAction(string,string[])'>
+<summary>
+Sets zero or more keyboard accelerators that will trigger the
+given action.
+</summary>
+<remarks>
+<para>
+The first item in <paramref name="accels"/> will be the primary accelerator,
+which may be displayed in the UI.
+</para>
+<para>
+To remove all accelerators for an action, use an empty,
+zero-terminated array for <paramref name="accels"/>.
+</para>
+<para>
+For the <paramref name="detailedActionName"/>, see <see cref="Gio.IAction.ParseDetailedName(string,out string,out GISharp.Lib.GLib.Variant)"/>
+and [Gio.Action.print_detailed_name].
+</para>
+</remarks>
+<param name="detailedActionName">
+a detailed action name, specifying an action
+  and target to associate accelerators with
+</param>
+<param name="accels">
+a list of accelerators in the format
+  understood by <see cref="Accelerator.TryParse(string,out uint,out GISharp.Lib.Gdk.ModifierType)"/>
+</param>
+</member>
+
 <member name='Application.Uninhibit(uint)'>
 <summary>
 Removes an inhibitor that has been previously established.

@@ -442,7 +442,7 @@ The time for a button or touch press to be considered a “long press”.
 </summary>
 <remarks>
 <para>
-See <c>Gtk.GestureLongPress</c>.
+See <see cref="GestureLongPress"/>.
 </para>
 <para>
 The default value is 500.

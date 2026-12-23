@@ -76,6 +76,25 @@ a text string
 </param>
 </member>
 
+<member name='Tooltip.SetTipArea(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Sets the area of the widget, where the contents of this tooltip apply,
+to be <paramref name="rect"/> (in widget coordinates).  This is especially useful for
+properly setting tooltips on `GtkTreeView` rows and cells, `GtkIconViews`,
+etc.
+</summary>
+<remarks>
+<para>
+For setting tooltips on `GtkTreeView`, please refer to the convenience
+functions for this: <see cref="TreeView.SetTooltipRow(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath)"/> and
+<see cref="TreeView.SetTooltipCell(GISharp.Lib.Gtk.Tooltip,GISharp.Lib.Gtk.TreePath,GISharp.Lib.Gtk.TreeViewColumn,GISharp.Lib.Gtk.CellRenderer)"/>.
+</para>
+</remarks>
+<param name="rect">
+a `GdkRectangle`
+</param>
+</member>
+
 <member name='Tooltip'>
 <summary>
 Represents a widget tooltip.

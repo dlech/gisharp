@@ -7,7 +7,7 @@ Creates widgets for the items taken from a `GListModel`.
 <remarks>
 <para>
 This is one of the core concepts of handling list widgets such
-as <see cref="ListView"/> or <c>Gtk.GridView</c>.
+as <see cref="ListView"/> or <see cref="GridView"/>.
 </para>
 <para>
 The `GtkListItemFactory` is tasked with creating widgets for items

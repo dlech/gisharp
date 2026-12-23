@@ -9,6 +9,12 @@ The default widget inside the popover.
 </summary>
 </member>
 
+<member name='Popover.PointingTo'>
+<summary>
+Rectangle in the parent widget that the popover points to.
+</summary>
+</member>
+
 <member name='Popover.Autohide'>
 <summary>
 Returns whether the popover is modal.
@@ -117,6 +123,26 @@ a location for the y_offset
 </param>
 </member>
 
+<member name='Popover.TryGetPointingTo(GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Gets the rectangle that the popover points to.
+</summary>
+<remarks>
+<para>
+If a rectangle to point to has been set, this function will
+return <c>true</c> and fill in <paramref name="rect"/> with such rectangle, otherwise
+it will return <c>false</c> and fill in <paramref name="rect"/> with the parent
+widget coordinates.
+</para>
+</remarks>
+<param name="rect">
+location to store the rectangle
+</param>
+<returns>
+<c>true</c> if a rectangle to point to was set.
+</returns>
+</member>
+
 <member name='Popover.Popdown()'>
 <summary>
 Pops this instance down.
@@ -187,6 +213,20 @@ the y offset to adjust the position by
 </param>
 </member>
 
+<member name='Popover.SetPointingTo(GISharp.Lib.Gdk.Rectangle?)'>
+<summary>
+Sets the rectangle that this instance points to.
+</summary>
+<remarks>
+<para>
+This is in the coordinate space of this instance parent.
+</para>
+</remarks>
+<param name="rect">
+rectangle to point to
+</param>
+</member>
+
 <member name='Popover.DoActivateDefault()'>
 </member>
 
@@ -217,7 +257,7 @@ positioning of the popover.
 The position of a popover relative to the widget it is attached to
 can also be changed with <see cref="Popover.Position"/>. By default,
 it points to the whole widget area, but it can be made to point to
-a specific area using <c>Gtk.Popover.set_pointing_to</c>.
+a specific area using <see cref="Popover.SetPointingTo(System.Nullable{GISharp.Lib.Gdk.Rectangle})"/>.
 </para>
 <para>
 By default, `GtkPopover` performs a grab, in order to ensure input

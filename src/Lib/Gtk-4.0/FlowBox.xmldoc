@@ -52,6 +52,12 @@ Gets the vertical spacing.
 </summary>
 </member>
 
+<member name='FlowBox.SelectedChildren'>
+<summary>
+Creates a list of all selected children.
+</summary>
+</member>
+
 <member name='FlowBox.SelectionMode'>
 <summary>
 Gets the selection mode of this instance.
@@ -85,6 +91,22 @@ the instance on which the signal was invoked
 
 <member name='FlowBox.ActivateCursorChildSignal'>
 <seealso cref="ActivateCursorChildSignalHandler"/>
+</member>
+
+<member name='ChildActivatedSignalHandler'>
+<summary>
+Emitted when a child has been activated by the user.
+</summary>
+<param name="flowBox">
+the instance on which the signal was invoked
+</param>
+<param name="child">
+the child that is activated
+</param>
+</member>
+
+<member name='FlowBox.ChildActivatedSignal'>
+<seealso cref="ChildActivatedSignalHandler"/>
 </member>
 
 <member name='MoveCursorSignalHandler'>
@@ -165,7 +187,7 @@ Emitted when the set of selected children changes.
 <remarks>
 <para>
 Use <c>Gtk.FlowBox.selected_foreach</c> or
-<c>Gtk.FlowBox.get_selected_children</c> to obtain the
+<see cref="FlowBox.SelectedChildren"/> to obtain the
 selected children.
 </para>
 </remarks>
@@ -237,6 +259,42 @@ See also: <see cref="FlowBox.Insert(GISharp.Lib.Gtk.Widget,int)"/>.
 <param name="child">
 the `GtkWidget` to add
 </param>
+</member>
+
+<member name='FlowBox.GetChildAtIndex(int)'>
+<summary>
+Gets the nth child in this instance.
+</summary>
+<param name="idx">
+the position of the child
+</param>
+<returns>
+the child widget, which will
+  always be a `GtkFlowBoxChild` or <c>null</c> in case no child widget
+  with the given index exists.
+</returns>
+</member>
+
+<member name='FlowBox.GetChildAtPos(int,int)'>
+<summary>
+Gets the child in the (<paramref name="x"/>, <paramref name="y"/>) position.
+</summary>
+<remarks>
+<para>
+Both <paramref name="x"/> and <paramref name="y"/> are assumed to be relative to the origin of this instance.
+</para>
+</remarks>
+<param name="x">
+the x coordinate of the child
+</param>
+<param name="y">
+the y coordinate of the child
+</param>
+<returns>
+the child widget, which will
+  always be a `GtkFlowBoxChild` or <c>null</c> in case no child widget
+  exists for the given x and y coordinates.
+</returns>
 </member>
 
 <member name='FlowBox.Insert(GISharp.Lib.Gtk.Widget,int)'>
@@ -333,6 +391,16 @@ mode allows it.
 </summary>
 </member>
 
+<member name='FlowBox.SelectChild(GISharp.Lib.Gtk.FlowBoxChild)'>
+<summary>
+Selects a single child of this instance, if the selection
+mode allows it.
+</summary>
+<param name="child">
+a child of this instance
+</param>
+</member>
+
 <member name='FlowBox.SetHadjustment(GISharp.Lib.Gtk.Adjustment)'>
 <summary>
 Hooks up an adjustment to focus handling in this instance.
@@ -386,6 +454,16 @@ an adjustment which should be adjusted
 Unselect all children of this instance, if the selection
 mode allows it.
 </summary>
+</member>
+
+<member name='FlowBox.UnselectChild(GISharp.Lib.Gtk.FlowBoxChild)'>
+<summary>
+Unselects a single child of this instance, if the selection
+mode allows it.
+</summary>
+<param name="child">
+a child of this instance
+</param>
 </member>
 
 <member name='FlowBox'>

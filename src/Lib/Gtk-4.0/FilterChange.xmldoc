@@ -41,7 +41,7 @@ choice.
 <summary>
 Similar to <see cref="FilterChange.Different"/>,
 but signs that item watches should be recreated. This is used by
-<c>Gtk.FilterListModel</c> to keep the list up-to-date when items
+<see cref="FilterListModel"/> to keep the list up-to-date when items
 change.
 </summary>
 </member>
@@ -50,7 +50,7 @@ change.
 <summary>
 Similar to <see cref="FilterChange.LessStrict"/>,
 but signs that item watches should be recreated. This is used by
-<c>Gtk.FilterListModel</c> to keep the list up-to-date when items
+<see cref="FilterListModel"/> to keep the list up-to-date when items
 change.
 </summary>
 </member>
@@ -59,7 +59,7 @@ change.
 <summary>
 Similar to <see cref="FilterChange.MoreStrict"/>,
 but signs that item watches should be recreated. This is used by
-<c>Gtk.FilterListModel</c> to keep the list up-to-date when items
+<see cref="FilterListModel"/> to keep the list up-to-date when items
 change.
 </summary>
 </member>

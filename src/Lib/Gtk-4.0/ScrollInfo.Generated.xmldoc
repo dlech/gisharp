@@ -1,0 +1,33 @@
+<declaration>
+
+<member name='ScrollInfo.EnableHorizontal'>
+<summary>
+Checks if horizontal scrolling is enabled.
+</summary>
+</member>
+
+<member name='ScrollInfo.EnableVertical'>
+<summary>
+Checks if vertical scrolling is enabled.
+</summary>
+</member>
+
+<member name='ScrollInfo.ScrollInfo()'>
+<summary>
+Creates a new scroll info for scrolling an element into view.
+</summary>
+</member>
+
+<member name='ScrollInfo'>
+<summary>
+Provides detailed information on how a scroll operation should be performed.
+</summary>
+<remarks>
+<para>
+Scrolling functions usually allow passing a `NULL` scroll info which will
+cause the default values to be used and just scroll the element into view.
+</para>
+</remarks>
+</member>
+
+</declaration>

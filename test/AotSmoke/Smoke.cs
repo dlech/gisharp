@@ -172,6 +172,7 @@ public sealed partial class SmokeApp : Application
             Try("list view", ListViewRows);
             Try("dialogs and files", DialogsAndFiles);
             Try("input", Input);
+            Try("list models", ListModels);
             try
             {
                 await Async();
@@ -395,6 +396,40 @@ public sealed partial class SmokeApp : Application
             }
         );
         Check("CallbackAction", action.Activate(default, label, null) && called == label);
+    }
+
+    void ListModels()
+    {
+        static string strings(IListModel model) =>
+            string.Join(
+                ",",
+                Enumerable
+                    .Range(0, (int)model.NItems)
+                    .Select(i => ((StringObject)model.GetItem((uint)i)!).String)
+            );
+
+        var sorter = new CustomSorter(
+            (a, b) => string.CompareOrdinal(((StringObject)a).String, ((StringObject)b).String)
+        );
+        var column = new ColumnViewColumn("Name", new SignalListItemFactory()) { Sorter = sorter };
+        var view = new ColumnView(null);
+        view.AppendColumn(column);
+        var sorted = new SortListModel(new StringList(["b", "c", "a"]), view.Sorter);
+        view.Model = new SingleSelection(sorted);
+        view.SortByColumn(column, SortType.Ascending);
+        Equal("ColumnView sorted", "a,b,c", strings(sorted));
+
+        using var expression = new PropertyExpression(
+            typeof(StringObject).ToGType(),
+            null,
+            "string"
+        );
+        var filter = new StringFilter(new() { Expression = expression, Search = "b" });
+        Equal("StringFilter", "b", strings(new FilterListModel(sorted, filter)));
+        var custom = new CustomFilter(x => ((StringObject)x).String != "b");
+        Equal("CustomFilter", "a,c", strings(new FilterListModel(sorted, custom)));
+        var dropDown = new DropDown(["x", "y"]) { Selected = 1 };
+        Equal("DropDown", "y", (dropDown.SelectedItem as StringObject)?.String);
     }
 
     async Task Async()

@@ -141,6 +141,36 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestValueOfFundamentalType()
+        {
+            // (a GtkExpression isn't an object)
+            var gtype = typeof(StringObject).ToGType();
+            using var expression = new PropertyExpression(gtype, null, "string");
+            var value = new Value(typeof(Expression).ToGType(), expression);
+            using (var got = (PropertyExpression)value.Get()!)
+            {
+                Assert.That(got.UnsafeHandle, Is.EqualTo(expression.UnsafeHandle));
+                Assert.That(got.Pspec.Name.ToString(), Is.EqualTo("string"));
+            }
+            value.Set(null);
+            Assert.That(value.Get(), Is.Null);
+            value.Set(expression);
+            Assert.That(value.Get(), Is.Not.Null);
+            Assert.That(() => value.Set("text"), Throws.InstanceOf<GTypeException>());
+            Assert.That(
+                () => value.Set(StringType.GetProperty()),
+                Throws.ArgumentException.With.Message.Contains("GParamString")
+            );
+            value.Unset();
+        }
+
+        static class StringType
+        {
+            public static ParamSpec GetProperty() =>
+                ((ObjectClass)new Label("").GetTypeClass()).FindProperty("label")!;
+        }
+
+        [Test]
         public void TestEmitWithDeclaredTypes()
         {
             var label = new Label(null);

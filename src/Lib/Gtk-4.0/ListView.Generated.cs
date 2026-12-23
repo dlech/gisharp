@@ -829,6 +829,64 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Scrolls to the item at the given position and performs the actions
+        /// specified in @flags.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function works no matter if the listview is shown or focused.
+        /// If it isn't, then the changes will take effect once that happens.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a listview
+        /// </param>
+        /// <param name="pos">
+        /// position of the item. Must be less than the number of
+        ///   items in the view.
+        /// </param>
+        /// <param name="flags">
+        /// actions to perform
+        /// </param>
+        /// <param name="scroll">
+        /// details of how to perform
+        ///   the scroll operation or %NULL to scroll into view
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("4.12")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_list_view_scroll_to(
+        /* <type name="ListView" type="GtkListView*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListView.UnmanagedStruct* self,
+        /* <type name="guint" type="guint" /> */
+        /* transfer-ownership:none direction:in */
+        uint pos,
+        /* <type name="ListScrollFlags" type="GtkListScrollFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListScrollFlags flags,
+        /* <type name="ScrollInfo" type="GtkScrollInfo*" is-pointer="1" /> */
+        /* transfer-ownership:full nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gtk.ScrollInfo.UnmanagedStruct* scroll);
+        partial void CheckScrollToArgs(uint pos, GISharp.Lib.Gtk.ListScrollFlags flags, GISharp.Lib.Gtk.ScrollInfo? scroll);
+
+        /// <include file="ListView.xmldoc" path="declaration/member[@name='ListView.ScrollTo(uint,GISharp.Lib.Gtk.ListScrollFlags,GISharp.Lib.Gtk.ScrollInfo?)']/*" />
+        [GISharp.Runtime.SinceAttribute("4.12")]
+        public void ScrollTo(uint pos, GISharp.Lib.Gtk.ListScrollFlags flags, GISharp.Lib.Gtk.ScrollInfo? scroll)
+        {
+            CheckScrollToArgs(pos, flags, scroll);
+            var self_ = (GISharp.Lib.Gtk.ListView.UnmanagedStruct*)UnsafeHandle;
+            var pos_ = (uint)pos;
+            var flags_ = (GISharp.Lib.Gtk.ListScrollFlags)flags;
+            var scroll_ = (GISharp.Lib.Gtk.ScrollInfo.UnmanagedStruct*)(scroll?.Take() ?? System.IntPtr.Zero);
+            gtk_list_view_scroll_to(self_, pos_, flags_, scroll_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(scroll);
+        }
+
+        /// <summary>
         /// Sets whether selections can be changed by dragging with the mouse.
         /// </summary>
         /// <param name="self">

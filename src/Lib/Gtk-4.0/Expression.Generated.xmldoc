@@ -1,0 +1,256 @@
+<declaration>
+
+<member name='Expression.ValueType'>
+<summary>
+Gets the `GType` that this expression evaluates to.
+</summary>
+<remarks>
+<para>
+This type is constant and will not change over the lifetime
+of this expression.
+</para>
+</remarks>
+</member>
+
+<member name='Expression.IsStatic'>
+<summary>
+Checks if the expression is static.
+</summary>
+<remarks>
+<para>
+A static expression will never change its result when
+<c>Gtk.Expression.evaluate</c> is called on it with the same arguments.
+</para>
+<para>
+That means a call to <c>Gtk.Expression.watch</c> is not necessary because
+it will never trigger a notify.
+</para>
+</remarks>
+</member>
+
+<member name='Expression'>
+<summary>
+Provides a way to describe references to values.
+</summary>
+<remarks>
+<para>
+An important aspect of expressions is that the value can be obtained
+from a source that is several steps away. For example, an expression
+may describe ‘the value of property A of `object1`, which is itself the
+value of a property of `object2`’. And `object1` may not even exist yet
+at the time that the expression is created. This is contrast to `GObject`
+property bindings, which can only create direct connections between
+the properties of two objects that must both exist for the duration
+of the binding.
+</para>
+<para>
+An expression needs to be "evaluated" to obtain the value that it currently
+refers to. An evaluation always happens in the context of a current object
+called `this` (it mirrors the behavior of object-oriented languages),
+which may or may not influence the result of the evaluation. Use
+<c>Gtk.Expression.evaluate</c> for evaluating an expression.
+</para>
+<para>
+Various methods for defining expressions exist, from simple constants via
+<c>Gtk.ConstantExpression.new</c> to looking up properties in a `GObject`
+(even recursively) via <see cref="PropertyExpression.PropertyExpression(GISharp.Runtime.GType,GISharp.Lib.Gtk.Expression,string)"/> or providing
+custom functions to transform and combine expressions via
+<c>Gtk.ClosureExpression.new</c>.
+</para>
+<para>
+Here is an example of a complex expression:
+</para>
+<para>
+```c
+  color_expr = gtk_property_expression_new (GTK_TYPE_LIST_ITEM,
+                                            NULL, "item");
+  expression = gtk_property_expression_new (GTK_TYPE_COLOR,
+                                            color_expr, "name");
+```
+</para>
+<para>
+when evaluated with `this` being a `GtkListItem`, it will obtain the
+"item" property from the `GtkListItem`, and then obtain the "name" property
+from the resulting object (which is assumed to be of type `GTK_TYPE_COLOR`).
+</para>
+<para>
+A more concise way to describe this would be
+</para>
+<para>
+```
+  this-&gt;item-&gt;name
+```
+</para>
+<para>
+The most likely place where you will encounter expressions is in the context
+of list models and list widgets using them. For example, `GtkDropDown` is
+evaluating a `GtkExpression` to obtain strings from the items in its model
+that it can then use to match against the contents of its search entry.
+`GtkStringFilter` is using a `GtkExpression` for similar reasons.
+</para>
+<para>
+By default, expressions are not paying attention to changes and evaluation is
+just a snapshot of the current state at a given time. To get informed about
+changes, an expression needs to be "watched" via a <c>Gtk.ExpressionWatch</c>,
+which will cause a callback to be called whenever the value of the expression may
+have changed; <c>Gtk.Expression.watch</c> starts watching an expression, and
+<c>Gtk.ExpressionWatch.unwatch</c> stops.
+</para>
+<para>
+Watches can be created for automatically updating the property of an object,
+similar to GObject's `GBinding` mechanism, by using <c>Gtk.Expression.bind</c>.
+</para>
+<para>
+## GtkExpression in GObject properties
+</para>
+<para>
+In order to use a `GtkExpression` as a `GObject` property, you must use the
+<c>Gtk.param_spec_expression</c> when creating a `GParamSpec` to install in the
+`GObject` class being defined; for instance:
+</para>
+<para>
+```c
+obj_props[PROP_EXPRESSION] =
+  gtk_param_spec_expression ("expression",
+                             "Expression",
+                             "The expression used by the widget",
+                             G_PARAM_READWRITE |
+                             G_PARAM_STATIC_STRINGS |
+                             G_PARAM_EXPLICIT_NOTIFY);
+```
+</para>
+<para>
+When implementing the `GObjectClass.set_property` and `GObjectClass.get_property`
+virtual functions, you must use <c>Gtk.value_get_expression</c>, to retrieve the
+stored `GtkExpression` from the `GValue` container, and <c>Gtk.value_set_expression</c>,
+to store the `GtkExpression` into the `GValue`; for instance:
+</para>
+<para>
+```c
+  // in set_property()...
+  case PROP_EXPRESSION:
+    foo_widget_set_expression (foo, gtk_value_get_expression (value));
+    break;
+</para>
+<para>
+  // in get_property()...
+  case PROP_EXPRESSION:
+    gtk_value_set_expression (value, foo-&gt;expression);
+    break;
+```
+</para>
+<para>
+## GtkExpression in .ui files
+</para>
+<para>
+`GtkBuilder` has support for creating expressions. The syntax here can be used where
+a `GtkExpression` object is needed like in a `&lt;property&gt;` tag for an expression
+property, or in a `&lt;binding name="property"&gt;` tag to bind a property to an expression.
+</para>
+<para>
+To create a property expression, use the `&lt;lookup&gt;` element. It can have a `type`
+attribute to specify the object type, and a `name` attribute to specify the property
+to look up. The content of `&lt;lookup&gt;` can either be a string that specifies the name
+of the object to use, an element specifying an expression to provide an object, or
+empty to use the `this` object.
+</para>
+<para>
+Example:
+</para>
+<para>
+```xml
+  &lt;lookup name='search'&gt;string_filter&lt;/lookup&gt;
+```
+</para>
+<para>
+Since the `&lt;lookup&gt;` element creates an expression and its element content can
+itself be an expression, this means that `&lt;lookup&gt;` tags can also be nested.
+This is a common idiom when dealing with `GtkListItem`s. See
+<c>Gtk.BuilderListItemFactory</c> for an example of this technique.
+</para>
+<para>
+To create a constant expression, use the `&lt;constant&gt;` element. If the type attribute
+is specified, the element content is interpreted as a value of that type, and the
+initial attribute can be specified to get the initial value for that type. Otherwise,
+it is assumed to be an object. For instance:
+</para>
+<para>
+```xml
+  &lt;constant&gt;string_filter&lt;/constant&gt;
+  &lt;constant type='gchararray'&gt;Hello, world&lt;/constant&gt;
+  &lt;constant type='gchararray' initial='true' /&gt; &lt;!-- NULL --&gt;
+```
+</para>
+<para>
+String (`type='gchararray'`) constants can be marked for translation with the
+`translatable=` attribute, and will then be looked up in the
+<see cref="Builder.TranslationDomain"/> when the expression is constructed.
+</para>
+<para>
+```xml
+  &lt;constant type='gchararray' translatable='yes'&gt;I'm translatable!&lt;/constant&gt;
+```
+</para>
+<para>
+As with other translatable strings in <see cref="Builder"/>, constants can
+also have a context and/or translation comment:
+</para>
+<para>
+```xml
+  &lt;constant type='gchararray'
+            translatable='yes'
+            context='example'
+            comments='A sample string'&gt;I'm translatable!&lt;/constant&gt;
+```
+</para>
+<para>
+To create a closure expression, use the `&lt;closure&gt;` element. The `function`
+attribute specifies what function to use for the closure, and the `type`
+attribute specifies its return type. The content of the element contains the
+expressions for the parameters. For instance:
+</para>
+<para>
+```xml
+  &lt;closure type='gchararray' function='combine_args_somehow'&gt;
+    &lt;constant type='gchararray'&gt;File size:&lt;/constant&gt;
+    &lt;lookup type='GFile' name='size'&gt;myfile&lt;/lookup&gt;
+  &lt;/closure&gt;
+```
+</para>
+<para>
+If an expression can fail, a `&lt;try&gt;` element can be used to provide fallbacks.
+The expressions are tried from top to bottom until one of them succeeds.
+If none of the expressions succeed, the expression fails as normal:
+</para>
+<para>
+```xml
+  &lt;try&gt;
+    &lt;lookup type='GtkWindow' name='title'&gt;
+      &lt;lookup type='GtkLabel' name='root'&gt;&lt;/lookup&gt;
+    &lt;/lookup&gt;
+    &lt;constant type='gchararray'&gt;Hello World&lt;/constant&gt;
+  &lt;/try&gt;
+```
+</para>
+<para>
+To create a property binding, use the `&lt;binding&gt;` element in place of where a
+`&lt;property&gt;` tag would ordinarily be used. The `name` and `object` attributes are
+supported. The `name` attribute is required, and pertains to the applicable property
+name. The `object` attribute is optional. If provided, it will use the specified object
+as the `this` object when the expression is evaluated. Here is an example in which the
+`label` property of a `GtkLabel` is bound to the `string` property of another arbitrary
+object:
+</para>
+<para>
+```xml
+  &lt;object class='GtkLabel'&gt;
+    &lt;binding name='label'&gt;
+      &lt;lookup name='string'&gt;some_other_object&lt;/lookup&gt;
+    &lt;/binding&gt;
+  &lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

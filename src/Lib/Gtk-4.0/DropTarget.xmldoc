@@ -323,7 +323,7 @@ my_widget_init (MyWidget *self)
 <para>
 However, `GtkDropTarget` is ultimately modeled in a synchronous way
 and only supports data transferred via `GType`. If you want full control
-over an ongoing drop, the <c>Gtk.DropTargetAsync</c> object gives you
+over an ongoing drop, the <see cref="DropTargetAsync"/> object gives you
 this ability.
 </para>
 <para>

@@ -88,6 +88,23 @@ a <c>null</c>-terminated array of mime types
 </param>
 </member>
 
+<member name='FileFilter.AddMimeTypes(string[])'>
+<summary>
+Adds a rule allowing a given array of mime types.
+It can for example be used with
+[Gly.Loader.get_mime_types](https://gnome.pages.gitlab.gnome.org/glycin/libglycin/type_func.Loader.get_mime_types.html).
+</summary>
+<remarks>
+<para>
+This is equivalent to calling <see cref="FileFilter.AddMimeType(string)"/>
+for all the supported mime types.
+</para>
+</remarks>
+<param name="mimeTypes">
+a <c>null</c>-terminated array of mime types
+</param>
+</member>
+
 <member name='FileFilter.AddPattern(string)'>
 <summary>
 Adds a rule allowing a shell style glob pattern.
@@ -173,7 +190,7 @@ subtype of a mime type, so you can e.g. filter for image/\*.
 <para>
 Normally, file filters are used by adding them to a file chooser
 (see <see cref="FileDialog.Filters"/>), but it is also possible to
-manually use a file filter on any <c>Gtk.FilterListModel</c> containing
+manually use a file filter on any <see cref="FilterListModel"/> containing
 `GFileInfo` objects.
 </para>
 <para>

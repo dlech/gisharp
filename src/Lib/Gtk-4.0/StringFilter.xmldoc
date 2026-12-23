@@ -1,0 +1,75 @@
+<declaration>
+
+<member name='StringFilter.Expression'>
+<summary>
+Gets the expression that the string filter uses to
+obtain strings from items.
+</summary>
+</member>
+
+<member name='StringFilter.IgnoreCase'>
+<summary>
+Returns whether the filter ignores case differences.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='StringFilter.MatchMode'>
+<summary>
+Returns the match mode that the filter is using.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="StringFilterMatchMode.Substring"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StringFilter.Search'>
+<summary>
+Gets the search term.
+</summary>
+</member>
+
+<member name='StringFilter.StringFilter(GISharp.Lib.Gtk.Expression?)'>
+<summary>
+Creates a new string filter.
+</summary>
+<remarks>
+<para>
+You will want to set up the filter by providing a string to search for
+and by providing a property to look up on the item.
+</para>
+</remarks>
+<param name="expression">
+the expression to evaluate
+</param>
+</member>
+
+<member name='StringFilter'>
+<summary>
+Determines whether to include items by comparing strings to a fixed search term.
+</summary>
+<remarks>
+<para>
+The strings are obtained from the items by evaluating an expression
+set with <see cref="StringFilter.Expression"/>, and they are
+compared against a search term set with <see cref="StringFilter.Search"/>.
+</para>
+<para>
+`GtkStringFilter` has several different modes of comparison - it
+can match the whole string, just a prefix, or any substring. Use
+<see cref="StringFilter.MatchMode"/> choose a mode.
+</para>
+<para>
+It is also possible to make case-insensitive comparisons, with
+<see cref="StringFilter.IgnoreCase"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

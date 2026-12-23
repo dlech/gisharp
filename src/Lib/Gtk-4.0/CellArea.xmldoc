@@ -47,6 +47,33 @@ after applying new attributes to this instance.
 </summary>
 </member>
 
+<member name='AddEditableSignalHandler'>
+<summary>
+Indicates that editing has started on <paramref name="renderer"/> and that <paramref name="editable"/>
+should be added to the owning cell-layouting widget at this instance.
+</summary>
+<param name="cellArea">
+the instance on which the signal was invoked
+</param>
+<param name="renderer">
+the `GtkCellRenderer` that started the edited
+</param>
+<param name="editable">
+the `GtkCellEditable` widget to add
+</param>
+<param name="area">
+the `GtkWidget` relative `GdkRectangle` coordinates
+            where <paramref name="editable"/> should be added
+</param>
+<param name="path">
+the `GtkTreePath` string this edit was initiated for
+</param>
+</member>
+
+<member name='CellArea.AddEditableSignal'>
+<seealso cref="AddEditableSignalHandler"/>
+</member>
+
 <member name='ApplyAttributesSignalHandler'>
 <summary>
 This signal is emitted whenever applying attributes to <c>area</c> from <paramref name="model"/>
@@ -119,6 +146,33 @@ the `GtkCellEditable` widget to remove
 
 <member name='CellArea.RemoveEditableSignal'>
 <seealso cref="RemoveEditableSignalHandler"/>
+</member>
+
+<member name='CellArea.Activate(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState,bool)'>
+<summary>
+Activates this instance, usually by activating the currently focused
+cell, however some subclasses which embed widgets in the area
+can also activate a widget if it currently has the focus.
+</summary>
+<param name="context">
+the `GtkCellArea`Context in context with the current row data
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering on
+</param>
+<param name="cellArea">
+the size and location of this instance relative to <paramref name="widget"/>’s allocation
+</param>
+<param name="flags">
+the `GtkCellRenderer`State flags for this instance for this row of data.
+</param>
+<param name="editOnly">
+if <c>true</c> then only cell renderers that are <see cref="CellRendererMode.Editable"/>
+            will be activated.
+</param>
+<returns>
+Whether this instance was successfully activated.
+</returns>
 </member>
 
 <member name='CellArea.Add(GISharp.Lib.Gtk.CellRenderer)'>
@@ -315,6 +369,81 @@ the `GtkCellCallback` to call
 </param>
 </member>
 
+<member name='CellArea.ForeachAlloc(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellAllocCallback)'>
+<summary>
+Calls <paramref name="callback"/> for every `GtkCellRenderer` in this instance with the
+allocated rectangle inside <paramref name="cellArea"/>.
+</summary>
+<param name="context">
+the `GtkCellArea`Context for this row of data.
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering to
+</param>
+<param name="cellArea">
+the <paramref name="widget"/> relative coordinates and size for this instance
+</param>
+<param name="backgroundArea">
+the <paramref name="widget"/> relative coordinates of the background area
+</param>
+<param name="callback">
+the `GtkCellAllocCallback` to call
+</param>
+</member>
+
+<member name='CellArea.GetCellAllocation(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Derives the allocation of <paramref name="renderer"/> inside this instance if this instance
+were to be rendered in <paramref name="cellArea"/>.
+</summary>
+<param name="context">
+the `GtkCellArea`Context used to hold sizes for this instance.
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering on
+</param>
+<param name="renderer">
+the `GtkCellRenderer` to get the allocation for
+</param>
+<param name="cellArea">
+the whole allocated area for this instance in <paramref name="widget"/>
+            for this row
+</param>
+<param name="allocation">
+where to store the allocation for <paramref name="renderer"/>
+</param>
+</member>
+
+<member name='CellArea.GetCellAtPosition(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,int,int,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+Gets the `GtkCellRenderer` at <paramref name="x"/> and <paramref name="y"/> coordinates inside this instance and optionally
+returns the full cell allocation for it inside <paramref name="cellArea"/>.
+</summary>
+<param name="context">
+the `GtkCellArea`Context used to hold sizes for this instance.
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering on
+</param>
+<param name="cellArea">
+the whole allocated area for this instance in <paramref name="widget"/>
+  for this row
+</param>
+<param name="x">
+the x position
+</param>
+<param name="y">
+the y position
+</param>
+<param name="allocArea">
+where to store the inner allocated area of the
+  returned cell renderer
+</param>
+<returns>
+the `GtkCellRenderer` at <paramref name="x"/> and <paramref name="y"/>.
+</returns>
+</member>
+
 <member name='CellArea.GetFocusFromSibling(GISharp.Lib.Gtk.CellRenderer)'>
 <summary>
 Gets the `GtkCellRenderer` which is expected to be focusable
@@ -492,6 +621,24 @@ the `GtkCellRenderer` to check
 </returns>
 </member>
 
+<member name='CellArea.InnerCellArea(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle)'>
+<summary>
+This is a convenience function for `GtkCellArea` implementations
+to get the inner area where a given `GtkCellRenderer` will be
+rendered. It removes any padding previously added by <see cref="CellArea.RequestRenderer(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.Orientation,GISharp.Lib.Gtk.Widget,int,out int,out int)"/>.
+</summary>
+<param name="widget">
+the `GtkWidget` that this instance is rendering onto
+</param>
+<param name="cellArea">
+the <paramref name="widget"/> relative coordinates where one of this instance’s cells
+            is to be placed
+</param>
+<param name="innerArea">
+the return location for the inner cell area
+</param>
+</member>
+
 <member name='CellArea.IsFocusSibling(GISharp.Lib.Gtk.CellRenderer,GISharp.Lib.Gtk.CellRenderer)'>
 <summary>
 Returns whether <paramref name="sibling"/> is one of <paramref name="renderer"/>’s focus siblings
@@ -534,7 +681,7 @@ the `GtkCellRenderer` to remove from <paramref name="renderer"/>’s focus area
 <summary>
 This is a convenience function for `GtkCellArea` implementations
 to request size for cell renderers. It’s important to use this
-function to request size and then use gtk_cell_area_inner_cell_area()
+function to request size and then use <see cref="CellArea.InnerCellArea(GISharp.Lib.Gtk.Widget,in GISharp.Lib.Gdk.Rectangle,out GISharp.Lib.Gdk.Rectangle)"/>
 at render and event time since this function will add padding
 around the cell for focus painting.
 </summary>
@@ -559,6 +706,34 @@ location to store the natural size
 </param>
 </member>
 
+<member name='CellArea.Snapshot(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState,bool)'>
+<summary>
+Snapshots this instance’s cells according to this instance’s layout onto at
+the given coordinates.
+</summary>
+<param name="context">
+the `GtkCellArea`Context for this row of data.
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering to
+</param>
+<param name="snapshot">
+the `GtkSnapshot` to draw to
+</param>
+<param name="backgroundArea">
+the <paramref name="widget"/> relative coordinates for this instance’s background
+</param>
+<param name="cellArea">
+the <paramref name="widget"/> relative coordinates for this instance
+</param>
+<param name="flags">
+the `GtkCellRenderer`State for this instance in this row.
+</param>
+<param name="paintFocus">
+whether this instance should paint focus on focused cells for focused rows or not.
+</param>
+</member>
+
 <member name='CellArea.StopEditing(bool)'>
 <summary>
 Explicitly stops the editing of the currently edited cell.
@@ -577,6 +752,33 @@ See <see cref="CellArea.EditedCell"/> and <see cref="CellArea.EditWidget"/>.
 <param name="canceled">
 whether editing was canceled.
 </param>
+</member>
+
+<member name='CellArea.DoActivate(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState,bool)'>
+<summary>
+Activates this instance, usually by activating the currently focused
+cell, however some subclasses which embed widgets in the area
+can also activate a widget if it currently has the focus.
+</summary>
+<param name="context">
+the `GtkCellArea`Context in context with the current row data
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering on
+</param>
+<param name="cellArea">
+the size and location of this instance relative to <paramref name="widget"/>’s allocation
+</param>
+<param name="flags">
+the `GtkCellRenderer`State flags for this instance for this row of data.
+</param>
+<param name="editOnly">
+if <c>true</c> then only cell renderers that are <see cref="CellRendererMode.Editable"/>
+            will be activated.
+</param>
+<returns>
+Whether this instance was successfully activated.
+</returns>
 </member>
 
 <member name='CellArea.DoAdd(GISharp.Lib.Gtk.CellRenderer)'>
@@ -674,6 +876,28 @@ Calls <paramref name="callback"/> for every `GtkCellRenderer` in this instance.
 </summary>
 <param name="callback">
 the `GtkCellCallback` to call
+</param>
+</member>
+
+<member name='CellArea.DoForeachAlloc(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellAllocCallback)'>
+<summary>
+Calls <paramref name="callback"/> for every `GtkCellRenderer` in this instance with the
+allocated rectangle inside <paramref name="cellArea"/>.
+</summary>
+<param name="context">
+the `GtkCellArea`Context for this row of data.
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering to
+</param>
+<param name="cellArea">
+the <paramref name="widget"/> relative coordinates and size for this instance
+</param>
+<param name="backgroundArea">
+the <paramref name="widget"/> relative coordinates of the background area
+</param>
+<param name="callback">
+the `GtkCellAllocCallback` to call
 </param>
 </member>
 
@@ -849,6 +1073,34 @@ This should be implemented to handle changes in child
   cell properties for a given `GtkCellRenderer` that were previously
   installed on the `GtkCellAreaClass` with <see cref="CellAreaClass.InstallCellProperty(uint,GISharp.Lib.GObject.ParamSpec)"/>.
 </summary>
+</member>
+
+<member name='CellArea.DoSnapshot(GISharp.Lib.Gtk.CellAreaContext,GISharp.Lib.Gtk.Widget,GISharp.Lib.Gtk.Snapshot,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gdk.Rectangle,GISharp.Lib.Gtk.CellRendererState,bool)'>
+<summary>
+Snapshots this instance’s cells according to this instance’s layout onto at
+the given coordinates.
+</summary>
+<param name="context">
+the `GtkCellArea`Context for this row of data.
+</param>
+<param name="widget">
+the `GtkWidget` that this instance is rendering to
+</param>
+<param name="snapshot">
+the `GtkSnapshot` to draw to
+</param>
+<param name="backgroundArea">
+the <paramref name="widget"/> relative coordinates for this instance’s background
+</param>
+<param name="cellArea">
+the <paramref name="widget"/> relative coordinates for this instance
+</param>
+<param name="flags">
+the `GtkCellRenderer`State for this instance in this row.
+</param>
+<param name="paintFocus">
+whether this instance should paint focus on focused cells for focused rows or not.
+</param>
 </member>
 
 <member name='CellArea'>
@@ -1109,7 +1361,7 @@ API as they come in. Usually `GtkCellArea` is only interested in
 button events, however some customized derived areas can be implemented
 who are interested in handling other events. Handling an event can
 trigger the <see cref="CellArea.FocusChangedSignal"/> signal to fire; as well
-as <c>Gtk.CellArea::add-editable</c> in the case that an editable cell
+as <see cref="CellArea.AddEditableSignal"/> in the case that an editable cell
 was clicked and needs to start editing. You can call
 <see cref="CellArea.StopEditing(bool)"/> at any time to cancel any cell editing
 that is currently in progress.

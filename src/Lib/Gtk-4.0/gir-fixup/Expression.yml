@@ -1,5 +1,7 @@
 # Expression
 
+# (bind and watch need GtkExpressionWatch, which isn't bound)
+
 # (written by hand)
 - !set-attribute
   name: gs:custom-default-constructor

@@ -147,6 +147,21 @@ the values of each property to get
 </param>
 </member>
 
+<member name='Object.GetProperties(string[],System.ReadOnlySpan&lt;GISharp.Lib.GObject.Value&gt;)'>
+<summary>
+Gets the length of <paramref name="names"/> properties for this instance.
+Obtained properties will be set to <paramref name="values"/>. All properties must be valid.
+Warnings will be emitted and undefined behaviour may result if invalid
+properties are passed in.
+</summary>
+<param name="names">
+the names of each property to get
+</param>
+<param name="values">
+the values of each property to get
+</param>
+</member>
+
 <member name='Object.Notify(string)'>
 <summary>
 Emits a "notify" signal for the property <paramref name="propertyName"/> on this instance.

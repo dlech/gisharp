@@ -9,13 +9,13 @@ A partial order. Any `GtkOrdering` is possible.
 <member name='SorterOrder.None'>
 <summary>
 No order, all elements are considered equal.
-  gtk_sorter_compare() will only return <see cref="Ordering.Equal"/>.
+  <see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/> will only return <see cref="Ordering.Equal"/>.
 </summary>
 </member>
 
 <member name='SorterOrder.Total'>
 <summary>
-A total order. gtk_sorter_compare() will only
+A total order. <see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/> will only
   return <see cref="Ordering.Equal"/> if an item is compared with itself. Two
   different items will never cause this value to be returned.
 </summary>

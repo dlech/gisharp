@@ -1,0 +1,49 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Compare'>
+<summary>
+Compare two items. See <see cref="Sorter.Compare(GISharp.Lib.GObject.Object,GISharp.Lib.GObject.Object)"/> for details.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GetOrder'>
+<summary>
+Get the `GtkSorderOrder` that applies to the current sorter.
+  If unimplemented, it returns <see cref="SorterOrder.Partial"/>.
+</summary>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved4'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved5'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved6'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved7'>
+</member>
+
+<member name='UnmanagedStruct.GtkReserved8'>
+</member>
+
+<member name='SorterClass'>
+<summary>
+The virtual table for `GtkSorter`.
+</summary>
+</member>
+
+</declaration>

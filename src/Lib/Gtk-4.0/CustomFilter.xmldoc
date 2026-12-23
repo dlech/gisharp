@@ -1,0 +1,49 @@
+<declaration>
+
+<member name='CustomFilter.CustomFilter(GISharp.Lib.Gtk.CustomFilterFunc?)'>
+<summary>
+Creates a new filter using the given function to filter items.
+</summary>
+<remarks>
+<para>
+If <paramref name="matchFunc"/> is `NULL`, the filter matches all items.
+</para>
+<para>
+If the filter func changes its filtering behavior,
+<see cref="Filter.Changed(GISharp.Lib.Gtk.FilterChange)"/> needs to be called.
+</para>
+</remarks>
+<param name="matchFunc">
+function to filter items
+</param>
+</member>
+
+<member name='CustomFilter.SetFilterFunc(GISharp.Lib.Gtk.CustomFilterFunc?)'>
+<summary>
+Sets the function used for filtering items.
+</summary>
+<remarks>
+<para>
+If <paramref name="matchFunc"/> is `NULL`, the filter matches all items.
+</para>
+<para>
+If the filter func changes its filtering behavior,
+<see cref="Filter.Changed(GISharp.Lib.Gtk.FilterChange)"/> needs to be called.
+</para>
+<para>
+If a previous function was set, its <c>userDestroy</c>
+will be called.
+</para>
+</remarks>
+<param name="matchFunc">
+function to filter items
+</param>
+</member>
+
+<member name='CustomFilter'>
+<summary>
+Determines whether to include items with a callback.
+</summary>
+</member>
+
+</declaration>

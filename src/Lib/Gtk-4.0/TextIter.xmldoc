@@ -80,6 +80,18 @@ including the paragraph delimiters.
 </summary>
 </member>
 
+<member name='TextIter.ChildAnchor'>
+<summary>
+If the location at this instance contains a child anchor, the
+anchor is returned.
+</summary>
+<remarks>
+<para>
+Otherwise, <c>null</c> is returned.
+</para>
+</remarks>
+</member>
+
 <member name='TextIter.Line'>
 <summary>
 Returns the line number containing the iterator.

@@ -94,6 +94,30 @@ position of item to activate
 <seealso cref="ActivateSignalHandler"/>
 </member>
 
+<member name='ListView.ScrollTo(uint,GISharp.Lib.Gtk.ListScrollFlags,GISharp.Lib.Gtk.ScrollInfo?)'>
+<summary>
+Scrolls to the item at the given position and performs the actions
+specified in <paramref name="flags"/>.
+</summary>
+<remarks>
+<para>
+This function works no matter if the listview is shown or focused.
+If it isn't, then the changes will take effect once that happens.
+</para>
+</remarks>
+<param name="pos">
+position of the item. Must be less than the number of
+  items in the view.
+</param>
+<param name="flags">
+actions to perform
+</param>
+<param name="scroll">
+details of how to perform
+  the scroll operation or <c>null</c> to scroll into view
+</param>
+</member>
+
 <member name='ListView'>
 <summary>
 Presents a large dynamic list of items.
@@ -114,7 +138,7 @@ it is possible to turn on _rubberband selection_, using
 <see cref="ListView.EnableRubberband"/>.
 </para>
 <para>
-If you need multiple columns with headers, see <c>Gtk.ColumnView</c>.
+If you need multiple columns with headers, see <see cref="ColumnView"/>.
 </para>
 <para>
 To learn more about the list widget framework, see the

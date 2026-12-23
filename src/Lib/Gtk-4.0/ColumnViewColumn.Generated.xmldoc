@@ -1,0 +1,129 @@
+<declaration>
+
+<member name='ColumnViewColumn.ColumnView'>
+<summary>
+Gets the column view that's currently displaying this column.
+</summary>
+<remarks>
+<para>
+If this instance has not been added to a column view yet, `NULL` is returned.
+</para>
+</remarks>
+</member>
+
+<member name='ColumnViewColumn.Expand'>
+<summary>
+Returns whether this column should expand.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.Factory'>
+<summary>
+Gets the factory that's currently used to populate list items
+for this column.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.FixedWidth'>
+<summary>
+Gets the fixed width of the column.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='ColumnViewColumn.HeaderMenu'>
+<summary>
+Gets the menu model that is used to create the context menu
+for the column header.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.Id'>
+<summary>
+Returns the ID set with <see cref="ColumnViewColumn.Id"/>.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.Resizable'>
+<summary>
+Returns whether this column is resizable.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.Sorter'>
+<summary>
+Returns the sorter that is associated with the column.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.Title'>
+<summary>
+Returns the title set with <see cref="ColumnViewColumn.Title"/>.
+</summary>
+</member>
+
+<member name='ColumnViewColumn.Visible'>
+<summary>
+Returns whether this column is visible.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ColumnViewColumn.ColumnViewColumn(string?,GISharp.Lib.Gtk.ListItemFactory?)'>
+<summary>
+Creates a new `GtkColumnViewColumn` that uses the given <paramref name="factory"/> for
+mapping items to widgets.
+</summary>
+<remarks>
+<para>
+You most likely want to call <see cref="ColumnView.AppendColumn(GISharp.Lib.Gtk.ColumnViewColumn)"/> next.
+</para>
+<para>
+The function takes ownership of the argument, so you can write code like:
+</para>
+<para>
+```c
+column = gtk_column_view_column_new (_("Name"),
+  gtk_builder_list_item_factory_new_from_resource ("/name.ui"));
+```
+</para>
+</remarks>
+<param name="title">
+Title to use for this column
+</param>
+<param name="factory">
+The factory to populate items with
+</param>
+</member>
+
+<member name='ColumnViewColumn'>
+<summary>
+Represents the columns in a `GtkColumnView`.
+</summary>
+<remarks>
+<para>
+The main ingredient for a `GtkColumnViewColumn` is the `GtkListItemFactory`
+that tells the columnview how to create cells for this column from items in
+the model.
+</para>
+<para>
+Columns have a title, and can optionally have a header menu set
+with <see cref="ColumnViewColumn.HeaderMenu"/>.
+</para>
+<para>
+A sorter can be associated with a column using
+<see cref="ColumnViewColumn.Sorter"/>, to let users influence sorting
+by clicking on the column header.
+</para>
+</remarks>
+</member>
+
+</declaration>

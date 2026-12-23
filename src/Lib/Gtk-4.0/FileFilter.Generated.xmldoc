@@ -190,7 +190,7 @@ subtype of a mime type, so you can e.g. filter for image/\*.
 <para>
 Normally, file filters are used by adding them to a file chooser
 (see <see cref="FileDialog.Filters"/>), but it is also possible to
-manually use a file filter on any <c>Gtk.FilterListModel</c> containing
+manually use a file filter on any <see cref="FilterListModel"/> containing
 `GFileInfo` objects.
 </para>
 <para>
