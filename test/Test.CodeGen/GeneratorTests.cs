@@ -870,6 +870,12 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <glib:signal name="locate" when="last">
+                        <return-value transfer-ownership="none"><type name="gboolean"/></return-value>
+                        <parameters>
+                          <parameter name="point" direction="out" caller-allocates="1" transfer-ownership="none"><type name="Point"/></parameter>
+                        </parameters>
+                      </glib:signal>
                       <property name="text" writable="1" transfer-ownership="none" nullable="0"><type name="utf8"/></property>
                       <property name="title" writable="1" transfer-ownership="none"><type name="utf8"/></property>
                       <function name="load" c:identifier="test_loader_load">
@@ -2189,6 +2195,18 @@ namespace GISharp.Test.CodeGen
             var members = GetMembersOfLoader();
             Assert.That(members, Does.Contain("System.GC.KeepAlive(file);"));
             Assert.That(members, Does.Contain("System.GC.KeepAlive(ids.Owner);"));
+        }
+
+        [Test]
+        public void TestStructThatSignalHandlerFillsIn()
+        {
+            var members = GetMembersOfLoader();
+            Assert.That(
+                members,
+                Does.Match(@"bool LocateSignalHandler\(.*, out GISharp\.Lib\.Gen\.Point point\);")
+            );
+            Assert.That(members, Does.Match(@"\(loader,\s*out\s+var\s+point\s*\);"));
+            Assert.That(members, Does.Contain("*point_ = point;"));
         }
 
         [Test]

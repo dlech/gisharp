@@ -854,6 +854,18 @@ namespace GISharp.CodeGen.Syntax
             && arg.Type.GirName is not "gboolean" and not "gunichar";
 
         /// <summary>
+        /// Tests if an argument of an unmanaged callback is a struct that the
+        /// caller allocates and the managed callback fills in, e.g. the
+        /// GdkRectangle of GtkOverlay::get-child-position.
+        /// </summary>
+        static bool IsCallbackOutStruct(this GIArg arg) =>
+            arg.Direction == "out"
+            && arg.IsCallerAllocates
+            && arg.Type is not Gir.Array
+            && arg.Type.IsValueType()
+            && arg.Type.Interface is Record;
+
+        /// <summary>
         /// Gets the statements of an unmanaged callback that marshal an
         /// argument before calling the managed callback.
         /// </summary>
@@ -869,6 +881,11 @@ namespace GISharp.CodeGen.Syntax
                 // virtual methods are written back otherwise, which don't get
                 // here)
                 throw new NotSupportedException($"{arg.Type.GirName} passed by reference");
+            }
+            if (arg.IsCallbackOutStruct())
+            {
+                // (the managed callback is called with "out var")
+                return [];
             }
             if (!arg.IsCallbackValueByRef())
             {
@@ -891,12 +908,13 @@ namespace GISharp.CodeGen.Syntax
 
         /// <summary>
         /// Gets the statement of an unmanaged callback that marshals a number
-        /// or an enum passed by reference after calling the managed callback,
-        /// or <c>null</c> if the argument is not one.
+        /// or an enum passed by reference, or a struct that the managed
+        /// callback fills in, after calling it, or <c>null</c> if the argument
+        /// is not one.
         /// </summary>
         internal static StatementSyntax GetCallbackMarshalOutStatement(this GIArg arg)
         {
-            if (!arg.IsCallbackValueByRef())
+            if (!arg.IsCallbackValueByRef() && !arg.IsCallbackOutStruct())
             {
                 return null;
             }
@@ -906,7 +924,11 @@ namespace GISharp.CodeGen.Syntax
                 ParseExpression($"{arg.ManagedName}_ is not null"),
                 Block(
                     ExpressionStatement(
-                        ParseExpression($"*{arg.ManagedName}_ = ({unmanagedType}){arg.ManagedName}")
+                        ParseExpression(
+                            arg.IsCallbackOutStruct()
+                                ? $"*{arg.ManagedName}_ = {arg.ManagedName}"
+                                : $"*{arg.ManagedName}_ = ({unmanagedType}){arg.ManagedName}"
+                        )
                     )
                 )
             );
