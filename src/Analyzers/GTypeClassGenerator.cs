@@ -76,6 +76,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor PartialNotInitialized = new(
+            "GI1006",
+            "A member of a class defined in C# with [GType] that can't be null should be initialized where it is declared",
+            "'{1}' of '{0}' is partial with no [DefaultValue] of a value, so it is null until it is set (as in an object that GLib creates): give it [DefaultValue(…)] of a value, or make it nullable",
+            "Usage",
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor NotInitialized = new(
             "GI1006",
             "A member of a class defined in C# with [GType] that can't be null should be initialized where it is declared",
@@ -260,10 +269,19 @@ namespace GISharp.Analyzers
                 var memberName = message.Substring(start + 1, end - start - 1);
                 foreach (var (member, location) in candidates)
                 {
-                    if (member.Name == memberName && reported.Add(memberName))
+                    // (of a generated partial property, by its field)
+                    var partial =
+                        member is IPropertySymbol { IsPartialDefinition: true } property
+                        && memberName == PartialField(property);
+                    if ((member.Name == memberName || partial) && reported.Add(member.Name))
                     {
                         diagnostics.Add(
-                            Diagnostic.Create(NotInitialized, location, type.Name, member.Name)
+                            Diagnostic.Create(
+                                partial ? PartialNotInitialized : NotInitialized,
+                                location,
+                                type.Name,
+                                member.Name
+                            )
                         );
                     }
                 }
@@ -553,6 +571,10 @@ namespace GISharp.Analyzers
                 );
             }
 
+            if (HasOverloadResolutionPriority(type))
+            {
+                AppendPartialProperties(sb, type, properties);
+            }
             AppendDispatch(sb, type, properties);
             AppendClassInit(sb, type, model, properties, ids);
 
@@ -1987,6 +2009,36 @@ namespace GISharp.Analyzers
                     yield return (@event, syntax.Identifier.GetLocation());
                 }
             }
+            // (a generated partial property, of no [DefaultValue])
+            foreach (var property in type.GetMembers().OfType<IPropertySymbol>())
+            {
+                if (
+                    required
+                    || property.IsStatic
+                    || property.IsRequired
+                    || !property.Type.IsReferenceType
+                    || property.NullableAnnotation != NullableAnnotation.NotAnnotated
+                    || !IsGeneratedPartial(property)
+                    || GTypeModel.AttributeOf(property, GTypeModel.GPropertyAttribute) is null
+                    || GTypeModel.AttributeOf(
+                        property,
+                        "System.ComponentModel.DefaultValueAttribute"
+                    )
+                        is { ConstructorArguments.Length: 1 } defaultValue
+                        && !defaultValue.ConstructorArguments[0].IsNull
+                )
+                {
+                    continue;
+                }
+                var syntax = property
+                    .DeclaringSyntaxReferences.Select(x => x.GetSyntax())
+                    .OfType<PropertyDeclarationSyntax>()
+                    .FirstOrDefault();
+                if (syntax is not null)
+                {
+                    yield return (property, syntax.Identifier.GetLocation());
+                }
+            }
             foreach (var field in type.GetMembers().OfType<IFieldSymbol>())
             {
                 if (
@@ -2118,6 +2170,88 @@ namespace GISharp.Analyzers
             }
             return true;
         }
+
+        // the implementing part of each partial [GProperty] property that
+        // the class declares without one: a field, initialized to its
+        // [DefaultValue], and its accessors, whose set accessor emits notify
+        // (Notify()) when the value changes (as the GObject property; and
+        // GLib's sets, by TrySetGProperty(), call it)
+        static void AppendPartialProperties(
+            StringBuilder sb,
+            INamedTypeSymbol type,
+            List<GPropertyModel> properties
+        )
+        {
+            foreach (var property in type.GetMembers().OfType<IPropertySymbol>())
+            {
+                if (
+                    !property.IsPartialDefinition
+                    || property.PartialImplementationPart is not null
+                    || property.IsStatic
+                    || property.IsIndexer
+                    || GTypeModel.AttributeOf(property, GTypeModel.GPropertyAttribute) is null
+                    || property
+                        .DeclaringSyntaxReferences.Select(x => x.GetSyntax())
+                        .OfType<PropertyDeclarationSyntax>()
+                        .FirstOrDefault()
+                        is not { AccessorList: { } accessors } declaration
+                )
+                {
+                    continue;
+                }
+                var model = properties.FirstOrDefault(x =>
+                    SymbolEqualityComparer.Default.Equals(x.Symbol, property)
+                );
+                var propertyType = property.Type.ToDisplayString(typeFormat);
+                var field = PartialField(property);
+                var initializer =
+                    model is not null
+                    && GTypeModel.AttributeOf(
+                        property,
+                        "System.ComponentModel.DefaultValueAttribute"
+                    )
+                        is not null
+                        ? " = " + DefaultOf(model, propertyType)
+                        : "";
+                var notify = model is null ? "" : $" this.Notify({Literal(model.Name)});";
+                sb.AppendLine(
+                    $$"""
+                    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+                    [global::System.Diagnostics.DebuggerBrowsable(global::System.Diagnostics.DebuggerBrowsableState.Never)]
+                    private {{propertyType}} {{field}}{{initializer}};
+                    {{declaration.Modifiers}} {{propertyType}} @{{property.Name}}
+                    {
+                    """
+                );
+                foreach (var accessor in accessors.Accessors)
+                {
+                    var modifiers = accessor.Modifiers.Count == 0 ? "" : accessor.Modifiers + " ";
+                    sb.AppendLine(
+                        accessor.Kind() switch
+                        {
+                            SyntaxKind.GetAccessorDeclaration => $"{modifiers}get => this.{field};",
+                            SyntaxKind.InitAccessorDeclaration =>
+                                $"{modifiers}init => this.{field} = value;",
+                            _ =>
+                                $"{modifiers}set {{ if (!global::System.Collections.Generic.EqualityComparer<{propertyType}>.Default.Equals(this.{field}, value)) {{ this.{field} = value;{notify} }} }}",
+                        }
+                    );
+                }
+                sb.AppendLine("}");
+            }
+        }
+
+        // (the field of a generated partial property)
+        internal static string PartialField(IPropertySymbol property) => "__gs_" + property.Name;
+
+        // (a partial [GProperty] property whose implementing part the
+        // generator writes, as AppendPartialProperties() does)
+        internal static bool IsGeneratedPartial(IPropertySymbol property) =>
+            property.IsPartialDefinition
+            && (
+                property.PartialImplementationPart is null
+                || property.PartialImplementationPart.DeclaringSyntaxReferences.All(IsGenerated)
+            );
 
         // (C# 13, which the project may not have)
         static bool HasOverloadResolutionPriority(INamedTypeSymbol type) =>
