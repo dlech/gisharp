@@ -23,8 +23,7 @@ namespace GISharp.CodeGen.Syntax
         {
             var type = ParseTypeName(property.GetManagedType());
 
-            // TODO: is there a way to tell if properties are not nullable?
-            if (!property.Type.IsValueType())
+            if (property.IsNullable())
             {
                 type = NullableType(type);
             }
@@ -85,8 +84,7 @@ namespace GISharp.CodeGen.Syntax
         {
             var type = ParseTypeName(property.GetManagedType());
 
-            // TODO: is there a way to tell if properties are not nullable?
-            if (!property.Type.IsValueType())
+            if (property.IsNullable())
             {
                 type = NullableType(type);
             }
@@ -105,7 +103,7 @@ namespace GISharp.CodeGen.Syntax
                     .WithExpressionBody(
                         ArrowExpressionClause(
                             ParseExpression(
-                                $"({type})((GISharp.Lib.GObject.Object)this).GetProperty(\"{property.GirName}\"){(property.Type.IsValueType() ? "!" : "")}"
+                                $"({type})((GISharp.Lib.GObject.Object)this).GetProperty(\"{property.GirName}\"){(property.IsNullable() ? "" : "!")}"
                             )
                         )
                     )
@@ -142,7 +140,7 @@ namespace GISharp.CodeGen.Syntax
         {
             var type = ParseTypeName(property.GetManagedType());
 
-            if (!property.Type.IsValueType())
+            if (property.IsNullable())
             {
                 type = NullableType(type);
             }
@@ -185,7 +183,7 @@ namespace GISharp.CodeGen.Syntax
             // a GStrv, so collection expressions work)
             var typeName = property.IsStrv() ? "string[]" : property.GetManagedType();
             TypeSyntax type = ParseTypeName(typeName);
-            if (property.IsStrv() || !property.Type.IsValueType())
+            if (property.IsNullable())
             {
                 type = NullableType(type);
             }
@@ -228,6 +226,10 @@ namespace GISharp.CodeGen.Syntax
         }
 
         // a zero-terminated array of strings (a GStrv)
+        // (that of any reference type, unless a fixup says that it never is)
+        static bool IsNullable(this Property property) =>
+            (property.IsStrv() || !property.Type.IsValueType()) && !property.IsNeverNull;
+
         static bool IsStrv(this Property property) =>
             property.Type is Gir.Array { IsZeroTerminated: true } array
             && array.TypeParameters.Single().GirName is "utf8" or "filename";

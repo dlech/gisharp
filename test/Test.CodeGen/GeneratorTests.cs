@@ -870,6 +870,8 @@ namespace GISharp.Test.CodeGen
                       </function>
                     </class>
                     <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <property name="text" writable="1" transfer-ownership="none" nullable="0"><type name="utf8"/></property>
+                      <property name="title" writable="1" transfer-ownership="none"><type name="utf8"/></property>
                       <function name="load" c:identifier="test_loader_load">
                         <return-value transfer-ownership="none"><type name="none"/></return-value>
                         <parameters>
@@ -2187,6 +2189,15 @@ namespace GISharp.Test.CodeGen
             var members = GetMembersOfLoader();
             Assert.That(members, Does.Contain("System.GC.KeepAlive(file);"));
             Assert.That(members, Does.Contain("System.GC.KeepAlive(ids.Owner);"));
+        }
+
+        [Test]
+        public void TestPropertyThatIsNeverNull()
+        {
+            var members = GetMembersOfLoader();
+            Assert.That(members, Does.Contain("public string Text"));
+            Assert.That(members, Does.Contain("(string)GetProperty(\"text\")"));
+            Assert.That(members, Does.Contain("public string? Title"));
         }
 
         [Test]
