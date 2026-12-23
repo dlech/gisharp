@@ -102,6 +102,36 @@ An async method that returns a `Task` that nothing awaits (`_ =
 LoadAsync()`) keeps its exception in that task, where nobody sees it:
 catch it in the method, as above.
 
+## When Run() ends
+
+`Run()` ends when the last window of the application is closed, also while a
+method still awaits something: the code after that `await` then never runs, so a
+file that is being saved may not be. `Hold()` keeps the application running
+until `Release()`:
+
+```csharp
+public static class Background
+{
+    // the application runs at least until this is done
+    public static async Task RunToEndAsync(Application app, System.Func<Task> work)
+    {
+        app.Hold();
+        try
+        {
+            await work();
+        }
+        finally
+        {
+            app.Release();
+        }
+    }
+}
+```
+
+The same goes for an application that has no window yet: without a window or
+`Hold()` at the end of `DoActivate()`, `Run()` ends at once. `Quit()` ends it
+in any case.
+
 ## Exceptions in overrides and signal handlers
 
 GLib calls an override or a signal handler from C, which an exception

@@ -27,8 +27,39 @@ sealed partial class FailingApplication : GISharp.Lib.Gio.Application
     }
 }
 
+// (without a window)
+[GType("MyAppBackgroundApplication")]
+sealed partial class BackgroundApplication : GISharp.Lib.Gtk.Application
+{
+    internal bool isDone;
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        Flags = ApplicationFlags.NonUnique;
+    }
+
+    protected override void DoActivate()
+    {
+        base.DoActivate();
+        _ = Background.RunToEndAsync(this, async () =>
+        {
+            await System.Threading.Tasks.Task.Delay(100);
+            isDone = true;
+        });
+    }
+}
+
 public class ApplicationGuideTests
 {
+    [Test]
+    public void TestHold()
+    {
+        using var app = new BackgroundApplication();
+        Assert.That(app.Run(), Is.Zero);
+        Assert.That(app.isDone, Is.True);
+    }
+
     [SetUp]
     public void SetUp() => GtkDisplay.InitOrIgnore();
 

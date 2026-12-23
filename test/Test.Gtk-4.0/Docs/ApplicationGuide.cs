@@ -87,3 +87,20 @@ public static class ErrorReporting
         }
     }
 }
+
+public static class Background
+{
+    // the application runs at least until this is done
+    public static async Task RunToEndAsync(Application app, System.Func<Task> work)
+    {
+        app.Hold();
+        try
+        {
+            await work();
+        }
+        finally
+        {
+            app.Release();
+        }
+    }
+}
