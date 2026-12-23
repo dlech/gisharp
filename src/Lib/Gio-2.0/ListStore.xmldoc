@@ -32,7 +32,7 @@ Appends <paramref name="item"/> to this instance. <paramref name="item"/> must b
 This function takes a ref on <paramref name="item"/>.
 </para>
 <para>
-Use g_list_store_splice() to append multiple items at the same time
+Use <see cref="ListStore.Splice(uint,uint,System.ReadOnlySpan{GISharp.Lib.GObject.Object})"/> to append multiple items at the same time
 efficiently.
 </para>
 </remarks>
@@ -76,7 +76,7 @@ than the length of the list, or equal to it to append.
 This function takes a ref on <paramref name="item"/>.
 </para>
 <para>
-Use g_list_store_splice() to insert multiple items at the same time
+Use <see cref="ListStore.Splice(uint,uint,System.ReadOnlySpan{GISharp.Lib.GObject.Object})"/> to insert multiple items at the same time
 efficiently.
 </para>
 </remarks>
@@ -95,7 +95,7 @@ smaller than the current length of the list.
 </summary>
 <remarks>
 <para>
-Use g_list_store_splice() to remove multiple items at the same time
+Use <see cref="ListStore.Splice(uint,uint,System.ReadOnlySpan{GISharp.Lib.GObject.Object})"/> to remove multiple items at the same time
 efficiently.
 </para>
 </remarks>
