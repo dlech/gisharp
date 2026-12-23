@@ -65,9 +65,6 @@ namespace GISharp.Samples.WidgetFactory
 
         static void Activate(Application app)
         {
-            // (MyTextView is a type of the UI definition)
-            _ = typeof(MyTextView).ToGType();
-
             if (app.ActiveWindow is { } activeWindow)
             {
                 activeWindow.Present();
