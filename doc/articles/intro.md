@@ -16,6 +16,8 @@ Start here:
 - [Writing a custom widget](custom-widget.md): child widgets, binding and
   reacting to properties, interface properties such as `Orientation`,
   handler lifetime, and measuring.
+- [Showing a list of objects](list-view.md): a `ListStore` of your own
+  objects, and a `ListView` with a selection and a factory for its rows.
 - [GValues in GISharp](gvalue.md): the managed values that the API takes
   and returns where GLib is dynamically typed.
 - [Registering types with the runtime](registration.md): what code written

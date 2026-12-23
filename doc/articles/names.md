@@ -14,6 +14,7 @@ These are the ones that come up most:
 | `File` | `GISharp.Lib.Gio`, `System.IO` |
 | `IAsyncResult` | `GISharp.Lib.Gio`, `System` |
 | `List<T>` | `GISharp.Lib.GLib`, `System.Collections.Generic` |
+| `ListStore` | `GISharp.Lib.Gio`, `GISharp.Lib.Gtk` (deprecated) |
 | `Object` | `GISharp.Lib.GObject`, `System` |
 | `Range` | `GISharp.Lib.Gtk`, `System` |
 | `Task` | `GISharp.Lib.Gio`, `System.Threading.Tasks` |
