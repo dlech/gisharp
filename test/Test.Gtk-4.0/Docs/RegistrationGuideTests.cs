@@ -15,7 +15,7 @@ public class RegistrationGuideTests
     [OneTimeSetUp]
     public void Register()
     {
-        ScrollInfo.Register();
+        Stroke.Register();
         NotifyHandlerCallback.Register();
         Containers.Register();
     }
@@ -23,31 +23,31 @@ public class RegistrationGuideTests
     [Test]
     public void TestHandWrittenProxy()
     {
-        Assert.That(typeof(ScrollInfo).ToGType().Name, Is.EqualTo("GtkScrollInfo"));
-        using var info = new ScrollInfo { EnableHorizontal = true };
+        Assert.That(typeof(Stroke).ToGType().Name, Is.EqualTo("GskStroke"));
+        using var stroke = new Stroke(2);
         // (a GValue of it: wrapped by its factory)
-        var value = new Value(typeof(ScrollInfo).ToGType());
-        value.Set(info);
-        using var got = value.Get<ScrollInfo>();
-        Assert.That(got.EnableHorizontal, Is.True);
+        var value = new Value(typeof(Stroke).ToGType());
+        value.Set(stroke);
+        using var got = value.Get<Stroke>();
+        Assert.That(got.LineWidth, Is.EqualTo(2));
         value.Unset();
         // (an element of a container, by its element functions)
-        using var array = new PtrArray<ScrollInfo>();
-        array.Add(info);
-        Assert.That(array[0].EnableHorizontal, Is.True);
+        using var array = new PtrArray<Stroke>();
+        array.Add(stroke);
+        Assert.That(array[0].LineWidth, Is.EqualTo(2));
     }
 
     [Test]
     public void TestClosedGenericContainer()
     {
-        // (a GValue of a GPtrArray, read as a PtrArray<ScrollInfo>, by the
+        // (a GValue of a GPtrArray, read as a PtrArray<Stroke>, by the
         // registered factory)
-        using var array = new PtrArray<ScrollInfo>();
-        using var info = new ScrollInfo();
-        array.Add(info);
+        using var array = new PtrArray<Stroke>();
+        using var stroke = new Stroke(1);
+        array.Add(stroke);
         var value = new Value(typeof(PtrArray).ToGType());
         value.Set(array);
-        using var got = value.Get<PtrArray<ScrollInfo>>();
+        using var got = value.Get<PtrArray<Stroke>>();
         Assert.That(got, Has.Count.EqualTo(1));
         value.Unset();
     }

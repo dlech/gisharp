@@ -13,63 +13,63 @@ using Object = GISharp.Lib.GObject.Object; // (not System.Object)
 
 namespace GISharp.Test.Gtk.Docs.RegistrationGuide;
 
-// GTK's GtkScrollInfo, which the bindings don't have
-[GType("GtkScrollInfo", IsProxyForUnmanagedType = true)]
-public sealed unsafe class ScrollInfo : Boxed
+// GSK's GskStroke, which the bindings don't have
+[GType("GskStroke", IsProxyForUnmanagedType = true)]
+public sealed unsafe class Stroke : Boxed
 {
     [DllImport("gtk-4")]
-    static extern GType gtk_scroll_info_get_type();
+    static extern GType gsk_stroke_get_type();
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_scroll_info_new();
+    static extern IntPtr gsk_stroke_new(float lineWidth);
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_scroll_info_ref(IntPtr self);
+    static extern IntPtr gsk_stroke_copy(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_scroll_info_unref(IntPtr self);
+    static extern void gsk_stroke_free(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_scroll_info_set_enable_horizontal(IntPtr self, int horizontal);
+    static extern void gsk_stroke_set_line_width(IntPtr self, float lineWidth);
 
     [DllImport("gtk-4")]
-    static extern int gtk_scroll_info_get_enable_horizontal(IntPtr self);
+    static extern float gsk_stroke_get_line_width(IntPtr self);
 
-    public ScrollInfo(IntPtr handle, Transfer ownership)
-        : base(ownership == Transfer.None ? gtk_scroll_info_ref(handle) : handle) { }
+    public Stroke(IntPtr handle, Transfer ownership)
+        : base(ownership == Transfer.None ? gsk_stroke_copy(handle) : handle) { }
 
-    public ScrollInfo()
-        : this(gtk_scroll_info_new(), Transfer.Full) { }
+    public Stroke(float lineWidth)
+        : this(gsk_stroke_new(lineWidth), Transfer.Full) { }
 
-    public bool EnableHorizontal
+    public float LineWidth
     {
-        get => gtk_scroll_info_get_enable_horizontal(UnsafeHandle) != 0;
-        set => gtk_scroll_info_set_enable_horizontal(UnsafeHandle, value ? 1 : 0);
+        get => gsk_stroke_get_line_width(UnsafeHandle);
+        set => gsk_stroke_set_line_width(UnsafeHandle, value);
     }
 
     protected override void Dispose(bool disposing)
     {
         if (handle != IntPtr.Zero)
         {
-            gtk_scroll_info_unref(handle);
+            gsk_stroke_free(handle);
         }
         base.Dispose(disposing);
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    static void FreeElement(IntPtr self) => gtk_scroll_info_unref(self);
+    static void FreeElement(IntPtr self) => gsk_stroke_free(self);
 
     // once, before it is used
     public static void Register()
     {
         GTypeRegistry.Register(
-            "GtkScrollInfo",
-            typeof(ScrollInfo),
-            static () => gtk_scroll_info_get_type(),
-            static (handle, ownership) => new ScrollInfo(handle, ownership)
+            "GskStroke",
+            typeof(Stroke),
+            static () => gsk_stroke_get_type(),
+            static (handle, ownership) => new Stroke(handle, ownership)
         );
-        // (to be an element of PtrArray<ScrollInfo>, List<ScrollInfo> …)
-        GMarshal.AddElementFunctions(typeof(ScrollInfo), &gtk_scroll_info_ref, &FreeElement);
+        // (to be an element of PtrArray<Stroke>, List<Stroke> …)
+        GMarshal.AddElementFunctions(typeof(Stroke), &gsk_stroke_copy, &FreeElement);
     }
 }
 
@@ -106,7 +106,7 @@ public static class Containers
 {
     // a closed generic container that no binding names
     public static void Register() =>
-        Opaque.AddFactory(typeof(PtrArray<ScrollInfo>), static (handle, ownership) =>
-            new PtrArray<ScrollInfo>(handle, ownership)
+        Opaque.AddFactory(typeof(PtrArray<Stroke>), static (handle, ownership) =>
+            new PtrArray<Stroke>(handle, ownership)
         );
 }

@@ -11,68 +11,68 @@ without it; the error message says which call to add.
 
 ## A hand-written proxy
 
-A class for a C type that the bindings don't have, here GTK's `GtkScrollInfo`,
+A class for a C type that the bindings don't have, here GSK's `GskStroke`,
 registers its GType name, its GType and its factory with
 `GTypeRegistry.Register()`:
 
 ```csharp
-// GTK's GtkScrollInfo, which the bindings don't have
-[GType("GtkScrollInfo", IsProxyForUnmanagedType = true)]
-public sealed unsafe class ScrollInfo : Boxed
+// GSK's GskStroke, which the bindings don't have
+[GType("GskStroke", IsProxyForUnmanagedType = true)]
+public sealed unsafe class Stroke : Boxed
 {
     [DllImport("gtk-4")]
-    static extern GType gtk_scroll_info_get_type();
+    static extern GType gsk_stroke_get_type();
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_scroll_info_new();
+    static extern IntPtr gsk_stroke_new(float lineWidth);
 
     [DllImport("gtk-4")]
-    static extern IntPtr gtk_scroll_info_ref(IntPtr self);
+    static extern IntPtr gsk_stroke_copy(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_scroll_info_unref(IntPtr self);
+    static extern void gsk_stroke_free(IntPtr self);
 
     [DllImport("gtk-4")]
-    static extern void gtk_scroll_info_set_enable_horizontal(IntPtr self, int horizontal);
+    static extern void gsk_stroke_set_line_width(IntPtr self, float lineWidth);
 
     [DllImport("gtk-4")]
-    static extern int gtk_scroll_info_get_enable_horizontal(IntPtr self);
+    static extern float gsk_stroke_get_line_width(IntPtr self);
 
-    public ScrollInfo(IntPtr handle, Transfer ownership)
-        : base(ownership == Transfer.None ? gtk_scroll_info_ref(handle) : handle) { }
+    public Stroke(IntPtr handle, Transfer ownership)
+        : base(ownership == Transfer.None ? gsk_stroke_copy(handle) : handle) { }
 
-    public ScrollInfo()
-        : this(gtk_scroll_info_new(), Transfer.Full) { }
+    public Stroke(float lineWidth)
+        : this(gsk_stroke_new(lineWidth), Transfer.Full) { }
 
-    public bool EnableHorizontal
+    public float LineWidth
     {
-        get => gtk_scroll_info_get_enable_horizontal(UnsafeHandle) != 0;
-        set => gtk_scroll_info_set_enable_horizontal(UnsafeHandle, value ? 1 : 0);
+        get => gsk_stroke_get_line_width(UnsafeHandle);
+        set => gsk_stroke_set_line_width(UnsafeHandle, value);
     }
 
     protected override void Dispose(bool disposing)
     {
         if (handle != IntPtr.Zero)
         {
-            gtk_scroll_info_unref(handle);
+            gsk_stroke_free(handle);
         }
         base.Dispose(disposing);
     }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    static void FreeElement(IntPtr self) => gtk_scroll_info_unref(self);
+    static void FreeElement(IntPtr self) => gsk_stroke_free(self);
 
     // once, before it is used
     public static void Register()
     {
         GTypeRegistry.Register(
-            "GtkScrollInfo",
-            typeof(ScrollInfo),
-            static () => gtk_scroll_info_get_type(),
-            static (handle, ownership) => new ScrollInfo(handle, ownership)
+            "GskStroke",
+            typeof(Stroke),
+            static () => gsk_stroke_get_type(),
+            static (handle, ownership) => new Stroke(handle, ownership)
         );
-        // (to be an element of PtrArray<ScrollInfo>, List<ScrollInfo> …)
-        GMarshal.AddElementFunctions(typeof(ScrollInfo), &gtk_scroll_info_ref, &FreeElement);
+        // (to be an element of PtrArray<Stroke>, List<Stroke> …)
+        GMarshal.AddElementFunctions(typeof(Stroke), &gsk_stroke_copy, &FreeElement);
     }
 }
 ```
@@ -80,19 +80,19 @@ public sealed unsafe class ScrollInfo : Boxed
 - `GTypeRegistry.Register(gtypeName, type, getGType, factory)` is the exact
   call: the GType name (as `[GType]` gives it), the class, a function that
   returns the GType (the C type's `_get_type()` function), and the factory
-  that wraps a handle. Without it, `typeof(ScrollInfo).ToGType()`, a `Value`
+  that wraps a handle. Without it, `typeof(Stroke).ToGType()`, a `Value`
   of it or a property of its type fails with an error that names the class
   and this call.
 - A proxy of an interface also passes the class that wraps the objects of
   the interface's private classes, as the last argument, if it has one.
-- The analyzer reports `new ScrollInfo(handle, ownership)` as GI1301 (use
+- The analyzer reports `new Stroke(handle, ownership)` as GI1301 (use
   `GetInstance()` for a handle from C), except in a factory registered with
   the runtime, as here, whose job is to create the proxy.
 
 ## Element functions
 
 A type that is an element of a `PtrArray<T>`, `List<T>`, `SList<T>` or
-`CPtrArray<T>` needs functions to copy (here: ref) and free an element,
+`CPtrArray<T>` needs functions to copy (or ref) and free an element,
 `GMarshal.AddElementFunctions(type, copy, free)`, as in `Register()`
 above (a subclass uses its parent's; all but `PtrArray<T>` need only the
 free function). The bindings' are registered already. Without them, the
@@ -108,21 +108,21 @@ stays unusable for the rest of the process: register them before.
 type: a proxy of your own that isn't a GType (for one that is,
 `GTypeRegistry.Register()` registers the factory), or a closed
 generic container that no binding names, nor a property or signal of a
-`[GType]` class, as `PtrArray<ScrollInfo>`:
+`[GType]` class, as `PtrArray<Stroke>`:
 
 ```csharp
 public static class Containers
 {
     // a closed generic container that no binding names
     public static void Register() =>
-        Opaque.AddFactory(typeof(PtrArray<ScrollInfo>), static (handle, ownership) =>
-            new PtrArray<ScrollInfo>(handle, ownership)
+        Opaque.AddFactory(typeof(PtrArray<Stroke>), static (handle, ownership) =>
+            new PtrArray<Stroke>(handle, ownership)
         );
 }
 ```
 
-Without it, getting a `PtrArray<ScrollInfo>` from a handle (e.g.
-`value.Get<PtrArray<ScrollInfo>>()`) fails with an error that gives the call.
+Without it, getting a `PtrArray<Stroke>` from a handle (e.g.
+`value.Get<PtrArray<Stroke>>()`) fails with an error that gives the call.
 
 ## Signal callbacks of your own delegate types
 
