@@ -17,10 +17,10 @@
   one test: `dotnet test test/Test.GObject-2.0 --filter Name=TestReferences`
 - Regenerate all bindings: `./update-generated.sh` (handles the dependency order; projects given as arguments run in the given order); one
   library: `./update-generated.sh GLib-2.0`
-- NativeAOT check: `test/aot-smoke.sh [--cc gcc] [--strict] [--time]` publishes
-  `test/AotSmoke` (not in the solution) with NativeAOT and runs its self-test; it prints
-  the IL2xxx/IL3xxx warnings (`--strict` fails on any) and, with `--time`, the startup
-  of the normal and the native build and the native size.
+- NativeAOT check: `test/aot-smoke.sh [--cc gcc] [--allow-warnings] [--time]` publishes
+  `test/AotSmoke` (not in the solution) with NativeAOT and runs its self-test; it fails on
+  any IL2xxx/IL3xxx warning (`--allow-warnings` only prints them) and, with `--time`,
+  prints the startup of the normal and the native build and the native size.
 - Format: `dotnet tool restore`, then `dotnet csharpier format <files>` for the files you
   changed (generated files are skipped).
 

@@ -3,23 +3,24 @@
 #
 # Publishes test/AotSmoke with NativeAOT and runs its self-test.
 #
-#   test/aot-smoke.sh [--cc gcc|clang] [--strict] [--time]
+#   test/aot-smoke.sh [--cc gcc|clang] [--allow-warnings] [--time]
 #
 # --cc      the native compiler and linker (CppCompilerAndLinker; .NET's
 #           default is clang)
-# --strict  fail on any IL2xxx/IL3xxx warning (without it, their counts
-#           are printed)
+# --allow-warnings
+#           don't fail on IL2xxx/IL3xxx warnings (without it, any fails:
+#           the libraries are trim- and AOT-safe), only print them
 # --time    also time the start (--startup, median of 5) of the normal build
 #           and the native one, and print the native file size
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cc=""
-strict=0
+strict=1
 time=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --cc) cc="${2:?--cc needs a compiler}"; shift 2 ;;
-        --strict) strict=1; shift ;;
+        --allow-warnings) strict=0; shift ;;
         --time) time=1; shift ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
@@ -56,7 +57,7 @@ nilc=$(printf '%s' "$ilc" | grep -c . || true)
 echo "IL2xxx/IL3xxx warnings: the compiler's $ncompiler, ILC's $nilc"
 if [ "$ncompiler" -gt 0 ] || [ "$nilc" -gt 0 ]; then
     printf '%s\n' "$compiler" "$ilc" | grep . | sed -E 's/: warning (IL[0-9]+):.*/: \1/; s/: (Trim|AOT) analysis warning (IL[0-9]+):.*/: \2 (ILC)/' | head -80
-    [ "$strict" = 1 ] && { echo "FAILED: --strict and warnings"; exit 1; }
+    [ "$strict" = 1 ] && { echo "FAILED: IL2xxx/IL3xxx warnings (--allow-warnings to go on)"; exit 1; }
 fi
 
 echo "== self-test (native)"
