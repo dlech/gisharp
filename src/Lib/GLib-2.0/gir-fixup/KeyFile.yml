@@ -53,6 +53,12 @@
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='KeyFile']/gi:method[@name='get_keys']/gi:return-value/gi:array
 
+# (a file name, as of load_from_file())
+- !set-attribute
+  name: name
+  value: filename
+  xpath: gi:repository/gi:namespace/gi:record[@name='KeyFile']/gi:method[@name='save_to_file']/gi:parameters/gi:parameter[@name='filename']/gi:type
+
 # strings with a length in bytes (UTF-8 bytes, and a string overload)
 - !set-attribute
   name: gs:utf8-length

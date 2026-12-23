@@ -73,3 +73,10 @@
   name: gs:managed-name
   value: GetInsertMark
   xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:method[@name='get_insert']
+
+# (never NULL: gtk_text_buffer_get_property() makes a string of the text; and it
+# can't be set to NULL)
+- !set-attribute
+  name: nullable
+  value: 0
+  xpath: gi:repository/gi:namespace/gi:class[@name='TextBuffer']/gi:property[@name='text']
