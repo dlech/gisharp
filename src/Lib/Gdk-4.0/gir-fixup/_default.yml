@@ -25,6 +25,7 @@
     - Drop
     - EventSequence
     - EventType
+    - FileList
     - FrameClockPhase
     - FullscreenMode
     - gl_error_quark

@@ -1,0 +1,18 @@
+# StyleProviderPriority
+
+- !add-element
+  xml: <gs:static-class name='StyleProviderPriority' />
+  xpath: gi:repository/gi:namespace
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:constant[starts-with(@name,'STYLE_PROVIDER_PRIORITY_')]
+  new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='StyleProviderPriority']
+- !change-attribute
+  name: name
+  regex: STYLE_PROVIDER_PRIORITY_(.*)
+  replace: $1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='StyleProviderPriority']/gi:constant
+# (the type of the parameters that take one)
+- !set-attribute
+  name: name
+  value: guint
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='StyleProviderPriority']/gi:constant/gi:type

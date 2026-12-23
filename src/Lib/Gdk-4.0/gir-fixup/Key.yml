@@ -1,0 +1,28 @@
+# Key
+
+# the key values, e.g. Key.Escape (named as in GDK, since the names of some
+# differ only in their case, and as in an accelerator, e.g. "<Control>Page_Up")
+- !add-element
+  xml: <gs:static-class name='Key' />
+  xpath: gi:repository/gi:namespace
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:constant[starts-with(@name,'KEY_')]
+  new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='Key']
+- !change-attribute
+  name: name
+  regex: KEY_(.*)
+  replace: $1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Key']/gi:constant
+- !set-attribute
+  name: gs:keep-name
+  value: 1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Key']/gi:constant
+- !set-attribute
+  name: introspectable
+  value: 1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Key']/gi:constant
+# (the type of a key value everywhere else)
+- !set-attribute
+  name: name
+  value: guint
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Key']/gi:constant/gi:type

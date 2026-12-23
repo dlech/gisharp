@@ -1,0 +1,11 @@
+# AlertDialog
+
+# NULL until they are set (by the source of GTK 4.22.4)
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AlertDialog']/gi:method[@name='get_message']/gi:return-value
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='AlertDialog']/gi:method[@name='get_detail']/gi:return-value
