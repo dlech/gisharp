@@ -1,0 +1,9 @@
+<declaration>
+
+<member name='FileList'>
+<summary>
+An opaque type representing a list of files.
+</summary>
+</member>
+
+</declaration>

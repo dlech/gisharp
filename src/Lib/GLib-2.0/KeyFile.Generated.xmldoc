@@ -819,7 +819,7 @@ The search algorithm from <see cref="KeyFile.LoadFromDirs(GISharp.Runtime.Filena
 <paramref name="fullPath"/>.
 </para>
 <para>
-If the file could not be loaded then either a <c>GLib.FileError</c> or
+If the file could not be loaded then either a <see cref="FileError"/> or
 <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
@@ -856,7 +856,7 @@ search directory in <paramref name="searchDirs"/> is checked.
 If the file could not be found in any of the <paramref name="searchDirs"/>,
 <see cref="KeyFileError.NotFound"/> is returned. If
 the file is found but the OS returns an error when opening or reading the
-file, a <c>GLib.FileError</c> is returned. If there is a problem parsing the
+file, a <see cref="FileError"/> is returned. If there is a problem parsing the
 file, a <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
@@ -897,7 +897,7 @@ search directory in <paramref name="searchDirs"/> is checked.
 If the file could not be found in any of the <paramref name="searchDirs"/>,
 <see cref="KeyFileError.NotFound"/> is returned. If
 the file is found but the OS returns an error when opening or reading the
-file, a <c>GLib.FileError</c> is returned. If there is a problem parsing the
+file, a <see cref="FileError"/> is returned. If there is a problem parsing the
 file, a <see cref="KeyFileError"/> is returned.
 </para>
 </remarks>
@@ -927,12 +927,12 @@ Loads a key file into an empty <see cref="KeyFile"/> structure.
 <remarks>
 <para>
 If the OS returns an error when opening or reading the file, a
-<c>GLib.FileError</c> is returned. If there is a problem parsing the file,
+<see cref="FileError"/> is returned. If there is a problem parsing the file,
 a <see cref="KeyFileError"/> is returned.
 </para>
 <para>
 This function will never return a <see cref="KeyFileError.NotFound"/>
-error. If the <paramref name="file"/> is not found, <c>GLib.FileError.NOENT</c> is returned.
+error. If the <paramref name="file"/> is not found, <see cref="FileError.Noent"/> is returned.
 </para>
 </remarks>
 <param name="file">

@@ -1,0 +1,61 @@
+<declaration>
+
+<member name='StyleProviderPriority.Application'>
+<summary>
+A priority that can be used when adding a `GtkStyleProvider`
+for application-specific style information.
+</summary>
+</member>
+
+<member name='StyleProviderPriority.Fallback'>
+<summary>
+The priority used for default style information
+that is used in the absence of themes.
+</summary>
+<remarks>
+<para>
+Note that this is not very useful for providing default
+styling for custom style classes - themes are likely to
+override styling provided at this priority with
+catch-all `* {...}` rules.
+</para>
+</remarks>
+</member>
+
+<member name='StyleProviderPriority.Settings'>
+<summary>
+The priority used for style information provided
+via `GtkSettings`.
+</summary>
+<remarks>
+<para>
+This priority is higher than <see cref="StyleProviderPriority.Theme"/>
+to let settings override themes.
+</para>
+</remarks>
+</member>
+
+<member name='StyleProviderPriority.Theme'>
+<summary>
+The priority used for style information provided
+by themes.
+</summary>
+</member>
+
+<member name='StyleProviderPriority.User'>
+<summary>
+The priority used for the style information from
+`$XDG_CONFIG_HOME/gtk-4.0/gtk.css`.
+</summary>
+<remarks>
+<para>
+You should not use priorities higher than this, to
+give the user the last word.
+</para>
+</remarks>
+</member>
+
+<member name='StyleProviderPriority'>
+</member>
+
+</declaration>

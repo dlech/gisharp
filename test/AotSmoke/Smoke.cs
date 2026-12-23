@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using GISharp.Lib.Gdk;
 using GISharp.Lib.Gio;
 using GISharp.Lib.GLib;
 using GISharp.Lib.GObject;
@@ -169,6 +170,7 @@ public sealed partial class SmokeApp : Application
             Try("arrays", Arrays);
             Try("errors", Errors);
             Try("list view", ListViewRows);
+            Try("dialogs and files", DialogsAndFiles);
             try
             {
                 await Async();
@@ -342,8 +344,45 @@ public sealed partial class SmokeApp : Application
         window.Destroy();
     }
 
+    void DialogsAndFiles()
+    {
+        var dialog = new AlertDialog("Delete?") { Buttons = ["Cancel", "Delete"] };
+        Equal("AlertDialog.Message", "Delete?", dialog.Message);
+        Equal("AlertDialog.Buttons", "Cancel,Delete", string.Join(",", dialog.Buttons ?? []));
+        using var list = new FileList(IFile.NewForPath("/a"), IFile.NewForPath("/b"));
+        var fileList = typeof(FileList).ToGType();
+        using var provider = new ContentProvider(fileList, list);
+        using var files = (FileList)provider.GetValue(fileList)!;
+        Equal("FileList", "/a,/b", string.Join(",", files.Files.Select(x => x.Path)));
+        try
+        {
+            using var keyFile = new KeyFile();
+            keyFile.LoadFromFile("/does/not/exist", KeyFileFlags.None);
+            Check("FileError thrown", false);
+        }
+        catch (Error.Exception ex)
+        {
+            Check("FileError.Noent", ex.Matches(FileError.Noent));
+        }
+        Equal("Key.Escape", 0xff1bu, Key.Escape);
+    }
+
     async Task Async()
     {
+        // (the answer to a dialog, which is cancelled here)
+        var cancellable = new Cancellable();
+        var answer = new AlertDialog("Delete?").ChooseAsync(null, cancellable);
+        cancellable.Cancel();
+        try
+        {
+            await answer;
+            Check("AlertDialog cancelled", false);
+        }
+        catch (Error.Exception ex)
+        {
+            Check("AlertDialog cancelled", ex.Matches(IOErrorEnum.Cancelled));
+        }
+
         var path = Path.Combine(Path.GetTempPath(), $"aot-smoke-{Environment.ProcessId}.txt");
         // (synchronous: Application.Run() has no SynchronizationContext, so
         // the GIO call stays on the main thread)

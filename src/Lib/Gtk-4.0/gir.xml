@@ -5681,6 +5681,516 @@ covered by the [signal@Gtk.Adjustment::value-changed] signal.</doc>
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
     </record>
+    <class name="AlertDialog" c:symbol-prefix="alert_dialog" c:type="GtkAlertDialog" version="4.10" parent="GObject.Object" glib:type-name="GtkAlertDialog" glib:get-type="gtk_alert_dialog_get_type" glib:type-struct="AlertDialogClass" gs:managed-name="AlertDialog">
+      <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="29">Collects the arguments that are needed to present a message to the user.
+
+The message is shown with the [method@Gtk.AlertDialog.choose]
+function.
+
+If you don't need to wait for a button to be clicked, you can use
+[method@Gtk.AlertDialog.show].</doc>
+      <source-position filename="gtk/gtkalertdialog.h" line="33" />
+      <method name="choose" c:identifier="gtk_alert_dialog_choose" version="4.10" glib:finish-func="choose_finish" gs:dll-name="gtk-4" gs:managed-name="ChooseAsync" gs:async="1" gs:async-finish="ChooseFinish">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="678">Shows the alert to the user.
+
+It is ok to pass `NULL` for the callback if the alert
+does not have more than one button. A simpler API for
+this case is [method@Gtk.AlertDialog.show].</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="82" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="680">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="681">the parent window</doc>
+            <type name="Window" c:type="GtkWindow*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="682">a cancellable to cancel the operation</doc>
+            <type name="Gio.Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="3" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="683">a callback to call
+  when the operation is complete</doc>
+            <type name="Gio.AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="685">data to pass to @callback</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="681">the parent window</doc>
+            <type name="Window" c:type="GtkWindow*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="682">a cancellable to cancel the operation</doc>
+            <type name="Gio.Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="choose_finish" c:identifier="gtk_alert_dialog_choose_finish" version="4.10" throws="1" gs:dll-name="gtk-4" gs:managed-name="ChooseFinish" gs:pinvoke-only="1" gs:finish="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="721">Finishes the [method@Gtk.AlertDialog.choose] call.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="89" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="729">the index of the button that was clicked, or -1 if
+  the dialog was cancelled and [property@Gtk.AlertDialog:cancel-button]
+  is not set</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="723">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="724">the result</doc>
+            <type name="Gio.AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="724">the result</doc>
+            <type name="Gio.AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_buttons" glib:get-property="buttons" version="4.10" gs:dll-name="gtk-4" gs:managed-name="Buttons" gs:gobject-property="buttons">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="458">Returns the button labels for the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="62" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="464">the button labels</doc>
+          <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="460">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_buttons" c:identifier="gtk_alert_dialog_get_buttons" glib:get-property="buttons" version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetButtons" gs:property-getter-for="Buttons" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="458">Returns the button labels for the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="62" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="464">the button labels</doc>
+          <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="460">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_cancel_button" glib:get-property="cancel-button" version="4.10" gs:dll-name="gtk-4" gs:managed-name="CancelButton" gs:gobject-property="cancel-button">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="498">Returns the index of the cancel button.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="69" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="504">the index of the cancel button, or -1</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="500">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_cancel_button" c:identifier="gtk_alert_dialog_get_cancel_button" glib:get-property="cancel-button" version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetCancelButton" gs:property-getter-for="CancelButton" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="498">Returns the index of the cancel button.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="69" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="504">the index of the cancel button, or -1</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="500">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_default_button" glib:get-property="default-button" version="4.10" gs:dll-name="gtk-4" gs:managed-name="DefaultButton" gs:gobject-property="default-button">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="541">Returns the index of the default button.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="75" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="547">the index of the default button, or -1</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="543">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_default_button" c:identifier="gtk_alert_dialog_get_default_button" glib:get-property="default-button" version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetDefaultButton" gs:property-getter-for="DefaultButton" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="541">Returns the index of the default button.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="75" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="547">the index of the default button, or -1</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="543">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_detail" glib:get-property="detail" version="4.10" gs:dll-name="gtk-4" gs:managed-name="Detail" gs:gobject-property="detail">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="412">Returns the detail text that will be shown in the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="54" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="418">the detail text</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="414">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_detail" c:identifier="gtk_alert_dialog_get_detail" glib:get-property="detail" version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetDetail" gs:property-getter-for="Detail" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="412">Returns the detail text that will be shown in the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="54" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="418">the detail text</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="414">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_message" glib:get-property="message" version="4.10" gs:dll-name="gtk-4" gs:managed-name="Message" gs:gobject-property="message">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="366">Returns the message that will be shown in the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="47" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="372">the message</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="368">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_message" c:identifier="gtk_alert_dialog_get_message" glib:get-property="message" version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetMessage" gs:property-getter-for="Message" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="366">Returns the message that will be shown in the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="47" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="372">the message</doc>
+          <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="368">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_modal" glib:get-property="modal" version="4.10" gs:dll-name="gtk-4" gs:managed-name="Modal" gs:gobject-property="modal">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="323">Returns whether the alert blocks interaction
+with the parent window while it is presented.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="40" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="330">true if the alert is modal</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="325">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_modal" c:identifier="gtk_alert_dialog_get_modal" glib:get-property="modal" version="4.10" gs:dll-name="gtk-4" gs:managed-name="GetModal" gs:property-getter-for="Modal" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="323">Returns whether the alert blocks interaction
+with the parent window while it is presented.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="40" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="330">true if the alert is modal</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="325">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_buttons" c:identifier="gtk_alert_dialog_set_buttons" glib:set-property="buttons" version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetButtons" gs:property-setter-for="Buttons" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="476">Sets the button labels for the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="65" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="478">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="labels" transfer-ownership="none" gs:managed-name="labels" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="479">the new button labels</doc>
+            <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
+              <type name="utf8" c:type="char*" gs:is-pointer="1" />
+            </array>
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="labels" transfer-ownership="none" gs:managed-name="labels" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="479">the new button labels</doc>
+            <array c:type="const char* const*" zero-terminated="1" gs:is-pointer="1">
+              <type name="utf8" c:type="char*" gs:is-pointer="1" />
+            </array>
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_cancel_button" c:identifier="gtk_alert_dialog_set_cancel_button" glib:set-property="cancel-button" version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetCancelButton" gs:property-setter-for="CancelButton" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="516">Sets the index of the cancel button.
+
+See [property@Gtk.AlertDialog:cancel-button] for
+details of how this value is used.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="72" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="518">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="button" transfer-ownership="none" gs:managed-name="button" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="519">the new cancel button</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="button" transfer-ownership="none" gs:managed-name="button" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="519">the new cancel button</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_default_button" c:identifier="gtk_alert_dialog_set_default_button" glib:set-property="default-button" version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetDefaultButton" gs:property-setter-for="DefaultButton" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="559">Sets the index of the default button.
+
+See [property@Gtk.AlertDialog:default-button] for
+details of how this value is used.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="78" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="561">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="button" transfer-ownership="none" gs:managed-name="button" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="562">the new default button</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="button" transfer-ownership="none" gs:managed-name="button" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="562">the new default button</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_detail" c:identifier="gtk_alert_dialog_set_detail" glib:set-property="detail" version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetDetail" gs:property-setter-for="Detail" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="430">Sets the detail text that will be shown in the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="57" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="432">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="detail" transfer-ownership="none" gs:managed-name="detail" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="433">the new detail text</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="detail" transfer-ownership="none" gs:managed-name="detail" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="433">the new detail text</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_message" c:identifier="gtk_alert_dialog_set_message" glib:set-property="message" version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetMessage" gs:property-setter-for="Message" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="384">Sets the message that will be shown in the alert.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="50" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="386">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="message" transfer-ownership="none" gs:managed-name="message" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="387">the new message</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="message" transfer-ownership="none" gs:managed-name="message" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="387">the new message</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_modal" c:identifier="gtk_alert_dialog_set_modal" glib:set-property="modal" version="4.10" gs:dll-name="gtk-4" gs:managed-name="SetModal" gs:property-setter-for="Modal" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="342">Sets whether the alert blocks interaction
+with the parent window while it is presented.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="43" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="344">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="modal" transfer-ownership="none" gs:managed-name="modal" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="345">the new value</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="modal" transfer-ownership="none" gs:managed-name="modal" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="345">the new value</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="show" c:identifier="gtk_alert_dialog_show" version="4.10" gs:dll-name="gtk-4" gs:managed-name="Show">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="750">Shows the alert to the user.
+
+This function is a simpler version of [method@Gtk.AlertDialog.choose]
+intended for dialogs with a single button.
+
+If you want to cancel the dialog or if the alert has more than one
+button, you should use that function instead and provide it with a
+[class@Gio.Cancellable] and callback respectively.</doc>
+        <source-position filename="gtk/gtkalertdialog.h" line="94" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="752">an alert dialog</doc>
+            <type name="AlertDialog" c:type="GtkAlertDialog*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="753">the parent window</doc>
+            <type name="Window" c:type="GtkWindow*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="parent" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="parent" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="753">the parent window</doc>
+            <type name="Window" c:type="GtkWindow*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="buttons" version="4.10" writable="1" transfer-ownership="none" setter="set_buttons" getter="get_buttons" gs:managed-name="Buttons" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="222">Labels for buttons to show in the alert.
+
+The labels should be translated and may contain
+a `_` character to indicate the mnemonic character.
+
+If this property is not set, then a 'Close' button is
+automatically created.</doc>
+        <array zero-terminated="1" gs:is-pointer="1">
+          <type name="utf8" gs:is-pointer="1" />
+        </array>
+      </property>
+      <property name="cancel-button" version="4.10" writable="1" transfer-ownership="none" setter="set_cancel_button" getter="get_cancel_button" default-value="-1" gs:managed-name="CancelButton" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="240">Determines what happens when the &lt;kbd&gt;Escape&lt;/kbd&gt; key is pressed
+while the alert is shown.
+
+If this property holds the index of a button in [property@Gtk.AlertDialog:buttons],
+then pressing Escape is treated as if that button was pressed. If it is -1
+or not a valid index for the `buttons` array, then an error is returned.
+
+If `buttons` is `NULL`, then the automatically created 'Close' button
+is treated as both cancel and default button, so 0 is returned.</doc>
+        <type name="gint" c:type="gint" />
+      </property>
+      <property name="default-button" version="4.10" writable="1" transfer-ownership="none" setter="set_default_button" getter="get_default_button" default-value="-1" gs:managed-name="DefaultButton" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="260">Determines what happens when the &lt;kbd&gt;Return&lt;/kbd&gt; key is pressed
+while the alert is shown.
+
+If this property holds the index of a button in [property@Gtk.AlertDialog:buttons],
+then pressing Return is treated as if that button was pressed. If it is -1
+or not a valid index for the `buttons` array, then nothing happens.
+
+If `buttons` is `NULL`, then the automatically created 'Close' button
+is treated as both cancel and default button, so 0 is returned.</doc>
+        <type name="gint" c:type="gint" />
+      </property>
+      <property name="detail" version="4.10" writable="1" transfer-ownership="none" setter="set_detail" getter="get_detail" default-value="NULL" gs:managed-name="Detail" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="210">The detail text for the alert.</doc>
+        <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+      </property>
+      <property name="message" version="4.10" writable="1" transfer-ownership="none" setter="set_message" getter="get_message" default-value="NULL" gs:managed-name="Message" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="198">The message for the alert.</doc>
+        <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+      </property>
+      <property name="modal" version="4.10" writable="1" transfer-ownership="none" setter="set_modal" getter="get_modal" default-value="TRUE" gs:managed-name="Modal" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkalertdialog.c" line="186">Whether the alert is modal.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_alert_dialog_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="AlertDialogClass" c:type="GtkAlertDialogClass" glib:is-gtype-struct-for="AlertDialog" gs:managed-name="AlertDialogClass">
+      <source-position filename="gtk/gtkalertdialog.h" line="33" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="GObject.ObjectClass" c:type="GObjectClass" />
+      </field>
+    </record>
     <enumeration name="Align" glib:type-name="GtkAlign" glib:get-type="gtk_align_get_type" c:type="GtkAlign" gs:managed-name="Align">
       <doc xml:space="preserve" filename="gtk/gtkenums.h" line="37">Controls how a widget deals with extra space in a single dimension.
 
@@ -121946,6 +122456,49 @@ This priority is higher than %GDK_PRIORITY_REDRAW to avoid
 resizing a widget which was just redrawn.</doc>
         <source-position filename="gtk/gtkmain.h" line="50" />
         <type name="gint" c:type="gint" />
+      </constant>
+    </gs:static-class>
+    <gs:static-class name="StyleProviderPriority" gs:managed-name="StyleProviderPriority">
+      <constant name="APPLICATION" value="600" c:type="GTK_STYLE_PROVIDER_PRIORITY_APPLICATION" gs:managed-name="Application">
+        <doc xml:space="preserve" filename="gtk/gtkstyleprovider.h" line="66">A priority that can be used when adding a `GtkStyleProvider`
+for application-specific style information.</doc>
+        <source-position filename="gtk/gtkstyleprovider.h" line="72" />
+        <type name="guint" c:type="gint" />
+      </constant>
+      <constant name="FALLBACK" value="1" c:type="GTK_STYLE_PROVIDER_PRIORITY_FALLBACK" gs:managed-name="Fallback">
+        <doc xml:space="preserve" filename="gtk/gtkstyleprovider.h" line="34">The priority used for default style information
+that is used in the absence of themes.
+
+Note that this is not very useful for providing default
+styling for custom style classes - themes are likely to
+override styling provided at this priority with
+catch-all `* {...}` rules.</doc>
+        <source-position filename="gtk/gtkstyleprovider.h" line="45" />
+        <type name="guint" c:type="gint" />
+      </constant>
+      <constant name="SETTINGS" value="400" c:type="GTK_STYLE_PROVIDER_PRIORITY_SETTINGS" gs:managed-name="Settings">
+        <doc xml:space="preserve" filename="gtk/gtkstyleprovider.h" line="55">The priority used for style information provided
+via `GtkSettings`.
+
+This priority is higher than %GTK_STYLE_PROVIDER_PRIORITY_THEME
+to let settings override themes.</doc>
+        <source-position filename="gtk/gtkstyleprovider.h" line="64" />
+        <type name="guint" c:type="gint" />
+      </constant>
+      <constant name="THEME" value="200" c:type="GTK_STYLE_PROVIDER_PRIORITY_THEME" gs:managed-name="Theme">
+        <doc xml:space="preserve" filename="gtk/gtkstyleprovider.h" line="47">The priority used for style information provided
+by themes.</doc>
+        <source-position filename="gtk/gtkstyleprovider.h" line="53" />
+        <type name="guint" c:type="gint" />
+      </constant>
+      <constant name="USER" value="800" c:type="GTK_STYLE_PROVIDER_PRIORITY_USER" gs:managed-name="User">
+        <doc xml:space="preserve" filename="gtk/gtkstyleprovider.h" line="74">The priority used for the style information from
+`$XDG_CONFIG_HOME/gtk-4.0/gtk.css`.
+
+You should not use priorities higher than this, to
+give the user the last word.</doc>
+        <source-position filename="gtk/gtkstyleprovider.h" line="83" />
+        <type name="guint" c:type="gint" />
       </constant>
     </gs:static-class>
     <gs:static-class name="Version" gs:managed-name="Version">

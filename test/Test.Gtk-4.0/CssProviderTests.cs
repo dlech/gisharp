@@ -12,6 +12,13 @@ namespace GISharp.Test.Gtk
         public void SetUp() => GtkDisplay.InitOrIgnore();
 
         [Test]
+        public void TestPriorities()
+        {
+            Assert.That(StyleProviderPriority.Application, Is.EqualTo(600u));
+            Assert.That(StyleProviderPriority.User, Is.EqualTo(800u));
+        }
+
+        [Test]
         public void TestParsingErrorSignal()
         {
             var errors = new List<(int Line, int Char, bool IsParserError)>();

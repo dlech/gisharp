@@ -45,6 +45,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkDrop", typeof(GISharp.Lib.Gdk.Drop), static () => GISharp.Lib.Gdk.Drop._GType, static (handle, ownership) => new GISharp.Lib.Gdk.Drop.Proxy(handle, ownership), typeof(GISharp.Lib.Gdk.Drop));
             GISharp.Runtime.GTypeRegistry.Register("GdkEventSequence", typeof(GISharp.Lib.Gdk.EventSequence), static () => GISharp.Lib.Gdk.EventSequence._GType, static (handle, ownership) => new GISharp.Lib.Gdk.EventSequence(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkEventType", typeof(GISharp.Lib.Gdk.EventType), static () => GISharp.Lib.Gdk.EventTypeExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GdkFileList", typeof(GISharp.Lib.Gdk.FileList), static () => GISharp.Lib.Gdk.FileList._GType, static (handle, ownership) => new GISharp.Lib.Gdk.FileList(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkFrameClockPhase", typeof(GISharp.Lib.Gdk.FrameClockPhase), static () => GISharp.Lib.Gdk.FrameClockPhaseExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkFullscreenMode", typeof(GISharp.Lib.Gdk.FullscreenMode), static () => GISharp.Lib.Gdk.FullscreenModeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkGLAPI", typeof(GISharp.Lib.Gdk.Glapi), static () => GISharp.Lib.Gdk.GlapiExtensions._GType, null);

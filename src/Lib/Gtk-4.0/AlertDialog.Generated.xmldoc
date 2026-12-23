@@ -1,0 +1,114 @@
+<declaration>
+
+<member name='AlertDialog.Buttons'>
+<summary>
+Returns the button labels for the alert.
+</summary>
+<value>
+a copy of the strings: changing an element of the array has no
+effect until the array is assigned to the property
+</value>
+</member>
+
+<member name='AlertDialog.CancelButton'>
+<summary>
+Returns the index of the cancel button.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='AlertDialog.DefaultButton'>
+<summary>
+Returns the index of the default button.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='AlertDialog.Detail'>
+<summary>
+Returns the detail text that will be shown in the alert.
+</summary>
+</member>
+
+<member name='AlertDialog.Message'>
+<summary>
+Returns the message that will be shown in the alert.
+</summary>
+</member>
+
+<member name='AlertDialog.Modal'>
+<summary>
+Returns whether the alert blocks interaction
+with the parent window while it is presented.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='AlertDialog.ChooseAsync(GISharp.Lib.Gtk.Window?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Shows the alert to the user.
+</summary>
+<remarks>
+<para>
+It is ok to pass `NULL` for the callback if the alert
+does not have more than one button. A simpler API for
+this case is <see cref="AlertDialog.Show(GISharp.Lib.Gtk.Window)"/>.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+<param name="cancellable">
+a cancellable to cancel the operation
+</param>
+</member>
+
+<member name='AlertDialog.Show(GISharp.Lib.Gtk.Window?)'>
+<summary>
+Shows the alert to the user.
+</summary>
+<remarks>
+<para>
+This function is a simpler version of <see cref="AlertDialog.ChooseAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>
+intended for dialogs with a single button.
+</para>
+<para>
+If you want to cancel the dialog or if the alert has more than one
+button, you should use that function instead and provide it with a
+<see cref="Gio.Cancellable"/> and callback respectively.
+</para>
+</remarks>
+<param name="parent">
+the parent window
+</param>
+</member>
+
+<member name='AlertDialog'>
+<summary>
+Collects the arguments that are needed to present a message to the user.
+</summary>
+<remarks>
+<para>
+The message is shown with the <see cref="AlertDialog.ChooseAsync(GISharp.Lib.Gtk.Window,GISharp.Lib.Gio.Cancellable)"/>
+function.
+</para>
+<para>
+If you don't need to wait for a button to be clicked, you can use
+<see cref="AlertDialog.Show(GISharp.Lib.Gtk.Window)"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>
