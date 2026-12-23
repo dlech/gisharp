@@ -1021,7 +1021,7 @@ namespace GISharp.Lib.Gtk
             CheckSetMatchFuncArgs(func);
             var completion_ = (GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*)UnsafeHandle;
             var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct*, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.EntryCompletionMatchFuncMarshal.Callback;
-            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
+            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func ?? throw new System.ArgumentNullException(nameof(func)), GISharp.Runtime.CallbackScope.Notified));
             var funcData_ = (System.IntPtr)funcHandle;
             var funcNotify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             gtk_entry_completion_set_match_func(completion_, func_, funcData_, funcNotify_);

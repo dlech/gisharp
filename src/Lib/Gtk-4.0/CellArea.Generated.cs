@@ -932,7 +932,7 @@ namespace GISharp.Lib.Gtk
             CheckForeachArgs(callback);
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.CellCallbackMarshal.Callback;
-            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Call));
+            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback ?? throw new System.ArgumentNullException(nameof(callback)), GISharp.Runtime.CallbackScope.Call));
             var callbackData_ = (System.IntPtr)callbackHandle;
             gtk_cell_area_foreach(area_, callback_, callbackData_);
             callbackHandle.Free();
@@ -1004,7 +1004,7 @@ namespace GISharp.Lib.Gtk
                     var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
                     var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
                     var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.CellAllocCallbackMarshal.Callback;
-                    var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Call));
+                    var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback ?? throw new System.ArgumentNullException(nameof(callback)), GISharp.Runtime.CallbackScope.Call));
                     var callbackData_ = (System.IntPtr)callbackHandle;
                     gtk_cell_area_foreach_alloc(area_, context_, widget_, cellArea_, backgroundArea_, callback_, callbackData_);
                     callbackHandle.Free();
@@ -2392,7 +2392,7 @@ namespace GISharp.Lib.Gtk
             }
             var area_ = (GISharp.Lib.Gtk.CellArea.UnmanagedStruct*)UnsafeHandle;
             var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.CellCallbackMarshal.Callback;
-            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Call));
+            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback ?? throw new System.ArgumentNullException(nameof(callback)), GISharp.Runtime.CallbackScope.Call));
             var callbackData_ = (System.IntPtr)callbackHandle;
             __inherited(area_, callback_, callbackData_);
             callbackHandle.Free();
@@ -2412,7 +2412,7 @@ namespace GISharp.Lib.Gtk
                     var context_ = (GISharp.Lib.Gtk.CellAreaContext.UnmanagedStruct*)context.UnsafeHandle;
                     var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)widget.UnsafeHandle;
                     var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gdk.Rectangle*, GISharp.Lib.Gdk.Rectangle*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.CellAllocCallbackMarshal.Callback;
-                    var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Call));
+                    var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback ?? throw new System.ArgumentNullException(nameof(callback)), GISharp.Runtime.CallbackScope.Call));
                     var callbackData_ = (System.IntPtr)callbackHandle;
                     GISharp.Lib.GObject.TypeClass.GetInheritedVirtualMethod<CellAreaClass.UnmanagedForeachAlloc>(UnsafeHandle)(area_, context_, widget_, cellArea_, backgroundArea_, callback_, callbackData_);
                     callbackHandle.Free();

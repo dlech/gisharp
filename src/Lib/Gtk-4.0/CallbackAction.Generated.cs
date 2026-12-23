@@ -44,18 +44,6 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
-        /// Creates a new <see cref="CallbackAction"/> with
-        /// <paramref name="properties"/> (g_object_new()).
-        /// </summary>
-        /// <param name="properties">
-        /// the properties, by the members that are set
-        /// </param>
-        [System.Runtime.CompilerServices.OverloadResolutionPriority(1)]
-        public CallbackAction(ConstructProperties properties) : this(properties.GetValues())
-        {
-        }
-
-        /// <summary>
         /// Creates a new object of this class with properties.
         /// </summary>
         /// <param name="properties">
@@ -103,7 +91,7 @@ namespace GISharp.Lib.Gtk
         {
             CheckNewArgs(callback);
             var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.GLib.Variant.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.ShortcutFuncMarshal.Callback;
-            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback, GISharp.Runtime.CallbackScope.Notified));
+            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback ?? throw new System.ArgumentNullException(nameof(callback)), GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)callbackHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             var ret_ = gtk_callback_action_new(callback_,data_,destroy_);

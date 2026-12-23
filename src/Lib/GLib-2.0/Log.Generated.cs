@@ -427,7 +427,7 @@ namespace GISharp.Lib.GLib
             logDomainMarshaller_.FromManaged(logDomain, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
             var logDomain_ = (byte*)logDomainMarshaller_.ToUnmanaged();
             var logFunc_ = (delegate* unmanaged[Cdecl]<byte*, GISharp.Lib.GLib.LogLevelFlags, byte*, System.IntPtr, void>)&GISharp.Lib.GLib.LogFuncMarshal.Callback;
-            var logFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((logFunc, GISharp.Runtime.CallbackScope.Notified));
+            var logFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((logFunc ?? throw new System.ArgumentNullException(nameof(logFunc)), GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)logFuncHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             try

@@ -346,7 +346,7 @@ namespace GISharp.Lib.Gtk
             CheckForeachArgs(model, func);
             var model_ = (GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*)model.UnsafeHandle;
             var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeModelForeachFuncMarshal.Callback;
-            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Call));
+            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func ?? throw new System.ArgumentNullException(nameof(func)), GISharp.Runtime.CallbackScope.Call));
             var userData_ = (System.IntPtr)funcHandle;
             gtk_tree_model_foreach(model_, func_, userData_);
             funcHandle.Free();

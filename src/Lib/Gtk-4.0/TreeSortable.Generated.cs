@@ -259,7 +259,7 @@ namespace GISharp.Lib.Gtk
             CheckSetDefaultSortFuncArgs(sortable, sortFunc);
             var sortable_ = (GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*)sortable.UnsafeHandle;
             var sortFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int>)&GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.Callback;
-            var sortFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((sortFunc, GISharp.Runtime.CallbackScope.Notified));
+            var sortFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((sortFunc ?? throw new System.ArgumentNullException(nameof(sortFunc)), GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)sortFuncHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             gtk_tree_sortable_set_default_sort_func(sortable_, sortFunc_, userData_, destroy_);
@@ -374,7 +374,7 @@ namespace GISharp.Lib.Gtk
             var sortable_ = (GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct*)sortable.UnsafeHandle;
             var sortColumnId_ = (int)sortColumnId;
             var sortFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int>)&GISharp.Lib.Gtk.TreeIterCompareFuncMarshal.Callback;
-            var sortFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((sortFunc, GISharp.Runtime.CallbackScope.Notified));
+            var sortFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((sortFunc ?? throw new System.ArgumentNullException(nameof(sortFunc)), GISharp.Runtime.CallbackScope.Notified));
             var userData_ = (System.IntPtr)sortFuncHandle;
             var destroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             gtk_tree_sortable_set_sort_func(sortable_, sortColumnId_, sortFunc_, userData_, destroy_);

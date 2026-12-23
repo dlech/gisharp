@@ -150,7 +150,7 @@ namespace GISharp.Lib.GObject
             var signalId_ = (uint)signalId;
             var detail_ = (GISharp.Lib.GLib.Quark)detail;
             var hookFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.SignalInvocationHint*, uint, GISharp.Lib.GObject.Value*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GObject.SignalEmissionHookMarshal.Callback;
-            var hookFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((hookFunc, GISharp.Runtime.CallbackScope.Notified));
+            var hookFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((hookFunc ?? throw new System.ArgumentNullException(nameof(hookFunc)), GISharp.Runtime.CallbackScope.Notified));
             var hookData_ = (System.IntPtr)hookFuncHandle;
             var dataDestroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             var ret_ = g_signal_add_emission_hook(signalId_,detail_,hookFunc_,hookData_,dataDestroy_);

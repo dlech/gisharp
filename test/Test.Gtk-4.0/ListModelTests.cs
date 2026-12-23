@@ -44,6 +44,9 @@ namespace GISharp.Test.Gtk
         [Test]
         public void TestCustomFilter()
         {
+            // (without a function, all items match)
+            var all = new CustomFilter(new CustomFilter.ConstructProperties());
+            Assert.That(all.Strictness, Is.EqualTo(FilterMatch.All));
             var list = new StringList(["a", "bb", "c"]);
             var length = 1;
             var filter = new CustomFilter(x => ((StringObject)x).String.Length == length);

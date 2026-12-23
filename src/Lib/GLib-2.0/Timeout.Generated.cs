@@ -92,7 +92,7 @@ namespace GISharp.Lib.GLib
             var interval_ = (uint)interval;
             var priority_ = (int)priority;
             var function_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
-            var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function, GISharp.Runtime.CallbackScope.Notified));
+            var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function ?? throw new System.ArgumentNullException(nameof(function)), GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)functionHandle;
             var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             var ret_ = g_timeout_add_full(priority_,interval_,function_,data_,notify_);
@@ -204,7 +204,7 @@ namespace GISharp.Lib.GLib
             var interval_ = (uint)interval;
             var priority_ = (int)priority;
             var function_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
-            var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function, GISharp.Runtime.CallbackScope.Notified));
+            var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function ?? throw new System.ArgumentNullException(nameof(function)), GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)functionHandle;
             var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             var ret_ = g_timeout_add_seconds_full(priority_,interval_,function_,data_,notify_);

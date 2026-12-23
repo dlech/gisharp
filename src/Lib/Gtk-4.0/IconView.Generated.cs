@@ -2659,7 +2659,7 @@ namespace GISharp.Lib.Gtk
             CheckSelectedForeachArgs(func);
             var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
             var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.IconView.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.IconViewForeachFuncMarshal.Callback;
-            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Call));
+            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func ?? throw new System.ArgumentNullException(nameof(func)), GISharp.Runtime.CallbackScope.Call));
             var data_ = (System.IntPtr)funcHandle;
             gtk_icon_view_selected_foreach(iconView_, func_, data_);
             funcHandle.Free();

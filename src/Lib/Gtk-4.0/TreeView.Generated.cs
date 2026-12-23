@@ -3455,7 +3455,7 @@ namespace GISharp.Lib.Gtk
             titleMarshaller_.FromManaged(title, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
             var title_ = (byte*)titleMarshaller_.ToUnmanaged();
             var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct*, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct*, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeCellDataFuncMarshal.Callback;
-            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Notified));
+            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func ?? throw new System.ArgumentNullException(nameof(func)), GISharp.Runtime.CallbackScope.Notified));
             var data_ = (System.IntPtr)funcHandle;
             var dnotify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             try
@@ -3651,7 +3651,7 @@ namespace GISharp.Lib.Gtk
             CheckMapExpandedRowsArgs(func);
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var func_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeView.UnmanagedStruct*, GISharp.Lib.Gtk.TreePath.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.TreeViewMappingFuncMarshal.Callback;
-            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func, GISharp.Runtime.CallbackScope.Call));
+            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func ?? throw new System.ArgumentNullException(nameof(func)), GISharp.Runtime.CallbackScope.Call));
             var data_ = (System.IntPtr)funcHandle;
             gtk_tree_view_map_expanded_rows(treeView_, func_, data_);
             funcHandle.Free();
@@ -4944,7 +4944,7 @@ namespace GISharp.Lib.Gtk
             CheckSetSearchEqualFuncArgs(searchEqualFunc);
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var searchEqualFunc_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, int, byte*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TreeViewSearchEqualFuncMarshal.Callback;
-            var searchEqualFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((searchEqualFunc, GISharp.Runtime.CallbackScope.Notified));
+            var searchEqualFuncHandle = System.Runtime.InteropServices.GCHandle.Alloc((searchEqualFunc ?? throw new System.ArgumentNullException(nameof(searchEqualFunc)), GISharp.Runtime.CallbackScope.Notified));
             var searchUserData_ = (System.IntPtr)searchEqualFuncHandle;
             var searchDestroy_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
             gtk_tree_view_set_search_equal_func(treeView_, searchEqualFunc_, searchUserData_, searchDestroy_);

@@ -15,6 +15,20 @@ namespace GISharp.Test.Gtk
         public void SetUp() => GtkDisplay.InitOrIgnore();
 
         [Test]
+        public void TestCallbackActionNeedsCallback()
+        {
+            Assert.That(
+                () => new CallbackAction((ShortcutFunc)null!),
+                Throws.ArgumentNullException
+            );
+            // (none with properties: it would have no callback)
+            Assert.That(
+                typeof(CallbackAction).GetConstructor([typeof(CallbackAction.ConstructProperties)]),
+                Is.Null
+            );
+        }
+
+        [Test]
         public void TestKey()
         {
             var controller = new EventControllerKey();
