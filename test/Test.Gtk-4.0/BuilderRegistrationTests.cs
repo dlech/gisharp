@@ -44,6 +44,44 @@ namespace GISharp.Test.Gtk
             );
         }
 
+        // (an enum whose GType name isn't valid (GI1103, suppressed): the
+        // class init of a class of a property of it fails, after GLib has
+        // registered the class, so GtkBuilder knows the class but not the
+        // property)
+#pragma warning disable GI1103
+        [GType("x")]
+        public enum BadName
+        {
+            A,
+        }
+#pragma warning restore GI1103
+
+        [GType("GisharpTestBadClassInit")]
+        sealed partial class BadClassInit : GISharp.Lib.GObject.Object
+        {
+            [GProperty("bad")]
+            public partial BadName Bad { get; set; }
+        }
+
+        // (the error of the class init, which GtkBuilder's error doesn't say)
+        [Test]
+        public void TestPropertyOfFailedClassInit()
+        {
+            using var builder = new Builder();
+            var ex = Assert.Throws<Error.Exception>(() =>
+                builder.AddFromString(
+                    """<interface><object class="GisharpTestBadClassInit" id="b"><property name="bad">a</property></object></interface>"""
+                )
+            );
+            Assert.That(
+                ex!.Message,
+                Does.Contain(
+                    "Invalid property: GisharpTestBadClassInit.bad: 'GisharpTestBadClassInit' is the GType name of 'GISharp.Test.Gtk.BuilderRegistrationTests+BadClassInit', whose registration or class init failed, so GLib has it without what it didn't install: "
+                )
+            );
+            Assert.That(ex.Message, Does.Contain("'x'"), ex.Message);
+        }
+
         [Test]
         public void TestUnknownNameOfExpression()
         {

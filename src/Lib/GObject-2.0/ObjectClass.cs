@@ -187,7 +187,8 @@ namespace GISharp.Lib.GObject
         /// <remarks>
         /// <para>
         /// A class that fails to register is skipped: its error is thrown
-        /// when it is used, as before.
+        /// when it is used, as before. GtkBuilder's error of it ("Invalid
+        /// object type", "Invalid property", "Invalid signal") ends with it.
         /// </para>
         /// <para>
         /// Registering a class also runs its class init, so the first call
