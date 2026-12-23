@@ -2368,6 +2368,7 @@ namespace GISharp.Analyzers
                 || !p.IsRegistered
                 || GTypeModel.AttributeOf(property.ContainingType, GTypeModel.GTypeAttribute)
                     is null
+                || IsInGeneric(property.ContainingType)
                 || property.IsAbstract
                 || !property.ExplicitInterfaceImplementations.IsEmpty
                 || property
@@ -2395,8 +2396,23 @@ namespace GISharp.Analyzers
             var start = hasDefault ? defaultText : initializer?.ToString();
             var addDefault =
                 !hasDefault && argument is not null ? $", and [DefaultValue({argument})]" : "";
+            var handWrittenAccessors = string.Join(
+                " and ",
+                accessors.Accessors.Select(x =>
+                {
+                    var modifiers = x.Modifiers.Count == 0 ? "" : x.Modifiers + " ";
+                    return x.Kind() switch
+                    {
+                        SyntaxKind.GetAccessorDeclaration => $"'{modifiers}get => {field};'",
+                        SyntaxKind.InitAccessorDeclaration =>
+                            $"'{modifiers}init => {field} = value;'",
+                        _ =>
+                            $"'{modifiers}set {{ if (!System.Collections.Generic.EqualityComparer<{type}>.Default.Equals({field}, value)) {{ {field} = value; Notify(\"{p.Name}\"); }} }}'",
+                    };
+                })
+            );
             var handWritten =
-                $"give it a backing field {field}{(start is null ? "" : $" = {start}")}, 'get => {field};' and 'set {{ if (!System.Collections.Generic.EqualityComparer<{type}>.Default.Equals({field}, value)) {{ {field} = value; Notify(\"{p.Name}\"); }} }}'{addDefault}";
+                $"give it a backing field {field}{(start is null ? "" : $" = {start}")}, {handWrittenAccessors}{addDefault}";
             var withoutInitializer =
                 initializer is null ? ""
                 : hasDefault
@@ -2452,6 +2468,19 @@ namespace GISharp.Analyzers
                 )
             );
             return true;
+        }
+
+        // (a generic class, or one in one, whose code isn't generated, GI1005)
+        static bool IsInGeneric(INamedTypeSymbol? type)
+        {
+            for (; type is not null; type = type.ContainingType)
+            {
+                if (type.IsGenericType)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         // the [DefaultValue] of a property, as written, and its value, of the
@@ -2576,6 +2605,7 @@ namespace GISharp.Analyzers
                 || property.IsStatic
                 || GTypeModel.AttributeOf(property.ContainingType, GTypeModel.GTypeAttribute)
                     is null
+                || IsInGeneric(property.ContainingType)
                 || property
                     .DeclaringSyntaxReferences.Select(x => x.GetSyntax(ctx.CancellationToken))
                     .OfType<PropertyDeclarationSyntax>()

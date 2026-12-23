@@ -269,6 +269,16 @@ namespace GISharp.Test.Analyzers
             "[GProperty, DefaultValue(3)] public partial int Count { get; set; } = 5;",
             "CS8050\nGI1221: 'Count' is partial, which the generator implements, and can't have an initializer (CS8050): remove '= 5' (it starts as its [DefaultValue], which the generator initializes it to)"
         )]
+        // (the hand-written one, with the accessors' modifiers; none in a
+        // generic class, GI1005's, whose code isn't generated)
+        [TestCase(
+            "static int Compute() => 5; [GProperty] public int Count { get; private set; } = Compute();",
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Compute(), 'get => _count;' and 'private set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } }'"
+        )]
+        [TestCase(
+            "static int Compute() => 5; int _count = Compute(); [GProperty] public int Count { get => _count; private set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } } }",
+            ""
+        )]
         public void TestAutoSetter(string members, string expected)
         {
             var diagnostics = TestGTypeClassGenerator
@@ -428,6 +438,27 @@ namespace GISharp.Test.Analyzers
                         "GI1214: The default value of the property 'E', 0, is not a value of the enum 'Holder.Ez': GLib makes no property of it; give the property [DefaultValue] of a value of 'Holder.Ez', and initialize it to the same value, which GLib takes for a new object's (of a partial one, which the generator implements, [DefaultValue] alone, which the generator initializes it to)",
                     }
                 )
+            );
+        }
+
+        [Test]
+        public void TestAutoSetterOfGeneric()
+        {
+            Assert.That(
+                Run(
+                        """
+                        [GType]
+                        partial class Gen<T> : GISharp.Lib.GObject.Object
+                        {
+                            [GProperty, DefaultValue(5)] public int Count { get; set; }
+                        }
+                        """
+                    )
+                    .Where(x =>
+                        x.StartsWith("GI1220", StringComparison.Ordinal)
+                        || x.StartsWith("GI1222", StringComparison.Ordinal)
+                    ),
+                Is.Empty
             );
         }
 
