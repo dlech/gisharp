@@ -23,6 +23,19 @@ namespace GISharp.Test.Gtk
             }
         }
 
+        // (PropertyChanged of an explicit implementation: by the name of the
+        // interface property)
+        [Test]
+        public void TestExplicitImplementationPropertyChanged()
+        {
+            using var obj = new ExplicitOrientable();
+            var names = new System.Collections.Generic.List<string?>();
+            ((System.ComponentModel.INotifyPropertyChanged)obj).PropertyChanged += (_, e) =>
+                names.Add(e.PropertyName);
+            ((IOrientable)obj).Orientation = Orientation.Vertical;
+            Assert.That(names, Is.EqualTo(new[] { "Orientation" }));
+        }
+
         [Test]
         public void TestExplicitImplementation()
         {

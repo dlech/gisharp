@@ -21,10 +21,8 @@ namespace GISharp.Lib.GObject
         // the names of the managed properties of a type's GObject
         // properties, by their generated code (weakly of the type, which a
         // collectible AssemblyLoadContext can unload)
-        static readonly ConditionalWeakTable<
-            Type,
-            Dictionary<string, string>
-        > managedPropertyNames = new();
+        static readonly ConditionalWeakTable<Type, Dictionary<string, string>> managedPropertyNames =
+            new();
 
         /// <summary>
         /// For generated code only: adds the names of the managed properties
@@ -76,83 +74,6 @@ namespace GISharp.Lib.GObject
                 }
             }
             return null;
-        }
-
-        // (managed type, GObject property name) -> property
-        static readonly ConcurrentDictionary<(Type, string), PropertyInfo?> propertyInfos = new();
-
-        /// <summary>
-        /// Gets the managed property of a type for a GObject property.
-        /// </summary>
-        /// <remarks>
-        /// The property spec can't hold the managed property itself: the spec
-        /// of an interface property is shared by every class implementing it.
-        /// </remarks>
-        internal static PropertyInfo GetPropertyInfo(Type type, string name) =>
-            TryGetPropertyInfo(type, name)
-            ?? throw new ArgumentException(
-                $"Could not find matching property for \"{name}\" in type {type.FullName}",
-                nameof(type)
-            );
-
-        /// <summary>
-        /// Gets the managed property of a type for a GObject property, if it
-        /// has one (e.g. a proxy for an object whose class has no managed type
-        /// doesn't have the properties of that class).
-        /// </summary>
-        internal static PropertyInfo? TryGetPropertyInfo(Type type, string name) =>
-            propertyInfos.GetOrAdd((type, name.Replace('_', '-')), static key =>
-                FindPropertyInfo(key.Item1, key.Item2)
-            );
-
-        // a GObject property, declared with GPropertyAttribute directly or
-        // by the interface property it implements
-        static bool IsGProperty(PropertyInfo info) =>
-            info.GetCustomAttribute<GPropertyAttribute>(true) is not null
-            || info.TryGetMatchingInterfacePropertyInfo()
-                ?.GetCustomAttribute<GPropertyAttribute>(true)
-                is not null;
-
-        static readonly ConcurrentDictionary<PropertyInfo, string> propertyNames = new();
-
-        /// <summary>
-        /// Gets the name of a managed property for PropertyChanged: the name
-        /// of the interface property for an explicit implementation (e.g.
-        /// "Enabled", not "GISharp.Lib.Gio.IAction.Enabled").
-        /// </summary>
-        internal static string GetPropertyName(PropertyInfo info) =>
-            propertyNames.GetOrAdd(info, static info =>
-                info.TryGetMatchingInterfacePropertyInfo()?.Name ?? info.Name
-            );
-
-        static PropertyInfo? FindPropertyInfo(Type type, string name)
-        {
-            // the most derived one
-            for (var t = type; t is not null; t = t.BaseType)
-            {
-                var prop = t.GetProperties(
-                        System.Reflection.BindingFlags.Public
-                            | System.Reflection.BindingFlags.NonPublic
-                            | System.Reflection.BindingFlags.Instance
-                            | System.Reflection.BindingFlags.DeclaredOnly
-                    )
-                    .Where(p => IsGProperty(p) && p.TryGetGPropertyName() == name)
-                    .ToList();
-                if (prop.Count > 1)
-                {
-                    var ambiguity = $"More than one property for \"{name}\" in type {t.FullName}";
-                    throw new ArgumentException(ambiguity, nameof(type));
-                }
-                if (prop.Count == 1)
-                {
-                    return prop[0];
-                }
-            }
-            // a property of an interface with a default implementation (e.g.
-            // of a proxy; if several interfaces have one with the name, any)
-            return type.GetInterfaces()
-                .SelectMany(i => i.GetProperties())
-                .FirstOrDefault(p => IsGProperty(p) && p.TryGetGPropertyName() == name);
         }
 
         // the functions that register the classes defined in C# with GLib, by

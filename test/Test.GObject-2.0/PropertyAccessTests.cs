@@ -19,6 +19,27 @@ namespace GISharp.Test.GObject
             public partial int X { get; init; }
         }
 
+        // (PropertyChanged: by the name of the managed property, of the
+        // generated code's table, not by reflection)
+        [GType]
+        sealed partial class Named : Object
+        {
+            [GProperty("lvl")]
+            public partial int Level { get; set; }
+        }
+
+        [Test]
+        public void TestPropertyChangedName()
+        {
+            using var obj = new Named();
+            var names = new System.Collections.Generic.List<string?>();
+            ((System.ComponentModel.INotifyPropertyChanged)obj).PropertyChanged += (_, e) =>
+                names.Add(e.PropertyName);
+            obj.Level = 1;
+            obj.SetProperty("lvl", 2);
+            Assert.That(names, Is.EqualTo(new[] { "Level", "Level" }));
+        }
+
         [Test]
         public void TestInitOnly()
         {

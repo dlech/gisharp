@@ -123,28 +123,6 @@ namespace GISharp.Lib.GObject
             return ret;
         }
 
-        static void MapPropertyInfo(GType gtype, Type type)
-        {
-            // type registration has not been completed here, so have to get the
-            // object class the hard way by not using our nice wrapper class
-            var @class = (ObjectClass.UnmanagedStruct*)TypeClass.g_type_class_ref(gtype);
-            GMarshal.PopUnhandledException();
-            try
-            {
-                foreach (var pspec in ObjectClass.ListProperties(@class))
-                {
-                    // throws if there is more than one (but there may be none:
-                    // a property of a wrapped type is not generated if its
-                    // type is not, e.g. GdkTexture:color-state)
-                    ObjectClass.TryGetPropertyInfo(type, pspec.Name);
-                }
-            }
-            finally
-            {
-                TypeClass.g_type_class_unref(&@class->GTypeClass);
-            }
-        }
-
         /// <summary>
         /// Register the specified type with the GObject type system.
         /// </summary>
@@ -248,11 +226,6 @@ namespace GISharp.Lib.GObject
                         );
                     }
 
-                    if (gtype.Fundamental == GType.Object)
-                    {
-                        MapPropertyInfo(gtype, type);
-                    }
-
                     if (isParentGType)
                     {
                         // (a subclass defined in C# of a proxy class, or a
@@ -304,8 +277,8 @@ namespace GISharp.Lib.GObject
                             }
                             var generatedGType = register();
                             // (mapped before its class init, which
-                            // MapPropertyInfo() runs: the ParamSpec of a
-                            // property of the class's own type gets its GType)
+                            // ClassInit() runs: the ParamSpec of a property
+                            // of the class's own type gets its GType)
                             Add(generatedGType, type);
                             if (IsParentInClassInit(type))
                             {
@@ -445,10 +418,10 @@ namespace GISharp.Lib.GObject
         // their values, names and nicks
         sealed record ManagedEnum(bool IsFlags, int[] Values, string[] Names, string[] Nicks);
 
-        // the enums defined in C# with [GType], by their module and GType
+        // the enums defined in C# with [GType], by their assembly and GType
         // name, of their generated code (which can't name a private or
         // file-local enum, but can its GType name, which the runtime has of
-        // the type; and its module, as GI1104 is of one compilation only)
+        // the type; and its assembly, as GI1104 is of one compilation only)
         // (by the name of the assembly, not by the Module object, which
         // NativeAOT doesn't keep one of: the generated code's isn't the
         // enum's; a string doesn't keep a collectible AssemblyLoadContext
@@ -522,10 +495,15 @@ namespace GISharp.Lib.GObject
 
         static void ClassInit(GType gtype, Type type)
         {
+            // (the class init, which runs the class's generated class init:
+            // the class's, not its parent's, see IsParentInClassInit())
             classInits.Add(type);
             try
             {
-                MapPropertyInfo(gtype, type);
+                // (not by the wrapper: the registration isn't complete)
+                var @class = TypeClass.g_type_class_ref(gtype);
+                GMarshal.PopUnhandledException();
+                TypeClass.g_type_class_unref(@class);
             }
             finally
             {

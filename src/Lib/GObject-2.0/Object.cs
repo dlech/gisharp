@@ -702,17 +702,14 @@ namespace GISharp.Lib.GObject
                 ownerType.Fundamental == GType.Interface
                 && ownerType.Name is string ownerTypeName
                 && GTypeRegistry.TryGet(ownerTypeName, out var interfaceEntry)
-                && ObjectClass.TryGetPropertyInfo(interfaceEntry.Type, name)
-                    is PropertyInfo interfaceInfo
+                && ObjectClass.TryGetPropertyName(interfaceEntry.Type, name) is string interfaceName
             )
             {
-                return ObjectClass.GetPropertyName(interfaceInfo);
+                return interfaceName;
             }
-            if (ObjectClass.TryGetPropertyInfo(obj.GetType(), name) is PropertyInfo info)
-            {
-                return ObjectClass.GetPropertyName(info);
-            }
-            return name;
+            // (by the tables of the generated code, not by reflection, which
+            // NativeAOT can break)
+            return ObjectClass.TryGetPropertyName(obj.GetType(), name) ?? name;
         }
 
         // for a view: the handlers added through it, with the wrappers added

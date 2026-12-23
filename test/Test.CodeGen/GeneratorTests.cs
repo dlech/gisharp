@@ -1950,7 +1950,7 @@ namespace GISharp.Test.CodeGen
                         [GISharp.Runtime.GPropertyAttribute("enabled")]
                         public bool Enabled { get; set; }
 
-                        [GISharp.Runtime.GPropertyAttribute("label")]
+                        [GISharp.Runtime.GProperty("label")]
                         public string LabelText { get; set; }
 
                         public int NotAProperty { get; set; }

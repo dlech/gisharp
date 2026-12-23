@@ -3359,8 +3359,8 @@ namespace GISharp.Analyzers
 
         static void AnalyzeProperties(SymbolAnalysisContext ctx, Context c, GTypeModel model)
         {
-            // (FindPropertyInfo() refuses two with the name of a registered
-            // one, registered or not)
+            // (not two of the name of a registered one, registered or not:
+            // GLib's set and get, and PropertyChanged, take one of a name)
             var names = new Dictionary<string, List<(IPropertySymbol Property, bool Registered)>>();
             AnalyzeInterfacePropertiesOfParents(ctx, model);
             foreach (var p in model.Properties)
