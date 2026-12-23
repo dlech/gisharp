@@ -43,6 +43,14 @@ clipboard.Set(GType.String, "text");
 task.ReturnValue(GType.Int, 5);
 ```
 
+That includes the argument of a signal whose parameter is itself a GValue
+(any type), as the one of `DropTarget::drop`, which gets the GType of the
+value's type (pass an `OwnedValue` for a type without one, as `short`):
+
+```csharp
+target.Emit<bool>(Signal.Lookup<DropTarget>("drop"), default, file, 10.0, 10.0);
+```
+
 ## The CLR types of GTypes
 
 `Value.Get()` (and so every `object?` above) returns:

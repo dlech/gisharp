@@ -40,6 +40,11 @@ public static class Examples
         provider.Dispose();
     }
 
+    public static void Emit(DropTarget target, IFile file)
+    {
+        target.Emit<bool>(Signal.Lookup<DropTarget>("drop"), default, file, 10.0, 10.0);
+    }
+
     public static (int, int) Convert(Object obj, ListStore store, TreeIter iter)
     {
         int n = obj.GetProperty<int>("n"); // works for a guint

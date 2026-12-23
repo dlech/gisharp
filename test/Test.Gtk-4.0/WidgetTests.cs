@@ -94,6 +94,53 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestEmitWithManagedValueForGValue()
+        {
+            // (the managed value itself for a parameter that is a GValue, as
+            // the handler gets it)
+            var target = new DropTarget(GType.String, GISharp.Lib.Gdk.DragAction.Copy);
+            object? dropped = null;
+            target.DropSignal += (_, value, _, _) =>
+            {
+                dropped = value;
+                return true;
+            };
+            var drop = Signal.Lookup<DropTarget>("drop");
+            object? emit(object value)
+            {
+                dropped = null;
+                Assert.That(target.Emit<bool>(drop, default, value, 1.0, 2.0), Is.True);
+                return dropped;
+            }
+
+            Assert.That(emit("text"), Is.EqualTo("text"));
+            Assert.That(emit(5), Is.EqualTo(5));
+            Assert.That(emit(Orientation.Vertical), Is.EqualTo(Orientation.Vertical));
+            Assert.That(emit(new[] { "a", "b" }), Is.EqualTo(new[] { "a", "b" }));
+            var file = GISharp.Lib.Gio.IFile.NewForPath("/x");
+            Assert.That(emit(file), Is.SameAs(file));
+            var label = new Label(null);
+            Assert.That(emit(label), Is.SameAs(label));
+            label.GetColor(out var rgba);
+            Assert.That(emit(rgba), Is.EqualTo(rgba));
+            // (its contents)
+            using var owned = new OwnedValue(typeof(GISharp.Lib.Gio.IFile).ToGType(), file);
+            Assert.That(emit(owned), Is.SameAs(file));
+            // (a GValue that holds a GValue)
+            using var nested = new OwnedValue(typeof(Value).ToGType(), "text");
+            Assert.That(emit(nested), Is.EqualTo("text"));
+            // (a type without a GType)
+            Assert.That(
+                () => emit((short)5),
+                Throws.ArgumentException.With.Message.StartsWith(
+                    "Can't set a System.Int16 to a value of GValue, since it has no GType"
+                )
+            );
+            using var number = new OwnedValue(GType.Int, (short)5);
+            Assert.That(emit(number), Is.EqualTo(5));
+        }
+
+        [Test]
         public void TestEmitWithDeclaredTypes()
         {
             var label = new Label(null);

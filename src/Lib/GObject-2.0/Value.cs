@@ -477,11 +477,70 @@ namespace GISharp.Lib.GObject
             gType.Fundamental == GType.Interface && gType.IsA(GType.Object);
 
         /// <summary>
+        /// Sets the value, which holds a GValue, to a GValue of the GType of
+        /// the managed value (e.g. of an object's class) that holds it.
+        /// </summary>
+        void SetGValueOf(object obj)
+        {
+            GType type;
+            try
+            {
+                type = obj switch
+                {
+                    string => GType.String,
+                    string[] => typeof(Strv).ToGType(),
+                    OwnedValue owned => owned.ValueGType,
+                    _ => obj.GetGType(),
+                };
+            }
+            catch (ArgumentException ex)
+            {
+                // (e.g. a short, which could be of several GTypes)
+                throw new ArgumentException(
+                    $"Can't set a {obj.GetType()} to a value of GValue, since it has no GType: use an OwnedValue of the GType that it is to have",
+                    nameof(obj),
+                    ex
+                );
+            }
+            var value = new Value(type);
+            try
+            {
+                value.Set(obj);
+                fixed (Value* value_ = &this)
+                {
+                    g_value_set_boxed(value_, (IntPtr)(&value));
+                    GMarshal.PopUnhandledException();
+                }
+            }
+            finally
+            {
+                value.Unset();
+            }
+        }
+
+        /// <summary>
         /// Sets the value.
         /// </summary>
+        /// <remarks>
+        /// A value that holds a GValue, e.g. an argument of a signal as
+        /// <c>GtkDropTarget::drop</c>, is set to one that holds
+        /// <paramref name="obj"/>, of the GType of its type.
+        /// </remarks>
         public void Set(object? obj)
         {
             AssertInitialized();
+            if (
+                obj is not (null or Value)
+                && gType.Fundamental == GType.Boxed
+                && ValueGType == typeof(Value).ToGType()
+                && (obj as OwnedValue)?.ValueGType != ValueGType
+            )
+            {
+                // (a value that holds a GValue, e.g. a parameter of a signal
+                // that handlers get as an object?)
+                SetGValueOf(obj);
+                return;
+            }
             if (obj is OwnedValue owned)
             {
                 // (e.g. a value that has no other managed representation)
