@@ -292,6 +292,10 @@ namespace GISharp.Lib.GObject
             {
                 return Variant;
             }
+            if (TryGetTypeInstance(out var instance))
+            {
+                return instance;
+            }
             // (no other managed representation, e.g. a custom fundamental
             // type: a copy that keeps the value and its GType)
             return new OwnedValue(this);
@@ -475,6 +479,88 @@ namespace GISharp.Lib.GObject
         /// </summary>
         readonly bool IsObjectInterface =>
             gType.Fundamental == GType.Interface && gType.IsA(GType.Object);
+
+        // the value holds an instance of a fundamental type of a library, as
+        // GtkExpression
+        readonly bool IsInstance =>
+            gType.Fundamental is var type
+            && type != GType.Object
+            && type != GType.Param
+            && type.IsInstantiatable;
+
+        /// <summary>
+        /// Gets the instance of a fundamental type of a library, as
+        /// GtkExpression, if it has a managed type.
+        /// </summary>
+        bool TryGetTypeInstance(out TypeInstance? instance)
+        {
+            instance = null;
+            if (!IsInstance || !TypeExtensions.TryToType(ValueGType, out _))
+            {
+                return false;
+            }
+            fixed (Value* value_ = &this)
+            {
+                var instance_ = (TypeInstance.UnmanagedStruct*)g_value_peek_pointer(value_);
+                GMarshal.PopUnhandledException();
+                if (instance_ is null)
+                {
+                    return true;
+                }
+                // (of the most derived class with a managed type)
+                var type = instance_->GClass->GType;
+                Type? managedType;
+                while (!TypeExtensions.TryToType(type, out managedType))
+                {
+                    type = type.Parent;
+                }
+                instance = (TypeInstance?)
+                    Opaque.GetInstance(managedType, (IntPtr)instance_, Transfer.None);
+                return true;
+            }
+        }
+
+        [DllImport("gobject-2.0", CallingConvention = CallingConvention.Cdecl)]
+        static extern IntPtr* g_type_value_table_peek(GType type);
+
+        /// <summary>
+        /// Sets the value to an instance of a fundamental type of a library,
+        /// as GtkExpression, with the function of the type that varargs
+        /// functions as g_object_set() use.
+        /// </summary>
+        void SetTypeInstance(TypeInstance instance)
+        {
+            if (!IsInstance || !instance.GetGType().IsA(ValueGType))
+            {
+                throw new InvalidCastException($"it is a {instance.GetGType().Name}");
+            }
+            // (GTypeValueTable.collect_value, the sixth of its fields)
+            var collect = (delegate* unmanaged[Cdecl]<Value*, uint, long*, uint, IntPtr>)
+                g_type_value_table_peek(ValueGType)[5];
+            var value = new Value(ValueGType);
+            try
+            {
+                // (a GTypeCValue, a union of 8 bytes)
+                long cValue = 0;
+                *(IntPtr*)&cValue = instance.UnsafeHandle;
+                var error_ = collect(&value, 1, &cValue, 0);
+                GMarshal.PopUnhandledException();
+                GC.KeepAlive(instance);
+                if (error_ != IntPtr.Zero)
+                {
+                    throw new InvalidCastException(GMarshal.PtrToStringUTF8AndFree(error_));
+                }
+                fixed (Value* value_ = &this)
+                {
+                    g_value_copy(&value, value_);
+                    GMarshal.PopUnhandledException();
+                }
+            }
+            finally
+            {
+                value.Unset();
+            }
+        }
 
         /// <summary>
         /// Sets the value, which holds a GValue, to a GValue of the GType of
@@ -682,6 +768,14 @@ namespace GISharp.Lib.GObject
                 else if (fundamentalType == GType.Variant)
                 {
                     Variant = (Variant?)obj;
+                }
+                else if (obj is TypeInstance instance)
+                {
+                    SetTypeInstance(instance);
+                }
+                else if (obj is null && IsInstance)
+                {
+                    Reset();
                 }
                 else
                 {
