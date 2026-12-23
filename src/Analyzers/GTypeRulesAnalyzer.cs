@@ -413,7 +413,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor DuplicateSignalName = new(
             "GI1210",
             "A signal name must be unique in the class and its parents",
-            "The event '{0}' has the signal name '{1}', as '{2}' has",
+            "The event '{0}' has the signal name '{1}', as '{2}' has, which GLib registers once in a class and its parents: {3}",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -3322,13 +3322,31 @@ namespace GISharp.Analyzers
                 }
                 else if (names.TryGetValue(name, out var first))
                 {
+                    // (of one that implements a bound interface's event of
+                    // the signal, which connects its handlers to the signal:
+                    // that one goes, or, of an abstract one, which the class
+                    // implements, it connects them too; any other, of
+                    // another name, whatever else is reported of it, which
+                    // is independent)
+                    var implements =
+                        first.ContainingType.TypeKind == TypeKind.Interface
+                        && !GTypeModel.IsDefinedInCSharp(first.ContainingType)
+                        && SymbolEqualityComparer.Default.Equals(
+                            @event.ContainingType.FindImplementationForInterfaceMember(first),
+                            @event
+                        );
                     ctx.ReportDiagnostic(
                         Diagnostic.Create(
                             DuplicateSignalName,
                             @event.Locations[0],
                             @event.Name,
                             name,
-                            first.ContainingType.Name + "." + first.Name
+                            first.ContainingType.Name + "." + first.Name,
+                            !implements
+                                    ? $"give '{@event.Name}' another signal name, by its [GSignal(\"…\")]"
+                                : first.AddMethod is { IsAbstract: false }
+                                    ? $"remove '{@event.Name}': '{first.ContainingType.Name}.{first.Name}', which it implements, connects the handlers added to it to the signal"
+                                : $"remove its [GSignal], and give it the accessors 'add => AddEventSignalHandler(\"{name}\", value);' and 'remove => RemoveEventSignalHandler(\"{name}\", value);', which connect the handlers added to it to the signal, as '{first.ContainingType.Name}.{first.Name}', which it implements, has none"
                         )
                     );
                 }

@@ -6107,6 +6107,145 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestSignalNameOfImplementationOfAbstractEvent()
+        {
+            // (an abstract event of a proxy interface, which the class's
+            // implements: removing it is CS0535; its accessors connect)
+            const string iface = """
+                [GType("GListModel", IsProxyForUnmanagedType = true)]
+                public interface IMod
+                {
+                    private static readonly GType _GType = GType.Object;
+
+                    [GSignal("items-changed")]
+                    event System.Action Changed;
+                }
+
+                """;
+            var diagnostics = Run(
+                Usings
+                    + iface
+                    + """
+                    [GType]
+                    sealed partial class Imp : GISharp.Lib.GObject.Object, IMod
+                    {
+                        [GSignal("items-changed")]
+                        public event System.Action? Changed;
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics.Where(x => x.StartsWith("GI1210", StringComparison.Ordinal)),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1210: The event 'Changed' has the signal name 'items-changed', as 'IMod.Changed' has, which GLib registers once in a class and its parents: remove its [GSignal], and give it the accessors 'add => AddEventSignalHandler(\"items-changed\", value);' and 'remove => RemoveEventSignalHandler(\"items-changed\", value);', which connect the handlers added to it to the signal, as 'IMod.Changed', which it implements, has none",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            // (followed)
+            var after = Run(
+                Usings
+                    + iface
+                    + """
+                    [GType]
+                    sealed partial class Imp : GISharp.Lib.GObject.Object, IMod
+                    {
+                        public event System.Action? Changed
+                        {
+                            add => AddEventSignalHandler("items-changed", value);
+                            remove => RemoveEventSignalHandler("items-changed", value);
+                        }
+                    }
+                    """
+            );
+            Assert.That(
+                after.Where(x =>
+                    x.StartsWith("CS", StringComparison.Ordinal)
+                    || x.StartsWith("GI12", StringComparison.Ordinal)
+                ),
+                Is.Empty,
+                string.Join("\n", after)
+            );
+        }
+
+        [Test]
+        public void TestSignalNameOfOverrideOrImplementation()
+        {
+            // (of an override with [GSignal] of its own of another's name,
+            // with GI1216, which is independent: renaming the event, not
+            // with [GSignal("aa")], leaves its [GSignal("bb")]; of an event
+            // that implements a bound interface's event of the signal,
+            // "remove" it, as the interface's event connects to the signal,
+            // and the class's own, without [GSignal], wouldn't)
+            var diagnostics = Run(
+                Usings
+                    + """
+                    [GType]
+                    partial class Ppp : GISharp.Lib.GObject.Object
+                    {
+                        [GSignal("aa")]
+                        public virtual event Action? Aa;
+
+                        [GSignal("bb")]
+                        public event Action? Bb;
+
+                        protected void Raise() { Aa?.Invoke(); Bb?.Invoke(); }
+                    }
+
+                    [GType]
+                    sealed partial class Ccc : Ppp
+                    {
+                        [GSignal("bb")]
+                        public override event Action? Aa;
+
+                        void RaiseC() => Aa?.Invoke();
+                    }
+
+                    [GType]
+                    sealed partial class Lmm : GISharp.Lib.GObject.Object, GISharp.Lib.Gio.IListModelImplementation
+                    {
+                        [GSignal("items-changed")]
+                        public event GISharp.Lib.Gio.IListModel.ItemsChangedSignalHandler? ItemsChangedSignal;
+
+                        void R() => ItemsChangedSignal?.Invoke(this, 0, 0, 0);
+
+                        GISharp.Lib.GObject.Object? GISharp.Lib.Gio.IListModelImplementation.DoGetItem(uint position) => null;
+
+                        GType GISharp.Lib.Gio.IListModelImplementation.DoGetItemType() => GType.Object;
+
+                        uint GISharp.Lib.Gio.IListModelImplementation.DoGetNItems() => 0;
+                    }
+                    """
+            );
+            Assert.That(
+                diagnostics
+                    .Where(x =>
+                        x.StartsWith("GI1210", StringComparison.Ordinal)
+                        || x.StartsWith("GI1216", StringComparison.Ordinal)
+                    )
+                    .Select(x => x[..6] + " " + x.Split('\'')[1]),
+                Is.EquivalentTo(
+                    new[] { "GI1216 Ccc.Aa", "GI1210 Aa", "GI1210 ItemsChangedSignal" }
+                ),
+                string.Join("\n", diagnostics)
+            );
+            Assert.That(
+                diagnostics.Where(x =>
+                    x.Contains("'ItemsChangedSignal'", StringComparison.Ordinal)
+                ),
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1210: The event 'ItemsChangedSignal' has the signal name 'items-changed', as 'IListModel.ItemsChangedSignal' has, which GLib registers once in a class and its parents: remove 'ItemsChangedSignal': 'IListModel.ItemsChangedSignal', which it implements, connects the handlers added to it to the signal",
+                    }
+                ),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
         public void TestSignalNameOfUnboundSignal()
         {
             // (of a bound signal that GISharp doesn't bind: its name only,
