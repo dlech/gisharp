@@ -1,0 +1,7 @@
+# CellArea
+
+# (not the name of the instance)
+- !set-attribute
+  name: name
+  value: area
+  xpath: gi:repository/gi:namespace/gi:class[@name='CellArea']/glib:signal[@name='add-editable']/gi:parameters/gi:parameter[@name='cell_area']

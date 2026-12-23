@@ -97,10 +97,12 @@
     - ConstraintVflParserError
     - ContentFit
     - CornerType
+    - CssLocation
     - CssParserError
     - CssParserWarning
     - CssProvider
     - CssProviderClass
+    - CssSection
     - DebugFlags
     - DeleteType
     - Dialog
@@ -138,6 +140,8 @@
     - FilterClass
     - FilterMatch
     - FlowBox
+    - FlowBoxChild
+    - FlowBoxChildClass
     - FontButton
     - FontChooser
     - FontChooserIface
@@ -352,6 +356,8 @@
     - SystemSetting
     - TextBuffer
     - TextBufferClass
+    - TextChildAnchor
+    - TextChildAnchorClass
     - TextDirection
     - TextExtendSelection
     - TextIter
