@@ -869,6 +869,15 @@ namespace GISharp.Test.CodeGen
                         </parameters>
                       </function>
                     </class>
+                    <class name="Loader" c:type="TestLoader" glib:type-name="TestLoader" glib:get-type="test_loader_get_type">
+                      <function name="load" c:identifier="test_loader_load">
+                        <return-value transfer-ownership="none"><type name="none"/></return-value>
+                        <parameters>
+                          <parameter name="file" transfer-ownership="none"><type name="filename" c:type="const char*"/></parameter>
+                          <parameter name="ids" transfer-ownership="none"><array zero-terminated="1" c:type="const char**"><type name="utf8"/></array></parameter>
+                        </parameters>
+                      </function>
+                    </class>
                   </namespace>
                 </repository>
                 """
@@ -2162,6 +2171,22 @@ namespace GISharp.Test.CodeGen
             // (a copy of what the callee filled in)
             Assert.That(call, Is.GreaterThan(0));
             Assert.That(copy, Is.GreaterThan(call));
+        }
+
+        static string GetMembersOfLoader()
+        {
+            var loader = NewNamespace().Classes.Single(x => x.GirName == "Loader");
+            return Normalize(loader.GetClassMembers());
+        }
+
+        [Test]
+        public void TestKeepAliveOfTemporaryArguments()
+        {
+            // (a Filename converted from a string, and the Strv that an
+            // unowned array was converted from)
+            var members = GetMembersOfLoader();
+            Assert.That(members, Does.Contain("System.GC.KeepAlive(file);"));
+            Assert.That(members, Does.Contain("System.GC.KeepAlive(ids.Owner);"));
         }
 
         [Test]

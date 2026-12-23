@@ -161,7 +161,7 @@ namespace GISharp.Runtime
             {
                 return default;
             }
-            return new UnownedCPtrArray<T>(array.Data);
+            return new UnownedCPtrArray<T>(array.Data, array);
         }
     }
 
@@ -212,7 +212,7 @@ namespace GISharp.Runtime
             {
                 return default;
             }
-            return new UnownedCPtrArray<T>(array.Data);
+            return new UnownedCPtrArray<T>(array.Data, array);
         }
     }
 
@@ -292,7 +292,8 @@ namespace GISharp.Runtime
         /// <summary>
         /// Gets an unowned reference to this instance.
         /// </summary>
-        public UnownedZeroTerminatedCPtrArray<T> AsUnowned() => new(handle, length, Transfer.None);
+        public UnownedZeroTerminatedCPtrArray<T> AsUnowned() =>
+            new(handle, length, Transfer.None, this);
 
         /// <inheritdoc/>
         public IEnumerator<T> GetEnumerator()
@@ -363,6 +364,23 @@ namespace GISharp.Runtime
         {
             Data = data;
         }
+
+        /// <summary>
+        /// For internal runtime use only.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public UnownedCPtrArray(ReadOnlySpan<IntPtr> data, object? owner)
+        {
+            Data = data;
+            Owner = owner;
+        }
+
+        /// <summary>
+        /// Gets the managed object that owns the data, if any, which must be
+        /// kept alive as long as the data is used.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public object? Owner { get; }
 
         /// <summary>
         /// Gets an element of this array.
@@ -487,6 +505,18 @@ namespace GISharp.Runtime
         /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public UnownedZeroTerminatedCPtrArray(IntPtr handle, int length, Transfer ownership)
+            : this(handle, length, ownership, null) { }
+
+        /// <summary>
+        /// For internal runtime use only.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public UnownedZeroTerminatedCPtrArray(
+            IntPtr handle,
+            int length,
+            Transfer ownership,
+            object? owner
+        )
         {
             if (ownership != Transfer.None)
             {
@@ -495,7 +525,15 @@ namespace GISharp.Runtime
 
             this.handle = (IntPtr*)handle;
             this.length = length;
+            Owner = owner;
         }
+
+        /// <summary>
+        /// Gets the managed object that owns the data, if any, which must be
+        /// kept alive as long as the data is used.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public object? Owner { get; }
 
         /// <summary>
         /// Gets a pinnable reference for passing to unmanged code.
@@ -555,7 +593,7 @@ namespace GISharp.Runtime
         /// </summary>
         public UnownedCPtrArray<T> ToUnownedCPtrArray()
         {
-            return new UnownedCPtrArray<T>(handle, Length);
+            return new UnownedCPtrArray<T>(new((void*)handle, Length), Owner);
         }
     }
 

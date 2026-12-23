@@ -535,14 +535,19 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         static IEnumerable<string> GetKeepAliveNames(this GICallable callable)
         {
-            // Note: elements of arrays of wrappers are passed as raw pointers and
-            // are not kept alive here (the managed array type is a ref struct);
-            // callers normally still hold the element wrappers.
+            // Note: elements of weak arrays of wrappers are passed as raw
+            // pointers and are not kept alive here; callers normally still hold
+            // the element wrappers.
             static bool IsWrapper(GIArg arg)
             {
                 if (arg.Type is Gir.Array || arg.Type.IsValueType())
                 {
                     return false;
+                }
+                // (a Filename, also a temporary one, converted from a string)
+                if (arg.Type.GirName == "filename")
+                {
+                    return true;
                 }
                 if (arg.Type.Interface is not (Class or Interface or Record or Gir.Boxed or Union))
                 {
@@ -572,6 +577,25 @@ namespace GISharp.CodeGen.Syntax
                 if (IsWrapper(arg))
                 {
                     yield return arg.ManagedName;
+                }
+                else if (
+                    arg.Type is Gir.Array
+                    && arg.GetSpecializedManagedType() is { } type
+                    && (
+                        type.StartsWith(
+                            "GISharp.Runtime.UnownedCPtrArray<",
+                            StringComparison.Ordinal
+                        )
+                        || type.StartsWith(
+                            "GISharp.Runtime.UnownedZeroTerminatedCPtrArray<",
+                            StringComparison.Ordinal
+                        )
+                    )
+                )
+                {
+                    // (a ref struct, of which the owner, e.g. a Strv, may be
+                    // a temporary object)
+                    yield return $"{arg.ManagedName}.Owner";
                 }
             }
         }

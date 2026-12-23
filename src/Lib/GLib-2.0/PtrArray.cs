@@ -714,7 +714,7 @@ namespace GISharp.Lib.GLib
             {
                 return default;
             }
-            return new UnownedCPtrArray<T>(array.Data);
+            return new UnownedCPtrArray<T>(array.Data, array);
         }
     }
 

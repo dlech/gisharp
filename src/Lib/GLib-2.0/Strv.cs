@@ -169,7 +169,8 @@ namespace GISharp.Lib.GLib
             return new UnownedZeroTerminatedCPtrArray<T>(
                 strv.UnsafeHandle,
                 strv.length,
-                Transfer.None
+                Transfer.None,
+                strv
             );
         }
 
@@ -178,7 +179,7 @@ namespace GISharp.Lib.GLib
         /// </summary>
         public static explicit operator UnownedCPtrArray<T>(Strv<T> strv)
         {
-            return new UnownedCPtrArray<T>(strv.UnsafeHandle, strv.Length, Transfer.None);
+            return new UnownedCPtrArray<T>(new((void*)strv.UnsafeHandle, strv.Length), strv);
         }
 
         IEnumerator<T> GetIEnumerator()
