@@ -79,6 +79,65 @@ namespace GISharp.Analyzers
             return false;
         }
 
+        // the body of a factory registered with the runtime (a lambda passed
+        // as the factory of GTypeRegistry.Register() or TryRegister(), or of
+        // Opaque.AddFactory()), which the runtime calls only to wrap a handle
+        // that has no C# object yet, with its ownership
+        static bool IsRegisteredFactory(IObjectCreationOperation creation)
+        {
+            // (what the lambda returns, also of a conditional, but not what
+            // a lambda or local function in it returns, nor an object that
+            // it doesn't return, which would be a second C# object of the
+            // handle)
+            IOperation child = creation;
+            var operation = creation.Parent;
+            while (
+                operation is IConversionOperation or IParenthesizedOperation
+                || operation is IConditionalOperation conditional && conditional.Condition != child
+                || operation is ICoalesceOperation
+            )
+            {
+                child = operation;
+                operation = operation.Parent;
+            }
+            if (operation is not IReturnOperation)
+            {
+                return false;
+            }
+            while (
+                operation is not (null or IAnonymousFunctionOperation or ILocalFunctionOperation)
+            )
+            {
+                operation = operation.Parent;
+            }
+            if (operation is not IAnonymousFunctionOperation lambda)
+            {
+                return false;
+            }
+            operation = lambda.Parent;
+            while (
+                operation
+                    is IConversionOperation
+                        or IDelegateCreationOperation
+                        or IConditionalOperation
+                        or ICoalesceOperation
+                        or IParenthesizedOperation
+            )
+            {
+                operation = operation.Parent;
+            }
+            return operation
+                    is IArgumentOperation
+                    {
+                        Parameter.Name: "factory",
+                        Parent: IInvocationOperation { TargetMethod: var method },
+                    }
+                && method.Name is "Register" or "TryRegister" or "AddFactory"
+                && method.ContainingType.ToDisplayString()
+                    is "GISharp.Runtime.GTypeRegistry"
+                        or "GISharp.Runtime.Opaque";
+        }
+
         // GI1301: new X(handle, ownership) (not a constructor's chaining to
         // its parent's, which is no object creation)
         static void AnalyzeCreation(OperationAnalysisContext ctx, INamedTypeSymbol objectType)
@@ -89,6 +148,7 @@ namespace GISharp.Analyzers
                 && GTypeClassGenerator.IsHandleConstructor(constructor)
                 && IsObject(creation.Type, objectType)
                 && creation.Type is INamedTypeSymbol type
+                && !IsRegisteredFactory(creation)
             )
             {
                 var model = creation.SemanticModel!;

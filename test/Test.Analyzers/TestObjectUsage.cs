@@ -98,6 +98,117 @@ namespace GISharp.Test.Analyzers
             );
         }
 
+        // (not in a factory registered with the runtime, which an error of
+        // the runtime tells a hand-written proxy to register; but in another
+        // lambda)
+        // the GI1301 of statements in a method of a proxy class A
+        static int CountInRegister(string statements) =>
+            Run(
+                    $$"""
+                    [GType("TestHandleFactory", IsProxyForUnmanagedType = true)]
+                    sealed class A : GISharp.Lib.GObject.Object
+                    {
+                        public A(IntPtr handle, Transfer ownership)
+                            : base(handle, ownership) { }
+
+                        static readonly GType _GType = default;
+
+                        public static void Register()
+                        {
+                            {{statements}}
+                        }
+                    }
+                    """
+                )
+                .Count(x => x.StartsWith("GI1301", StringComparison.Ordinal));
+
+        [Test]
+        public void TestHandleConstructorInRegisteredFactory()
+        {
+            // (what a factory registered with the runtime returns: none)
+            Assert.That(
+                CountInRegister(
+                    """
+                    GTypeRegistry.Register("TestHandleFactory", typeof(A), static () => _GType, static (handle, ownership) => new A(handle, ownership));
+                    """
+                ),
+                Is.Zero
+            );
+            Assert.That(
+                CountInRegister(
+                    """
+                    GTypeRegistry.TryRegister("TestHandleFactory", typeof(A), null, (handle, ownership) =>
+                    {
+                        return new A(handle, ownership);
+                    }, out _);
+                    """
+                ),
+                Is.Zero
+            );
+            Assert.That(
+                CountInRegister(
+                    """
+                    Opaque.AddFactory(typeof(A), (handle, ownership) =>
+                    {
+                        if (handle == IntPtr.Zero)
+                        {
+                            return new A(handle, ownership);
+                        }
+                        return ownership == Transfer.None
+                            ? new A(handle, ownership)
+                            : (new A(handle, ownership));
+                    });
+                    """
+                ),
+                Is.Zero
+            );
+            Assert.That(
+                CountInRegister(
+                    """
+                    Func<IntPtr, Transfer, IOpaque>? f = null;
+                    Opaque.AddFactory(typeof(A), f ?? ((handle, ownership) => new A(handle, ownership)));
+                    """
+                ),
+                Is.Zero
+            );
+            // (another lambda; an object that the factory doesn't return,
+            // which would be a second C# object of the handle; one in a
+            // lambda or local function in a factory: reported)
+            Assert.That(
+                CountInRegister(
+                    """
+                    Func<IntPtr, Transfer, A> other = static (handle, ownership) => new A(handle, ownership);
+                    """
+                ),
+                Is.EqualTo(1)
+            );
+            Assert.That(
+                CountInRegister(
+                    """
+                    Opaque.AddFactory(typeof(A), (handle, ownership) =>
+                    {
+                        var a = new A(handle, ownership);
+                        return a;
+                    });
+                    """
+                ),
+                Is.EqualTo(1)
+            );
+            Assert.That(
+                CountInRegister(
+                    """
+                    Opaque.AddFactory(typeof(A), (handle, ownership) =>
+                    {
+                        Func<A> inner = () => new A(handle, ownership);
+                        A Local() => new A(handle, ownership);
+                        return Local();
+                    });
+                    """
+                ),
+                Is.EqualTo(2)
+            );
+        }
+
         // (the fixes of GI1301 and GI1302, followed literally, of a class
         // nested in another: they build, with no diagnostic)
         [Test]
