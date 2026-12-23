@@ -44,9 +44,22 @@ namespace GISharp.Runtime
         static readonly ConcurrentDictionary<Type, Entry> byType = new();
 
         /// <summary>
-        /// For generated code only.
+        /// Registers a type by its GType name, with its GType and the factory
+        /// that wraps its handles. The bindings' generated code calls it for
+        /// their types (the runtime registers the classes defined in C# with
+        /// <c>[GType]</c>); a hand-written proxy of a C type (<c>[GType(…,
+        /// IsProxyForUnmanagedType = true)]</c>) calls it itself, once,
+        /// before the type is used. Registering a name or a type again is a
+        /// mistake: a release build of the runtime keeps the first
+        /// registration, and in a debug build the assertion fails (which ends
+        /// the process, unless a debugger or a test host catches it).
         /// </summary>
-        [EditorBrowsable(EditorBrowsableState.Never)]
+        /// <param name="name">The GType name.</param>
+        /// <param name="type">The managed type.</param>
+        /// <param name="getGType">Gets the GType (e.g. by the C type's
+        /// <c>_get_type()</c> function), or <c>null</c> if unknown.</param>
+        /// <param name="factory">Creates a proxy for an unmanaged instance, or
+        /// <c>null</c> if the type can't be instantiated.</param>
         public static void Register(
             string name,
             Type type,
@@ -55,11 +68,11 @@ namespace GISharp.Runtime
         ) => Register(name, type, getGType, factory, null);
 
         /// <summary>
-        /// Of an interface (or abstract class), with
+        /// <see cref="Register(string, Type, Func{GType}?, Func{IntPtr,
+        /// Transfer, IOpaque}?)"/> of an interface (or abstract class), with
         /// the class that its proxy derives from (see
         /// <see cref="Entry.ProxyBase"/>).
         /// </summary>
-        [EditorBrowsable(EditorBrowsableState.Never)]
         public static void Register(
             string name,
             Type type,

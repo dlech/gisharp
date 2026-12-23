@@ -23,8 +23,8 @@ namespace GISharp.Lib.Gio
         /// handler or override) is kept, as one of a handler, and the next
         /// call of the bindings on this thread that returns from C throws it
         /// as an <see cref="UnhandledException"/>. If that call is in another
-        /// callback, the exception is kept again, wrapped in another
-        /// <see cref="UnhandledException"/>. If no call comes, this method
+        /// callback that doesn't catch it, the exception is kept again,
+        /// wrapped in another <see cref="UnhandledException"/>. If no call comes, this method
         /// throws it when the application stops.
         /// </remarks>
         /// <param name="args">

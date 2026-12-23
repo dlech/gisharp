@@ -15,9 +15,10 @@ namespace GISharp.Runtime
     public abstract unsafe class Boxed : Opaque
     {
         /// <summary>
-        /// For internal runtime use only.
+        /// Wraps a handle that the new object owns (one reference or copy of
+        /// it, which the subclass frees, e.g. in its <c>Dispose()</c>): the
+        /// constructor of a hand-written proxy chains to it.
         /// </summary>
-        [EditorBrowsable(EditorBrowsableState.Never)]
         protected Boxed(IntPtr handle)
             : base(handle) { }
 
