@@ -39,5 +39,13 @@ namespace GISharp.Test.GModule
             Assert.That(module, Is.Null);
             Assert.That<string>(Module.Error, Is.Not.Null.Or.Empty);
         }
+
+        // (a Module is wrapped by its generated factory: it has no GType)
+        [Test]
+        public void TestOpenProgram()
+        {
+            using var module = Module.Open(null);
+            Assert.That(module, Is.Not.Null);
+        }
     }
 }

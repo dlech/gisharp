@@ -12,6 +12,26 @@ namespace GISharp.Lib.GIRepository
         {
             GISharp.Runtime.GTypeRegistry.Register("GIBaseInfo", typeof(GISharp.Lib.GIRepository.BaseInfo), static () => GISharp.Lib.GIRepository.BaseInfo._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GIRepository", typeof(GISharp.Lib.GIRepository.Repository), static () => GISharp.Lib.GIRepository.Repository._GType, static (handle, ownership) => new GISharp.Lib.GIRepository.Repository(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.ArgInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.ArgInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.CallbackInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.CallbackInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.ConstantInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.ConstantInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.EnumInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.EnumInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.FieldInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.FieldInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.FunctionInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.FunctionInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.InterfaceInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.InterfaceInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.ObjectInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.ObjectInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.PropertyInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.PropertyInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.RepositoryClass), static (handle, ownership) => new GISharp.Lib.GIRepository.RepositoryClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.SignalInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.SignalInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.StructInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.StructInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.TypeInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.TypeInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.Typelib), static (handle, ownership) => new GISharp.Lib.GIRepository.Typelib(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.UnionInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.UnionInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.UnresolvedInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.UnresolvedInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.VFuncInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.VFuncInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GIRepository.ValueInfo), static (handle, ownership) => new GISharp.Lib.GIRepository.ValueInfo(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
         }
     }
 }

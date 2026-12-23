@@ -16,6 +16,7 @@ namespace GISharp.Lib.GdkPixbuf
             GISharp.Runtime.GTypeRegistry.Register("GdkPixbufError", typeof(GISharp.Lib.GdkPixbuf.PixbufError), static () => GISharp.Lib.GdkPixbuf.PixbufErrorDomain._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkPixbufFormat", typeof(GISharp.Lib.GdkPixbuf.PixbufFormat), static () => GISharp.Lib.GdkPixbuf.PixbufFormat._GType, static (handle, ownership) => new GISharp.Lib.GdkPixbuf.PixbufFormat(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkPixbufRotation", typeof(GISharp.Lib.GdkPixbuf.PixbufRotation), static () => GISharp.Lib.GdkPixbuf.PixbufRotationExtensions._GType, null);
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
         }
     }
 }

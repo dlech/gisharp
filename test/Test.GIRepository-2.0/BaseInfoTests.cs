@@ -107,5 +107,14 @@ namespace GISharp.Test.GIRepository
             var count = infos.Count(i => i.IsDeprecated == true);
             Assert.That(count, Is.GreaterThan(0));
         }
+
+        // (a Typelib is wrapped by its generated factory: it has no GType)
+        [Test]
+        public void TestTypelib()
+        {
+            using var info = Repository.Default.FindByName("GLib", "Variant");
+            Assert.That(info, Is.Not.Null);
+            Assert.That(info!.Typelib, Is.Not.Null);
+        }
     }
 }

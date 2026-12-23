@@ -73,6 +73,12 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkToplevelState", typeof(GISharp.Lib.Gdk.ToplevelState), static () => GISharp.Lib.Gdk.ToplevelStateExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkTouchpadGesturePhase", typeof(GISharp.Lib.Gdk.TouchpadGesturePhase), static () => GISharp.Lib.Gdk.TouchpadGesturePhaseExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkVulkanError", typeof(GISharp.Lib.Gdk.VulkanError), static () => GISharp.Lib.Gdk.VulkanErrorDomain._GType, null);
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.ContentProviderClass), static (handle, ownership) => new GISharp.Lib.Gdk.ContentProviderClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.MemoryTextureClass), static (handle, ownership) => new GISharp.Lib.Gdk.MemoryTextureClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.PaintableInterface), static (handle, ownership) => new GISharp.Lib.Gdk.PaintableInterface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.SnapshotClass), static (handle, ownership) => new GISharp.Lib.Gdk.SnapshotClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.SurfaceClass), static (handle, ownership) => new GISharp.Lib.Gdk.SurfaceClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.TextureClass), static (handle, ownership) => new GISharp.Lib.Gdk.TextureClass(handle, ownership));
         }
     }
 }

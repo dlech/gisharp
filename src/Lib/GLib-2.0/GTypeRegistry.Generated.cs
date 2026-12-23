@@ -35,6 +35,13 @@ namespace GISharp.Lib.GLib
             GISharp.Runtime.GTypeRegistry.Register("GVariantBuilder", typeof(GISharp.Lib.GLib.VariantBuilder), static () => GISharp.Lib.GLib.VariantBuilder._GType, static (handle, ownership) => new GISharp.Lib.GLib.VariantBuilder(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GVariantDict", typeof(GISharp.Lib.GLib.VariantDict), static () => GISharp.Lib.GLib.VariantDict._GType, static (handle, ownership) => new GISharp.Lib.GLib.VariantDict(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GVariantType", typeof(GISharp.Lib.GLib.VariantType), static () => GISharp.Lib.GLib.VariantType._GType, static (handle, ownership) => new GISharp.Lib.GLib.VariantType(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.DBusObjectPath), static (handle, ownership) => new GISharp.Lib.GLib.DBusObjectPath(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.DBusSignature), static (handle, ownership) => new GISharp.Lib.GLib.DBusSignature(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Data), static (handle, ownership) => new GISharp.Lib.GLib.Data(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.OptionContext), static (handle, ownership) => new GISharp.Lib.GLib.OptionContext(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.ByteString>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.ByteString>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.VariantIter), static (handle, ownership) => new GISharp.Lib.GLib.VariantIter(handle, ownership));
         }
     }
 }

@@ -82,6 +82,39 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GTypeRegistry.Register("GSimpleActionGroup", typeof(GISharp.Lib.Gio.SimpleActionGroup), static () => GISharp.Lib.Gio.SimpleActionGroup._GType, static (handle, ownership) => new GISharp.Lib.Gio.SimpleActionGroup(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GTask", typeof(GISharp.Lib.Gio.Task), static () => GISharp.Lib.Gio.Task._GType, static (handle, ownership) => new GISharp.Lib.Gio.Task(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GThemedIcon", typeof(GISharp.Lib.Gio.ThemedIcon), static () => GISharp.Lib.Gio.ThemedIcon._GType, static (handle, ownership) => new GISharp.Lib.Gio.ThemedIcon(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant>), static (handle, ownership) => new GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.GLib.Variant>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel>), static (handle, ownership) => new GISharp.Lib.GLib.HashTable<GISharp.Runtime.Utf8, GISharp.Lib.Gio.MenuModel>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ActionGroupInterface), static (handle, ownership) => new GISharp.Lib.Gio.ActionGroupInterface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ActionInterface), static (handle, ownership) => new GISharp.Lib.Gio.ActionInterface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ActionMapInterface), static (handle, ownership) => new GISharp.Lib.Gio.ActionMapInterface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ApplicationClass), static (handle, ownership) => new GISharp.Lib.Gio.ApplicationClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ApplicationCommandLineClass), static (handle, ownership) => new GISharp.Lib.Gio.ApplicationCommandLineClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.AsyncInitableIface), static (handle, ownership) => new GISharp.Lib.Gio.AsyncInitableIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.AsyncResultIface), static (handle, ownership) => new GISharp.Lib.Gio.AsyncResultIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.CancellableClass), static (handle, ownership) => new GISharp.Lib.Gio.CancellableClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ConverterIface), static (handle, ownership) => new GISharp.Lib.Gio.ConverterIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.DebugControllerInterface), static (handle, ownership) => new GISharp.Lib.Gio.DebugControllerInterface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileIOStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.FileIOStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileIface), static (handle, ownership) => new GISharp.Lib.Gio.FileIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileInfoClass), static (handle, ownership) => new GISharp.Lib.Gio.FileInfoClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileInputStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.FileInputStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileOutputStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.FileOutputStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.IOStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.IOStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.IconIface), static (handle, ownership) => new GISharp.Lib.Gio.IconIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.InitableIface), static (handle, ownership) => new GISharp.Lib.Gio.InitableIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.InputStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.InputStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ListModelInterface), static (handle, ownership) => new GISharp.Lib.Gio.ListModelInterface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.LoadableIconIface), static (handle, ownership) => new GISharp.Lib.Gio.LoadableIconIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.MenuAttributeIterClass), static (handle, ownership) => new GISharp.Lib.Gio.MenuAttributeIterClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.MenuLinkIterClass), static (handle, ownership) => new GISharp.Lib.Gio.MenuLinkIterClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.MenuModelClass), static (handle, ownership) => new GISharp.Lib.Gio.MenuModelClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.OutputStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.OutputStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.PermissionClass), static (handle, ownership) => new GISharp.Lib.Gio.PermissionClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.SeekableIface), static (handle, ownership) => new GISharp.Lib.Gio.SeekableIface(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.SimpleActionGroupClass), static (handle, ownership) => new GISharp.Lib.Gio.SimpleActionGroupClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.TaskClass), static (handle, ownership) => new GISharp.Lib.Gio.TaskClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.ThemedIconClass), static (handle, ownership) => new GISharp.Lib.Gio.ThemedIconClass(handle, ownership));
         }
     }
 }

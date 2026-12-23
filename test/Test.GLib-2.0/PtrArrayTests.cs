@@ -36,6 +36,9 @@ namespace GISharp.Test.GLib
                     typeof(Variant),
                     typeof(DBusObjectPath),
                     typeof(DBusSignature),
+                    // (generated, without a GType)
+                    typeof(OptionContext),
+                    typeof(VariantIter),
                 }
             )
             {
