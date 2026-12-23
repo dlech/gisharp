@@ -15,8 +15,8 @@ namespace GISharp.Lib.GObject
         /// <param name="value">the value</param>
         /// <returns>
         /// <c>false</c> if the class has no generated code for a property of
-        /// <paramref name="name"/> (nor its parents defined in C#), which is
-        /// then set by reflection
+        /// <paramref name="name"/> (nor its parents defined in C#): GLib's set
+        /// then throws <see cref="System.InvalidOperationException"/>
         /// </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         protected internal virtual bool TrySetGProperty(string name, ref Value value) => false;
@@ -32,8 +32,8 @@ namespace GISharp.Lib.GObject
         /// </param>
         /// <returns>
         /// <c>false</c> if the class has no generated code for a property of
-        /// <paramref name="name"/> (nor its parents defined in C#), which is
-        /// then got by reflection
+        /// <paramref name="name"/> (nor its parents defined in C#): GLib's get
+        /// then throws <see cref="System.InvalidOperationException"/>
         /// </returns>
         [EditorBrowsable(EditorBrowsableState.Never)]
         protected internal virtual bool TryGetGProperty(string name, ref Value value) => false;

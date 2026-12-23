@@ -405,7 +405,7 @@ namespace GISharp.Test.GObject
         {
             // (by the code of the source generator: GLib's set_property and
             // get_property of the class call it; a property that it can't
-            // use, obsolete as an error, is set by reflection)
+            // use, obsolete as an error, by an UnsafeAccessor of it)
             using var obj = new TestDispatch();
             obj.SetProperty("count", 3);
             Assert.That(obj.Count, Is.EqualTo(3));
@@ -447,7 +447,7 @@ namespace GISharp.Test.GObject
             public partial int Count { get; set; }
 
             [GProperty("other")]
-            [Obsolete("by reflection", true)]
+            [Obsolete("by an UnsafeAccessor", true)]
             public partial string? Other { get; set; }
         }
 

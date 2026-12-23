@@ -1753,7 +1753,9 @@ namespace GISharp.Analyzers
                     )}})]
                     private static extern {{(
                         accessor.MethodKind == MethodKind.PropertySet ? "void" : propertyType
-                    )}} {{method}}({{typeName}} obj{{(
+                    )}} {{method}}({{accessor.ContainingType.ToDisplayString(
+                        typeofFormat
+                    )}} obj{{(
                         accessor.MethodKind == MethodKind.PropertySet
                             ? $", {propertyType} value"
                             : ""

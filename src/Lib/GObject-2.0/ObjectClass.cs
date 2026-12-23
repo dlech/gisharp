@@ -20,35 +20,6 @@ namespace GISharp.Lib.GObject
         // (managed type, GObject property name) -> property
         static readonly ConcurrentDictionary<(Type, string), PropertyInfo?> propertyInfos = new();
 
-        // (managed type, GObject property name, set) -> whether it is set
-        // (or got) by the generated code of the class that declares it
-        static readonly ConcurrentDictionary<(Type, string, bool), bool> generatedAccess = new();
-
-        /// <summary>
-        /// Gets whether a GObject property of an object of a type is set (or
-        /// got) by the code of the source generator: the class that declares
-        /// its managed property (the most derived one) has its own
-        /// TrySetGProperty() (or TryGetGProperty()). Else (e.g. a property of
-        /// an interface, by its default implementation), and if the
-        /// generated code doesn't (e.g. an [Obsolete] property, as an
-        /// error), it is set by reflection.
-        /// </summary>
-        static bool IsGeneratedAccess(Type type, string name, bool set) =>
-            generatedAccess.GetOrAdd((type, name, set), static key =>
-            {
-                var declaringType = TryGetPropertyInfo(key.Item1, key.Item2)?.DeclaringType;
-                if (declaringType is null || declaringType.IsInterface)
-                {
-                    return false;
-                }
-                var method = declaringType.GetMethod(
-                    key.Item3 ? "TrySetGProperty" : "TryGetGProperty",
-                    Instance | NonPublic,
-                    [typeof(string), typeof(Value).MakeByRefType()]
-                );
-                return method?.DeclaringType == declaringType;
-            });
-
         /// <summary>
         /// Gets the managed property of a type for a GObject property.
         /// </summary>
@@ -576,6 +547,17 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        // (of a property that the generated TrySetGProperty() or
+        // TryGetGProperty() doesn't set or get)
+        static InvalidOperationException NoGeneratedAccess(
+            Object obj,
+            string name,
+            string access
+        ) =>
+            new(
+                $"GLib can't {access} the property '{name}' of '{obj.GetType()}': the code that GISharp.Analyzers generates for its class doesn't {access} it (its accessor can't be used, as of a type that is obsolete as an error or experimental; or the class has its own TrySetGProperty() or TryGetGProperty() that doesn't)"
+            );
+
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ManagedClassSetProperty(
             Object.UnmanagedStruct* obj_,
@@ -589,17 +571,13 @@ namespace GISharp.Lib.GObject
                 var obj = Object.GetInstance((IntPtr)obj_, Transfer.None)!;
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
-                // (by the code of the source generator, else by reflection)
+                // (by the code of the source generator only, not by
+                // reflection, which NativeAOT can break)
                 var name = pspec.Name;
-                if (
-                    IsGeneratedAccess(obj.GetType(), name, set: true)
-                    && obj.TrySetGProperty(name, ref *value)
-                )
+                if (!obj.TrySetGProperty(name, ref *value))
                 {
-                    return;
+                    throw NoGeneratedAccess(obj, name, "set");
                 }
-                var propInfo = GetPropertyInfo(obj.GetType(), pspec.Name);
-                propInfo.SetValue(obj, value->Get(propInfo.PropertyType));
             }
             catch (Exception ex)
             {
@@ -620,17 +598,13 @@ namespace GISharp.Lib.GObject
                 var obj = Object.GetInstance((IntPtr)obj_, Transfer.None)!;
                 var pspec = ParamSpec.GetInstance((IntPtr)pspec_, Transfer.None)!;
 
-                // (by the code of the source generator, else by reflection)
+                // (by the code of the source generator only, not by
+                // reflection, which NativeAOT can break)
                 var name = pspec.Name;
-                if (
-                    IsGeneratedAccess(obj.GetType(), name, set: false)
-                    && obj.TryGetGProperty(name, ref *value)
-                )
+                if (!obj.TryGetGProperty(name, ref *value))
                 {
-                    return;
+                    throw NoGeneratedAccess(obj, name, "get");
                 }
-                var propInfo = GetPropertyInfo(obj.GetType(), pspec.Name);
-                value->Set(propInfo.GetValue(obj));
             }
             catch (Exception ex)
             {

@@ -53,6 +53,70 @@ namespace GISharp.Test.GObject
             Assert.That(obj.GetProperty("count"), Is.EqualTo(3));
         }
 
+        // (of a class whose own TrySetGProperty() doesn't set it: an error
+        // that says so, not a set by reflection)
+        [GType]
+        sealed partial class OwnDispatch : Object
+        {
+            [GProperty("v")]
+            public partial int V { get; set; }
+
+            protected override bool TrySetGProperty(string name, ref Value value) => false;
+        }
+
+        [Test]
+        public void TestNotSetByGeneratedCode()
+        {
+            using var obj = new OwnDispatch();
+            // (GLib's set_property's exception, which SetProperty() raises)
+            var ex = Assert.Throws<UnhandledException>(() => obj.SetProperty("v", 1));
+            Assert.That(ex!.InnerException, Is.TypeOf<System.InvalidOperationException>());
+            Assert.That(
+                ex.InnerException!.Message,
+                Does.Contain(
+                    "GLib can't set the property 'v' of 'GISharp.Test.GObject.PropertyAccessTests+OwnDispatch'"
+                )
+            );
+            Assert.That(obj.V, Is.Zero);
+        }
+
+        // (of an override of the getter only: the parent's accessor, by an
+        // UnsafeAccessor of the parent's type, which has it)
+        [GType]
+        partial class InitParent : Object
+        {
+            [GProperty("x", Construct = GPropertyConstruct.Only)]
+            public virtual int X { get; init; }
+
+            [GProperty("o")]
+            [System.Obsolete("no", true)]
+            public virtual partial int O { get; set; }
+        }
+
+        [GType]
+        sealed partial class InitChild : InitParent
+        {
+            public override int X
+            {
+                get => base.X + 100;
+            }
+
+            [System.Obsolete("no", true)]
+            public override int O
+            {
+                get => base.O + 100;
+            }
+        }
+
+        [Test]
+        public void TestInheritedAccessor()
+        {
+            using var obj = new InitChild(new InitChild.ConstructProperties { X = 3 });
+            Assert.That(obj.GetProperty("x"), Is.EqualTo(103));
+            obj.SetProperty("o", 4);
+            Assert.That(obj.GetProperty("o"), Is.EqualTo(104));
+        }
+
 #pragma warning disable GISHARPTEST001
         [GType]
         sealed partial class ExperimentalProperty : Object
