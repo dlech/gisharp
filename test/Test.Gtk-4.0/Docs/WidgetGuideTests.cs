@@ -67,7 +67,7 @@ public class WidgetGuideTests
         Assert.That(display.Spacing, Is.EqualTo(6));
         Assert.That(display.ShownCaption, Is.EqualTo("Living room"));
         Assert.That(display.ShownTemperature, Is.EqualTo("21.5 °C"));
-        Assert.That(((IOrientable)display).Orientation, Is.EqualTo(Orientation.Vertical));
+        Assert.That(display.Orientation, Is.EqualTo(Orientation.Vertical));
         window.Destroy();
     }
 

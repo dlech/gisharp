@@ -37,7 +37,7 @@ public sealed partial class TemperatureDisplay : Box
     protected override void DoConstructed()
     {
         base.DoConstructed();
-        ((IOrientable)this).Orientation = Orientation.Vertical;
+        Orientation = Orientation.Vertical;
         Append(captionLabel);
         Append(valueLabel);
         // (of the default value, of which there is no notify)
@@ -86,14 +86,21 @@ using var display = new TemperatureDisplay(new() { Caption = "Outside", Spacing 
 
 ## Interface properties: Orientation
 
-`Orientation` is a property of the interface `IOrientable`, which `Box`
-implements, not of `Box`: the bindings implement interface properties as
-default interface members, which C# finds only through the interface. In a
-subclass, `Orientation = Orientation.Vertical` therefore names the enum
-type `Orientation`, and C# reports CS0118 ("'Orientation' is a type but is
-used like a variable"). Set it through the interface, as above, or with the
-extension method of the interface, `this.SetOrientation(...)`; from outside
-the class, `((IOrientable)box).Orientation` or `box.SetOrientation(...)`.
+`Orientation` is a property of the interface `IOrientable`. A bound class
+that implements an interface has the interface's properties as its own, so
+`Orientation` is a property of `Box` too, and of a subclass:
+`Orientation = Orientation.Vertical` above, `box.Orientation` from outside,
+or in an object initializer.
+
+This holds for the classes of the libraries. In a class of your own that
+implements an interface itself, such as `IOrientableImplementation`, you
+declare the property.
+
+A property of your class that has the name of an inherited one hides it, and
+C# warns with CS0108. Mostly another name is better: GTK and GtkBuilder go by
+the [GObject name](define-a-class.md#gobject-names), and would use your
+`orientation` in place of `Box`'s. If your `[GProperty]` gets the inherited
+one's GObject name from its C# name, that is an error, GI1205.
 
 ## Using it in a UI definition
 

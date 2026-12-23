@@ -33,7 +33,7 @@ public sealed partial class TemperatureDisplay : Box
     protected override void DoConstructed()
     {
         base.DoConstructed();
-        ((IOrientable)this).Orientation = Orientation.Vertical;
+        Orientation = Orientation.Vertical;
         Append(captionLabel);
         Append(valueLabel);
         // (of the default value, of which there is no notify)

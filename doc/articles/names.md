@@ -75,3 +75,15 @@ name](define-a-class.md#gobject-names), `water-level`. `GetProperty()`,
 - `PropertyChanged` of .NET is the other way round: its
   `e.PropertyName` is the C# name, so compare that with
   `nameof(WaterLevel)`.
+
+In a subclass, the name of an inherited property comes before that of a
+type. If C# can't tell from the context which one you mean, it takes the
+property:
+
+- `Editable`, in a subclass of `Entry` or `PasswordEntry`, is the `bool`
+  property, not the static class `Editable`.
+  Call the methods of that class as extension methods,
+  `this.DeleteText(0, 1)`, or write its full name,
+  `GISharp.Lib.Gtk.Editable.DeleteText(this, 0, 1)`.
+- `Orientation = Orientation.Vertical` is fine: C# takes the first for the
+  property and the second for the enum.
