@@ -35,6 +35,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.CssProvider), new string[] { "prefers-color-scheme", "prefers-contrast" }, new string[] { "PrefersColorScheme", "PrefersContrast" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Dialog), new string[] { "use-header-bar" }, new string[] { "UseHeaderBar" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.DragSource), new string[] { "actions", "content" }, new string[] { "Actions", "Content" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.DrawingArea), new string[] { "content-height", "content-width" }, new string[] { "ContentHeight", "ContentWidth" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.DropDown), new string[] { "enable-search", "expression", "factory", "header-factory", "list-factory", "model", "search-match-mode", "selected", "selected-item", "show-arrow" }, new string[] { "EnableSearch", "Expression", "Factory", "HeaderFactory", "ListFactory", "Model", "SearchMatchMode", "Selected", "SelectedItem", "ShowArrow" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.DropTarget), new string[] { "actions", "current-drop", "drop", "formats", "preload", "value" }, new string[] { "Actions", "CurrentDrop", "Drop", "Formats", "Preload", "Value" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.DropTargetAsync), new string[] { "actions", "formats" }, new string[] { "Actions", "Formats" });
@@ -153,6 +154,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.Gtk.CssProvider.__RegisterCssProviderSignalCallbacks();
             GISharp.Lib.Gtk.Dialog.__RegisterDialogSignalCallbacks();
             GISharp.Lib.Gtk.DragSource.__RegisterDragSourceSignalCallbacks();
+            GISharp.Lib.Gtk.DrawingArea.__RegisterDrawingAreaSignalCallbacks();
             GISharp.Lib.Gtk.DropDown.__RegisterDropDownSignalCallbacks();
             GISharp.Lib.Gtk.DropTarget.__RegisterDropTargetSignalCallbacks();
             GISharp.Lib.Gtk.DropTargetAsync.__RegisterDropTargetAsyncSignalCallbacks();
@@ -293,6 +295,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkDialogFlags", typeof(GISharp.Lib.Gtk.DialogFlags), static () => GISharp.Lib.Gtk.DialogFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkDirectionType", typeof(GISharp.Lib.Gtk.DirectionType), static () => GISharp.Lib.Gtk.DirectionTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkDragSource", typeof(GISharp.Lib.Gtk.DragSource), static () => GISharp.Lib.Gtk.DragSource._GType, static (handle, ownership) => new GISharp.Lib.Gtk.DragSource(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkDrawingArea", typeof(GISharp.Lib.Gtk.DrawingArea), static () => GISharp.Lib.Gtk.DrawingArea._GType, static (handle, ownership) => new GISharp.Lib.Gtk.DrawingArea(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkDropDown", typeof(GISharp.Lib.Gtk.DropDown), static () => GISharp.Lib.Gtk.DropDown._GType, static (handle, ownership) => new GISharp.Lib.Gtk.DropDown(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkDropTarget", typeof(GISharp.Lib.Gtk.DropTarget), static () => GISharp.Lib.Gtk.DropTarget._GType, static (handle, ownership) => new GISharp.Lib.Gtk.DropTarget(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkDropTargetAsync", typeof(GISharp.Lib.Gtk.DropTargetAsync), static () => GISharp.Lib.Gtk.DropTargetAsync._GType, static (handle, ownership) => new GISharp.Lib.Gtk.DropTargetAsync(handle, ownership));
@@ -555,6 +558,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.CustomSorterClass), static (handle, ownership) => new GISharp.Lib.Gtk.CustomSorterClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.DialogClass), static (handle, ownership) => new GISharp.Lib.Gtk.DialogClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.DragSourceClass), static (handle, ownership) => new GISharp.Lib.Gtk.DragSourceClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.DrawingAreaClass), static (handle, ownership) => new GISharp.Lib.Gtk.DrawingAreaClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.DropDownClass), static (handle, ownership) => new GISharp.Lib.Gtk.DropDownClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.DropTargetAsyncClass), static (handle, ownership) => new GISharp.Lib.Gtk.DropTargetAsyncClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.DropTargetClass), static (handle, ownership) => new GISharp.Lib.Gtk.DropTargetClass(handle, ownership));

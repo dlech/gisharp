@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='LineCap.Butt'>
+</member>
+
+<member name='LineCap.Round'>
+</member>
+
+<member name='LineCap.Square'>
+</member>
+
+<member name='LineCap'>
+</member>
+
+</declaration>

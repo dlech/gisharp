@@ -1,5 +1,12 @@
 <declaration>
 
+<member name='PrintContext.CairoContext'>
+<summary>
+Obtains the cairo context that is associated with the
+`GtkPrintContext`.
+</summary>
+</member>
+
 <member name='PrintContext.DpiX'>
 <summary>
 Obtains the horizontal resolution of the `GtkPrintContext`,
@@ -46,6 +53,29 @@ right hardware printer margin
 <returns>
 <c>true</c> if the hard margins were retrieved
 </returns>
+</member>
+
+<member name='PrintContext.SetCairoContext(GISharp.Lib.Cairo.Context,double,double)'>
+<summary>
+Sets a new cairo context on a print context.
+</summary>
+<remarks>
+<para>
+This function is intended to be used when implementing
+an internal print preview, it is not needed for printing,
+since GTK itself creates a suitable cairo context in that
+case.
+</para>
+</remarks>
+<param name="cr">
+the cairo context
+</param>
+<param name="dpiX">
+the horizontal resolution to use with <paramref name="cr"/>
+</param>
+<param name="dpiY">
+the vertical resolution to use with <paramref name="cr"/>
+</param>
 </member>
 
 <member name='PrintContext'>

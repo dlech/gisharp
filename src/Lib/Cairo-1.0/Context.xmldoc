@@ -1,0 +1,17 @@
+<declaration>
+
+<member name='Context'>
+<summary>
+What is drawn on, e.g. in a function of a <c>GtkDrawingArea</c>, with the
+current color, path and other settings (cairo's <c>cairo_t</c>).
+</summary>
+<remarks>
+<para>
+An error, e.g. <see cref="Context.RelLineTo"/> without a current point, is
+thrown as an <see cref="System.InvalidOperationException"/>, and stays: the
+context draws nothing any more, and every later call throws it again.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -173,6 +173,7 @@ public sealed partial class SmokeApp : Application
             Try("dialogs and files", DialogsAndFiles);
             Try("input", Input);
             Try("list models", ListModels);
+            Try("drawing", Drawing);
             try
             {
                 await Async();
@@ -430,6 +431,32 @@ public sealed partial class SmokeApp : Application
         Equal("CustomFilter", "a,c", strings(new FilterListModel(sorted, custom)));
         var dropDown = new DropDown(["x", "y"]) { Selected = 1 };
         Equal("DropDown", "y", (dropDown.SelectedItem as StringObject)?.String);
+    }
+
+    void Drawing()
+    {
+        var drawn = 0;
+        var area = new DrawingArea { ContentWidth = 20, ContentHeight = 20 };
+        area.SetDrawFunc(
+            (_, cr, width, height) =>
+            {
+                cr.SetSourceRgb(1, 0, 0);
+                cr.Rectangle(0, 0, width, height);
+                cr.Fill();
+                cr.MoveTo(0, 10);
+                cr.ShowText("ü");
+                drawn = width;
+            }
+        );
+        var window = new Window { Child = area };
+        window.Present();
+        var end = System.DateTime.UtcNow.AddSeconds(20);
+        while (drawn == 0 && System.DateTime.UtcNow < end)
+        {
+            MainContext.Default.Iteration(false);
+        }
+        window.Destroy();
+        Check("DrawingArea", drawn >= 20, drawn);
     }
 
     async Task Async()

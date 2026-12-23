@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='LineJoin.Miter'>
+</member>
+
+<member name='LineJoin.Round'>
+</member>
+
+<member name='LineJoin.Bevel'>
+</member>
+
+<member name='LineJoin'>
+</member>
+
+</declaration>

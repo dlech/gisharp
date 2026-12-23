@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='FontSlant.Normal'>
+</member>
+
+<member name='FontSlant.Italic'>
+</member>
+
+<member name='FontSlant.Oblique'>
+</member>
+
+<member name='FontSlant'>
+</member>
+
+</declaration>

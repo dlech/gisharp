@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='DrawingAreaDrawFunc'>
+<summary>
+Whenever <paramref name="drawingArea"/> needs to redraw, this function will be called.
+</summary>
+<remarks>
+<para>
+This function should exclusively redraw the contents of the drawing area
+and must not call any widget functions that cause changes.
+</para>
+</remarks>
+</member>
+
+</declaration>

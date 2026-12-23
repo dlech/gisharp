@@ -10,7 +10,8 @@ namespace GISharp.Lib.Cairo
         internal static void Register() =>
             GISharp.Runtime.NativeLibraryResolver.Register(
                 typeof(NativeLibraries).Assembly,
-                ("cairo-gobject", "libcairo-gobject.so.2")
+                ("cairo-gobject", "libcairo-gobject.so.2"),
+                ("cairo", "libcairo.so.2")
             );
     }
 }

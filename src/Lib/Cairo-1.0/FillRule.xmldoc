@@ -1,0 +1,12 @@
+<declaration>
+
+<member name='FillRule.Winding'>
+</member>
+
+<member name='FillRule.EvenOdd'>
+</member>
+
+<member name='FillRule'>
+</member>
+
+</declaration>

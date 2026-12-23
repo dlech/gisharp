@@ -1,0 +1,123 @@
+<declaration>
+
+<member name='Status.Success'>
+</member>
+
+<member name='Status.NoMemory'>
+</member>
+
+<member name='Status.InvalidRestore'>
+</member>
+
+<member name='Status.InvalidPopGroup'>
+</member>
+
+<member name='Status.NoCurrentPoint'>
+</member>
+
+<member name='Status.InvalidMatrix'>
+</member>
+
+<member name='Status.InvalidStatus'>
+</member>
+
+<member name='Status.NullPointer'>
+</member>
+
+<member name='Status.InvalidString'>
+</member>
+
+<member name='Status.InvalidPathData'>
+</member>
+
+<member name='Status.ReadError'>
+</member>
+
+<member name='Status.WriteError'>
+</member>
+
+<member name='Status.SurfaceFinished'>
+</member>
+
+<member name='Status.SurfaceTypeMismatch'>
+</member>
+
+<member name='Status.PatternTypeMismatch'>
+</member>
+
+<member name='Status.InvalidContent'>
+</member>
+
+<member name='Status.InvalidFormat'>
+</member>
+
+<member name='Status.InvalidVisual'>
+</member>
+
+<member name='Status.FileNotFound'>
+</member>
+
+<member name='Status.InvalidDash'>
+</member>
+
+<member name='Status.InvalidDscComment'>
+</member>
+
+<member name='Status.InvalidIndex'>
+</member>
+
+<member name='Status.ClipNotRepresentable'>
+</member>
+
+<member name='Status.TempFileError'>
+</member>
+
+<member name='Status.InvalidStride'>
+</member>
+
+<member name='Status.FontTypeMismatch'>
+</member>
+
+<member name='Status.UserFontImmutable'>
+</member>
+
+<member name='Status.UserFontError'>
+</member>
+
+<member name='Status.NegativeCount'>
+</member>
+
+<member name='Status.InvalidClusters'>
+</member>
+
+<member name='Status.InvalidSlant'>
+</member>
+
+<member name='Status.InvalidWeight'>
+</member>
+
+<member name='Status.InvalidSize'>
+</member>
+
+<member name='Status.UserFontNotImplemented'>
+</member>
+
+<member name='Status.DeviceTypeMismatch'>
+</member>
+
+<member name='Status.DeviceError'>
+</member>
+
+<member name='Status.InvalidMeshConstruction'>
+</member>
+
+<member name='Status.DeviceFinished'>
+</member>
+
+<member name='Status.Jbig2GlobalMissing'>
+</member>
+
+<member name='Status'>
+</member>
+
+</declaration>

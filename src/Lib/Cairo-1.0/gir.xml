@@ -3,5 +3,175 @@
   <include name="GObject" version="2.0" gs:managed-name="GObject" />
   <package name="cairo-gobject" gs:managed-name="CairoGobject" />
   <c:include name="cairo-gobject.h" gs:managed-name="CairoGobject.h" />
-  <namespace name="cairo" version="1.0" shared-library="libcairo-gobject.so.2" c:identifier-prefixes="cairo" c:symbol-prefixes="cairo" gs:managed-name="Cairo" />
+  <namespace name="cairo" version="1.0" shared-library="libcairo-gobject.so.2,libcairo.so.2" c:identifier-prefixes="cairo" c:symbol-prefixes="cairo" gs:managed-name="Cairo">
+    <glib:boxed name="Context" c:type="cairo_t" foreign="1" glib:type-name="CairoContext" glib:get-type="cairo_gobject_context_get_type" opaque="1" gs:custom-dispose="1" gs:managed-name="Context">
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_context_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </glib:boxed>
+    <enumeration name="Status" c:type="cairo_status_t" glib:type-name="cairo_status_t" glib:get-type="cairo_gobject_status_get_type" gs:managed-name="Status">
+      <member name="success" value="0" c:identifier="CAIRO_STATUS_SUCCESS" gs:managed-name="Success" />
+      <member name="no_memory" value="1" c:identifier="CAIRO_STATUS_NO_MEMORY" gs:managed-name="NoMemory" />
+      <member name="invalid_restore" value="2" c:identifier="CAIRO_STATUS_INVALID_RESTORE" gs:managed-name="InvalidRestore" />
+      <member name="invalid_pop_group" value="3" c:identifier="CAIRO_STATUS_INVALID_POP_GROUP" gs:managed-name="InvalidPopGroup" />
+      <member name="no_current_point" value="4" c:identifier="CAIRO_STATUS_NO_CURRENT_POINT" gs:managed-name="NoCurrentPoint" />
+      <member name="invalid_matrix" value="5" c:identifier="CAIRO_STATUS_INVALID_MATRIX" gs:managed-name="InvalidMatrix" />
+      <member name="invalid_status" value="6" c:identifier="CAIRO_STATUS_INVALID_STATUS" gs:managed-name="InvalidStatus" />
+      <member name="null_pointer" value="7" c:identifier="CAIRO_STATUS_NULL_POINTER" gs:managed-name="NullPointer" />
+      <member name="invalid_string" value="8" c:identifier="CAIRO_STATUS_INVALID_STRING" gs:managed-name="InvalidString" />
+      <member name="invalid_path_data" value="9" c:identifier="CAIRO_STATUS_INVALID_PATH_DATA" gs:managed-name="InvalidPathData" />
+      <member name="read_error" value="10" c:identifier="CAIRO_STATUS_READ_ERROR" gs:managed-name="ReadError" />
+      <member name="write_error" value="11" c:identifier="CAIRO_STATUS_WRITE_ERROR" gs:managed-name="WriteError" />
+      <member name="surface_finished" value="12" c:identifier="CAIRO_STATUS_SURFACE_FINISHED" gs:managed-name="SurfaceFinished" />
+      <member name="surface_type_mismatch" value="13" c:identifier="CAIRO_STATUS_SURFACE_TYPE_MISMATCH" gs:managed-name="SurfaceTypeMismatch" />
+      <member name="pattern_type_mismatch" value="14" c:identifier="CAIRO_STATUS_PATTERN_TYPE_MISMATCH" gs:managed-name="PatternTypeMismatch" />
+      <member name="invalid_content" value="15" c:identifier="CAIRO_STATUS_INVALID_CONTENT" gs:managed-name="InvalidContent" />
+      <member name="invalid_format" value="16" c:identifier="CAIRO_STATUS_INVALID_FORMAT" gs:managed-name="InvalidFormat" />
+      <member name="invalid_visual" value="17" c:identifier="CAIRO_STATUS_INVALID_VISUAL" gs:managed-name="InvalidVisual" />
+      <member name="file_not_found" value="18" c:identifier="CAIRO_STATUS_FILE_NOT_FOUND" gs:managed-name="FileNotFound" />
+      <member name="invalid_dash" value="19" c:identifier="CAIRO_STATUS_INVALID_DASH" gs:managed-name="InvalidDash" />
+      <member name="invalid_dsc_comment" value="20" c:identifier="CAIRO_STATUS_INVALID_DSC_COMMENT" gs:managed-name="InvalidDscComment" />
+      <member name="invalid_index" value="21" c:identifier="CAIRO_STATUS_INVALID_INDEX" gs:managed-name="InvalidIndex" />
+      <member name="clip_not_representable" value="22" c:identifier="CAIRO_STATUS_CLIP_NOT_REPRESENTABLE" gs:managed-name="ClipNotRepresentable" />
+      <member name="temp_file_error" value="23" c:identifier="CAIRO_STATUS_TEMP_FILE_ERROR" gs:managed-name="TempFileError" />
+      <member name="invalid_stride" value="24" c:identifier="CAIRO_STATUS_INVALID_STRIDE" gs:managed-name="InvalidStride" />
+      <member name="font_type_mismatch" value="25" c:identifier="CAIRO_STATUS_FONT_TYPE_MISMATCH" gs:managed-name="FontTypeMismatch" />
+      <member name="user_font_immutable" value="26" c:identifier="CAIRO_STATUS_USER_FONT_IMMUTABLE" gs:managed-name="UserFontImmutable" />
+      <member name="user_font_error" value="27" c:identifier="CAIRO_STATUS_USER_FONT_ERROR" gs:managed-name="UserFontError" />
+      <member name="negative_count" value="28" c:identifier="CAIRO_STATUS_NEGATIVE_COUNT" gs:managed-name="NegativeCount" />
+      <member name="invalid_clusters" value="29" c:identifier="CAIRO_STATUS_INVALID_CLUSTERS" gs:managed-name="InvalidClusters" />
+      <member name="invalid_slant" value="30" c:identifier="CAIRO_STATUS_INVALID_SLANT" gs:managed-name="InvalidSlant" />
+      <member name="invalid_weight" value="31" c:identifier="CAIRO_STATUS_INVALID_WEIGHT" gs:managed-name="InvalidWeight" />
+      <member name="invalid_size" value="32" c:identifier="CAIRO_STATUS_INVALID_SIZE" gs:managed-name="InvalidSize" />
+      <member name="user_font_not_implemented" value="33" c:identifier="CAIRO_STATUS_USER_FONT_NOT_IMPLEMENTED" gs:managed-name="UserFontNotImplemented" />
+      <member name="device_type_mismatch" value="34" c:identifier="CAIRO_STATUS_DEVICE_TYPE_MISMATCH" gs:managed-name="DeviceTypeMismatch" />
+      <member name="device_error" value="35" c:identifier="CAIRO_STATUS_DEVICE_ERROR" gs:managed-name="DeviceError" />
+      <member name="invalid_mesh_construction" value="36" c:identifier="CAIRO_STATUS_INVALID_MESH_CONSTRUCTION" gs:managed-name="InvalidMeshConstruction" />
+      <member name="device_finished" value="37" c:identifier="CAIRO_STATUS_DEVICE_FINISHED" gs:managed-name="DeviceFinished" />
+      <member name="jbig2_global_missing" value="38" c:identifier="CAIRO_STATUS_JBIG2_GLOBAL_MISSING" gs:managed-name="Jbig2GlobalMissing" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_status_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="Operator" c:type="cairo_operator_t" glib:type-name="cairo_operator_t" glib:get-type="cairo_gobject_operator_get_type" gs:managed-name="Operator">
+      <member name="clear" value="0" c:identifier="CAIRO_OPERATOR_CLEAR" gs:managed-name="Clear" />
+      <member name="source" value="1" c:identifier="CAIRO_OPERATOR_SOURCE" gs:managed-name="Source" />
+      <member name="over" value="2" c:identifier="CAIRO_OPERATOR_OVER" gs:managed-name="Over" />
+      <member name="in" value="3" c:identifier="CAIRO_OPERATOR_IN" gs:managed-name="In" />
+      <member name="out" value="4" c:identifier="CAIRO_OPERATOR_OUT" gs:managed-name="Out" />
+      <member name="atop" value="5" c:identifier="CAIRO_OPERATOR_ATOP" gs:managed-name="Atop" />
+      <member name="dest" value="6" c:identifier="CAIRO_OPERATOR_DEST" gs:managed-name="Dest" />
+      <member name="dest_over" value="7" c:identifier="CAIRO_OPERATOR_DEST_OVER" gs:managed-name="DestOver" />
+      <member name="dest_in" value="8" c:identifier="CAIRO_OPERATOR_DEST_IN" gs:managed-name="DestIn" />
+      <member name="dest_out" value="9" c:identifier="CAIRO_OPERATOR_DEST_OUT" gs:managed-name="DestOut" />
+      <member name="dest_atop" value="10" c:identifier="CAIRO_OPERATOR_DEST_ATOP" gs:managed-name="DestAtop" />
+      <member name="xor" value="11" c:identifier="CAIRO_OPERATOR_XOR" gs:managed-name="Xor" />
+      <member name="add" value="12" c:identifier="CAIRO_OPERATOR_ADD" gs:managed-name="Add" />
+      <member name="saturate" value="13" c:identifier="CAIRO_OPERATOR_SATURATE" gs:managed-name="Saturate" />
+      <member name="multiply" value="14" c:identifier="CAIRO_OPERATOR_MULTIPLY" gs:managed-name="Multiply" />
+      <member name="screen" value="15" c:identifier="CAIRO_OPERATOR_SCREEN" gs:managed-name="Screen" />
+      <member name="overlay" value="16" c:identifier="CAIRO_OPERATOR_OVERLAY" gs:managed-name="Overlay" />
+      <member name="darken" value="17" c:identifier="CAIRO_OPERATOR_DARKEN" gs:managed-name="Darken" />
+      <member name="lighten" value="18" c:identifier="CAIRO_OPERATOR_LIGHTEN" gs:managed-name="Lighten" />
+      <member name="color_dodge" value="19" c:identifier="CAIRO_OPERATOR_COLOR_DODGE" gs:managed-name="ColorDodge" />
+      <member name="color_burn" value="20" c:identifier="CAIRO_OPERATOR_COLOR_BURN" gs:managed-name="ColorBurn" />
+      <member name="hard_light" value="21" c:identifier="CAIRO_OPERATOR_HARD_LIGHT" gs:managed-name="HardLight" />
+      <member name="soft_light" value="22" c:identifier="CAIRO_OPERATOR_SOFT_LIGHT" gs:managed-name="SoftLight" />
+      <member name="difference" value="23" c:identifier="CAIRO_OPERATOR_DIFFERENCE" gs:managed-name="Difference" />
+      <member name="exclusion" value="24" c:identifier="CAIRO_OPERATOR_EXCLUSION" gs:managed-name="Exclusion" />
+      <member name="hsl_hue" value="25" c:identifier="CAIRO_OPERATOR_HSL_HUE" gs:managed-name="HslHue" />
+      <member name="hsl_saturation" value="26" c:identifier="CAIRO_OPERATOR_HSL_SATURATION" gs:managed-name="HslSaturation" />
+      <member name="hsl_color" value="27" c:identifier="CAIRO_OPERATOR_HSL_COLOR" gs:managed-name="HslColor" />
+      <member name="hsl_luminosity" value="28" c:identifier="CAIRO_OPERATOR_HSL_LUMINOSITY" gs:managed-name="HslLuminosity" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_operator_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="Antialias" c:type="cairo_antialias_t" glib:type-name="cairo_antialias_t" glib:get-type="cairo_gobject_antialias_get_type" gs:managed-name="Antialias">
+      <member name="default" value="0" c:identifier="CAIRO_ANTIALIAS_DEFAULT" gs:managed-name="Default" />
+      <member name="none" value="1" c:identifier="CAIRO_ANTIALIAS_NONE" gs:managed-name="None" />
+      <member name="gray" value="2" c:identifier="CAIRO_ANTIALIAS_GRAY" gs:managed-name="Gray" />
+      <member name="subpixel" value="3" c:identifier="CAIRO_ANTIALIAS_SUBPIXEL" gs:managed-name="Subpixel" />
+      <member name="fast" value="4" c:identifier="CAIRO_ANTIALIAS_FAST" gs:managed-name="Fast" />
+      <member name="good" value="5" c:identifier="CAIRO_ANTIALIAS_GOOD" gs:managed-name="Good" />
+      <member name="best" value="6" c:identifier="CAIRO_ANTIALIAS_BEST" gs:managed-name="Best" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_antialias_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="FillRule" c:type="cairo_fill_rule_t" glib:type-name="cairo_fill_rule_t" glib:get-type="cairo_gobject_fill_rule_get_type" gs:managed-name="FillRule">
+      <member name="winding" value="0" c:identifier="CAIRO_FILL_RULE_WINDING" gs:managed-name="Winding" />
+      <member name="even_odd" value="1" c:identifier="CAIRO_FILL_RULE_EVEN_ODD" gs:managed-name="EvenOdd" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_fill_rule_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="LineCap" c:type="cairo_line_cap_t" glib:type-name="cairo_line_cap_t" glib:get-type="cairo_gobject_line_cap_get_type" gs:managed-name="LineCap">
+      <member name="butt" value="0" c:identifier="CAIRO_LINE_CAP_BUTT" gs:managed-name="Butt" />
+      <member name="round" value="1" c:identifier="CAIRO_LINE_CAP_ROUND" gs:managed-name="Round" />
+      <member name="square" value="2" c:identifier="CAIRO_LINE_CAP_SQUARE" gs:managed-name="Square" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_line_cap_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="LineJoin" c:type="cairo_line_join_t" glib:type-name="cairo_line_join_t" glib:get-type="cairo_gobject_line_join_get_type" gs:managed-name="LineJoin">
+      <member name="miter" value="0" c:identifier="CAIRO_LINE_JOIN_MITER" gs:managed-name="Miter" />
+      <member name="round" value="1" c:identifier="CAIRO_LINE_JOIN_ROUND" gs:managed-name="Round" />
+      <member name="bevel" value="2" c:identifier="CAIRO_LINE_JOIN_BEVEL" gs:managed-name="Bevel" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_line_join_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="FontSlant" c:type="cairo_font_slant_t" glib:type-name="cairo_font_slant_t" glib:get-type="cairo_gobject_font_slant_get_type" gs:managed-name="FontSlant">
+      <member name="normal" value="0" c:identifier="CAIRO_FONT_SLANT_NORMAL" gs:managed-name="Normal" />
+      <member name="italic" value="1" c:identifier="CAIRO_FONT_SLANT_ITALIC" gs:managed-name="Italic" />
+      <member name="oblique" value="2" c:identifier="CAIRO_FONT_SLANT_OBLIQUE" gs:managed-name="Oblique" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_font_slant_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="FontWeight" c:type="cairo_font_weight_t" glib:type-name="cairo_font_weight_t" glib:get-type="cairo_gobject_font_weight_get_type" gs:managed-name="FontWeight">
+      <member name="normal" value="0" c:identifier="CAIRO_FONT_WEIGHT_NORMAL" gs:managed-name="Normal" />
+      <member name="bold" value="1" c:identifier="CAIRO_FONT_WEIGHT_BOLD" gs:managed-name="Bold" />
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="cairo_gobject_font_weight_get_type" gs:access-modifiers="private" gs:dll-name="cairo-gobject" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+  </namespace>
 </repository>

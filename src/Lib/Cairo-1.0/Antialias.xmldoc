@@ -1,0 +1,27 @@
+<declaration>
+
+<member name='Antialias.Default'>
+</member>
+
+<member name='Antialias.None'>
+</member>
+
+<member name='Antialias.Gray'>
+</member>
+
+<member name='Antialias.Subpixel'>
+</member>
+
+<member name='Antialias.Fast'>
+</member>
+
+<member name='Antialias.Good'>
+</member>
+
+<member name='Antialias.Best'>
+</member>
+
+<member name='Antialias'>
+</member>
+
+</declaration>

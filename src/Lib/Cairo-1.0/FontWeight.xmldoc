@@ -1,0 +1,12 @@
+<declaration>
+
+<member name='FontWeight.Normal'>
+</member>
+
+<member name='FontWeight.Bold'>
+</member>
+
+<member name='FontWeight'>
+</member>
+
+</declaration>

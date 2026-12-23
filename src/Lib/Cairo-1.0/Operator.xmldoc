@@ -1,0 +1,93 @@
+<declaration>
+
+<member name='Operator.Clear'>
+</member>
+
+<member name='Operator.Source'>
+</member>
+
+<member name='Operator.Over'>
+</member>
+
+<member name='Operator.In'>
+</member>
+
+<member name='Operator.Out'>
+</member>
+
+<member name='Operator.Atop'>
+</member>
+
+<member name='Operator.Dest'>
+</member>
+
+<member name='Operator.DestOver'>
+</member>
+
+<member name='Operator.DestIn'>
+</member>
+
+<member name='Operator.DestOut'>
+</member>
+
+<member name='Operator.DestAtop'>
+</member>
+
+<member name='Operator.Xor'>
+</member>
+
+<member name='Operator.Add'>
+</member>
+
+<member name='Operator.Saturate'>
+</member>
+
+<member name='Operator.Multiply'>
+</member>
+
+<member name='Operator.Screen'>
+</member>
+
+<member name='Operator.Overlay'>
+</member>
+
+<member name='Operator.Darken'>
+</member>
+
+<member name='Operator.Lighten'>
+</member>
+
+<member name='Operator.ColorDodge'>
+</member>
+
+<member name='Operator.ColorBurn'>
+</member>
+
+<member name='Operator.HardLight'>
+</member>
+
+<member name='Operator.SoftLight'>
+</member>
+
+<member name='Operator.Difference'>
+</member>
+
+<member name='Operator.Exclusion'>
+</member>
+
+<member name='Operator.HslHue'>
+</member>
+
+<member name='Operator.HslSaturation'>
+</member>
+
+<member name='Operator.HslColor'>
+</member>
+
+<member name='Operator.HslLuminosity'>
+</member>
+
+<member name='Operator'>
+</member>
+
+</declaration>

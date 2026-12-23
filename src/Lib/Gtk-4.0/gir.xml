@@ -29642,6 +29642,467 @@ property ahead of time, you don't need to connect to this signal.</doc>
     <record name="DragSourceClass" c:type="GtkDragSourceClass" disguised="1" opaque="1" glib:is-gtype-struct-for="DragSource" gs:managed-name="DragSourceClass">
       <source-position filename="gtk/gtkdragsource.h" line="46" />
     </record>
+    <class name="DrawingArea" c:symbol-prefix="drawing_area" c:type="GtkDrawingArea" parent="Widget" glib:type-name="GtkDrawingArea" glib:get-type="gtk_drawing_area_get_type" glib:type-struct="DrawingAreaClass" gs:managed-name="DrawingArea">
+      <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="60">Allows drawing with cairo.
+
+&lt;picture&gt;
+  &lt;source srcset="drawingarea-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img alt="An example GtkDrawingArea" src="drawingarea.png"&gt;
+&lt;/picture&gt;
+
+It’s essentially a blank widget; you can draw on it. After
+creating a drawing area, the application may want to connect to:
+
+- The [signal@Gtk.Widget::realize] signal to take any necessary actions
+  when the widget is instantiated on a particular display.
+  (Create GDK resources in response to this signal.)
+
+- The [signal@Gtk.DrawingArea::resize] signal to take any necessary
+  actions when the widget changes size.
+
+- Call [method@Gtk.DrawingArea.set_draw_func] to handle redrawing the
+  contents of the widget.
+
+The following code portion demonstrates using a drawing
+area to display a circle in the normal widget foreground
+color.
+
+## Simple GtkDrawingArea usage
+
+```c
+static void
+draw_function (GtkDrawingArea *area,
+               cairo_t        *cr,
+               int             width,
+               int             height,
+               gpointer        data)
+{
+  GdkRGBA color;
+
+  cairo_arc (cr,
+             width / 2.0, height / 2.0,
+             MIN (width, height) / 2.0,
+             0, 2 * G_PI);
+
+  gtk_widget_get_color (GTK_WIDGET (area),
+                        &amp;color);
+  gdk_cairo_set_source_rgba (cr, &amp;color);
+
+  cairo_fill (cr);
+}
+
+int
+main (int argc, char **argv)
+{
+  gtk_init ();
+
+  GtkWidget *area = gtk_drawing_area_new ();
+  gtk_drawing_area_set_content_width (GTK_DRAWING_AREA (area), 100);
+  gtk_drawing_area_set_content_height (GTK_DRAWING_AREA (area), 100);
+  gtk_drawing_area_set_draw_func (GTK_DRAWING_AREA (area),
+                                  draw_function,
+                                  NULL, NULL);
+  return 0;
+}
+```
+
+The draw function is normally called when a drawing area first comes
+onscreen, or when it’s covered by another window and then uncovered.
+You can also force a redraw by adding to the “damage region” of the
+drawing area’s window using [method@Gtk.Widget.queue_draw].
+This will cause the drawing area to call the draw function again.
+
+The available routines for drawing are documented in the
+[Cairo documentation](https://www.cairographics.org/manual/); GDK
+offers additional API to integrate with Cairo, like [func@Gdk.cairo_set_source_rgba]
+or [func@Gdk.cairo_set_source_pixbuf].
+
+To receive mouse events on a drawing area, you will need to use
+event controllers. To receive keyboard events, you will need to set
+the “can-focus” property on the drawing area, and you should probably
+draw some user-visible indication that the drawing area is focused.
+
+If you need more complex control over your widget, you should consider
+creating your own `GtkWidget` subclass.</doc>
+      <source-position filename="gtk/gtkdrawingarea.h" line="84" />
+      <implements name="Accessible" gs:managed-name="Accessible" />
+      <implements name="Buildable" gs:managed-name="Buildable" />
+      <implements name="ConstraintTarget" gs:managed-name="ConstraintTarget" />
+      <constructor name="new" c:identifier="gtk_drawing_area_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="337">Creates a new drawing area.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="90" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="342">a new `GtkDrawingArea`</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <virtual-method name="resize" gs:dll-name="gtk-4" gs:managed-name="DoResize">
+        <source-position filename="gtk/gtkdrawingarea.h" line="77" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="area" transfer-ownership="none" gs:managed-name="area" direction="in">
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <gs:managed-property name="get_content_height" glib:get-property="content-height" gs:dll-name="gtk-4" gs:managed-name="ContentHeight" gs:gobject-property="content-height">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="432">Retrieves the content height of the `GtkDrawingArea`.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="101" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="438">The height requested for content of the drawing area</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="434">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_content_height" c:identifier="gtk_drawing_area_get_content_height" glib:get-property="content-height" gs:dll-name="gtk-4" gs:managed-name="GetContentHeight" gs:property-getter-for="ContentHeight" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="432">Retrieves the content height of the `GtkDrawingArea`.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="101" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="438">The height requested for content of the drawing area</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="434">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_content_width" glib:get-property="content-width" gs:dll-name="gtk-4" gs:managed-name="ContentWidth" gs:gobject-property="content-width">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="382">Retrieves the content width of the `GtkDrawingArea`.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="96" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="388">The width requested for content of the drawing area</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="384">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_content_width" c:identifier="gtk_drawing_area_get_content_width" glib:get-property="content-width" gs:dll-name="gtk-4" gs:managed-name="GetContentWidth" gs:property-getter-for="ContentWidth" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="382">Retrieves the content width of the `GtkDrawingArea`.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="96" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="388">The width requested for content of the drawing area</doc>
+          <type name="gint" c:type="int" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="384">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_content_height" c:identifier="gtk_drawing_area_set_content_height" glib:set-property="content-height" gs:dll-name="gtk-4" gs:managed-name="SetContentHeight" gs:property-setter-for="ContentHeight" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="400">Sets the desired height of the contents of the drawing area.
+
+Note that because widgets may be allocated larger sizes than they
+requested, it is possible that the actual height passed to your draw
+function is larger than the height set here. You can use
+[method@Gtk.Widget.set_valign] to avoid that.
+
+If the height is set to 0 (the default), the drawing area may disappear.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="98" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="402">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="403">the height of contents</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="403">the height of contents</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_content_width" c:identifier="gtk_drawing_area_set_content_width" glib:set-property="content-width" gs:dll-name="gtk-4" gs:managed-name="SetContentWidth" gs:property-setter-for="ContentWidth" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="350">Sets the desired width of the contents of the drawing area.
+
+Note that because widgets may be allocated larger sizes than they
+requested, it is possible that the actual width passed to your draw
+function is larger than the width set here. You can use
+[method@Gtk.Widget.set_halign] to avoid that.
+
+If the width is set to 0 (the default), the drawing area may disappear.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="93" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="352">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="353">the width of contents</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="353">the width of contents</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_draw_func_core" c:identifier="gtk_drawing_area_set_draw_func" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="SetDrawFuncCore">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="450">Setting a draw function is the main thing you want to do when using
+a drawing area.
+
+The draw function is called whenever GTK needs to draw the contents
+of the drawing area to the screen.
+
+The draw function will be called during the drawing stage of GTK.
+In the drawing stage it is not allowed to change properties of any
+GTK widgets or call any functions that would cause any properties
+to be changed. You should restrict yourself exclusively to drawing
+your contents in the draw function.
+
+If what you are drawing does change, call [method@Gtk.Widget.queue_draw]
+on the drawing area. This will cause a redraw and will call @draw_func again.</doc>
+        <source-position filename="gtk/gtkdrawingarea.h" line="103" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="452">a `GtkDrawingArea`</doc>
+            <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="draw_func" transfer-ownership="none" nullable="1" allow-none="1" scope="notified" closure="1" destroy="2" gs:managed-name="drawFunc" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="453">callback
+  that lets you draw the drawing area's contents</doc>
+            <type name="DrawingAreaDrawFunc" c:type="GtkDrawingAreaDrawFunc" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="455">user data passed to @draw_func</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="destroy" transfer-ownership="none" scope="async" gs:managed-name="destroy" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="456">destroy notifier for @user_data</doc>
+            <type name="GLib.DestroyNotify" c:type="GDestroyNotify" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="draw_func" transfer-ownership="none" nullable="1" allow-none="1" scope="notified" closure="1" destroy="2" gs:managed-name="drawFunc" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="453">callback
+  that lets you draw the drawing area's contents</doc>
+            <type name="DrawingAreaDrawFunc" c:type="GtkDrawingAreaDrawFunc" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="content-height" writable="1" transfer-ownership="none" setter="set_content_height" getter="get_content_height" default-value="0" gs:managed-name="ContentHeight" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="294">The content height.</doc>
+        <type name="gint" c:type="gint" />
+      </property>
+      <property name="content-width" writable="1" transfer-ownership="none" setter="set_content_width" getter="get_content_width" default-value="0" gs:managed-name="ContentWidth" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="284">The content width.</doc>
+        <type name="gint" c:type="gint" />
+      </property>
+      <field name="widget" gs:managed-name="Widget">
+        <type name="Widget" c:type="GtkWidget" />
+      </field>
+      <glib:signal name="resize" when="last" gs:dll-name="gtk-4" gs:managed-name="ResizeSignal">
+        <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="306">Emitted once when the widget is realized, and then each time the widget
+is changed while realized.
+
+This is useful in order to keep state up to date with the widget size,
+like for instance a backing surface.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="drawing_area" transfer-ownership="none" gs:managed-name="drawingArea" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DrawingArea" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="309">the width of the viewport</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+          <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="310">the height of the viewport</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="2" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="drawing_area" transfer-ownership="none" gs:managed-name="drawingArea" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="DrawingArea" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="309">the width of the viewport</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+          <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkdrawingarea.c" line="310">the height of the viewport</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_drawing_area_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="DrawingAreaClass" c:type="GtkDrawingAreaClass" glib:is-gtype-struct-for="DrawingArea" gs:managed-name="DrawingAreaClass">
+      <source-position filename="gtk/gtkdrawingarea.h" line="84" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="WidgetClass" c:type="GtkWidgetClass" />
+      </field>
+      <field name="resize" gs:managed-name="Resize">
+        <callback name="resize" gs:dll-name="gtk-4" gs:managed-name="Resize">
+          <source-position filename="gtk/gtkdrawingarea.h" line="77" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+            <type name="none" c:type="void" />
+          </return-value>
+          <parameters>
+            <parameter name="area" transfer-ownership="none" gs:managed-name="area" direction="in">
+              <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+              <type name="gint" c:type="int" />
+            </parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="area" transfer-ownership="none" gs:managed-name="area" direction="in">
+              <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+              <type name="gint" c:type="int" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="padding0" readable="0" private="1" gs:managed-name="Padding0">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding1" readable="0" private="1" gs:managed-name="Padding1">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding2" readable="0" private="1" gs:managed-name="Padding2">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding3" readable="0" private="1" gs:managed-name="Padding3">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding4" readable="0" private="1" gs:managed-name="Padding4">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding5" readable="0" private="1" gs:managed-name="Padding5">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding6" readable="0" private="1" gs:managed-name="Padding6">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="padding7" readable="0" private="1" gs:managed-name="Padding7">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+    </record>
+    <callback name="DrawingAreaDrawFunc" c:type="GtkDrawingAreaDrawFunc" gs:dll-name="gtk-4" gs:managed-name="DrawingAreaDrawFunc">
+      <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="47">Whenever @drawing_area needs to redraw, this function will be called.
+
+This function should exclusively redraw the contents of the drawing area
+and must not call any widget functions that cause changes.</doc>
+      <source-position filename="gtk/gtkdrawingarea.h" line="62" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <type name="none" c:type="void" />
+      </return-value>
+      <parameters>
+        <parameter name="drawing_area" transfer-ownership="none" gs:managed-name="drawingArea" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="49">the `GtkDrawingArea` to redraw</doc>
+          <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="cr" transfer-ownership="none" gs:managed-name="cr" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="50">the context to draw to</doc>
+          <type name="cairo.Context" c:type="cairo_t*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="51">the actual width of the contents. This value will be at least
+  as wide as GtkDrawingArea:width.</doc>
+          <type name="gint" c:type="int" />
+        </parameter>
+        <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="53">the actual height of the contents. This value will be at least
+  as wide as GtkDrawingArea:height.</doc>
+          <type name="gint" c:type="int" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="4" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="55">user data</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="drawing_area" transfer-ownership="none" gs:managed-name="drawingArea" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="49">the `GtkDrawingArea` to redraw</doc>
+          <type name="DrawingArea" c:type="GtkDrawingArea*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="cr" transfer-ownership="none" gs:managed-name="cr" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="50">the context to draw to</doc>
+          <type name="cairo.Context" c:type="cairo_t*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="width" transfer-ownership="none" gs:managed-name="width" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="51">the actual width of the contents. This value will be at least
+  as wide as GtkDrawingArea:width.</doc>
+          <type name="gint" c:type="int" />
+        </parameter>
+        <parameter name="height" transfer-ownership="none" gs:managed-name="height" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkdrawingarea.h" line="53">the actual height of the contents. This value will be at least
+  as wide as GtkDrawingArea:height.</doc>
+          <type name="gint" c:type="int" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
     <class name="DropDown" c:symbol-prefix="drop_down" c:type="GtkDropDown" parent="Widget" glib:type-name="GtkDropDown" glib:get-type="gtk_drop_down_get_type" glib:type-struct="DropDownClass" gs:managed-name="DropDown">
       <doc xml:space="preserve" filename="gtk/gtkdropdown.c" line="49">Allows the user to choose an item from a list of options.
 
@@ -70058,7 +70519,7 @@ with the `GtkPrintContext`.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_cairo_context" gs:dll-name="gtk-4" gs:managed-name="CairoContext" gs:failed-to-generate="1">
+      <gs:managed-property name="get_cairo_context" gs:dll-name="gtk-4" gs:managed-name="CairoContext">
         <doc xml:space="preserve" filename="gtk/print/gtkprintcontext.c" line="366">Obtains the cairo context that is associated with the
 `GtkPrintContext`.</doc>
         <source-position filename="gtk/print/gtkprintcontext.h" line="44" />
@@ -70074,7 +70535,7 @@ with the `GtkPrintContext`.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_cairo_context" c:identifier="gtk_print_context_get_cairo_context" gs:dll-name="gtk-4" gs:managed-name="GetCairoContext" gs:property-getter-for="CairoContext" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_cairo_context" c:identifier="gtk_print_context_get_cairo_context" gs:dll-name="gtk-4" gs:managed-name="GetCairoContext" gs:property-getter-for="CairoContext" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/print/gtkprintcontext.c" line="366">Obtains the cairo context that is associated with the
 `GtkPrintContext`.</doc>
         <source-position filename="gtk/print/gtkprintcontext.h" line="44" />
@@ -70327,7 +70788,7 @@ with the `GtkPrintContext`.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="set_cairo_context" c:identifier="gtk_print_context_set_cairo_context" gs:dll-name="gtk-4" gs:managed-name="SetCairoContext" gs:failed-to-generate="1">
+      <method name="set_cairo_context" c:identifier="gtk_print_context_set_cairo_context" gs:dll-name="gtk-4" gs:managed-name="SetCairoContext">
         <doc xml:space="preserve" filename="gtk/print/gtkprintcontext.c" line="184">Sets a new cairo context on a print context.
 
 This function is intended to be used when implementing

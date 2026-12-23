@@ -17,6 +17,9 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <include file="PrintContext.xmldoc" path="declaration/member[@name='PrintContext.CairoContext']/*" />
+        public GISharp.Lib.Cairo.Context CairoContext { get => GetCairoContext(); }
+
         /// <include file="PrintContext.xmldoc" path="declaration/member[@name='PrintContext.DpiX']/*" />
         public double DpiX { get => GetDpiX(); }
 
@@ -82,6 +85,36 @@ namespace GISharp.Lib.Gtk
         /* <type name="GType" type="GType" /> */
         /* transfer-ownership:full direction:in */
         private static extern GISharp.Runtime.GType gtk_print_context_get_type();
+
+        /// <summary>
+        /// Obtains the cairo context that is associated with the
+        /// `GtkPrintContext`.
+        /// </summary>
+        /// <param name="context">
+        /// a `GtkPrintContext`
+        /// </param>
+        /// <returns>
+        /// the cairo context of @context
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="cairo.Context" type="cairo_t*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Cairo.Context.UnmanagedStruct* gtk_print_context_get_cairo_context(
+        /* <type name="PrintContext" type="GtkPrintContext*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
+        partial void CheckGetCairoContextArgs();
+
+        private GISharp.Lib.Cairo.Context GetCairoContext()
+        {
+            CheckGetCairoContextArgs();
+            var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_print_context_get_cairo_context(context_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Cairo.Context.GetInstance<GISharp.Lib.Cairo.Context>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Obtains the horizontal resolution of the `GtkPrintContext`,
@@ -262,6 +295,61 @@ namespace GISharp.Lib.Gtk
             var ret = (double)ret_;
             System.GC.KeepAlive(this);
             return ret;
+        }
+
+        /// <summary>
+        /// Sets a new cairo context on a print context.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This function is intended to be used when implementing
+        /// an internal print preview, it is not needed for printing,
+        /// since GTK itself creates a suitable cairo context in that
+        /// case.
+        /// </para>
+        /// </remarks>
+        /// <param name="context">
+        /// a `GtkPrintContext`
+        /// </param>
+        /// <param name="cr">
+        /// the cairo context
+        /// </param>
+        /// <param name="dpiX">
+        /// the horizontal resolution to use with @cr
+        /// </param>
+        /// <param name="dpiY">
+        /// the vertical resolution to use with @cr
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_print_context_set_cairo_context(
+        /* <type name="PrintContext" type="GtkPrintContext*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context,
+        /* <type name="cairo.Context" type="cairo_t*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Cairo.Context.UnmanagedStruct* cr,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double dpiX,
+        /* <type name="gdouble" type="double" /> */
+        /* transfer-ownership:none direction:in */
+        double dpiY);
+        partial void CheckSetCairoContextArgs(GISharp.Lib.Cairo.Context cr, double dpiX, double dpiY);
+
+        /// <include file="PrintContext.xmldoc" path="declaration/member[@name='PrintContext.SetCairoContext(GISharp.Lib.Cairo.Context,double,double)']/*" />
+        public void SetCairoContext(GISharp.Lib.Cairo.Context cr, double dpiX, double dpiY)
+        {
+            CheckSetCairoContextArgs(cr, dpiX, dpiY);
+            var context_ = (GISharp.Lib.Gtk.PrintContext.UnmanagedStruct*)UnsafeHandle;
+            var cr_ = (GISharp.Lib.Cairo.Context.UnmanagedStruct*)cr.UnsafeHandle;
+            var dpiX_ = (double)dpiX;
+            var dpiY_ = (double)dpiY;
+            gtk_print_context_set_cairo_context(context_, cr_, dpiX_, dpiY_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(cr);
         }
     }
 }
