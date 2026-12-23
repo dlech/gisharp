@@ -25,6 +25,25 @@ namespace GISharp.Test.Gio
             Assert.That(typeof(IOStream).GetProperty("IsClosed_"), Is.Null);
         }
 
+        // an override of DoShutdown() (or DoStartup()) that doesn't call the
+        // base method, as GI1107 says it must: GLib checks it, with a
+        // critical
+        [GType]
+        sealed partial class NoChainUpApplication : Application
+        {
+#pragma warning disable GI1107
+            protected override void DoShutdown() { }
+#pragma warning restore GI1107
+        }
+
+        [Test]
+        public void TestNoChainUpOfShutdown()
+        {
+            using var app = new NoChainUpApplication { Flags = ApplicationFlags.NonUnique };
+            app.ActivateSignal += a => a.Quit();
+            Setup.ExpectLog("failed to chain up on ::shutdown", () => app.Run());
+        }
+
         [Test]
         public void TestSetPropertyOfIntegerAndFlags()
         {

@@ -2498,8 +2498,8 @@ namespace GISharp.Test.Analyzers
                 Is.EquivalentTo(
                     new[]
                     {
-                        "GI1107: 'DoConstructed' should call base.DoConstructed(): GLib needs the parent's implementation",
-                        "GI1107: 'DoDispose' should call base.DoDispose(): GLib needs the parent's implementation",
+                        "GI1107: 'DoConstructed' must call base.DoConstructed(): GLib needs the parent's implementation",
+                        "GI1107: 'DoDispose' must call base.DoDispose(): GLib needs the parent's implementation",
                     }
                 )
             );
@@ -2507,7 +2507,8 @@ namespace GISharp.Test.Analyzers
 
         // GI1107 of an override of DoConstructed(), DoDispose() or
         // DoFinalize() (the virtual methods of Object whose overrides must
-        // chain up), by how it calls the parent's, in a class registered in
+        // chain up; and Application's DoStartup() and DoShutdown(), and
+        // Widget's documented ones, below), by how it calls the parent's, in a class registered in
         // C# (with [GType], or inheriting one registered in C#) but where
         // the row says. A call anywhere in the override's body counts,
         // whether it runs or not. "Can't call" names the class whose
@@ -2537,6 +2538,13 @@ namespace GISharp.Test.Analyzers
         // | not registered (a proxy class)                      | none                      | GLib doesn't call its overrides |
         // | class without [GType] of a registered parent        | should call               | registered in C#, by its parent's [GType] |
         // | [GType] class of a proxy parent (SimpleActionGroup) | should call               | the parent's is GLib's own |
+        // | Gio.Application DoStartup() { }, DoShutdown() { }   | should call               | GLib checks it: critical "failed to chain up" |
+        // | Gtk.Application DoStartup() { }                     | should call               | the same (and GTK isn't initialized) |
+        // | Gio.Application DoStartup() { base.DoStartup(); }   | none                      | chains up |
+        // | Gio.Application DoActivate() { }                    | none                      | not documented to chain up (replacing it is its use) |
+        // | Gtk.Application DoAddPlatformData(), DoBeforeEmit(), DoAfterEmit() { } | should call | "Must chain up" (GApplicationClass) |
+        // | Widget DoRoot(), DoUnroot(), DoSetFocusChild(), DoSystemSettingChanged() { } | should call, GTK | "Must chain up" (gtkwidget.h); css_changed too, but GISharp doesn't bind it |
+        // | Widget DoRealize() { }                              | none                      | not documented to chain up |
         static readonly object[][] chainUpByOverride =
         [
             [
@@ -2651,6 +2659,57 @@ namespace GISharp.Test.Analyzers
                 "[GType] sealed partial class A : GISharp.Lib.Gio.SimpleActionGroup { protected override void DoDispose() { } }",
                 new[] { "A.DoDispose: should" },
             ],
+            [
+                "Startup",
+                "[GType] sealed partial class A : GISharp.Lib.Gio.Application { protected override void DoStartup() { } }",
+                new[] { "A.DoStartup: should" },
+            ],
+            [
+                "Shutdown",
+                "[GType] sealed partial class A : GISharp.Lib.Gio.Application { protected override void DoShutdown() { } }",
+                new[] { "A.DoShutdown: should" },
+            ],
+            [
+                "GtkStartup",
+                "[GType] sealed partial class A : GISharp.Lib.Gtk.Application { protected override void DoStartup() { } }",
+                new[] { "A.DoStartup: should" },
+            ],
+            [
+                "StartupChains",
+                "[GType] sealed partial class A : GISharp.Lib.Gio.Application { protected override void DoStartup() { base.DoStartup(); } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "PlatformData",
+                "[GType] sealed partial class A : GISharp.Lib.Gtk.Application { protected override void DoAddPlatformData(GISharp.Lib.GLib.VariantBuilder builder) { } protected override void DoBeforeEmit(GISharp.Lib.GLib.Variant platformData) { } protected override void DoAfterEmit(GISharp.Lib.GLib.Variant platformData) { } }",
+                new[]
+                {
+                    "A.DoAddPlatformData: should",
+                    "A.DoBeforeEmit: should",
+                    "A.DoAfterEmit: should",
+                },
+            ],
+            [
+                "Activate",
+                "[GType] sealed partial class A : GISharp.Lib.Gio.Application { protected override void DoActivate() { } }",
+                Array.Empty<string>(),
+            ],
+            [
+                "WidgetMustChainUp",
+                "[GType] partial class A : GISharp.Lib.Gtk.Widget { protected override void DoRoot() { } protected override void DoUnroot() { } protected override void DoSetFocusChild(GISharp.Lib.Gtk.Widget? child) { } protected override void DoSystemSettingChanged(GISharp.Lib.Gtk.SystemSetting settings) { } }",
+                new[]
+                {
+                    "A.DoRoot: should, GTK",
+                    "A.DoUnroot: should, GTK",
+                    "A.DoSetFocusChild: should, GTK",
+                    "A.DoSystemSettingChanged: should, GTK",
+                },
+            ],
+            [
+                "Realize",
+                "[GType] partial class A : GISharp.Lib.Gtk.Widget { protected override void DoRealize() { } }",
+                Array.Empty<string>(),
+            ],
         ];
 
         [TestCaseSource(nameof(chainUpByOverride))]
@@ -2694,16 +2753,23 @@ namespace GISharp.Test.Analyzers
                         .Identifier.Text;
                     if (
                         message
-                        == $"'{name}' should call base.{name}(): GLib needs the parent's implementation"
+                        == $"'{name}' must call base.{name}(): GLib needs the parent's implementation"
                     )
                     {
                         return $"{type}.{name}: should";
+                    }
+                    if (
+                        message
+                        == $"'{name}' must call base.{name}(): GTK needs the parent's implementation"
+                    )
+                    {
+                        return $"{type}.{name}: should, GTK";
                     }
                     var abstracting = message.Split('\'')[3];
                     Assert.That(
                         message,
                         Is.EqualTo(
-                            $"'{name}' cannot call base.{name}(), which '{abstracting}' makes abstract: GLib needs the implementation of {name}() that '{abstracting}' overrides"
+                            $"'{name}' cannot call base.{name}(), which '{abstracting}' makes abstract: GLib needs the implementation of {name}() that '{abstracting}' overrides; override {name}() in '{abstracting}', not abstract, calling base.{name}()"
                         ),
                         row
                     );

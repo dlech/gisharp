@@ -245,10 +245,10 @@ namespace GISharp.Analyzers
 
         internal static readonly DiagnosticDescriptor NoChainUp = new(
             "GI1107",
-            "An override of a virtual method of Object must chain up",
-            "'{0}' should call base.{1}(): GLib needs the parent's implementation",
+            "An override of a virtual method documented to chain up must chain up",
+            "'{0}' must call base.{1}(): {2} needs the parent's implementation",
             Category,
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -256,10 +256,10 @@ namespace GISharp.Analyzers
         // override can call)
         internal static readonly DiagnosticDescriptor NoChainUpAbstract = new(
             "GI1107",
-            "An override of a virtual method of Object must chain up",
-            "'{0}' cannot call base.{1}(), which '{2}' makes abstract: GLib needs the implementation of {1}() that '{2}' overrides",
+            "An override of a virtual method documented to chain up must chain up",
+            "'{0}' cannot call base.{1}(), which '{2}' makes abstract: {3} needs the implementation of {1}() that '{2}' overrides; override {1}() in '{2}', not abstract, calling base.{1}()",
             Category,
-            DiagnosticSeverity.Warning,
+            DiagnosticSeverity.Error,
             isEnabledByDefault: true
         );
 
@@ -655,12 +655,47 @@ namespace GISharp.Analyzers
             DefaultValueNaN,
         ];
 
-        // the virtual methods of Object whose overrides must chain up
-        static readonly ImmutableHashSet<string> chainUp = ImmutableHashSet.Create(
-            "DoConstructed",
-            "DoDispose",
-            "DoFinalize"
-        );
+        // the virtual methods whose overrides must chain up, by the class
+        // that declares them: GObject's constructed, dispose and finalize
+        // ("should chain up"); GApplication's startup and shutdown, which
+        // GLib checks, with a critical, and its add_platform_data,
+        // before_emit and after_emit ("Must chain up", which GtkApplication's
+        // startup notification and session restore need); GtkWidget's "Must
+        // chain up" ones that GISharp binds, so not css_changed; and the
+        // library that needs the parent's implementation
+        static readonly ImmutableDictionary<
+            string,
+            (string Library, ImmutableHashSet<string> Methods)
+        > chainUp = new Dictionary<string, (string, ImmutableHashSet<string>)>
+        {
+            [GTypeModel.ObjectType] = (
+                "GLib",
+                ImmutableHashSet.Create("DoConstructed", "DoDispose", "DoFinalize")
+            ),
+            ["GISharp.Lib.Gio.Application"] = (
+                "GLib",
+                ImmutableHashSet.Create(
+                    "DoStartup",
+                    "DoShutdown",
+                    "DoAddPlatformData",
+                    "DoBeforeEmit",
+                    "DoAfterEmit"
+                )
+            ),
+            ["GISharp.Lib.Gtk.Widget"] = (
+                "GTK",
+                ImmutableHashSet.Create(
+                    "DoRoot",
+                    "DoUnroot",
+                    "DoSetFocusChild",
+                    "DoSystemSettingChanged"
+                )
+            ),
+        }.ToImmutableDictionary();
+
+        static readonly ImmutableHashSet<string> chainUpNames = chainUp
+            .Values.SelectMany(x => x.Methods)
+            .ToImmutableHashSet();
 
         // as GType.AssertGTypeName() (\z: $ matches before a final newline)
         static readonly Regex gtypeName = new("^[A-Za-z_][0-9A-Za-z_\\-\\+]{2,}\\z");
@@ -2349,7 +2384,7 @@ namespace GISharp.Analyzers
         {
             if (
                 ctx.OwningSymbol is not IMethodSymbol { IsOverride: true } method
-                || !chainUp.Contains(method.Name)
+                || !chainUpNames.Contains(method.Name)
                 || ctx.OperationBlocks.IsEmpty
             )
             {
@@ -2366,7 +2401,11 @@ namespace GISharp.Analyzers
             {
                 root = root.OverriddenMethod;
             }
-            if (!GTypeModel.IsObjectType(root?.ContainingType))
+            if (
+                root is null
+                || !chainUp.TryGetValue(root.ContainingType.ToDisplayString(), out var of)
+                || !of.Methods.Contains(root.Name)
+            )
             {
                 return;
             }
@@ -2399,13 +2438,15 @@ namespace GISharp.Analyzers
                             method.Locations[0],
                             method.Name,
                             method.Name,
-                            reabstracting.ContainingType.ToDisplayString()
+                            reabstracting.ContainingType.ToDisplayString(),
+                            of.Library
                         )
                         : Diagnostic.Create(
                             NoChainUp,
                             method.Locations[0],
                             method.Name,
-                            method.Name
+                            method.Name,
+                            of.Library
                         )
                 );
             }

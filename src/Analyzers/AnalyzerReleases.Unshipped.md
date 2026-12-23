@@ -14,7 +14,7 @@ GI1103  | Usage | Error    | GTypeRulesAnalyzer
 GI1104  | Usage | Error    | GTypeRulesAnalyzer
 GI1105  | Usage | Error    | GTypeRulesAnalyzer
 GI1106  | Usage | Error    | GTypeRulesAnalyzer
-GI1107  | Usage | Warning  | GTypeRulesAnalyzer
+GI1107  | Usage | Error    | GTypeRulesAnalyzer
 GI1108  | Usage | Error    | GTypeRulesAnalyzer
 GI1201  | Usage | Error    | GTypeRulesAnalyzer
 GI1202  | Usage | Error    | GTypeRulesAnalyzer
