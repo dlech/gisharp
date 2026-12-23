@@ -5081,7 +5081,7 @@ namespace GISharp.Test.Analyzers
                 ["converted"] =
                     "GI1214: The [DefaultValue] of the property 'P' is a string to convert, not a constant of its type '{0}': the runtime takes what the string converts to, or nothing (the type's default) if it doesn't convert; give a constant, as [DefaultValue(value)]",
                 ["enum"] =
-                    "GI1214: The default value of the property 'P', {0}, is not a value of the enum '{1}': GLib makes no property of it; give the property [DefaultValue] of a value of '{1}'",
+                    "GI1214: The default value of the property 'P', {0}, is not a value of the enum '{1}': GLib makes no property of it; give the property [DefaultValue] of a value of '{1}', and initialize it to the same value, which GLib takes for a new object's (of a partial one, which the generator implements, [DefaultValue] alone, which the generator initializes it to)",
                 ["flags"] =
                     "GI1214: The default value of the property 'P', {0}, has bits that no value of the flags '{1}' has: GLib makes no property of it",
                 ["nan"] =

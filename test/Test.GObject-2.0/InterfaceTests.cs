@@ -238,7 +238,7 @@ namespace GISharp.Test.GObject
     [GType]
     sealed partial class TestGPropertyOfPlainInterface : Object, ITestValue
     {
-        [GProperty("value")]
+        [GProperty("value"), System.ComponentModel.DefaultValue(5)]
         public int Value { get; } = 5;
 
         int ITestValue.Value => Value;

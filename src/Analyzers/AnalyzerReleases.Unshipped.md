@@ -40,5 +40,6 @@ GI1218  | Usage | Warning  | GTypeRulesAnalyzer
 GI1219  | Usage | Error    | GTypeRulesAnalyzer
 GI1220  | Usage | Warning  | GTypeRulesAnalyzer
 GI1221  | Usage | Error    | GTypeRulesAnalyzer
+GI1222  | Usage | Warning  | GTypeRulesAnalyzer
 GI1301  | Usage | Warning  | ObjectUsageAnalyzer
 GI1302  | Usage | Warning  | ObjectUsageAnalyzer

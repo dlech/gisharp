@@ -252,6 +252,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor StartValue = new(
+            "GI1222",
+            "A property with [GProperty] should start as its default value",
+            "'{0}' starts as {1}, not its default value, {2}, which GLib takes for a new object's (as g_object_new() of no value, a reset and introspection do), but sets of a construct property only: {3}",
+            Category,
+            DiagnosticSeverity.Warning,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor PartialInitializer = new(
             "GI1221",
             "A partial property with [GProperty] can't have an initializer",
@@ -592,7 +601,7 @@ namespace GISharp.Analyzers
         internal static readonly DiagnosticDescriptor DefaultValueEnum = new(
             "GI1214",
             "The default value of a property with [GProperty] must be one that GLib takes",
-            "The default value of the property '{0}', {1}, is not a value of the enum '{2}': GLib makes no property of it; give the property [DefaultValue] of a value of '{2}'",
+            "The default value of the property '{0}', {1}, is not a value of the enum '{2}': GLib makes no property of it; give the property [DefaultValue] of a value of '{2}', and initialize it to the same value, which GLib takes for a new object's (of a partial one, which the generator implements, [DefaultValue] alone, which the generator initializes it to)",
             Category,
             DiagnosticSeverity.Error,
             isEnabledByDefault: true
@@ -637,6 +646,7 @@ namespace GISharp.Analyzers
             NoChainUpAbstract,
             AutoSetter,
             PartialInitializer,
+            StartValue,
             PropertyDispatchOverride,
             NoPrerequisite,
             OverrideOfSignal,
@@ -2344,8 +2354,10 @@ namespace GISharp.Analyzers
         // GI1220 of a [GProperty] property with an auto set accessor, which
         // never emits notify (not of init, nor of a construct-only one, which
         // doesn't change after construction, nor of an abstract one); GI1221
-        // of an initializer of a partial one (CS8050); with the code to write
-        static void AnalyzeNotify(SymbolAnalysisContext ctx, GPropertyModel p)
+        // of an initializer of a partial one (CS8050); with the code to write,
+        // which starts as its default value (GI1222); whether it's partial or
+        // reported, so GI1222 isn't
+        static bool AnalyzeNotify(SymbolAnalysisContext ctx, Context c, GPropertyModel p)
         {
             var property = p.Symbol;
             // (of a property that goes into the model, of a class with its own
@@ -2367,17 +2379,29 @@ namespace GISharp.Analyzers
                     is CSharpParseOptions { LanguageVersion: < LanguageVersion.CSharp9 }
             )
             {
-                return;
+                return false;
             }
+            var model = c.ModelOf(declaration.SyntaxTree);
             var initializer = declaration.Initializer?.Value;
-            var constant = initializer is not null && IsConstantLike(initializer);
+            // ([DefaultValue] of the initializer's value, of one that has one)
+            var argument = initializer is null
+                ? null
+                : DefaultValueArgument(model, initializer, property.Type, ctx.CancellationToken);
+            TryDefaultValue(c, property, out var hasDefault, out _, out var defaultText);
             var type = declaration.Type.ToString();
             var field = "_" + char.ToLowerInvariant(property.Name[0]) + property.Name.Substring(1);
+            // (starting as its default value: of [DefaultValue], or of the
+            // initializer, with [DefaultValue] of it)
+            var start = hasDefault ? defaultText : initializer?.ToString();
+            var addDefault =
+                !hasDefault && argument is not null ? $", and [DefaultValue({argument})]" : "";
             var handWritten =
-                $"give it a backing field {field}{(initializer is null ? "" : $" = {initializer}")}, 'get => {field};' and 'set {{ if (!System.Collections.Generic.EqualityComparer<{type}>.Default.Equals({field}, value)) {{ {field} = value; Notify(\"{p.Name}\"); }} }}'";
-            var defaultValue = initializer is null
-                ? ""
-                : $", without '= {initializer}', and with [DefaultValue({initializer})], which the generator initializes it to";
+                $"give it a backing field {field}{(start is null ? "" : $" = {start}")}, 'get => {field};' and 'set {{ if (!System.Collections.Generic.EqualityComparer<{type}>.Default.Equals({field}, value)) {{ {field} = value; Notify(\"{p.Name}\"); }} }}'{addDefault}";
+            var withoutInitializer =
+                initializer is null ? ""
+                : hasDefault
+                    ? $", without '= {initializer}' (it starts as its [DefaultValue], which the generator initializes it to)"
+                : $", without '= {initializer}', and with [DefaultValue({argument})], which the generator initializes it to";
             if (declaration.Modifiers.Any(SyntaxKind.PartialKeyword))
             {
                 if (initializer is not null)
@@ -2387,13 +2411,15 @@ namespace GISharp.Analyzers
                             PartialInitializer,
                             initializer.GetLocation(),
                             property.Name,
-                            constant
-                                ? $"remove '= {initializer}', and give it [DefaultValue({initializer})], which the generator initializes it to"
+                            hasDefault
+                                    ? $"remove '= {initializer}' (it starts as its [DefaultValue], which the generator initializes it to)"
+                                : argument is not null
+                                    ? $"remove '= {initializer}', and give it [DefaultValue({argument})], which the generator initializes it to"
                                 : $"make it not partial, and {handWritten}"
                         )
                     );
                 }
-                return;
+                return true;
             }
             var set = accessors.Accessors.FirstOrDefault(x =>
                 x.IsKind(SyntaxKind.SetAccessorDeclaration)
@@ -2403,12 +2429,12 @@ namespace GISharp.Analyzers
                 || GPropertyModel.ConstructOf(p.Attribute) == 2
             )
             {
-                return;
+                return false;
             }
             var partial =
                 declaration.SyntaxTree.Options
                     is CSharpParseOptions { LanguageVersion: >= LanguageVersion.CSharp13 }
-                && (initializer is null || constant);
+                && (initializer is null || hasDefault || argument is not null);
             var accessorList = string.Join(
                 " ",
                 accessors.Accessors.Select(x =>
@@ -2421,25 +2447,271 @@ namespace GISharp.Analyzers
                     declaration.Identifier.GetLocation(),
                     property.Name,
                     partial
-                        ? $"declare it '{declaration.Modifiers} partial {type} {property.Name} {{ {accessorList} }}', which the generator implements, with notify{defaultValue}"
+                        ? $"declare it '{declaration.Modifiers} partial {type} {property.Name} {{ {accessorList} }}', which the generator implements, with notify{withoutInitializer}"
                         : handWritten
                 )
             );
+            return true;
         }
 
-        // (an expression that [DefaultValue] can have: a literal, a name,
-        // e.g. of a const, an enum's value or double.PositiveInfinity, or an
-        // operator of them, e.g. -1 or !Default)
-        static bool IsConstantLike(ExpressionSyntax expression) =>
-            expression switch
+        // the [DefaultValue] of a property, as written, and its value, of the
+        // property's type; has: false of none; false of one of another type,
+        // of a string to convert or of an array (GI1214's)
+        static bool TryDefaultValue(
+            Context c,
+            IPropertySymbol property,
+            out bool has,
+            out object? value,
+            out string? text
+        )
+        {
+            has = false;
+            value = null;
+            text = null;
+            var attribute = Context.Attribute(property, c.DefaultValue);
+            if (attribute is null)
             {
-                LiteralExpressionSyntax or IdentifierNameSyntax or MemberAccessExpressionSyntax =>
-                    true,
-                PrefixUnaryExpressionSyntax x => IsConstantLike(x.Operand),
-                ParenthesizedExpressionSyntax x => IsConstantLike(x.Expression),
-                BinaryExpressionSyntax x => IsConstantLike(x.Left) && IsConstantLike(x.Right),
-                _ => false,
-            };
+                return true;
+            }
+            if (
+                attribute.ConstructorArguments.Length != 1
+                || attribute.ConstructorArguments[0].Kind == TypedConstantKind.Array
+                || attribute.ConstructorArguments[0].Value is not null
+                    && !SymbolEqualityComparer.Default.Equals(
+                        attribute.ConstructorArguments[0].Type,
+                        property.Type.WithNullableAnnotation(NullableAnnotation.None)
+                    )
+                || attribute.ApplicationSyntaxReference?.GetSyntax()
+                    is not AttributeSyntax { ArgumentList.Arguments: { Count: 1 } arguments }
+            )
+            {
+                return false;
+            }
+            has = true;
+            value = attribute.ConstructorArguments[0].Value;
+            text = arguments[0].Expression.ToString();
+            return true;
+        }
+
+        // the argument of [DefaultValue] of an initializer's value, of a
+        // property of the type, if it has one: a constant (cast, of another
+        // type, as (long)5) or string.Empty ("")
+        static string? DefaultValueArgument(
+            SemanticModel? model,
+            ExpressionSyntax expression,
+            ITypeSymbol type,
+            System.Threading.CancellationToken cancellationToken
+        )
+        {
+            if (model?.GetOperation(expression, cancellationToken) is not IOperation operation)
+            {
+                return null;
+            }
+            if (IsStringEmpty(operation))
+            {
+                return "\"\"";
+            }
+            if (!operation.ConstantValue.HasValue)
+            {
+                return null;
+            }
+            var plain = type.WithNullableAnnotation(NullableAnnotation.None);
+            if (
+                operation.Type is null
+                || SymbolEqualityComparer.Default.Equals(operation.Type, plain)
+            )
+            {
+                return expression.ToString();
+            }
+            var name = plain.ToDisplayString();
+            return expression is LiteralExpressionSyntax
+                ? $"({name}){expression}"
+                : $"({name})({expression})";
+        }
+
+        // (a value of the enum, or flags of its bits; of another type, true:
+        // GI1214 reports the others)
+        static bool IsEnumValue(ITypeSymbol type, object? value)
+        {
+            if (type is not INamedTypeSymbol { TypeKind: TypeKind.Enum })
+            {
+                return true;
+            }
+            var bits = value is null
+                ? 0L
+                : System.Convert.ToInt64(value, System.Globalization.CultureInfo.InvariantCulture);
+            var values = type.GetMembers()
+                .OfType<IFieldSymbol>()
+                .Where(x => x.HasConstantValue)
+                .Select(x =>
+                    System.Convert.ToInt64(
+                        x.ConstantValue,
+                        System.Globalization.CultureInfo.InvariantCulture
+                    )
+                )
+                .ToList();
+            return type.GetAttributes()
+                .Any(x => x.AttributeClass?.ToDisplayString() == "System.FlagsAttribute")
+                ? (bits & ~values.Aggregate(0L, (x, y) => x | y)) == 0
+                : values.Contains(bits);
+        }
+
+        // GI1222 of a property that the generator doesn't implement, nor
+        // GI1220's fix, whose value a new object starts with (its
+        // initializer, or that of the field its getter returns, or none: the
+        // type's default) isn't its default value ([DefaultValue], or the
+        // type's), which GLib takes for a new object's (g_object_new() of no
+        // value, a reset, introspection) but sets of a construct property
+        // only (GI1204's)
+        static void AnalyzeStartValue(SymbolAnalysisContext ctx, Context c, GPropertyModel p)
+        {
+            var property = p.Symbol;
+            if (
+                p.Kind is null
+                || !p.IsRegistered
+                || p.IsConstruct
+                || p.ImplementsInterfaceGProperty
+                || property.IsOverride
+                || property.IsAbstract
+                || property.IsStatic
+                || GTypeModel.AttributeOf(property.ContainingType, GTypeModel.GTypeAttribute)
+                    is null
+                || property
+                    .DeclaringSyntaxReferences.Select(x => x.GetSyntax(ctx.CancellationToken))
+                    .OfType<PropertyDeclarationSyntax>()
+                    .FirstOrDefault()
+                    is not { } declaration
+                || declaration.Modifiers.Any(SyntaxKind.PartialKeyword)
+                || !TryDefaultValue(
+                    c,
+                    property,
+                    out var hasDefault,
+                    out var defaultValue,
+                    out var defaultText
+                )
+                || !IsEnumValue(property.Type, defaultValue)
+                || c.ModelOf(declaration.SyntaxTree) is not SemanticModel model
+            )
+            {
+                return;
+            }
+            // (of an auto property, its initializer; of one whose getter
+            // returns a field of the class, the field's)
+            EqualsValueClauseSyntax? clause;
+            string? field = null;
+            if (
+                declaration.AccessorList is { } list
+                && list.Accessors.All(x => x.Body is null && x.ExpressionBody is null)
+            )
+            {
+                clause = declaration.Initializer;
+            }
+            else
+            {
+                var get = declaration.ExpressionBody?.Expression
+                    ?? declaration.AccessorList?.Accessors.FirstOrDefault(x =>
+                        x.IsKind(SyntaxKind.GetAccessorDeclaration)
+                    ) switch
+                    {
+                        { ExpressionBody: { } body } => body.Expression,
+                        { Body.Statements: { Count: 1 } statements } => (
+                            statements[0] as ReturnStatementSyntax
+                        )?.Expression,
+                        _ => null,
+                    };
+                if (
+                    get is null
+                    || model.GetSymbolInfo(get, ctx.CancellationToken).Symbol
+                        is not IFieldSymbol { IsStatic: false } backing
+                    || !SymbolEqualityComparer.Default.Equals(
+                        backing.ContainingType,
+                        property.ContainingType
+                    )
+                    || backing
+                        .DeclaringSyntaxReferences.FirstOrDefault()
+                        ?.GetSyntax(ctx.CancellationToken)
+                        is not VariableDeclaratorSyntax declarator
+                )
+                {
+                    return;
+                }
+                field = backing.Name;
+                clause = declarator.Initializer;
+            }
+            // (of a constant, string.Empty or default(T); not another, of a
+            // value not known here)
+            object? start = null;
+            string? argument = null;
+            if (clause is not null)
+            {
+                if (
+                    model.GetOperation(clause, ctx.CancellationToken)
+                    is not ISymbolInitializerOperation { Value: { } value }
+                )
+                {
+                    return;
+                }
+                argument = DefaultValueArgument(
+                    model,
+                    clause.Value,
+                    property.Type,
+                    ctx.CancellationToken
+                );
+                if (value.ConstantValue.HasValue)
+                {
+                    start = value.ConstantValue.Value;
+                }
+                else if (IsStringEmpty(value))
+                {
+                    start = "";
+                }
+                else if (!IsTypeDefault(value))
+                {
+                    return;
+                }
+            }
+            if (Equals(start, defaultValue) || IsDefault(start) && IsDefault(defaultValue))
+            {
+                return;
+            }
+            var of = field is null ? "it" : $"'{field}'";
+            var initialize = $"initialize {of} to the same value, '= {defaultText}'";
+            var giveDefault = hasDefault
+                ? $"change its [DefaultValue] to [DefaultValue({argument})], {(field is null ? "of its initializer" : $"of '{field}''s")}"
+                : $"give it [DefaultValue({argument})]";
+            // (not '= null' of a reference that isn't nullable)
+            var nullable =
+                defaultValue is not null
+                || !property.Type.IsReferenceType
+                || property.Type.NullableAnnotation != NullableAnnotation.NotAnnotated;
+            string fix;
+            if (!hasDefault)
+            {
+                fix = argument is null ? "" : giveDefault;
+            }
+            else if (argument is null || start is null)
+            {
+                fix = nullable ? initialize : "";
+            }
+            else
+            {
+                fix = nullable ? $"{initialize}, or {giveDefault}" : giveDefault;
+            }
+            if (fix.Length == 0)
+            {
+                return;
+            }
+            ctx.ReportDiagnostic(
+                Diagnostic.Create(
+                    StartValue,
+                    (clause?.Value ?? (SyntaxNode)declaration.Identifier.Parent!).GetLocation(),
+                    property.Name,
+                    clause?.Value.ToString() ?? "the default of its type",
+                    hasDefault ? defaultText : "the default of its type",
+                    fix
+                )
+            );
+        }
 
         static bool IsObsoleteError(ISymbol symbol) =>
             symbol
@@ -2686,7 +2958,10 @@ namespace GISharp.Analyzers
                     continue;
                 }
 
-                AnalyzeNotify(ctx, p);
+                if (!AnalyzeNotify(ctx, c, p))
+                {
+                    AnalyzeStartValue(ctx, c, p);
+                }
 
                 if (!propertyName.IsMatch(name))
                 {

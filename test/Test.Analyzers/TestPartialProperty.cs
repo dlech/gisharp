@@ -245,6 +245,30 @@ namespace GISharp.Test.Analyzers
             "static int Compute() => 5; int _count = Compute(); [GProperty] public int Count { get => _count; set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } } }",
             ""
         )]
+        // (with [DefaultValue], or an initializer of another type, or not a
+        // constant: the fix starts as its default value, GI1222)
+        [TestCase(
+            "[GProperty, DefaultValue(3)] public int Count { get; set; } = 5;",
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): declare it 'public partial int Count { get; set; }', which the generator implements, with notify, without '= 5' (it starts as its [DefaultValue], which the generator initializes it to)"
+        )]
+        [TestCase(
+            "[GProperty] public long Count { get; set; } = 5;",
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): declare it 'public partial long Count { get; set; }', which the generator implements, with notify, without '= 5', and with [DefaultValue((long)5)], which the generator initializes it to"
+        )]
+        [TestCase("[GProperty, DefaultValue((long)5)] public partial long Count { get; set; }", "")]
+        [TestCase(
+            "static readonly int Five = 5; [GProperty] public int Count { get; set; } = Five;",
+            "GI1220: 'Count' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): give it a backing field _count = Five, 'get => _count;' and 'set { if (!System.Collections.Generic.EqualityComparer<int>.Default.Equals(_count, value)) { _count = value; Notify(\"Count\"); } }'"
+        )]
+        [TestCase(
+            "[GProperty] public string Name { get; set; } = string.Empty;",
+            "GI1220: 'Name' has an auto set accessor, which doesn't emit notify when the value changes (in C#, or by GLib): declare it 'public partial string Name { get; set; }', which the generator implements, with notify, without '= string.Empty', and with [DefaultValue(\"\")], which the generator initializes it to"
+        )]
+        [TestCase("[GProperty, DefaultValue(\"\")] public partial string Name { get; set; }", "")]
+        [TestCase(
+            "[GProperty, DefaultValue(3)] public partial int Count { get; set; } = 5;",
+            "CS8050\nGI1221: 'Count' is partial, which the generator implements, and can't have an initializer (CS8050): remove '= 5' (it starts as its [DefaultValue], which the generator initializes it to)"
+        )]
         public void TestAutoSetter(string members, string expected)
         {
             var diagnostics = TestGTypeClassGenerator
@@ -268,6 +292,143 @@ namespace GISharp.Test.Analyzers
                 )
                 .Order(StringComparer.Ordinal);
             Assert.That(string.Join("\n", diagnostics), Is.EqualTo(expected));
+        }
+
+        // GI1222 of a property that the generator doesn't implement, that
+        // starts as a value (its initializer, or that of the field its
+        // getter returns, or the type's default) that isn't its default
+        // value ([DefaultValue], or the type's), which GLib takes for a new
+        // object's; not of a construct property (GI1204), an override, a
+        // partial one, or of a value not known (of a call)
+        //
+        // | property                                          | result |
+        // |---------------------------------------------------|--------|
+        // | [DefaultValue(5)] int { get; init; }              | initialize it, '= 5' |
+        // | int { get; init; } = 5                            | give it [DefaultValue(5)] |
+        // | [DefaultValue(3)] int { get; init; } = 5          | '= 3', or [DefaultValue(5)] |
+        // | long { get; init; } = 5                           | [DefaultValue((long)5)] |
+        // | field _count = 2, [DefaultValue(5)], get => _count | initialize '_count', or [DefaultValue(2)] |
+        // | string { get; } = "abc" / = string.Empty          | [DefaultValue("abc")] / [DefaultValue("")] |
+        // | [DefaultValue(null)] string { get; } = "abc"      | [DefaultValue("abc")] only (not '= null') |
+        // | enum, [DefaultValue(Ez.One)] { get; init; }       | '= Ez.One' |
+        // | enum of no 0, no [DefaultValue]                   | GI1214 only |
+        // | the same value; Compute(); construct; GI1220's    | none (GI1220 of an auto set) |
+        [TestCase(
+            "[GProperty, DefaultValue(5)] public int Count { get; init; }",
+            "GI1222: 'Count' starts as the default of its type, not its default value, 5, @@initialize it to the same value, '= 5'"
+        )]
+        [TestCase("[GProperty, DefaultValue(5)] public int Count { get; init; } = 5;", "")]
+        [TestCase(
+            "[GProperty] public int Count { get; init; } = 5;",
+            "GI1222: 'Count' starts as 5, not its default value, the default of its type, @@give it [DefaultValue(5)]"
+        )]
+        [TestCase(
+            "[GProperty, DefaultValue(3)] public int Count { get; init; } = 5;",
+            "GI1222: 'Count' starts as 5, not its default value, 3, @@initialize it to the same value, '= 3', or change its [DefaultValue] to [DefaultValue(5)], of its initializer"
+        )]
+        [TestCase(
+            "[GProperty] public long Count { get; init; } = 5;",
+            "GI1222: 'Count' starts as 5, not its default value, the default of its type, @@give it [DefaultValue((long)5)]"
+        )]
+        [TestCase("[GProperty, DefaultValue((long)5)] public long Count { get; init; } = 5;", "")]
+        [TestCase(
+            "int _count = 2; [GProperty, DefaultValue(5)] public int Count { get => _count; set { _count = value; Notify(\"Count\"); } }",
+            "GI1222: 'Count' starts as 2, not its default value, 5, @@initialize '_count' to the same value, '= 5', or change its [DefaultValue] to [DefaultValue(2)], of '_count''s"
+        )]
+        [TestCase(
+            "int _count = 5; [GProperty, DefaultValue(5)] public int Count { get => _count; set { _count = value; Notify(\"Count\"); } }",
+            ""
+        )]
+        [TestCase(
+            "[GProperty] public string Name { get; } = \"abc\";",
+            "GI1222: 'Name' starts as \"abc\", not its default value, the default of its type, @@give it [DefaultValue(\"abc\")]"
+        )]
+        [TestCase(
+            "[GProperty] public string Name { get; } = string.Empty;",
+            "GI1222: 'Name' starts as string.Empty, not its default value, the default of its type, @@give it [DefaultValue(\"\")]"
+        )]
+        [TestCase(
+            "[GProperty, DefaultValue(\"\")] public string Name { get; } = string.Empty;",
+            ""
+        )]
+        [TestCase(
+            "[GProperty, DefaultValue((string?)null)] public string Name { get; } = \"abc\";",
+            "GI1222: 'Name' starts as \"abc\", not its default value, (string?)null, @@change its [DefaultValue] to [DefaultValue(\"abc\")], of its initializer"
+        )]
+        [TestCase(
+            "[GType] public enum Ez { One = 1 } [GProperty, DefaultValue(Ez.One)] public Ez E { get; init; }",
+            "GI1222: 'E' starts as the default of its type, not its default value, Ez.One, @@initialize it to the same value, '= Ez.One'"
+        )]
+        [TestCase(
+            "[GType] public enum Ez { One = 1 } [GProperty, DefaultValue(Ez.One)] public Ez E { get; init; } = Ez.One;",
+            ""
+        )]
+        [TestCase(
+            "static int Compute() => 5; [GProperty, DefaultValue(3)] public int Count { get; init; } = Compute();",
+            ""
+        )]
+        [TestCase(
+            "[GProperty(Construct = GPropertyConstruct.Only), DefaultValue(3)] public int Count { get; set; }",
+            ""
+        )]
+        public void TestStartValue(string members, string expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules(
+                    Usings
+                        + $$"""
+                        [GType]
+                        sealed partial class Holder : GISharp.Lib.GObject.Object
+                        {
+                            {{members}}
+                        }
+                        """
+                )
+                .Diagnostics.Where(x =>
+                    x.Severity >= Microsoft.CodeAnalysis.DiagnosticSeverity.Warning
+                )
+                .Select(x =>
+                    x.Id.StartsWith("CS", StringComparison.Ordinal)
+                        ? x.Id
+                        : $"{x.Id}: {x.GetMessage(CultureInfo.InvariantCulture)}"
+                )
+                .Order(StringComparer.Ordinal);
+            Assert.That(
+                string.Join("\n", diagnostics),
+                Is.EqualTo(
+                    expected.Replace(
+                        "@@",
+                        "which GLib takes for a new object's (as g_object_new() of no value, a reset and introspection do), but sets of a construct property only: ",
+                        StringComparison.Ordinal
+                    )
+                )
+            );
+        }
+
+        [Test]
+        public void TestEnumOfNoZeroStartValue()
+        {
+            // (GI1214's fix, followed, of a property that isn't partial)
+            var diagnostics = Run(
+                """
+                [GType]
+                sealed partial class Holder : GISharp.Lib.GObject.Object
+                {
+                    [GType] public enum Ez { One = 1 }
+
+                    [GProperty] public Ez E { get; init; }
+                }
+                """
+            );
+            Assert.That(
+                diagnostics,
+                Is.EqualTo(
+                    new[]
+                    {
+                        "GI1214: The default value of the property 'E', 0, is not a value of the enum 'Holder.Ez': GLib makes no property of it; give the property [DefaultValue] of a value of 'Holder.Ez', and initialize it to the same value, which GLib takes for a new object's (of a partial one, which the generator implements, [DefaultValue] alone, which the generator initializes it to)",
+                    }
+                )
+            );
         }
 
         [Test]
