@@ -167,6 +167,26 @@ namespace GISharp.Test.GLib
         }
 
         [Test]
+        public void TestSaveToFile()
+        {
+            // (a string for the file name, as for LoadFromFile())
+            var path = System.IO.Path.GetTempFileName();
+            try
+            {
+                using var keyFile = new KeyFile();
+                keyFile.SetInteger(TestGroup, TestKey1, 5);
+                keyFile.SaveToFile(path);
+                using var loaded = new KeyFile();
+                loaded.LoadFromFile(path, KeyFileFlags.None);
+                Assert.That(loaded.GetInteger(TestGroup, TestKey1), Is.EqualTo(5));
+            }
+            finally
+            {
+                System.IO.File.Delete(path);
+            }
+        }
+
+        [Test]
         public void TestStringList()
         {
             using var keyFile = new KeyFile();

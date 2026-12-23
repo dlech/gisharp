@@ -29,6 +29,25 @@ namespace GISharp.Test.Gio
         }
 
         [Test]
+        public void TestLoadContentsAsync()
+        {
+            RunAsyncTest(async () =>
+            {
+                var path = Path.Combine(dir, "text");
+                System.IO.File.WriteAllText(path, "abc");
+                using var file = IFile.NewForPath(path);
+                // (typed, as those of LoadContents())
+                var (contents, etag) = await file.LoadContentsAsync();
+                using (contents)
+                {
+                    Assert.That(contents, Is.EqualTo("abc"u8.ToArray()));
+                    Assert.That(System.Text.Encoding.UTF8.GetString(contents), Is.EqualTo("abc"));
+                }
+                Assert.That(etag, Is.Not.Null);
+            });
+        }
+
+        [Test]
         public void TestPollMountableAsync()
         {
             // g_file_poll_mountable() has no "_async" suffix, but a finish function

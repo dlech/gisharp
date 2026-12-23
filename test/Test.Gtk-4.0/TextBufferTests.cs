@@ -14,6 +14,34 @@ namespace GISharp.Test.Gtk
     public class TextBufferTests
     {
         [Test]
+        public void TestTextIsNeverNull()
+        {
+            // (a string, not a string?, also of an empty buffer)
+            string text = new TextBuffer(null).Text;
+            Assert.That(text, Is.Empty);
+            text = new Entry().Text;
+            Assert.That(text, Is.Empty);
+            IEditable editable = new PasswordEntry();
+            text = editable.Text;
+            Assert.That(text, Is.Empty);
+        }
+
+        [Test]
+        public void TestInsertChildAnchorSignal()
+        {
+            var buffer = new TextBuffer(null) { Text = "ab" };
+            TextChildAnchor? inserted = null;
+            buffer.InsertChildAnchorSignal += (_, ref location, anchor) =>
+            {
+                Assert.That(location.Offset, Is.EqualTo(1));
+                inserted = anchor;
+            };
+            buffer.GetIterAtOffset(out var iter, 1);
+            var created = buffer.CreateChildAnchor(ref iter);
+            Assert.That(inserted, Is.SameAs(created));
+        }
+
+        [Test]
         public void TestDoInsertText()
         {
             var buffer = RecordingTextBuffer.New();
