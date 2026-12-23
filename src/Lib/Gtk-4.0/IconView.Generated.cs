@@ -2111,7 +2111,7 @@ namespace GISharp.Lib.Gtk
             var iconView_ = (GISharp.Lib.Gtk.IconView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_icon_view_get_selected_items(iconView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>.GetInstance<GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = new GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(this);
             return ret;
         }

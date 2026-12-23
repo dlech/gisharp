@@ -1851,7 +1851,7 @@ namespace GISharp.Lib.Gio
             {
                 var ret_ = g_file_info_list_attributes(info_,nameSpace_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+                var ret = ret_ is null ? null : new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
                 System.GC.KeepAlive(this);
                 return ret;
             }

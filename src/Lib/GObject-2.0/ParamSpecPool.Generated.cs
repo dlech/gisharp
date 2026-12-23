@@ -175,7 +175,7 @@ namespace GISharp.Lib.GObject
             var ownerType_ = (GISharp.Runtime.GType)ownerType;
             var ret_ = g_param_spec_pool_list_owned(pool_,ownerType_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.GObject.ParamSpec>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }

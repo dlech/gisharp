@@ -203,7 +203,7 @@ namespace GISharp.Lib.GdkPixbuf
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_extensions(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            var ret = ret_ is null ? null : new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -273,7 +273,7 @@ namespace GISharp.Lib.GdkPixbuf
             var format_ = (GISharp.Lib.GdkPixbuf.PixbufFormat.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gdk_pixbuf_format_get_mime_types(format_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
+            var ret = ret_ is null ? null : new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>((System.IntPtr)ret_, -1, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(this);
             return ret;
         }

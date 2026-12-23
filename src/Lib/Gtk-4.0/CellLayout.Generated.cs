@@ -322,7 +322,7 @@ namespace GISharp.Lib.Gtk
             var cellLayout_ = (GISharp.Lib.Gtk.CellLayout.UnmanagedStruct*)cellLayout.UnsafeHandle;
             var ret_ = gtk_cell_layout_get_cells(cellLayout_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(cellLayout);
             return ret;
         }

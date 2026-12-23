@@ -4664,7 +4664,7 @@ namespace GISharp.Lib.Gtk
             var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_widget_list_mnemonic_labels(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }

@@ -1075,7 +1075,7 @@ namespace GISharp.Lib.Gtk
             var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_flow_box_get_selected_children(box_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.FlowBoxChild>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }

@@ -1025,7 +1025,7 @@ namespace GISharp.Lib.Gtk
             var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_list_box_get_selected_rows(box_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.ListBoxRow>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.ListBoxRow>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.ListBoxRow>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }

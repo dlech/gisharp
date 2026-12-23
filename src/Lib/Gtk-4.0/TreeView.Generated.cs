@@ -2214,7 +2214,7 @@ namespace GISharp.Lib.Gtk
             var treeView_ = (GISharp.Lib.Gtk.TreeView.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_tree_view_get_columns(treeView_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.TreeViewColumn>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.TreeViewColumn>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.TreeViewColumn>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }

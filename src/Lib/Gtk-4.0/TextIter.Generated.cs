@@ -2655,7 +2655,7 @@ namespace GISharp.Lib.Gtk
                 var iter_ = this_;
                 var ret_ = gtk_text_iter_get_marks(iter_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+                var ret = new GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextMark>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
                 return ret;
             }
         }
@@ -2832,7 +2832,7 @@ namespace GISharp.Lib.Gtk
                 var iter_ = this_;
                 var ret_ = gtk_text_iter_get_tags(iter_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+                var ret = new GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
                 return ret;
             }
         }
@@ -2937,7 +2937,7 @@ namespace GISharp.Lib.Gtk
                 var toggledOn_ = GISharp.Runtime.BooleanExtensions.ToBoolean(toggledOn);
                 var ret_ = gtk_text_iter_get_toggled_tags(iter_,toggledOn_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+                var ret = new GISharp.Lib.GLib.WeakSList<GISharp.Lib.Gtk.TextTag>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
                 return ret;
             }
         }

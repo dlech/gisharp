@@ -987,7 +987,7 @@ namespace GISharp.Lib.Gtk
             CheckListToplevelsArgs();
             var ret_ = gtk_window_list_toplevels();
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Widget>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             return ret;
         }
 

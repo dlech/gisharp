@@ -300,7 +300,7 @@ byte* directory);
             {
                 var ret_ = g_irepository_enumerate_versions(repository_,@namespace_);
                 GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>.GetInstance<GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                var ret = new GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
                 System.GC.KeepAlive(this);
                 return ret;
             }

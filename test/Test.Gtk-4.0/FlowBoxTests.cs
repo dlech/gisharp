@@ -28,6 +28,15 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestNoSelectedChildren()
+        {
+            // (NULL in C)
+            using var children = new FlowBox().SelectedChildren;
+            Assert.That(children, Is.Not.Null);
+            Assert.That(children, Is.Empty);
+        }
+
+        [Test]
         public void TestSelectedChildren()
         {
             var box = new FlowBox { SelectionMode = SelectionMode.Multiple };

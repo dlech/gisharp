@@ -302,7 +302,7 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_tree_selection_get_selected_rows(selection_,&model_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeModel?>((System.IntPtr)model_, GISharp.Runtime.Transfer.None);
-            var ret = GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>.GetInstance<GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            var ret = new GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full);
             System.GC.KeepAlive(this);
             return ret;
         }

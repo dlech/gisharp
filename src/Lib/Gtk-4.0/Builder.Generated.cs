@@ -1169,7 +1169,7 @@ namespace GISharp.Lib.Gtk
             var builder_ = (GISharp.Lib.Gtk.Builder.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_builder_get_objects(builder_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakSList<GISharp.Lib.GObject.Object>.GetInstance<GISharp.Lib.GLib.WeakSList<GISharp.Lib.GObject.Object>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakSList<GISharp.Lib.GObject.Object>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }

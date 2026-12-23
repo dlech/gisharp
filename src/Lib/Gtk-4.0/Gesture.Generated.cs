@@ -385,7 +385,7 @@ namespace GISharp.Lib.Gtk
             var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_gesture_get_group(gesture_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }
@@ -548,7 +548,7 @@ namespace GISharp.Lib.Gtk
             var gesture_ = (GISharp.Lib.Gtk.Gesture.UnmanagedStruct*)UnsafeHandle;
             var ret_ = gtk_gesture_get_sequences(gesture_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>.GetInstance<GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container)!;
+            var ret = new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Container);
             System.GC.KeepAlive(this);
             return ret;
         }
