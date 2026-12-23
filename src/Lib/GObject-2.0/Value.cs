@@ -120,8 +120,9 @@ namespace GISharp.Lib.GObject
                 && TypeExtensions.TryToType(key.GType, out var managedType)
                 && (IsGenericContainer(managedType) || managedType == typeof(Strv))
                 && key.Type.IsSubclassOf(managedType)
-                && Opaque.TryGetFactory(key.Type, out _)
-            );
+            )
+            // (not cached: its factory can be registered later)
+            && Opaque.TryGetFactory(type, out _);
 
         static readonly System.Collections.Concurrent.ConcurrentDictionary<
             (GType GType, Type Type),
@@ -428,12 +429,16 @@ namespace GISharp.Lib.GObject
                 // (the message below says more)
             }
             // (a generic container, e.g. a GPtrArray, is read only as a
-            // generic proxy of it, of the declared T)
+            // generic proxy of it, of the declared T, which has a factory)
             var hint =
                 value is OwnedValue { IsDisposed: false } owned
                 && TypeExtensions.TryToType(owned.ValueGType, out var managedType)
                 && IsGenericContainer(managedType)
-                    ? $"; read it as a generic {managedType} of the type of its elements (that can wrap a handle)"
+                    ? typeof(T).IsGenericType
+                    && !typeof(T).IsAbstract
+                    && typeof(T).IsSubclassOf(managedType)
+                        ? $"; {Opaque.NoFactory(typeof(T)).Message}"
+                        : $"; read it as a generic {managedType} of the type of its elements (that can wrap a handle)"
                     : "";
             throw new InvalidCastException(
                 $"The value{of} is a {value.GetType()}, which can't be converted to {typeof(T)}{hint}."

@@ -24,15 +24,10 @@ namespace GISharp.Test.GLib
             foreach (
                 var type in new[]
                 {
-                    typeof(PtrArray<Utf8>),
-                    typeof(Array<int>),
+                    // (the closed generic containers that a binding names)
                     typeof(Strv<Utf8>),
-                    typeof(List<Utf8>),
-                    typeof(WeakList<Utf8>),
-                    typeof(SList<Utf8>),
-                    typeof(WeakSList<Utf8>),
-                    typeof(HashTable<Utf8, Utf8>),
-                    typeof(WeakHashTable<Utf8, Utf8>),
+                    typeof(Strv<ByteString>),
+                    typeof(WeakList<ParamSpec>),
                     typeof(Variant),
                     typeof(DBusObjectPath),
                     typeof(DBusSignature),
@@ -45,6 +40,24 @@ namespace GISharp.Test.GLib
                 Assert.That(Opaque.TryGetFactory(type, out var factory), Is.True, type.ToString());
             }
             Assert.That(Strv.FromStrings(typeof(Strv<Utf8>), ["a", "b"]), Is.TypeOf<Strv<Utf8>>());
+        }
+
+        // (of a closed generic container that nothing registers, the error
+        // that names the registration, even once one is made: not by its
+        // static constructor, which NativeAOT can't promise to run)
+        [NUnit.Framework.Test]
+        public void TestUnregisteredContainer()
+        {
+            using var array = new PtrArray<OpaqueInt>();
+            Assert.That(
+                () => Opaque.GetInstance<PtrArray<OpaqueInt>>(array.UnsafeHandle, Transfer.None),
+                Throws
+                    .TypeOf<NotSupportedException>()
+                    .With.Message.Contains(
+                        "Opaque.AddFactory(typeof(GISharp.Lib.GLib.PtrArray<GISharp.Runtime.OpaqueInt>), static (handle, ownership) => new GISharp.Lib.GLib.PtrArray<GISharp.Runtime.OpaqueInt>(handle, ownership))"
+                    )
+            );
+            Assert.That(() => Strv.FromStrings(typeof(Strv<Utf8>), ["a"]), Throws.Nothing);
         }
 
         static OpaqueInt GetItemAt(PtrArray<OpaqueInt> array, int index)

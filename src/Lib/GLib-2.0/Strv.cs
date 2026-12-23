@@ -14,12 +14,6 @@ namespace GISharp.Lib.GLib
 {
     unsafe partial class Strv
     {
-        // (of each Strv<T>, by its static constructor)
-        private protected static readonly System.Runtime.CompilerServices.ConditionalWeakTable<
-            Type,
-            Func<string[], Strv>
-        > fromStrings = new();
-
         /// <summary>
         /// For internal runtime use only: a new <paramref name="type"/>, a
         /// <see cref="Strv{T}"/>, of <paramref name="strings"/>.
@@ -28,15 +22,16 @@ namespace GISharp.Lib.GLib
         public static Strv FromStrings(Type type, string[] strings)
         {
             ArgumentNullException.ThrowIfNull(type);
-            if (!fromStrings.TryGetValue(type, out var create))
-            {
-                System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle);
-                if (!fromStrings.TryGetValue(type, out create))
-                {
-                    throw new ArgumentException($"'{type}' is not a Strv<T>", nameof(type));
-                }
-            }
-            return create(strings);
+            // (of the element types that GISharp defines, not by
+            // reflection, which NativeAOT can break)
+            return type == typeof(Strv<Utf8>) ? new Strv<Utf8>(strings)
+                : type == typeof(Strv<Filename>) ? new Strv<Filename>(strings)
+                : type == typeof(Strv<ByteString>) ? new Strv<ByteString>(strings)
+                : type == typeof(Strv<DBusObjectPath>) ? new Strv<DBusObjectPath>(strings)
+                : type == typeof(Strv<DBusSignature>) ? new Strv<DBusSignature>(strings)
+                : throw new NotSupportedException(
+                    $"GISharp can't make a '{type}' of strings: only a Strv<T> of Utf8, Filename, ByteString, DBusObjectPath or DBusSignature"
+                );
         }
 
         private protected int length;
@@ -98,16 +93,6 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class Strv<T> : Strv, IEnumerable<T>
         where T : ByteString
     {
-        // (its factories, of each T: a closed generic type can't be
-        // registered by the generated code)
-        static Strv()
-        {
-            Opaque.AddFactory(typeof(Strv<T>), static (handle, ownership) =>
-                new Strv<T>(handle, ownership)
-            );
-            fromStrings.AddOrUpdate(typeof(Strv<T>), static strings => new Strv<T>(strings));
-        }
-
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

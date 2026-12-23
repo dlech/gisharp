@@ -333,15 +333,6 @@ namespace GISharp.Lib.GLib
     public sealed unsafe class Array<T> : Array, IReadOnlyList<T>, IList<T>
         where T : unmanaged
     {
-        // (its factory, of each T: a closed generic type can't be
-        // registered by the generated code)
-        static Array()
-        {
-            Opaque.AddFactory(typeof(Array<T>), static (handle, ownership) =>
-                new Array<T>(handle, ownership)
-            );
-        }
-
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

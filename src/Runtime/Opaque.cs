@@ -192,7 +192,8 @@ namespace GISharp.Runtime
         /// <paramref name="type"/> (by its constructor of
         /// <c>(IntPtr handle, Transfer ownership)</c>), for a type that the
         /// generated code doesn't register: e.g. a hand-written proxy, or a
-        /// closed generic type (which its static constructor registers).
+        /// closed generic container that no binding nor any property or
+        /// signal of a class defined in C# names.
         /// </summary>
         /// <example>
         /// <code>Opaque.AddFactory(typeof(MyProxy), static (handle, ownership) => new MyProxy(handle, ownership));</code>
@@ -207,9 +208,8 @@ namespace GISharp.Runtime
         /// <summary>
         /// Gets the function that wraps a handle in a new instance of
         /// <paramref name="type"/>, which <see cref="AddFactory"/> registered
-        /// (of a generic type, which its static constructor does, it runs
-        /// that first; of a type defined in another assembly, that
-        /// assembly's module initializers).
+        /// (on a miss, it runs the module initializers of the type's
+        /// assembly, which register its types, first).
         /// </summary>
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static bool TryGetFactory(
@@ -223,15 +223,67 @@ namespace GISharp.Runtime
             {
                 return true;
             }
+            // (not its static constructor: NativeAOT can't promise to have
+            // one of a type that isn't named statically, IL2059)
             if (!type.ContainsGenericParameters)
             {
                 System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(
                     type.Module.ModuleHandle
                 );
-                System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(type.TypeHandle);
             }
             return factories.TryGetValue(type, out factory);
         }
+
+        // the name of a type as C# that compiles without a using directive
+        // (e.g. "GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.Gesture>", "N.Outer<int>.Inner")
+        static string CSharpName(Type type) =>
+            keywords.TryGetValue(type, out var keyword)
+                ? keyword
+                : CSharpName(type, type.IsGenericType ? type.GetGenericArguments() : []);
+
+        // (of a type nested in a generic type, the closed type's arguments are
+        // the outer types' and then its own)
+        static string CSharpName(Type type, Type[] arguments)
+        {
+            var definition = type.IsGenericType ? type.GetGenericTypeDefinition() : type;
+            var outer = 0;
+            string prefix;
+            if (definition.IsNested && definition.DeclaringType is Type declaring)
+            {
+                outer = declaring.IsGenericTypeDefinition
+                    ? declaring.GetGenericArguments().Length
+                    : 0;
+                prefix = CSharpName(declaring, arguments[..outer]) + ".";
+            }
+            else
+            {
+                prefix = definition.Namespace is string ns ? ns + "." : "";
+            }
+            var own = arguments[outer..];
+            return prefix
+                + definition.Name.Split('`')[0]
+                + (own.Length > 0 ? $"<{string.Join(", ", own.Select(CSharpName))}>" : "");
+        }
+
+        static readonly Dictionary<Type, string> keywords = new()
+        {
+            [typeof(bool)] = "bool",
+            [typeof(byte)] = "byte",
+            [typeof(sbyte)] = "sbyte",
+            [typeof(short)] = "short",
+            [typeof(ushort)] = "ushort",
+            [typeof(int)] = "int",
+            [typeof(uint)] = "uint",
+            [typeof(long)] = "long",
+            [typeof(ulong)] = "ulong",
+            [typeof(nint)] = "nint",
+            [typeof(nuint)] = "nuint",
+            [typeof(float)] = "float",
+            [typeof(double)] = "double",
+            [typeof(char)] = "char",
+            [typeof(string)] = "string",
+            [typeof(object)] = "object",
+        };
 
         /// <summary>
         /// The error of a type that has no factory (see
@@ -240,14 +292,9 @@ namespace GISharp.Runtime
         [EditorBrowsable(EditorBrowsableState.Never)]
         public static NotSupportedException NoFactory(Type type)
         {
-            // (as C#, e.g. "WeakList<Gesture>")
-            static string Name(Type t) =>
-                t.IsGenericType
-                    ? $"{t.Name.Split('`')[0]}<{string.Join(", ", t.GetGenericArguments().Select(Name))}>"
-                    : t.Name;
-            var name = Name(type);
+            var name = CSharpName(type);
             return new NotSupportedException(
-                $"GISharp can't wrap a handle in a '{type}': it has no registered factory. Call Opaque.AddFactory(typeof({name}), static (handle, ownership) => new {name}(handle, ownership)) once before (the generated code registers the bindings' types and the classes defined in C# with [GType])"
+                $"GISharp can't wrap a handle in a '{type}': it has no registered factory. The generated code registers those of the bindings' types, of the classes defined in C# with [GType], and of the closed generic containers (e.g. PtrArray<Utf8>) that a binding or such a class's properties and signals name; for another type, call Opaque.AddFactory(typeof({name}), static (handle, ownership) => new {name}(handle, ownership)) once before"
             );
         }
 

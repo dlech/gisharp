@@ -21,8 +21,10 @@ namespace GISharp.Lib.GObject
         // the names of the managed properties of a type's GObject
         // properties, by their generated code (weakly of the type, which a
         // collectible AssemblyLoadContext can unload)
-        static readonly ConditionalWeakTable<Type, Dictionary<string, string>> managedPropertyNames =
-            new();
+        static readonly ConditionalWeakTable<
+            Type,
+            Dictionary<string, string>
+        > managedPropertyNames = new();
 
         /// <summary>
         /// For generated code only: adds the names of the managed properties

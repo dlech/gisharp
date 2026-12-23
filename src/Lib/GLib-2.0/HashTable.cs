@@ -291,15 +291,6 @@ namespace GISharp.Lib.GLib
         where TKey : Opaque?
         where TValue : Opaque?
     {
-        // (its factory, of each T: a closed generic type can't be
-        // registered by the generated code)
-        static HashTable()
-        {
-            Opaque.AddFactory(typeof(HashTable<TKey, TValue>), static (handle, ownership) =>
-                new HashTable<TKey, TValue>(handle, ownership)
-            );
-        }
-
         /// <summary>
         /// For internal runtime use only.
         /// </summary>
@@ -546,15 +537,6 @@ namespace GISharp.Lib.GLib
         where TKey : Opaque?
         where TValue : Opaque?
     {
-        // (its factory, of each T: a closed generic type can't be
-        // registered by the generated code)
-        static WeakHashTable()
-        {
-            Opaque.AddFactory(typeof(WeakHashTable<TKey, TValue>), static (handle, ownership) =>
-                new WeakHashTable<TKey, TValue>(handle, ownership)
-            );
-        }
-
         /// <summary>
         /// For internal runtime use only.
         /// </summary>

@@ -66,6 +66,28 @@ namespace GISharp.Test.Runtime
                 : base(handle) { }
         }
 
+        // (the type in the error, as C# that compiles: of a type nested
+        // in a generic type, and of a keyword's type)
+        static class Outer<T>
+        {
+            public sealed class Inner : Opaque
+            {
+                public Inner(IntPtr handle, Transfer ownership)
+                    : base(handle) { }
+            }
+        }
+
+        [Test]
+        public void TestNoFactoryName()
+        {
+            Assert.That(
+                Opaque.NoFactory(typeof(Outer<long>.Inner)).Message,
+                Does.Contain(
+                    "Opaque.AddFactory(typeof(GISharp.Test.Runtime.OpaqueTests.Outer<long>.Inner), static (handle, ownership) => new GISharp.Test.Runtime.OpaqueTests.Outer<long>.Inner(handle, ownership))"
+                )
+            );
+        }
+
         sealed class Registered : Opaque
         {
             public Registered(IntPtr handle, Transfer ownership)
@@ -80,7 +102,7 @@ namespace GISharp.Test.Runtime
                 Throws
                     .TypeOf<NotSupportedException>()
                     .With.Message.Contains(
-                        "Call Opaque.AddFactory(typeof(Unregistered), static (handle, ownership) => new Unregistered(handle, ownership))"
+                        "call Opaque.AddFactory(typeof(GISharp.Test.Runtime.OpaqueTests.Unregistered), static (handle, ownership) => new GISharp.Test.Runtime.OpaqueTests.Unregistered(handle, ownership)) once before"
                     )
             );
             Assert.That(Opaque.TryGetFactory(typeof(Registered), out _), Is.False);
@@ -92,8 +114,6 @@ namespace GISharp.Test.Runtime
             // (of the hand-written types, by their module initializers)
             Assert.That(Opaque.TryGetFactory(typeof(Utf8), out _), Is.True);
             Assert.That(Opaque.TryGetFactory(typeof(Filename), out _), Is.True);
-            // (of a closed generic type, by its static constructor)
-            Assert.That(Opaque.TryGetFactory(typeof(Boxed<int>), out _), Is.True);
         }
     }
 }

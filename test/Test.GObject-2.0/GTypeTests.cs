@@ -394,6 +394,28 @@ namespace GISharp.Test.GObject
             try
             {
                 value.Set(array);
+                // (of a closed generic container that nothing registers, by
+                // its factory, which the error names; PtrArray<Utf8> a
+                // class of this assembly registers, but not only for this)
+                Assert.That(
+                    () => value.Get<PtrArray<Filename>>(),
+                    Throws
+                        .TypeOf<InvalidCastException>()
+                        .With.Message.Contains(
+                            "Opaque.AddFactory(typeof(GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Filename>), static (handle, ownership) => new GISharp.Lib.GLib.PtrArray<GISharp.Runtime.Filename>(handle, ownership))"
+                        )
+                );
+                // (and once it is registered, by it: not a failure cached)
+                Opaque.AddFactory(typeof(PtrArray<Filename>), static (handle, ownership) =>
+                    new PtrArray<Filename>(handle, ownership)
+                );
+                using (var gotFilenames = value.Get<PtrArray<Filename>>())
+                {
+                    Assert.That(gotFilenames, Has.Count.EqualTo(1));
+                }
+                Opaque.AddFactory(typeof(PtrArray<Utf8>), static (handle, ownership) =>
+                    new PtrArray<Utf8>(handle, ownership)
+                );
                 _ = typeof(PtrArray<TestGenericSubclass<int>>).ToGType();
                 using var got = value.Get<PtrArray<Utf8>>();
                 Assert.That(got, Has.Count.EqualTo(1));
@@ -457,6 +479,15 @@ namespace GISharp.Test.GObject
             try
             {
                 value.Set(array);
+                // (closed generic containers that nothing registers)
+                Opaque.AddFactory(typeof(GISharp.Lib.GLib.Array<int>), static (handle, ownership) =>
+                    new GISharp.Lib.GLib.Array<int>(handle, ownership)
+                );
+                Opaque.AddFactory(
+                    typeof(GISharp.Lib.GLib.Array<long>),
+                    static (handle, ownership) =>
+                        new GISharp.Lib.GLib.Array<long>(handle, ownership)
+                );
                 Assert.That(
                     () => value.Get<GISharp.Lib.GLib.Array<long>>(),
                     Throws.TypeOf<InvalidCastException>().With.Message.Contains("4 bytes")
