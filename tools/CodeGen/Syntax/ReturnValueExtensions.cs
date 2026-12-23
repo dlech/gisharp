@@ -150,6 +150,9 @@ namespace GISharp.CodeGen.Syntax
             static string GetAsyncReturnType(GIArg arg) =>
                 arg.IsManagedString() ? (arg.IsNullable ? "string?" : "string")
                 : arg is ReturnValue r && r.IsGValuePointer() ? "object?"
+                // (with its element type, as the method that isn't async)
+                : arg.Type is Gir.Array { GirName: null } && arg.TransferOwnership != "none"
+                    ? arg.GetSpecializedManagedType()
                 : arg.Type.GetManagedType();
         }
 
