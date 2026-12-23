@@ -1262,7 +1262,16 @@ namespace GISharp.Analyzers
             var parameters = invoke.Parameters;
             var arguments = string.Join(
                 ", ",
-                parameters.Select((x, i) => $"({x.Type.ToDisplayString(typeFormat)})p[{i + 1}]!")
+                parameters.Select(
+                    (x, i) =>
+                        // (NULL of a boxed struct, e.g. emitted from C:
+                        // default(T), as Value converts it)
+                        x.Type
+                            is { TypeKind: TypeKind.Struct, SpecialType: SpecialType.None }
+                        && x.Type.OriginalDefinition.SpecialType != SpecialType.System_Nullable_T
+                            ? $"({x.Type.ToDisplayString(typeFormat)})(p[{i + 1}] ?? default({x.Type.ToDisplayString(typeFormat)}))"
+                            : $"({x.Type.ToDisplayString(typeFormat)})p[{i + 1}]!"
+                )
             );
             var returnsVoid = invoke.ReturnsVoid;
             var noHandler = GObject + "ObjectClass.ManagedSignalNoReturnValue";

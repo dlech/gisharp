@@ -198,7 +198,11 @@ namespace GISharp.Lib.GObject
             params object[] parameters
         )
         {
-            return (T)Emit(typeof(T), instance, signalId, detail, parameters)!;
+            // (NULL, e.g. of a boxed struct with no handler: as Value
+            // converts it, default(T) of a proxy struct)
+            return Emit(typeof(T), instance, signalId, detail, parameters) is { } value
+                ? (T)value
+                : Value.ConvertTo<T>(null);
         }
 
         /// <summary>

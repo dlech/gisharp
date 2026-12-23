@@ -362,6 +362,13 @@ namespace GISharp.Lib.GObject
         /// </exception>
         public static T ConvertTo<T>(object? value) => ConvertTo<T>(value, GType.Invalid);
 
+        // (a struct of a binding, of a boxed GType, not an enum)
+        static bool IsProxyStruct(Type type) =>
+            type.IsValueType
+            && !type.IsEnum
+            && System.Reflection.CustomAttributeExtensions.GetCustomAttribute<GTypeAttribute>(type)
+                is { IsProxyForUnmanagedType: true };
+
         static T ConvertTo<T>(object? value, GType gtype)
         {
             if (value is T t)
@@ -372,8 +379,11 @@ namespace GISharp.Lib.GObject
             var of = gtype == GType.Invalid ? "" : $" of GType {gtype.Name}";
             if (value is null)
             {
-                if (!typeof(T).IsValueType || target != typeof(T))
+                if (!typeof(T).IsValueType || target != typeof(T) || IsProxyStruct(target))
                 {
+                    // (of a proxy struct, NULL of a boxed GValue, e.g. a
+                    // boxed ParamSpec's default, or g_object_set() with
+                    // NULL: default(T), as the struct can't be null)
                     return default!;
                 }
                 throw new InvalidCastException(
