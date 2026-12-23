@@ -117,6 +117,15 @@ namespace GISharp.Analyzers
             isEnabledByDefault: true
         );
 
+        internal static readonly DiagnosticDescriptor EnumInGeneric = new(
+            "GI1113",
+            "An enum with [GType] must not be in a generic type",
+            "The enum '{0}' has [GType], but it is in the generic type '{1}', of which each constructed type (as of int, of string) has another enum: of a name in [GType], each registers it again, which GLib refuses; of none, each its own name, which isn't valid of some type arguments (as of ','): move '{0}' out of '{1}'",
+            Category,
+            DiagnosticSeverity.Error,
+            isEnabledByDefault: true
+        );
+
         internal static readonly DiagnosticDescriptor InvalidGTypeNameFileLocal = new(
             "GI1103",
             "A GType name must be valid",
@@ -704,6 +713,7 @@ namespace GISharp.Analyzers
             HandleConstructorNotWrapping,
             InvalidGTypeName,
             InvalidGTypeNameFileLocal,
+            EnumInGeneric,
             DuplicateGTypeName,
             DuplicateGLibName,
             EnumType,
@@ -981,14 +991,32 @@ namespace GISharp.Analyzers
             // below: an enum of int or uint, or a class of a model, by the
             // model's)
             var validName = false;
+            // (an enum in a generic type, GI1113; of its name in [GType]
+            // checked too (GI1103, GI1104), which moving it out doesn't fix)
+            var generic = type.TypeKind == TypeKind.Enum ? GenericContainerOf(type) : null;
+            if (generic is not null)
+            {
+                ctx.ReportDiagnostic(
+                    Diagnostic.Create(
+                        EnumInGeneric,
+                        type.Locations[0],
+                        type.Name,
+                        generic.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat)
+                    )
+                );
+            }
             // (without a name in [GType], of a file-local type or one in a
-            // file-local type (of a generic one too, of no GType name here),
+            // file-local type,
             // by the name that C# gives it: of a class, GI1001's, which says
             // to remove 'file'; of a type that isn't an enum, GI1108's; of an
             // enum, a name of its own, which works where removing 'file' may
             // not, of a name of another type, or not valid)
+            // (not of one in a generic type, whose GI1113 says to move it
+            // out, of which C# gives it another name; nor its GTypeName,
+            // null of no name in [GType])
             if (
-                attribute.ConstructorArguments.FirstOrDefault().Value is not string
+                generic is null
+                && attribute.ConstructorArguments.FirstOrDefault().Value is not string
                 && FileLocalOf(type) is not null
             )
             {
@@ -1115,6 +1143,21 @@ namespace GISharp.Analyzers
                         _ => false,
                     }
                 );
+
+        // (the outermost generic type that a type is in, out of which it
+        // is in none)
+        static INamedTypeSymbol? GenericContainerOf(INamedTypeSymbol type)
+        {
+            INamedTypeSymbol? generic = null;
+            for (var t = type.ContainingType; t is not null; t = t.ContainingType)
+            {
+                if (t.TypeParameters.Length > 0)
+                {
+                    generic = t.OriginalDefinition;
+                }
+            }
+            return generic;
+        }
 
         // (the type, or one that it is in, that is file-local)
         static INamedTypeSymbol? FileLocalOf(INamedTypeSymbol type)

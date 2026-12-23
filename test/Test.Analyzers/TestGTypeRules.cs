@@ -2161,6 +2161,72 @@ namespace GISharp.Test.Analyzers
             Assert.That(diagnostics.Count(x => x == "GI1105"), Is.EqualTo(2));
         }
 
+        // GI1113 of an enum with [GType] in a generic type, which registers
+        // its name once of each type argument:
+        //
+        // | enum                                              | diagnostic     |
+        // |---------------------------------------------------|----------------|
+        // | in G<T>, with a name                              | GI1113         |
+        // | in G<T>.M (M not generic), of byte                | GI1113, GI1105 |
+        // | in G<T>.H<U>: out of G<T>, the outermost          | GI1113 'G<T>'  |
+        // | in G<T>, of a name that isn't valid ("x")         | GI1113, GI1103 (moving it out doesn't fix it) |
+        // | in G<T>, of a GLib name ("GEnum")                 | GI1113, GI1104 |
+        // | in G<T>, of the name of another enum              | GI1113, GI1104 of both |
+        // | in a file-local G<T>, without a name              | GI1113 (no GI1103) |
+        // | a proxy (IsProxyForUnmanagedType), in G<T>        | none           |
+        // | in a class that isn't generic                     | none           |
+        [TestCase(
+            "static class G<T> { [GType(\"TestEnumInGenericA\")] public enum Inner { A } }",
+            "GI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "static class G<T> { public static class M { [GType] public enum Inner : byte { A } } }",
+            "GI1105 Inner byte\nGI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "file static class G<T> { [GType] public enum Inner { A } }",
+            "GI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "static class G<T> { [GType(\"x\")] public enum Inner { A } }",
+            "GI1103 x Inner\nGI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "static class G<T> { [GType(\"GEnum\")] public enum Inner { A } }",
+            "GI1104 GEnum G<T>.Inner\nGI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "static class G<T> { [GType(\"TestEnumInGenericDup\")] public enum Inner { A } } [GType(\"TestEnumInGenericDup\")] enum Other { A }",
+            "GI1104 TestEnumInGenericDup G<T>.Inner\nGI1104 TestEnumInGenericDup Other\nGI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "static class G<T> { public static class H<U> { [GType(\"TestEnumInGenericH\")] public enum Inner { A } } }",
+            "GI1113 Inner G<T>"
+        )]
+        [TestCase(
+            "static class G<T> { [GType(\"TestEnumInGenericP\", IsProxyForUnmanagedType = true)] public enum Inner { A } }",
+            ""
+        )]
+        [TestCase("static class N { [GType(\"TestEnumInGenericN\")] public enum Inner { A } }", "")]
+        public void TestEnumInGeneric(string source, string expected)
+        {
+            var diagnostics = TestGTypeClassGenerator
+                .RunWithRules("", "using GISharp.Runtime;\n" + source)
+                .Diagnostics.Where(x => x.Id.StartsWith("GI", StringComparison.Ordinal))
+                .Select(x =>
+                    x.Id
+                    + " "
+                    + string.Join(
+                        " ",
+                        x.GetMessage(CultureInfo.InvariantCulture)
+                            .Split('\'')
+                            .Where((_, i) => i is 1 or 3)
+                    )
+                )
+                .Order(StringComparer.Ordinal);
+            Assert.That(string.Join("\n", diagnostics), Is.EqualTo(expected));
+        }
+
         // (GI1103 of a file-local type, or one in a file-local type, by the
         // name that C# gives it, as of a file of a path, as in a build: of a
         // class, none, GI1001's; of a struct, none, GI1108's; of an enum,
@@ -2179,11 +2245,8 @@ namespace GISharp.Test.Analyzers
             "file static class Outer { [GType] public enum Inner { A } }",
             "Inner: give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
         )]
-        // (of an enum in a file-local generic type, of no GType name)
-        [TestCase(
-            "file static class GOuter<T> { [GType] public enum Inner { A } }",
-            "Inner: give [GType] a name of its own, unique in the program (of at least 3 characters, of A-Z, a-z, 0-9, '_', '-' and '+', starting with a letter or '_')"
-        )]
+        // (of an enum in a file-local generic type, none: GI1113's)
+        [TestCase("file static class GOuter<T> { [GType] public enum Inner { A } }", "")]
         // (of a name that isn't valid, without 'file' too)
         [TestCase(
             "[GType] file enum Fe { A }",

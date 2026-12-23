@@ -45,3 +45,4 @@ GI1223  | Usage | Warning  | GTypeRulesAnalyzer
 GI1224  | Usage | Error    | GTypeRulesAnalyzer
 GI1301  | Usage | Warning  | ObjectUsageAnalyzer
 GI1302  | Usage | Warning  | ObjectUsageAnalyzer
+GI1113  | Usage | Error    | GTypeRulesAnalyzer
