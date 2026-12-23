@@ -719,13 +719,18 @@ namespace GISharp.Runtime
                     if (current is null)
                     {
                         current = (byte*)utf8.UnsafeHandle;
-                        return true;
+                        return *current != default;
                     }
 
                     // subsequent calls
                     if (utf8.handle == IntPtr.Zero)
                     {
                         throw new ObjectDisposedException(null);
+                    }
+                    if (*current == default)
+                    {
+                        // (at the end already)
+                        return false;
                     }
                     current = g_utf8_find_next_char(current, null);
                     return *current != default;
@@ -744,7 +749,8 @@ namespace GISharp.Runtime
         /// </summary>
         public static NullableUnownedUtf8 Null => default;
 
-        static readonly IntPtr EmptyUtf8 = Marshal.AllocHGlobal(1);
+        // (only its terminating NUL)
+        static readonly IntPtr EmptyUtf8 = (IntPtr)NativeMemory.AllocZeroed(1);
 
         /// <summary>
         /// Convenience property for getting an empty string.

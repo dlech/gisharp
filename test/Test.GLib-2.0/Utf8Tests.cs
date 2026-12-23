@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using GISharp.Lib.GObject;
 using GISharp.Runtime;
@@ -26,6 +27,20 @@ namespace GISharp.Test.GLib
             {
                 yield return new Rune(char.ConvertToUtf32(str, i));
             }
+        }
+
+        [Test]
+        public void TestEmpty()
+        {
+            using var utf8 = new Utf8("");
+            Assert.That(utf8.Characters, Is.Empty);
+            using var one = new Utf8("a");
+            using var characters = one.Characters.GetEnumerator();
+            Assert.That(characters.MoveNext(), Is.True);
+            Assert.That(characters.MoveNext(), Is.False);
+            Assert.That(characters.MoveNext(), Is.False);
+            // (it is terminated, for unmanaged code)
+            Assert.That(Marshal.ReadByte(Utf8.Empty.UnsafeHandle), Is.Zero);
         }
 
         [Test]
