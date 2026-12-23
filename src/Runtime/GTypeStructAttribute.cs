@@ -2,6 +2,7 @@
 // Copyright (c) 2016-2020 David Lechner <david@lechnology.com>
 
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace GISharp.Runtime
 {
@@ -15,12 +16,18 @@ namespace GISharp.Runtime
         /// The glib type struct that is used to declare this class in unmanaged
         /// code.
         /// </summary>
+        // (of its constructors, which TypeClass.GetInstance() calls: kept by
+        // NativeAOT's trimming of each type that an attribute names)
+        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
         public Type GTypeStruct { get; }
 
         /// <summary>
         /// Creates a new instance.
         /// </summary>
-        public GTypeStructAttribute(Type gtypeStruct)
+        public GTypeStructAttribute(
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
+                Type gtypeStruct
+        )
         {
             GTypeStruct = gtypeStruct;
         }

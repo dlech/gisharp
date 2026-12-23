@@ -825,6 +825,7 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets the managed type for a the GType class.
         /// </summary>
+        [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
         public static Type GetGTypeStruct(this Type type)
         {
             Type gtypeStructType;
@@ -869,6 +870,7 @@ namespace GISharp.Lib.GObject
         /// <summary>
         /// Gets the managed type for a the GType class.
         /// </summary>
+        [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
         public static Type GetGTypeStruct(this GType type)
         {
             var managedType = type.ToType();
