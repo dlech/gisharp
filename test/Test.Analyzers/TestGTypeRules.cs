@@ -6272,6 +6272,32 @@ namespace GISharp.Test.Analyzers
         }
 
         [Test]
+        public void TestSignalNameOfNonIntrospectableSignal()
+        {
+            // (also of one that isn't introspectable, introspectable="0", of
+            // an interface: GtkTreeModel's "rows-reordered")
+            var diagnostics = Run(
+                Usings
+                    + """
+                    #pragma warning disable CS0618
+                    [GType]
+                    sealed partial class Reordering : GISharp.Lib.Gtk.ListStore
+                    {
+                        [GSignal("rows-reordered")]
+                        public event Action? Reordered;
+
+                        void Raise() => Reordered?.Invoke();
+                    }
+                    """
+            );
+            Assert.That(
+                Of(diagnostics, "GI1210"),
+                Is.EqualTo(new[] { "Reordered: GI1210" }),
+                string.Join("\n", diagnostics)
+            );
+        }
+
+        [Test]
         public void TestEventOfUnboundSignalOfItsName()
         {
             // (an event of the name of the event that can't be used of a
