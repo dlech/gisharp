@@ -1877,6 +1877,54 @@ namespace GISharp.Test.CodeGen
                 )
             );
             Assert.That(members, Does.Contain("public delegate void PickSignalHandler("));
+            // (the callbacks, which the runtime gets by their registration,
+            // not by reflection)
+            Assert.That(
+                members,
+                Does.Contain("internal static void __RegisterTextureSignalCallbacks()")
+            );
+            var stripped = string.Concat(members.Where(x => !char.IsWhiteSpace(x)));
+            Assert.That(
+                stripped,
+                Does.Contain(
+                    "AddSignalCallback(typeof(ResizedSignalHandler),(System.IntPtr)(delegate*unmanaged[Cdecl]<GISharp.Lib.Gen.Texture.UnmanagedStruct*,int,GISharp.Lib.Gen.Glyph,System.IntPtr,void>)&ManagedResizedSignalHandler);"
+                )
+            );
+            Assert.That(
+                stripped,
+                Does.Contain(
+                    "AddSignalCallback(typeof(EnterSignalHandler),(System.IntPtr)(delegate*unmanaged[Cdecl]<GISharp.Lib.Gen.Texture.UnmanagedStruct*,double,System.IntPtr,GISharp.Lib.Gen.DragAction>)&ManagedEnterSignalHandler);"
+                )
+            );
+        }
+
+        // (of a type with signals, the call of its registration of their
+        // callbacks, in the module initializer)
+        [Test]
+        public void TestRegistrationOfSignalCallbacks()
+        {
+            var unit = Microsoft.CodeAnalysis.CSharp.SyntaxFactory.ParseCompilationUnit(
+                """
+                namespace N
+                {
+                    [GISharp.Runtime.GTypeAttribute("NA")]
+                    public partial class A
+                    {
+                        internal static void __RegisterASignalCallbacks() { }
+                    }
+
+                    [GISharp.Runtime.GTypeAttribute("NB")]
+                    public partial class B
+                    {
+                        // (not of its name)
+                        internal static void __RegisterASignalCallbacks() { }
+                    }
+                }
+                """
+            );
+            var registrations = unit.GetGTypeRegistrations().ToList();
+            Assert.That(registrations, Does.Contain("N.A.__RegisterASignalCallbacks();"));
+            Assert.That(registrations.Count(x => x.Contains("SignalCallbacks")), Is.EqualTo(1));
         }
 
         [Test]

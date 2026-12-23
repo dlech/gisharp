@@ -153,6 +153,35 @@ namespace GISharp.Runtime
             }
         }
 
+        // the managed callbacks of the signal handler delegate types, by
+        // their generated code
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<
+            Type,
+            IntPtr
+        > signalCallbacks = new();
+
+        /// <summary>
+        /// For generated code only: the unmanaged callback (a static method
+        /// with <see cref="UnmanagedCallersOnlyAttribute"/>, of
+        /// <see cref="CallConvCdecl"/>) of the signal handler delegate type
+        /// <paramref name="delegateType"/>, which
+        /// <see cref="GetCClosureUnmanagedFunctionPointer"/> gives.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static void AddSignalCallback(Type delegateType, IntPtr callback)
+        {
+            ArgumentNullException.ThrowIfNull(delegateType);
+            if (!typeof(Delegate).IsAssignableFrom(delegateType))
+            {
+                throw new ArgumentException("expecting a delegate type", nameof(delegateType));
+            }
+            if (callback == IntPtr.Zero)
+            {
+                throw new ArgumentNullException(nameof(callback));
+            }
+            signalCallbacks[delegateType] = callback;
+        }
+
         /// <summary>
         /// Get the unmanaged function pointer for the managed callback associated
         /// with <paramref name="handler"/>.
@@ -174,6 +203,12 @@ namespace GISharp.Runtime
             }
 
             var type = handler.GetType();
+            if (signalCallbacks.TryGetValue(type, out var callback))
+            {
+                return callback;
+            }
+            // (else, of a delegate type without generated registration, by
+            // reflection, which NativeAOT can break)
             var declaringType = type.DeclaringType
                 ?? throw new ArgumentException(
                     $"expecting signal handler delegate '{type}' to be a nested type"

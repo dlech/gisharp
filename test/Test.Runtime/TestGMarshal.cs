@@ -150,6 +150,35 @@ namespace GISharp.Test.Runtime
             );
         }
 
+        // (of a delegate type without a Managed{X} method in a type that it
+        // is nested in, so only by its registration)
+        public delegate void RegisteredSignalHandler();
+
+        [Test]
+        public void TestSignalCallback()
+        {
+            RegisteredSignalHandler handler = () => { };
+            Assert.That(
+                () => handler.GetCClosureUnmanagedFunctionPointer(),
+                Throws.ArgumentException.With.Message.Contains(
+                    "missing ManagedRegisteredSignalHandler"
+                )
+            );
+            var callback = (IntPtr)
+                (delegate* unmanaged[Cdecl]<void*, GISharp.Runtime.Boolean>)&Callback;
+            GMarshal.AddSignalCallback(typeof(RegisteredSignalHandler), callback);
+            Assert.That(handler.GetCClosureUnmanagedFunctionPointer(), Is.EqualTo(callback));
+
+            Assert.That(
+                () => GMarshal.AddSignalCallback(typeof(string), callback),
+                Throws.ArgumentException
+            );
+            Assert.That(
+                () => GMarshal.AddSignalCallback(typeof(RegisteredSignalHandler), IntPtr.Zero),
+                Throws.ArgumentNullException
+            );
+        }
+
         [Test]
         public void TestFindStaticMethodWithAttribute()
         {

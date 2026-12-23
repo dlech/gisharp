@@ -185,6 +185,8 @@ namespace GISharp.CodeGen.Syntax
         )
         {
             var list = List<MemberDeclarationSyntax>();
+            var callbacks = new List<string>();
+            string? typeName = null;
 
             foreach (var signal in signals)
             {
@@ -198,6 +200,7 @@ namespace GISharp.CodeGen.Syntax
                 try
                 {
                     // (all of a signal's members or none)
+                    var callback = signal.GetManagedSignalCallbackDeclaration();
                     var members = List<MemberDeclarationSyntax>()
                         .Add(signal.GetSignalHandlerDelegateDeclaration())
                         .Add(
@@ -205,8 +208,10 @@ namespace GISharp.CodeGen.Syntax
                                 ? signal.GetInterfaceEventDeclaration()
                                 : signal.GetEventDeclaration()
                         )
-                        .Add(signal.GetManagedSignalCallbackDeclaration());
+                        .Add(callback);
                     list = list.AddRange(members);
+                    callbacks.Add(callback.GetSignalCallbackRegistration(signal));
+                    typeName ??= ((GIBase)signal.ParentNode).ManagedName;
                 }
                 catch (Exception ex)
                 {
@@ -215,8 +220,53 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
+            if (typeName is not null)
+            {
+                list = list.Add(GetRegisterSignalCallbacksDeclaration(typeName, callbacks));
+            }
+
             return list;
         }
+
+        /// <summary>
+        /// The name of the method that gives the runtime the unmanaged
+        /// callbacks of a type's signal handler delegates, which the module
+        /// initializer of its assembly (GTypeRegistrations) calls (of the
+        /// type's name, so that it hides none of a parent's).
+        /// </summary>
+        internal static string RegisterSignalCallbacks(string typeName) =>
+            $"__Register{typeName}SignalCallbacks";
+
+        // GMarshal.AddSignalCallback(typeof(SomethingSignalHandler),
+        //     (System.IntPtr)(delegate* unmanaged[Cdecl]<..., ...>)&ManagedSomethingSignalHandler);
+        // (so that the runtime needn't find the callback by reflection,
+        // which NativeAOT can break)
+        static string GetSignalCallbackRegistration(
+            this MethodDeclarationSyntax callback,
+            Signal signal
+        )
+        {
+            var types = callback
+                .ParameterList.Parameters.Select(x => x.Type!.ToString())
+                .Append(callback.ReturnType.ToString());
+            return $"GISharp.Runtime.GMarshal.AddSignalCallback(typeof({signal.ManagedName}Handler), (System.IntPtr)(delegate* unmanaged[Cdecl]<{string.Join(", ", types)}>)&{callback.Identifier.ValueText});";
+        }
+
+        static MethodDeclarationSyntax GetRegisterSignalCallbacksDeclaration(
+            string typeName,
+            List<string> callbacks
+        ) =>
+            (MethodDeclarationSyntax)
+                ParseMemberDeclaration(
+                        $$"""
+                        [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+                        internal static void {{RegisterSignalCallbacks(typeName)}}()
+                        {
+                            {{string.Join("\n        ", callbacks)}}
+                        }
+                        """
+                    )!
+                    .WithTrailingTrivia(LineFeed, LineFeed);
 
         static SyntaxList<MemberDeclarationSyntax> AddUnboundEventDeclaration(
             this SyntaxList<MemberDeclarationSyntax> list,

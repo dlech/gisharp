@@ -67,6 +67,21 @@ namespace GISharp.CodeGen.Syntax
                         : "null";
 
                     yield return $"GISharp.Runtime.GTypeRegistry.Register(\"{name}\", typeof({typeName}), {getGType}, {factory});";
+
+                    if (
+                        type is TypeDeclarationSyntax declaration
+                        && declaration
+                            .Members.OfType<MethodDeclarationSyntax>()
+                            .Any(m =>
+                                m.Identifier.ValueText
+                                == SignalExtensions.RegisterSignalCallbacks(
+                                    type.Identifier.ValueText
+                                )
+                            )
+                    )
+                    {
+                        yield return $"{typeName}.{SignalExtensions.RegisterSignalCallbacks(type.Identifier.ValueText)}();";
+                    }
                 }
             }
         }
