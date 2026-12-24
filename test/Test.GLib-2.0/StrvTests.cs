@@ -198,5 +198,23 @@ namespace GISharp.Test.GLib
             }
             Assert.That(isThrown, Is.True);
         }
+
+        [Test]
+        public void TestPinUnownedArrayOfDisposedOwner()
+        {
+            var strv = new Strv<Utf8>("one", "two");
+            UnownedZeroTerminatedCPtrArray<Utf8> array = strv;
+            strv.Dispose();
+            var isThrown = false;
+            try
+            {
+                array.GetPinnableReference();
+            }
+            catch (ObjectDisposedException)
+            {
+                isThrown = true;
+            }
+            Assert.That(isThrown, Is.True);
+        }
     }
 }

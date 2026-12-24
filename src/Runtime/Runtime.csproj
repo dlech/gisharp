@@ -9,6 +9,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <!-- (IChangeableArray) -->
+    <InternalsVisibleTo Include="GISharp.Lib.GLib.2.0" />
     <!-- (MainContextFinalizer) -->
     <InternalsVisibleTo Include="GISharp.Lib.GObject.2.0" />
     <InternalsVisibleTo Include="GISharp.Lib.Gtk.4.0" />

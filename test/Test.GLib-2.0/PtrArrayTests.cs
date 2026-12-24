@@ -214,5 +214,99 @@ namespace GISharp.Test.GLib
             array.Add("a");
             Assert.That(array[0].ToString(), Is.EqualTo("a"));
         }
+
+        static readonly System.Action<PtrArray<Utf8>>[] changes =
+        [
+            x => x.Clear(),
+            x => x.RemoveAt(1),
+            x =>
+            {
+                for (var i = 0; i < 100; i++)
+                {
+                    x.Add(new Utf8("more"));
+                }
+            },
+        ];
+
+        [Test]
+        public void TestChangeWhileEnumeratingUnownedArray([Range(0, 2)] int change)
+        {
+            // (a ref struct, so not in lambdas)
+            using var array = new PtrArray<Utf8> { new Utf8("one"), new Utf8("two") };
+            UnownedCPtrArray<Utf8> unowned = array;
+            var enumerator = unowned.GetEnumerator();
+            Assert.That(enumerator.MoveNext(), Is.True);
+            changes[change](array);
+            var thrown = 0;
+            try
+            {
+                unowned[0].ToString();
+            }
+            catch (System.InvalidOperationException)
+            {
+                thrown++;
+            }
+            try
+            {
+                enumerator.MoveNext();
+            }
+            catch (System.InvalidOperationException)
+            {
+                thrown++;
+            }
+            Assert.That(thrown, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TestReplaceWhileEnumeratingUnownedArray()
+        {
+            // (with room for one more: the setter adds the new item first)
+            using var array = new PtrArray<Utf8>(10) { new Utf8("one"), new Utf8("two") };
+            var seen = new System.Collections.Generic.List<string>();
+            foreach (var item in (UnownedCPtrArray<Utf8>)array)
+            {
+                seen.Add(item.ToString());
+                array[1] = new Utf8("three");
+            }
+            Assert.That(seen, Is.EqualTo(new[] { "one", "three" }));
+        }
+
+        [Test]
+        public void TestPassUnownedArrayOfChangedArray()
+        {
+            // (a ref struct, so not in lambdas)
+            var array = new PtrArray<Utf8> { new Utf8("one"), new Utf8("two") };
+            UnownedCPtrArray<Utf8> unowned = array;
+            using (var variant = new Variant(unowned))
+            {
+                Assert.That(variant.IsContainer);
+            }
+            var thrown = new System.Collections.Generic.List<System.Type>();
+            void Try(UnownedCPtrArray<Utf8> unowned)
+            {
+                try
+                {
+                    using var variant = new Variant(unowned);
+                }
+                catch (System.InvalidOperationException ex)
+                {
+                    thrown.Add(ex.GetType());
+                }
+            }
+            array.Clear();
+            Try(unowned);
+            array.Dispose();
+            Try(unowned);
+            Assert.That(
+                thrown,
+                Is.EqualTo(
+                    new[]
+                    {
+                        typeof(System.InvalidOperationException),
+                        typeof(System.ObjectDisposedException),
+                    }
+                )
+            );
+        }
     }
 }

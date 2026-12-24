@@ -395,6 +395,9 @@ namespace GISharp.Runtime
         /// <exception cref="ArgumentOutOfRangeException">
         /// The index is outside of the bounds of the array.
         /// </exception>
+        /// <exception cref="InvalidOperationException">
+        /// The array that this is a view of was changed or disposed.
+        /// </exception>
         public T this[int index]
         {
             get
@@ -403,7 +406,7 @@ namespace GISharp.Runtime
                 {
                     throw new ArgumentOutOfRangeException(nameof(index));
                 }
-                CPtrArrayExtensions.ThrowIfDisposed(Owner);
+                CPtrArrayExtensions.ThrowIfInvalid(Owner, Data);
                 var ret = Opaque.GetInstance<T>(Data[index], Transfer.None);
                 GC.KeepAlive(Owner);
                 return ret;
@@ -421,6 +424,8 @@ namespace GISharp.Runtime
         [EditorBrowsable(EditorBrowsableState.Never)]
         public ref readonly IntPtr GetPinnableReference()
         {
+            // (C reads the elements)
+            CPtrArrayExtensions.ThrowIfInvalid(Owner, Data);
             return ref Data.GetPinnableReference();
         }
 
@@ -450,7 +455,7 @@ namespace GISharp.Runtime
             /// </summary>
             public bool MoveNext()
             {
-                CPtrArrayExtensions.ThrowIfDisposed(array.Owner);
+                CPtrArrayExtensions.ThrowIfInvalid(array.Owner, array.Data);
                 index++;
                 return index < array.Data.Length;
             }
@@ -551,6 +556,8 @@ namespace GISharp.Runtime
         [EditorBrowsable(EditorBrowsableState.Never)]
         public ref readonly IntPtr GetPinnableReference()
         {
+            // (C reads the elements)
+            CPtrArrayExtensions.ThrowIfDisposed(Owner);
             return ref Unsafe.AsRef<IntPtr>(handle);
         }
 
@@ -619,6 +626,13 @@ namespace GISharp.Runtime
         }
     }
 
+    // An owner of an unowned array that can get another length or address.
+    internal interface IChangeableArray
+    {
+        // whether it is still at the same address, with the same length
+        bool HasData(ReadOnlySpan<IntPtr> data);
+    }
+
     /// <summary>
     /// Extension methods for <see cref="UnownedCPtrArray{T}"/>
     /// </summary>
@@ -631,6 +645,18 @@ namespace GISharp.Runtime
             {
                 // (throws ObjectDisposedException)
                 _ = opaque.UnsafeHandle;
+            }
+        }
+
+        // An owner that can change can also free the data, or the elements.
+        internal static void ThrowIfInvalid(object? owner, ReadOnlySpan<IntPtr> data)
+        {
+            ThrowIfDisposed(owner);
+            if (owner is IChangeableArray array && !array.HasData(data))
+            {
+                throw new InvalidOperationException(
+                    "Items were added to or removed from the array of this unowned array"
+                );
             }
         }
 

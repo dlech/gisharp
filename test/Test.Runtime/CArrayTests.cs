@@ -39,7 +39,7 @@ namespace GISharp.Test.Runtime
         }
 
         [Test]
-        public void TestZeroTerminatedArrayIsFreed()
+        public void TestZeroTerminatedArrayIsFreed([Values] bool isDisposed)
         {
             nuint before;
             try
@@ -54,8 +54,14 @@ namespace GISharp.Test.Runtime
             // (40 MB)
             for (var i = 0; i < 1000; i++)
             {
-                NewArray(10000).Dispose();
+                var array = NewArray(10000);
+                if (isDisposed)
+                {
+                    array.Dispose();
+                }
             }
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
             Assert.That((long)mallinfo2().UOrdBlks - (long)before, Is.LessThan(20_000_000));
         }
 
@@ -97,6 +103,21 @@ namespace GISharp.Test.Runtime
                 thrown++;
             }
             Assert.That(thrown, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TestPinDisposedZeroTerminatedArray()
+        {
+            var array = NewArray(3);
+            fixed (int* array_ = array)
+            {
+                Assert.That(array_[2], Is.EqualTo(3));
+            }
+            array.Dispose();
+            Assert.That(
+                () => array.GetPinnableReference(),
+                Throws.TypeOf<ObjectDisposedException>()
+            );
         }
     }
 }

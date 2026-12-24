@@ -134,8 +134,14 @@ namespace GISharp.Runtime
     }
 
     /// <summary>
-    /// Managed wrapper for unowned C arrays of pointers to opaque data types.
+    /// Managed wrapper for owned, zero-terminated C arrays of values.
     /// </summary>
+    /// <remarks>
+    /// The memory is freed when the array is disposed or finalized. A pointer
+    /// or a reference to an element doesn't keep the array alive, so keep it in
+    /// a variable (with <c>using</c>) when using <c>fixed</c> or
+    /// <c>foreach (ref ...)</c>.
+    /// </remarks>
     public unsafe class ZeroTerminatedCArray<T> : Opaque
         where T : unmanaged
     {
@@ -197,7 +203,7 @@ namespace GISharp.Runtime
         [EditorBrowsable(EditorBrowsableState.Never)]
         public ref readonly T GetPinnableReference()
         {
-            return ref Unsafe.AsRef<T>((void*)handle);
+            return ref Unsafe.AsRef<T>((void*)UnsafeHandle);
         }
 
         /// <summary>

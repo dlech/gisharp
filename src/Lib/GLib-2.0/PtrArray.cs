@@ -417,7 +417,7 @@ namespace GISharp.Lib.GLib
     /// <summary>
     /// Contains the public fields of a pointer array.
     /// </summary>
-    public sealed unsafe class PtrArray<T> : PtrArray, IReadOnlyList<T>, IList<T>
+    public sealed unsafe class PtrArray<T> : PtrArray, IReadOnlyList<T>, IList<T>, IChangeableArray
         where T : Opaque
     {
         static readonly delegate* <IntPtr, IntPtr> elementCopyFunc;
@@ -442,6 +442,14 @@ namespace GISharp.Lib.GLib
         }
 
         private ReadOnlySpan<IntPtr> Data => new(Data_, (int)Len);
+
+        bool IChangeableArray.HasData(ReadOnlySpan<IntPtr> data)
+        {
+            // (compares the address and the length)
+            var ret = Data == data;
+            GC.KeepAlive(this);
+            return ret;
+        }
 
         /// <summary>
         /// Indicates if this <see cref="PtrArray{T}"/> owns the elements in the

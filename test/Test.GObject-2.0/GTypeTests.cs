@@ -193,7 +193,14 @@ namespace GISharp.Test.GObject
         {
             Assert.That(GType.Invalid.Children, Is.Null);
             Assert.That(GType.None.Children!.IsEmpty);
-            // TODO: would be nice to have a test case that does not return null or empty
+            using var children = GType.Param.Children!;
+            var count = 0;
+            foreach (var child in children)
+            {
+                Assert.That(child.Parent, Is.EqualTo(GType.Param));
+                count++;
+            }
+            Assert.That(count, Is.GreaterThan(0));
         }
 
         [Test]
