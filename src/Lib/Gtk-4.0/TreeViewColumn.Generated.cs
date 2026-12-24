@@ -385,6 +385,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedClickedSignalHandler(GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* treeViewColumn_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var treeViewColumn = GISharp.Lib.Gtk.TreeViewColumn.GetInstance<GISharp.Lib.Gtk.TreeViewColumn>((System.IntPtr)treeViewColumn_, GISharp.Runtime.Transfer.None)!;
@@ -395,6 +396,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

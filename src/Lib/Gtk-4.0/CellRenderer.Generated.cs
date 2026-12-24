@@ -237,6 +237,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEditingCanceledSignalHandler(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cellRenderer_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellRenderer = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cellRenderer_, GISharp.Runtime.Transfer.None)!;
@@ -247,6 +248,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -260,6 +265,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEditingStartedSignalHandler(GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* cellRenderer_, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable_, byte* path_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellRenderer = GISharp.Lib.Gtk.CellRenderer.GetInstance<GISharp.Lib.Gtk.CellRenderer>((System.IntPtr)cellRenderer_, GISharp.Runtime.Transfer.None)!;
@@ -272,6 +278,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

@@ -139,6 +139,7 @@ GISharp.Runtime.Boolean extendSelection);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extendSelection_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -150,6 +151,10 @@ GISharp.Runtime.Boolean extendSelection);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -184,6 +189,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -192,6 +198,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -229,6 +239,7 @@ byte* str);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, byte* str_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -238,6 +249,10 @@ byte* str);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -278,6 +293,7 @@ int count);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.DeleteType type_, int count_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -288,6 +304,10 @@ int count);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -322,6 +342,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -330,6 +351,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -364,6 +389,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -372,6 +398,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -406,6 +436,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -414,6 +445,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -448,6 +483,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -456,6 +492,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -490,6 +530,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -498,6 +539,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -538,6 +583,7 @@ GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextViewLayer layer_, GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -548,6 +594,10 @@ GISharp.Lib.Gtk.Snapshot.UnmanagedStruct* snapshot);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -594,6 +644,7 @@ GISharp.Lib.Gtk.TextIter* end);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_, GISharp.Lib.Gtk.TextExtendSelection granularity_, GISharp.Lib.Gtk.TextIter* location_, GISharp.Lib.Gtk.TextIter* start_, GISharp.Lib.Gtk.TextIter* end_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -608,6 +659,10 @@ GISharp.Lib.Gtk.TextIter* end);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -644,6 +699,7 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var textView = GISharp.Lib.Gtk.TextView.GetInstance<GISharp.Lib.Gtk.TextView>((System.IntPtr)textView_, GISharp.Runtime.Transfer.None)!;
@@ -652,6 +708,10 @@ GISharp.Lib.Gtk.TextView.UnmanagedStruct* textView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

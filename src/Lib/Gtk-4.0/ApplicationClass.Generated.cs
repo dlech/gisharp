@@ -80,6 +80,7 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var application = GISharp.Lib.Gtk.Application.GetInstance<GISharp.Lib.Gtk.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
@@ -89,6 +90,10 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -126,6 +131,7 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Application.UnmanagedStruct* application_, GISharp.Lib.Gtk.Window.UnmanagedStruct* window_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var application = GISharp.Lib.Gtk.Application.GetInstance<GISharp.Lib.Gtk.Application>((System.IntPtr)application_, GISharp.Runtime.Transfer.None)!;
@@ -135,6 +141,10 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* window);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

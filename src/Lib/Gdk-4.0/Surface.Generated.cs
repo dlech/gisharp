@@ -122,6 +122,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedLayoutSignalHandler(GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_, int width_, int height_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var surface = GISharp.Lib.Gdk.Surface.GetInstance<GISharp.Lib.Gdk.Surface>((System.IntPtr)surface_, GISharp.Runtime.Transfer.None)!;
@@ -134,6 +135,10 @@ namespace GISharp.Lib.Gdk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

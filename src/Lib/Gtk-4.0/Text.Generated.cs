@@ -735,6 +735,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -745,6 +746,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -758,6 +763,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedBackspaceSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -768,6 +774,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -781,6 +791,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedCopyClipboardSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -791,6 +802,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -804,6 +819,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedCutClipboardSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -814,6 +830,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -827,6 +847,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDeleteFromCursorSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, GISharp.Lib.Gtk.DeleteType type_, int count_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -840,6 +861,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Text.xmldoc" path="declaration/member[@name='InsertAtCursorSignalHandler']/*" />
@@ -852,6 +877,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedInsertAtCursorSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, byte* @string_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -863,6 +889,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -876,6 +906,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedInsertEmojiSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -886,6 +917,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -899,6 +934,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMoveCursorSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -913,6 +949,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Text.xmldoc" path="declaration/member[@name='PasteClipboardSignalHandler']/*" />
@@ -925,6 +965,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPasteClipboardSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -935,6 +976,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -948,6 +993,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPreeditChangedSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, byte* preedit_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -959,6 +1005,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -972,6 +1022,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedToggleOverwriteSignalHandler(GISharp.Lib.Gtk.Text.UnmanagedStruct* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var text = GISharp.Lib.Gtk.Text.GetInstance<GISharp.Lib.Gtk.Text>((System.IntPtr)text_, GISharp.Runtime.Transfer.None)!;
@@ -982,6 +1033,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

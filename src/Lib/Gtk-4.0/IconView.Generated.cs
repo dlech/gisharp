@@ -861,6 +861,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedActivateCursorItemSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -873,6 +874,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -888,6 +893,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedItemActivatedSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -899,6 +905,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -912,6 +922,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedMoveCursorSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, GISharp.Runtime.Boolean modify_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -929,6 +940,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -943,6 +958,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSelectAllSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -953,6 +969,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -966,6 +986,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSelectCursorItemSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -976,6 +997,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -989,6 +1014,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSelectionChangedSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -999,6 +1025,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -1012,6 +1042,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedToggleCursorItemSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -1022,6 +1053,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -1035,6 +1070,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedUnselectAllSignalHandler(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var iconView = GISharp.Lib.Gtk.IconView.GetInstance<GISharp.Lib.Gtk.IconView>((System.IntPtr)iconView_, GISharp.Runtime.Transfer.None)!;
@@ -1045,6 +1081,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

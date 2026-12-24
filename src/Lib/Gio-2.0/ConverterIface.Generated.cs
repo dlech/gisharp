@@ -82,6 +82,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.ConverterResult Callback(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_, byte* inbuf_, nuint inbufSize_, byte* outbuf_, nuint outbufSize_, GISharp.Lib.Gio.ConverterFlags flags_, nuint* bytesRead_, nuint* bytesWritten_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var converter = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IConverter>((System.IntPtr)converter_, GISharp.Runtime.Transfer.None)!;
@@ -109,6 +110,10 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gio.ConverterResult);
@@ -145,6 +150,7 @@ GISharp.Lib.Gio.Converter.UnmanagedStruct* converter);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.Converter.UnmanagedStruct* converter_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var converter = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IConverter>((System.IntPtr)converter_, GISharp.Runtime.Transfer.None)!;
@@ -153,6 +159,10 @@ GISharp.Lib.Gio.Converter.UnmanagedStruct* converter);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

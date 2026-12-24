@@ -547,6 +547,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateDefaultSignalHandler(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var popover = GISharp.Lib.Gtk.Popover.GetInstance<GISharp.Lib.Gtk.Popover>((System.IntPtr)popover_, GISharp.Runtime.Transfer.None)!;
@@ -557,6 +558,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -570,6 +575,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedClosedSignalHandler(GISharp.Lib.Gtk.Popover.UnmanagedStruct* popover_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var popover = GISharp.Lib.Gtk.Popover.GetInstance<GISharp.Lib.Gtk.Popover>((System.IntPtr)popover_, GISharp.Runtime.Transfer.None)!;
@@ -580,6 +586,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

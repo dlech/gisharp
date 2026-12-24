@@ -484,6 +484,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.Switch.UnmanagedStruct* @switch_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var @switch = GISharp.Lib.Gtk.Switch.GetInstance<GISharp.Lib.Gtk.Switch>((System.IntPtr)@switch_, GISharp.Runtime.Transfer.None)!;
@@ -494,6 +495,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -507,6 +512,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedStateSetSignalHandler(GISharp.Lib.Gtk.Switch.UnmanagedStruct* @switch_, GISharp.Runtime.Boolean state_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var @switch = GISharp.Lib.Gtk.Switch.GetInstance<GISharp.Lib.Gtk.Switch>((System.IntPtr)@switch_, GISharp.Runtime.Transfer.None)!;
@@ -520,6 +526,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

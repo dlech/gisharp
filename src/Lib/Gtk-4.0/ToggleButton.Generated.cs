@@ -579,6 +579,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedToggledSignalHandler(GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var toggleButton = GISharp.Lib.Gtk.ToggleButton.GetInstance<GISharp.Lib.Gtk.ToggleButton>((System.IntPtr)toggleButton_, GISharp.Runtime.Transfer.None)!;
@@ -589,6 +590,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

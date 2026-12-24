@@ -82,6 +82,7 @@ double height);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, GISharp.Lib.Gdk.Snapshot.UnmanagedStruct* snapshot_, double width_, double height_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -93,6 +94,10 @@ double height);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -127,6 +132,7 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.Paintable.UnmanagedStruct* Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -137,6 +143,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gdk.Paintable.UnmanagedStruct*);
@@ -173,6 +183,7 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.PaintableFlags Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -183,6 +194,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gdk.PaintableFlags);
@@ -219,6 +234,7 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -229,6 +245,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(int);
@@ -265,6 +285,7 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -275,6 +296,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(int);
@@ -311,6 +336,7 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static double Callback(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -321,6 +347,10 @@ GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(double);

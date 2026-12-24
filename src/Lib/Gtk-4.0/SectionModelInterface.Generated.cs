@@ -58,6 +58,7 @@ uint* outEnd);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.SectionModel.UnmanagedStruct* self_, uint position_, uint* outStart_, uint* outEnd_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISectionModel>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -76,6 +77,10 @@ uint* outEnd);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

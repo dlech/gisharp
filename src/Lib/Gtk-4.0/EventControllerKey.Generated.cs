@@ -134,6 +134,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedImUpdateSignalHandler(GISharp.Lib.Gtk.EventControllerKey.UnmanagedStruct* eventControllerKey_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerKey = GISharp.Lib.Gtk.EventControllerKey.GetInstance<GISharp.Lib.Gtk.EventControllerKey>((System.IntPtr)eventControllerKey_, GISharp.Runtime.Transfer.None)!;
@@ -144,6 +145,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -157,6 +162,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedKeyPressedSignalHandler(GISharp.Lib.Gtk.EventControllerKey.UnmanagedStruct* eventControllerKey_, uint keyval_, uint keycode_, GISharp.Lib.Gdk.ModifierType state_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerKey = GISharp.Lib.Gtk.EventControllerKey.GetInstance<GISharp.Lib.Gtk.EventControllerKey>((System.IntPtr)eventControllerKey_, GISharp.Runtime.Transfer.None)!;
@@ -173,6 +179,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -187,6 +197,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedKeyReleasedSignalHandler(GISharp.Lib.Gtk.EventControllerKey.UnmanagedStruct* eventControllerKey_, uint keyval_, uint keycode_, GISharp.Lib.Gdk.ModifierType state_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerKey = GISharp.Lib.Gtk.EventControllerKey.GetInstance<GISharp.Lib.Gtk.EventControllerKey>((System.IntPtr)eventControllerKey_, GISharp.Runtime.Transfer.None)!;
@@ -201,6 +212,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="EventControllerKey.xmldoc" path="declaration/member[@name='ModifiersSignalHandler']/*" />
@@ -213,6 +228,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedModifiersSignalHandler(GISharp.Lib.Gtk.EventControllerKey.UnmanagedStruct* eventControllerKey_, GISharp.Lib.Gdk.ModifierType state_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerKey = GISharp.Lib.Gtk.EventControllerKey.GetInstance<GISharp.Lib.Gtk.EventControllerKey>((System.IntPtr)eventControllerKey_, GISharp.Runtime.Transfer.None)!;
@@ -226,6 +242,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

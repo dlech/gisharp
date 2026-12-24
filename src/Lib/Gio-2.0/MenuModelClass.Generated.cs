@@ -83,6 +83,7 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -93,6 +94,10 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -129,6 +134,7 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -139,6 +145,10 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(int);
@@ -184,6 +194,7 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -197,6 +208,10 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** attributes);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -234,6 +249,7 @@ int itemIndex);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -245,6 +261,10 @@ int itemIndex);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gio.MenuAttributeIter.UnmanagedStruct*);
@@ -290,6 +310,7 @@ GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* attribute_, GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -303,6 +324,10 @@ GISharp.Lib.GLib.VariantType.UnmanagedStruct* expectedType);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
@@ -348,6 +373,7 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** links);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, GISharp.Lib.GLib.HashTable.UnmanagedStruct** links_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -361,6 +387,10 @@ GISharp.Lib.GLib.HashTable.UnmanagedStruct** links);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -398,6 +428,7 @@ int itemIndex);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -409,6 +440,10 @@ int itemIndex);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct*);
@@ -451,6 +486,7 @@ byte* link);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gio.MenuModel.UnmanagedStruct* Callback(GISharp.Lib.Gio.MenuModel.UnmanagedStruct* model_, int itemIndex_, byte* link_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Lib.Gio.MenuModel.GetInstance<GISharp.Lib.Gio.MenuModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -463,6 +499,10 @@ byte* link);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gio.MenuModel.UnmanagedStruct*);

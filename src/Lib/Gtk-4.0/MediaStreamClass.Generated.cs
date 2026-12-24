@@ -97,6 +97,7 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -107,6 +108,10 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -143,6 +148,7 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -151,6 +157,10 @@ GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -188,6 +198,7 @@ long timestamp);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, long timestamp_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -197,6 +208,10 @@ long timestamp);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -237,6 +252,7 @@ double volume);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Runtime.Boolean muted_, double volume_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -247,6 +263,10 @@ double volume);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -284,6 +304,7 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -293,6 +314,10 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -330,6 +355,7 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.MediaStream.UnmanagedStruct* self_, GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.MediaStream.GetInstance<GISharp.Lib.Gtk.MediaStream>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -339,6 +365,10 @@ GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

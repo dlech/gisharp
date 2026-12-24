@@ -65,6 +65,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         public static void Callback(GISharp.Lib.Gtk.IconView.UnmanagedStruct* iconView_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, System.IntPtr data_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dataHandle = (System.Runtime.InteropServices.GCHandle)data_;
@@ -86,6 +87,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
     }

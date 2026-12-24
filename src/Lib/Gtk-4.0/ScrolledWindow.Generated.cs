@@ -681,6 +681,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEdgeOvershotSignalHandler(GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct* scrolledWindow_, GISharp.Lib.Gtk.PositionType pos_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scrolledWindow = GISharp.Lib.Gtk.ScrolledWindow.GetInstance<GISharp.Lib.Gtk.ScrolledWindow>((System.IntPtr)scrolledWindow_, GISharp.Runtime.Transfer.None)!;
@@ -692,6 +693,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -705,6 +710,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEdgeReachedSignalHandler(GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct* scrolledWindow_, GISharp.Lib.Gtk.PositionType pos_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scrolledWindow = GISharp.Lib.Gtk.ScrolledWindow.GetInstance<GISharp.Lib.Gtk.ScrolledWindow>((System.IntPtr)scrolledWindow_, GISharp.Runtime.Transfer.None)!;
@@ -716,6 +722,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -729,6 +739,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMoveFocusOutSignalHandler(GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct* scrolledWindow_, GISharp.Lib.Gtk.DirectionType directionType_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scrolledWindow = GISharp.Lib.Gtk.ScrolledWindow.GetInstance<GISharp.Lib.Gtk.ScrolledWindow>((System.IntPtr)scrolledWindow_, GISharp.Runtime.Transfer.None)!;
@@ -740,6 +751,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -753,6 +768,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedScrollChildSignalHandler(GISharp.Lib.Gtk.ScrolledWindow.UnmanagedStruct* scrolledWindow_, GISharp.Lib.Gtk.ScrollType scroll_, GISharp.Runtime.Boolean horizontal_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scrolledWindow = GISharp.Lib.Gtk.ScrolledWindow.GetInstance<GISharp.Lib.Gtk.ScrolledWindow>((System.IntPtr)scrolledWindow_, GISharp.Runtime.Transfer.None)!;
@@ -767,6 +783,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

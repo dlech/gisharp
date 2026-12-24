@@ -80,6 +80,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_, GISharp.Lib.GObject.Object.UnmanagedStruct* item_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.Filter.GetInstance<GISharp.Lib.Gtk.Filter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -91,6 +92,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -127,6 +132,7 @@ GISharp.Lib.Gtk.Filter.UnmanagedStruct* self);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.FilterMatch Callback(GISharp.Lib.Gtk.Filter.UnmanagedStruct* self_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.Filter.GetInstance<GISharp.Lib.Gtk.Filter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -137,6 +143,10 @@ GISharp.Lib.Gtk.Filter.UnmanagedStruct* self);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gtk.FilterMatch);

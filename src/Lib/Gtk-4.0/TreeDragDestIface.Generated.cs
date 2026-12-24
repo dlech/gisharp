@@ -59,6 +59,7 @@ GISharp.Lib.GObject.Value* value);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* dest_, GISharp.Lib.GObject.Value* value_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dragDest = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragDest>((System.IntPtr)dragDest_, GISharp.Runtime.Transfer.None)!;
@@ -71,6 +72,10 @@ GISharp.Lib.GObject.Value* value);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -113,6 +118,7 @@ GISharp.Lib.GObject.Value* value);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragDest.UnmanagedStruct* dragDest_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* destPath_, GISharp.Lib.GObject.Value* value_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dragDest = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragDest>((System.IntPtr)dragDest_, GISharp.Runtime.Transfer.None)!;
@@ -125,6 +131,10 @@ GISharp.Lib.GObject.Value* value);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

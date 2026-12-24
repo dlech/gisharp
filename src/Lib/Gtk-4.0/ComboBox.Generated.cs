@@ -661,6 +661,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
@@ -671,6 +672,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -684,6 +689,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedChangedSignalHandler(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
@@ -694,6 +700,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -707,6 +717,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static byte* ManagedFormatEntryTextSignalHandler(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, byte* path_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
@@ -720,6 +731,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(byte*);
@@ -735,6 +750,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMoveActiveSignalHandler(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, GISharp.Lib.Gtk.ScrollType scrollType_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
@@ -746,6 +762,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -759,6 +779,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedPopdownSignalHandler(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
@@ -771,6 +792,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -786,6 +811,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPopupSignalHandler(GISharp.Lib.Gtk.ComboBox.UnmanagedStruct* comboBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var comboBox = GISharp.Lib.Gtk.ComboBox.GetInstance<GISharp.Lib.Gtk.ComboBox>((System.IntPtr)comboBox_, GISharp.Runtime.Transfer.None)!;
@@ -796,6 +822,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

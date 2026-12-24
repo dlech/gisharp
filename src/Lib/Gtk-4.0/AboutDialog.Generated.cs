@@ -945,6 +945,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedActivateLinkSignalHandler(GISharp.Lib.Gtk.AboutDialog.UnmanagedStruct* aboutDialog_, byte* uri_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var aboutDialog = GISharp.Lib.Gtk.AboutDialog.GetInstance<GISharp.Lib.Gtk.AboutDialog>((System.IntPtr)aboutDialog_, GISharp.Runtime.Transfer.None)!;
@@ -958,6 +959,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

@@ -24,6 +24,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSectionsChangedSignalHandler(GISharp.Lib.Gtk.SectionModel.UnmanagedStruct* sectionModel_, uint position_, uint nItems_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var sectionModel = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISectionModel>((System.IntPtr)sectionModel_, GISharp.Runtime.Transfer.None)!;
@@ -36,6 +37,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

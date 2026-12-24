@@ -554,6 +554,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDaySelectedSignalHandler(GISharp.Lib.Gtk.Calendar.UnmanagedStruct* calendar_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var calendar = GISharp.Lib.Gtk.Calendar.GetInstance<GISharp.Lib.Gtk.Calendar>((System.IntPtr)calendar_, GISharp.Runtime.Transfer.None)!;
@@ -564,6 +565,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -577,6 +582,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedNextMonthSignalHandler(GISharp.Lib.Gtk.Calendar.UnmanagedStruct* calendar_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var calendar = GISharp.Lib.Gtk.Calendar.GetInstance<GISharp.Lib.Gtk.Calendar>((System.IntPtr)calendar_, GISharp.Runtime.Transfer.None)!;
@@ -587,6 +593,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -600,6 +610,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedNextYearSignalHandler(GISharp.Lib.Gtk.Calendar.UnmanagedStruct* calendar_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var calendar = GISharp.Lib.Gtk.Calendar.GetInstance<GISharp.Lib.Gtk.Calendar>((System.IntPtr)calendar_, GISharp.Runtime.Transfer.None)!;
@@ -610,6 +621,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -623,6 +638,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPrevMonthSignalHandler(GISharp.Lib.Gtk.Calendar.UnmanagedStruct* calendar_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var calendar = GISharp.Lib.Gtk.Calendar.GetInstance<GISharp.Lib.Gtk.Calendar>((System.IntPtr)calendar_, GISharp.Runtime.Transfer.None)!;
@@ -633,6 +649,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -646,6 +666,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPrevYearSignalHandler(GISharp.Lib.Gtk.Calendar.UnmanagedStruct* calendar_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var calendar = GISharp.Lib.Gtk.Calendar.GetInstance<GISharp.Lib.Gtk.Calendar>((System.IntPtr)calendar_, GISharp.Runtime.Transfer.None)!;
@@ -656,6 +677,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

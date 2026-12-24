@@ -66,6 +66,7 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
@@ -76,6 +77,10 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(uint);
@@ -115,6 +120,7 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon1_, GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var icon1 = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon?>((System.IntPtr)icon1_, GISharp.Runtime.Transfer.None);
@@ -126,6 +132,10 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon2);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -170,6 +180,7 @@ int* outVersion);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_, GISharp.Lib.GLib.PtrArray.UnmanagedStruct* tokens_, int* outVersion_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
@@ -186,6 +197,10 @@ int* outVersion);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -222,6 +237,7 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gio.Icon.UnmanagedStruct* icon_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var icon = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IIcon>((System.IntPtr)icon_, GISharp.Runtime.Transfer.None)!;
@@ -232,6 +248,10 @@ GISharp.Lib.Gio.Icon.UnmanagedStruct* icon);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);

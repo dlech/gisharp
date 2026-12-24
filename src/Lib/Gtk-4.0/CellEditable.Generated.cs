@@ -28,6 +28,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEditingDoneSignalHandler(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellEditable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)cellEditable_, GISharp.Runtime.Transfer.None)!;
@@ -38,6 +39,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -51,6 +56,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedRemoveWidgetSignalHandler(GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* cellEditable_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellEditable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ICellEditable>((System.IntPtr)cellEditable_, GISharp.Runtime.Transfer.None)!;
@@ -61,6 +67,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

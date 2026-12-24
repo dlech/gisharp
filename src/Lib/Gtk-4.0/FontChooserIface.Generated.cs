@@ -98,6 +98,7 @@ GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static int Callback(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var fontchooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IFontChooser>((System.IntPtr)fontchooser_, GISharp.Runtime.Transfer.None)!;
@@ -108,6 +109,10 @@ GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* fontchooser);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(int);
@@ -147,6 +152,7 @@ byte* fontname);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.FontChooser.UnmanagedStruct* chooser_, byte* fontname_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IFontChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
@@ -156,6 +162,10 @@ byte* fontname);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

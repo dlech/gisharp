@@ -203,6 +203,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDragBeginSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gdk.Drag.UnmanagedStruct* drag_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -214,6 +215,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -227,6 +232,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedDragCancelSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gdk.Drag.UnmanagedStruct* drag_, GISharp.Lib.Gdk.DragCancelReason reason_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -242,6 +248,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -256,6 +266,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDragEndSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gdk.Drag.UnmanagedStruct* drag_, GISharp.Runtime.Boolean deleteData_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -269,6 +280,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="DragSource.xmldoc" path="declaration/member[@name='PrepareSignalHandler']/*" />
@@ -281,6 +296,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* ManagedPrepareSignalHandler(GISharp.Lib.Gtk.DragSource.UnmanagedStruct* dragSource_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dragSource = GISharp.Lib.Gtk.DragSource.GetInstance<GISharp.Lib.Gtk.DragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -295,6 +311,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*);

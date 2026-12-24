@@ -80,6 +80,7 @@ int responseId);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_, int responseId_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dialog = GISharp.Lib.Gtk.Dialog.GetInstance<GISharp.Lib.Gtk.Dialog>((System.IntPtr)dialog_, GISharp.Runtime.Transfer.None)!;
@@ -89,6 +90,10 @@ int responseId);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -123,6 +128,7 @@ GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dialog = GISharp.Lib.Gtk.Dialog.GetInstance<GISharp.Lib.Gtk.Dialog>((System.IntPtr)dialog_, GISharp.Runtime.Transfer.None)!;
@@ -131,6 +137,10 @@ GISharp.Lib.Gtk.Dialog.UnmanagedStruct* dialog);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

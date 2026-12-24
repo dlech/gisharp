@@ -59,6 +59,7 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.GType Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
@@ -69,6 +70,10 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.GType);
@@ -105,6 +110,7 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
@@ -115,6 +121,10 @@ GISharp.Lib.Gio.ListModel.UnmanagedStruct* list);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(uint);
@@ -154,6 +164,7 @@ uint position);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GObject.Object.UnmanagedStruct* Callback(GISharp.Lib.Gio.ListModel.UnmanagedStruct* list_, uint position_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var list = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)list_, GISharp.Runtime.Transfer.None)!;
@@ -165,6 +176,10 @@ uint position);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.GObject.Object.UnmanagedStruct*);

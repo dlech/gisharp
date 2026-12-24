@@ -67,6 +67,7 @@ namespace GISharp.Lib.GLib
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         public static GISharp.Runtime.Boolean Callback(System.IntPtr key_, System.IntPtr value_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var userDataHandle = (System.Runtime.InteropServices.GCHandle)userData_;
@@ -90,6 +91,10 @@ namespace GISharp.Lib.GLib
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

@@ -60,6 +60,7 @@ GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var context = GISharp.Lib.Gtk.StyleContext.GetInstance<GISharp.Lib.Gtk.StyleContext>((System.IntPtr)context_, GISharp.Runtime.Transfer.None)!;
@@ -68,6 +69,10 @@ GISharp.Lib.Gtk.StyleContext.UnmanagedStruct* context);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

@@ -105,6 +105,7 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -113,6 +114,10 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -150,6 +155,7 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -159,6 +165,10 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -196,6 +206,7 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -205,6 +216,10 @@ GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -239,6 +254,7 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -249,6 +265,10 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*);
@@ -285,6 +305,7 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct* Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -295,6 +316,10 @@ GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gdk.ContentFormats.UnmanagedStruct*);
@@ -349,6 +374,7 @@ System.IntPtr userData);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, byte* mimeType_, GISharp.Lib.Gio.OutputStream.UnmanagedStruct* stream_, int ioPriority_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback_, System.IntPtr userData_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -362,6 +388,10 @@ System.IntPtr userData);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -402,6 +432,7 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* provider_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var provider = GISharp.Lib.Gdk.ContentProvider.GetInstance<GISharp.Lib.Gdk.ContentProvider>((System.IntPtr)provider_, GISharp.Runtime.Transfer.None)!;
@@ -416,6 +447,10 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

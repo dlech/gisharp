@@ -51,6 +51,7 @@ double value);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.AccessibleRange.UnmanagedStruct* self_, double value_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleRange>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -62,6 +63,10 @@ double value);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

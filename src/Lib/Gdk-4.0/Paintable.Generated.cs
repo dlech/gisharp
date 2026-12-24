@@ -22,6 +22,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedInvalidateContentsSignalHandler(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -32,6 +33,10 @@ namespace GISharp.Lib.Gdk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -45,6 +50,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedInvalidateSizeSignalHandler(GISharp.Lib.Gdk.Paintable.UnmanagedStruct* paintable_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paintable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gdk.IPaintable>((System.IntPtr)paintable_, GISharp.Runtime.Transfer.None)!;
@@ -55,6 +61,10 @@ namespace GISharp.Lib.Gdk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

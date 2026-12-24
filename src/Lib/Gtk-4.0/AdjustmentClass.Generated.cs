@@ -65,6 +65,7 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var adjustment = GISharp.Lib.Gtk.Adjustment.GetInstance<GISharp.Lib.Gtk.Adjustment>((System.IntPtr)adjustment_, GISharp.Runtime.Transfer.None)!;
@@ -73,6 +74,10 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -107,6 +112,7 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var adjustment = GISharp.Lib.Gtk.Adjustment.GetInstance<GISharp.Lib.Gtk.Adjustment>((System.IntPtr)adjustment_, GISharp.Runtime.Transfer.None)!;
@@ -115,6 +121,10 @@ GISharp.Lib.Gtk.Adjustment.UnmanagedStruct* adjustment);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

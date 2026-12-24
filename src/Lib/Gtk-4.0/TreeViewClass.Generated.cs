@@ -172,6 +172,7 @@ GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_, GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -182,6 +183,10 @@ GISharp.Lib.Gtk.TreeViewColumn.UnmanagedStruct* column);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -222,6 +227,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -234,6 +240,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -276,6 +286,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -288,6 +299,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -330,6 +345,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -340,6 +356,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -380,6 +400,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -390,6 +411,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -424,6 +449,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -432,6 +458,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -466,6 +496,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -474,6 +505,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -520,6 +555,7 @@ GISharp.Runtime.Boolean modify);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, GISharp.Runtime.Boolean modify_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -534,6 +570,10 @@ GISharp.Runtime.Boolean modify);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -570,6 +610,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -580,6 +621,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -616,6 +661,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -626,6 +672,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -665,6 +715,7 @@ GISharp.Runtime.Boolean startEditing);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean startEditing_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -676,6 +727,10 @@ GISharp.Runtime.Boolean startEditing);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -712,6 +767,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -722,6 +778,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -767,6 +827,7 @@ GISharp.Runtime.Boolean openAll);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_, GISharp.Runtime.Boolean logical_, GISharp.Runtime.Boolean expand_, GISharp.Runtime.Boolean openAll_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -780,6 +841,10 @@ GISharp.Runtime.Boolean openAll);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -816,6 +881,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -826,6 +892,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -862,6 +932,7 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var treeView = GISharp.Lib.Gtk.TreeView.GetInstance<GISharp.Lib.Gtk.TreeView>((System.IntPtr)treeView_, GISharp.Runtime.Transfer.None)!;
@@ -872,6 +943,10 @@ GISharp.Lib.Gtk.TreeView.UnmanagedStruct* treeView);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

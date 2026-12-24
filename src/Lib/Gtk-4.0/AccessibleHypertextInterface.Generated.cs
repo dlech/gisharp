@@ -57,6 +57,7 @@ GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleHypertext>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -67,6 +68,10 @@ GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(uint);
@@ -106,6 +111,7 @@ uint offset);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static uint Callback(GISharp.Lib.Gtk.AccessibleHypertext.UnmanagedStruct* self_, uint offset_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IAccessibleHypertext>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -117,6 +123,10 @@ uint offset);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(uint);

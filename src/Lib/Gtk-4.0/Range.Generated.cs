@@ -518,6 +518,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedAdjustBoundsSignalHandler(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, double value_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -529,6 +530,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -542,6 +547,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedChangeValueSignalHandler(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_, double value_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -557,6 +563,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -571,6 +581,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMoveSliderSignalHandler(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType step_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -582,6 +593,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -595,6 +610,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedValueChangedSignalHandler(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -605,6 +621,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

@@ -643,6 +643,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEditedSignalHandler(GISharp.Lib.Gtk.CellRendererText.UnmanagedStruct* cellRendererText_, byte* path_, byte* newText_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellRendererText = GISharp.Lib.Gtk.CellRendererText.GetInstance<GISharp.Lib.Gtk.CellRendererText>((System.IntPtr)cellRendererText_, GISharp.Runtime.Transfer.None)!;
@@ -655,6 +656,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

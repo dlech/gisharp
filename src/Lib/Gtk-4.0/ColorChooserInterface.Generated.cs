@@ -98,6 +98,7 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IColorChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
@@ -107,6 +108,10 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -144,6 +149,7 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ColorChooser.UnmanagedStruct* chooser_, GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var chooser = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IColorChooser>((System.IntPtr)chooser_, GISharp.Runtime.Transfer.None)!;
@@ -153,6 +159,10 @@ GISharp.Lib.Gdk.Rgba.UnmanagedStruct* color);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

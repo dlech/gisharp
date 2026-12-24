@@ -181,6 +181,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedParsingErrorSignalHandler(GISharp.Lib.Gtk.CssProvider.UnmanagedStruct* cssProvider_, GISharp.Lib.Gtk.CssSection.UnmanagedStruct* section_, GISharp.Lib.GLib.Error.UnmanagedStruct* error_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cssProvider = GISharp.Lib.Gtk.CssProvider.GetInstance<GISharp.Lib.Gtk.CssProvider>((System.IntPtr)cssProvider_, GISharp.Runtime.Transfer.None)!;
@@ -193,6 +194,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

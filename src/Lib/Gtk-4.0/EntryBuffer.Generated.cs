@@ -157,6 +157,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDeletedTextSignalHandler(GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct* entryBuffer_, uint position_, uint nChars_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var entryBuffer = GISharp.Lib.Gtk.EntryBuffer.GetInstance<GISharp.Lib.Gtk.EntryBuffer>((System.IntPtr)entryBuffer_, GISharp.Runtime.Transfer.None)!;
@@ -170,6 +171,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="EntryBuffer.xmldoc" path="declaration/member[@name='InsertedTextSignalHandler']/*" />
@@ -182,6 +187,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedInsertedTextSignalHandler(GISharp.Lib.Gtk.EntryBuffer.UnmanagedStruct* entryBuffer_, uint position_, byte* chars_, uint nChars_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var entryBuffer = GISharp.Lib.Gtk.EntryBuffer.GetInstance<GISharp.Lib.Gtk.EntryBuffer>((System.IntPtr)entryBuffer_, GISharp.Runtime.Transfer.None)!;
@@ -195,6 +201,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

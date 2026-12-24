@@ -21,6 +21,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedGtkPrivateChangedSignalHandler(GISharp.Lib.Gtk.StyleProvider.UnmanagedStruct* styleProvider_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var styleProvider = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IStyleProvider>((System.IntPtr)styleProvider_, GISharp.Runtime.Transfer.None)!;
@@ -31,6 +32,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

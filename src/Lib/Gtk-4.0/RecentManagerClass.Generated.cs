@@ -60,6 +60,7 @@ GISharp.Lib.Gtk.RecentManager.UnmanagedStruct* manager);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.RecentManager.UnmanagedStruct* manager_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var manager = GISharp.Lib.Gtk.RecentManager.GetInstance<GISharp.Lib.Gtk.RecentManager>((System.IntPtr)manager_, GISharp.Runtime.Transfer.None)!;
@@ -68,6 +69,10 @@ GISharp.Lib.Gtk.RecentManager.UnmanagedStruct* manager);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

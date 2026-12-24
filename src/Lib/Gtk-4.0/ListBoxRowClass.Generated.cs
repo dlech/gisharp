@@ -72,6 +72,7 @@ GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var row = GISharp.Lib.Gtk.ListBoxRow.GetInstance<GISharp.Lib.Gtk.ListBoxRow>((System.IntPtr)row_, GISharp.Runtime.Transfer.None)!;
@@ -80,6 +81,10 @@ GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

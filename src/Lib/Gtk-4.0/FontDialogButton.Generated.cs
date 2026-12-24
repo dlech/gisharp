@@ -560,6 +560,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.FontDialogButton.UnmanagedStruct* fontDialogButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var fontDialogButton = GISharp.Lib.Gtk.FontDialogButton.GetInstance<GISharp.Lib.Gtk.FontDialogButton>((System.IntPtr)fontDialogButton_, GISharp.Runtime.Transfer.None)!;
@@ -570,6 +571,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

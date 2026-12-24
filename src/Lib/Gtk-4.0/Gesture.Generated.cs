@@ -125,6 +125,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedBeginSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
@@ -136,6 +137,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -149,6 +154,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedCancelSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
@@ -160,6 +166,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -173,6 +183,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEndSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
@@ -184,6 +195,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -197,6 +212,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSequenceStateChangedSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, GISharp.Lib.Gtk.EventSequenceState state_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
@@ -210,6 +226,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Gesture.xmldoc" path="declaration/member[@name='UpdateSignalHandler']/*" />
@@ -222,6 +242,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedUpdateSignalHandler(GISharp.Lib.Gtk.Gesture.UnmanagedStruct* gesture_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gesture = GISharp.Lib.Gtk.Gesture.GetInstance<GISharp.Lib.Gtk.Gesture>((System.IntPtr)gesture_, GISharp.Runtime.Transfer.None)!;
@@ -233,6 +254,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

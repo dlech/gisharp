@@ -74,6 +74,7 @@ GISharp.Lib.Gtk.CheckButton.UnmanagedStruct* checkButton);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CheckButton.UnmanagedStruct* checkButton_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var checkButton = GISharp.Lib.Gtk.CheckButton.GetInstance<GISharp.Lib.Gtk.CheckButton>((System.IntPtr)checkButton_, GISharp.Runtime.Transfer.None)!;
@@ -82,6 +83,10 @@ GISharp.Lib.Gtk.CheckButton.UnmanagedStruct* checkButton);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -116,6 +121,7 @@ GISharp.Lib.Gtk.CheckButton.UnmanagedStruct* checkButton);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.CheckButton.UnmanagedStruct* checkButton_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var checkButton = GISharp.Lib.Gtk.CheckButton.GetInstance<GISharp.Lib.Gtk.CheckButton>((System.IntPtr)checkButton_, GISharp.Runtime.Transfer.None)!;
@@ -124,6 +130,10 @@ GISharp.Lib.Gtk.CheckButton.UnmanagedStruct* checkButton);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

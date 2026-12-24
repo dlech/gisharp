@@ -91,6 +91,7 @@ uint position);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, uint position_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -102,6 +103,10 @@ uint position);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -144,6 +149,7 @@ uint nItems);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.Bitset.UnmanagedStruct* Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, uint position_, uint nItems_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -156,6 +162,10 @@ uint nItems);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gtk.Bitset.UnmanagedStruct*);
@@ -198,6 +208,7 @@ GISharp.Runtime.Boolean unselectRest);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, uint position_, GISharp.Runtime.Boolean unselectRest_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -210,6 +221,10 @@ GISharp.Runtime.Boolean unselectRest);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -249,6 +264,7 @@ uint position);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, uint position_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -260,6 +276,10 @@ uint position);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -305,6 +325,7 @@ GISharp.Runtime.Boolean unselectRest);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, uint position_, uint nItems_, GISharp.Runtime.Boolean unselectRest_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -318,6 +339,10 @@ GISharp.Runtime.Boolean unselectRest);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -360,6 +385,7 @@ uint nItems);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, uint position_, uint nItems_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -372,6 +398,10 @@ uint nItems);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -408,6 +438,7 @@ GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -418,6 +449,10 @@ GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -454,6 +489,7 @@ GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -464,6 +500,10 @@ GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -506,6 +546,7 @@ GISharp.Lib.Gtk.Bitset.UnmanagedStruct* mask);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.SelectionModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.Bitset.UnmanagedStruct* selected_, GISharp.Lib.Gtk.Bitset.UnmanagedStruct* mask_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var model = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ISelectionModel>((System.IntPtr)model_, GISharp.Runtime.Transfer.None)!;
@@ -518,6 +559,10 @@ GISharp.Lib.Gtk.Bitset.UnmanagedStruct* mask);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

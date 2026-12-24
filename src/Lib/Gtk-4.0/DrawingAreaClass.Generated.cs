@@ -78,6 +78,7 @@ int height);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.DrawingArea.UnmanagedStruct* area_, int width_, int height_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var area = GISharp.Lib.Gtk.DrawingArea.GetInstance<GISharp.Lib.Gtk.DrawingArea>((System.IntPtr)area_, GISharp.Runtime.Transfer.None)!;
@@ -88,6 +89,10 @@ int height);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

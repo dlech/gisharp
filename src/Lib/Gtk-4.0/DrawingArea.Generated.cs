@@ -467,6 +467,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedResizeSignalHandler(GISharp.Lib.Gtk.DrawingArea.UnmanagedStruct* drawingArea_, int width_, int height_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var drawingArea = GISharp.Lib.Gtk.DrawingArea.GetInstance<GISharp.Lib.Gtk.DrawingArea>((System.IntPtr)drawingArea_, GISharp.Runtime.Transfer.None)!;
@@ -479,6 +480,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

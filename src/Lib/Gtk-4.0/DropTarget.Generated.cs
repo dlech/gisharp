@@ -229,6 +229,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedAcceptSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, GISharp.Lib.Gdk.Drop.UnmanagedStruct* drop_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
@@ -242,6 +243,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -257,6 +262,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedDropSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, GISharp.Lib.GObject.Value* value_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
@@ -273,6 +279,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -287,6 +297,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Lib.Gdk.DragAction ManagedEnterSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
@@ -302,6 +313,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Lib.Gdk.DragAction);
         }
@@ -316,6 +331,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedLeaveSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
@@ -326,6 +342,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -339,6 +359,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Lib.Gdk.DragAction ManagedMotionSignalHandler(GISharp.Lib.Gtk.DropTarget.UnmanagedStruct* dropTarget_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var dropTarget = GISharp.Lib.Gtk.DropTarget.GetInstance<GISharp.Lib.Gtk.DropTarget>((System.IntPtr)dropTarget_, GISharp.Runtime.Transfer.None)!;
@@ -353,6 +374,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Lib.Gdk.DragAction);

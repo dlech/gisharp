@@ -583,6 +583,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedAcceptPositionSignalHandler(GISharp.Lib.Gtk.Paned.UnmanagedStruct* paned_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paned = GISharp.Lib.Gtk.Paned.GetInstance<GISharp.Lib.Gtk.Paned>((System.IntPtr)paned_, GISharp.Runtime.Transfer.None)!;
@@ -595,6 +596,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -610,6 +615,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedCancelPositionSignalHandler(GISharp.Lib.Gtk.Paned.UnmanagedStruct* paned_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paned = GISharp.Lib.Gtk.Paned.GetInstance<GISharp.Lib.Gtk.Paned>((System.IntPtr)paned_, GISharp.Runtime.Transfer.None)!;
@@ -622,6 +628,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -637,6 +647,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedCycleChildFocusSignalHandler(GISharp.Lib.Gtk.Paned.UnmanagedStruct* paned_, GISharp.Runtime.Boolean reversed_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paned = GISharp.Lib.Gtk.Paned.GetInstance<GISharp.Lib.Gtk.Paned>((System.IntPtr)paned_, GISharp.Runtime.Transfer.None)!;
@@ -650,6 +661,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -665,6 +680,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedCycleHandleFocusSignalHandler(GISharp.Lib.Gtk.Paned.UnmanagedStruct* paned_, GISharp.Runtime.Boolean reversed_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paned = GISharp.Lib.Gtk.Paned.GetInstance<GISharp.Lib.Gtk.Paned>((System.IntPtr)paned_, GISharp.Runtime.Transfer.None)!;
@@ -678,6 +694,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -693,6 +713,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedMoveHandleSignalHandler(GISharp.Lib.Gtk.Paned.UnmanagedStruct* paned_, GISharp.Lib.Gtk.ScrollType scrollType_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paned = GISharp.Lib.Gtk.Paned.GetInstance<GISharp.Lib.Gtk.Paned>((System.IntPtr)paned_, GISharp.Runtime.Transfer.None)!;
@@ -706,6 +727,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -721,6 +746,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedToggleHandleFocusSignalHandler(GISharp.Lib.Gtk.Paned.UnmanagedStruct* paned_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var paned = GISharp.Lib.Gtk.Paned.GetInstance<GISharp.Lib.Gtk.Paned>((System.IntPtr)paned_, GISharp.Runtime.Transfer.None)!;
@@ -733,6 +759,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

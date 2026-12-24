@@ -61,6 +61,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -72,6 +73,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -111,6 +116,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct* Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -122,6 +128,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gdk.ContentProvider.UnmanagedStruct*);
@@ -161,6 +171,7 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeDragSource.UnmanagedStruct* dragSource_, GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var dragSource = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeDragSource>((System.IntPtr)dragSource_, GISharp.Runtime.Transfer.None)!;
@@ -172,6 +183,10 @@ GISharp.Lib.Gtk.TreePath.UnmanagedStruct* path);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

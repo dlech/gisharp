@@ -578,6 +578,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPopdownSignalHandler(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* scaleButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scaleButton = GISharp.Lib.Gtk.ScaleButton.GetInstance<GISharp.Lib.Gtk.ScaleButton>((System.IntPtr)scaleButton_, GISharp.Runtime.Transfer.None)!;
@@ -588,6 +589,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -601,6 +606,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPopupSignalHandler(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* scaleButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scaleButton = GISharp.Lib.Gtk.ScaleButton.GetInstance<GISharp.Lib.Gtk.ScaleButton>((System.IntPtr)scaleButton_, GISharp.Runtime.Transfer.None)!;
@@ -611,6 +617,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -624,6 +634,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedValueChangedSignalHandler(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* scaleButton_, double value_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var scaleButton = GISharp.Lib.Gtk.ScaleButton.GetInstance<GISharp.Lib.Gtk.ScaleButton>((System.IntPtr)scaleButton_, GISharp.Runtime.Transfer.None)!;
@@ -635,6 +646,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

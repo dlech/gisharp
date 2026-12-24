@@ -176,11 +176,9 @@ public class ApplicationGuideTests
     }
 
     [Test]
-    public void TestExceptionFromNextCall()
+    public void TestExceptionInLaterCallback()
     {
-        // (as the guide says: a pending exception comes out of the next
-        // GISharp call on the thread that returns from C, here Quit() in an
-        // idle callback)
+        // (it isn't thrown by a call in a later callback, and is wrapped once)
         using var app = new FailingApplication { Flags = ApplicationFlags.NonUnique };
         app.Hold();
         Exception? fromQuit = null;
@@ -192,12 +190,13 @@ public class ApplicationGuideTests
             }
             catch (UnhandledException ex)
             {
-                fromQuit = ex.InnerException;
+                fromQuit = ex;
                 app.Release();
             }
             return false;
         });
-        Assert.That(app.Run(), Is.Zero);
-        Assert.That(fromQuit, Has.Message.EqualTo("from DoActivate"));
+        var ex = Assert.Throws<UnhandledException>(() => app.Run())!;
+        Assert.That(fromQuit, Is.Null);
+        Assert.That(ex.InnerException, Has.Message.EqualTo("from DoActivate"));
     }
 }

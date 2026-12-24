@@ -514,6 +514,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateCursorRowSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -524,6 +525,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -537,6 +542,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMoveCursorSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, GISharp.Lib.Gtk.MovementStep step_, int count_, GISharp.Runtime.Boolean extend_, GISharp.Runtime.Boolean modify_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -552,6 +558,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="ListBox.xmldoc" path="declaration/member[@name='RowActivatedSignalHandler']/*" />
@@ -564,6 +574,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedRowActivatedSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -575,6 +586,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -588,6 +603,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedRowSelectedSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct* row_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -599,6 +615,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -612,6 +632,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSelectAllSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -622,6 +643,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -635,6 +660,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSelectedRowsChangedSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -645,6 +671,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -658,6 +688,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedToggleCursorRowSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -668,6 +699,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -681,6 +716,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedUnselectAllSignalHandler(GISharp.Lib.Gtk.ListBox.UnmanagedStruct* listBox_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var listBox = GISharp.Lib.Gtk.ListBox.GetInstance<GISharp.Lib.Gtk.ListBox>((System.IntPtr)listBox_, GISharp.Runtime.Transfer.None)!;
@@ -691,6 +727,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

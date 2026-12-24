@@ -83,6 +83,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         public static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, int column_, byte* key_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr searchData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var searchDataHandle = (System.Runtime.InteropServices.GCHandle)searchData_;
@@ -108,6 +109,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);

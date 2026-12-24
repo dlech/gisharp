@@ -703,6 +703,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.SpinButton.UnmanagedStruct* spinButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var spinButton = GISharp.Lib.Gtk.SpinButton.GetInstance<GISharp.Lib.Gtk.SpinButton>((System.IntPtr)spinButton_, GISharp.Runtime.Transfer.None)!;
@@ -713,6 +714,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -726,6 +731,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedChangeValueSignalHandler(GISharp.Lib.Gtk.SpinButton.UnmanagedStruct* spinButton_, GISharp.Lib.Gtk.ScrollType scroll_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var spinButton = GISharp.Lib.Gtk.SpinButton.GetInstance<GISharp.Lib.Gtk.SpinButton>((System.IntPtr)spinButton_, GISharp.Runtime.Transfer.None)!;
@@ -737,6 +743,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -750,6 +760,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static int ManagedInputSignalHandler(GISharp.Lib.Gtk.SpinButton.UnmanagedStruct* spinButton_, double* newValue_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var spinButton = GISharp.Lib.Gtk.SpinButton.GetInstance<GISharp.Lib.Gtk.SpinButton>((System.IntPtr)spinButton_, GISharp.Runtime.Transfer.None)!;
@@ -768,6 +779,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(int);
         }
@@ -782,6 +797,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedOutputSignalHandler(GISharp.Lib.Gtk.SpinButton.UnmanagedStruct* spinButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var spinButton = GISharp.Lib.Gtk.SpinButton.GetInstance<GISharp.Lib.Gtk.SpinButton>((System.IntPtr)spinButton_, GISharp.Runtime.Transfer.None)!;
@@ -794,6 +810,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -809,6 +829,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedValueChangedSignalHandler(GISharp.Lib.Gtk.SpinButton.UnmanagedStruct* spinButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var spinButton = GISharp.Lib.Gtk.SpinButton.GetInstance<GISharp.Lib.Gtk.SpinButton>((System.IntPtr)spinButton_, GISharp.Runtime.Transfer.None)!;
@@ -819,6 +840,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -832,6 +857,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedWrappedSignalHandler(GISharp.Lib.Gtk.SpinButton.UnmanagedStruct* spinButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var spinButton = GISharp.Lib.Gtk.SpinButton.GetInstance<GISharp.Lib.Gtk.SpinButton>((System.IntPtr)spinButton_, GISharp.Runtime.Transfer.None)!;
@@ -842,6 +868,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

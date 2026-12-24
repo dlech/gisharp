@@ -172,6 +172,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPressedSignalHandler(GISharp.Lib.Gtk.GestureClick.UnmanagedStruct* gestureClick_, int nPress_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureClick = GISharp.Lib.Gtk.GestureClick.GetInstance<GISharp.Lib.Gtk.GestureClick>((System.IntPtr)gestureClick_, GISharp.Runtime.Transfer.None)!;
@@ -186,6 +187,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="GestureClick.xmldoc" path="declaration/member[@name='ReleasedSignalHandler']/*" />
@@ -198,6 +203,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedReleasedSignalHandler(GISharp.Lib.Gtk.GestureClick.UnmanagedStruct* gestureClick_, int nPress_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureClick = GISharp.Lib.Gtk.GestureClick.GetInstance<GISharp.Lib.Gtk.GestureClick>((System.IntPtr)gestureClick_, GISharp.Runtime.Transfer.None)!;
@@ -212,6 +218,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="GestureClick.xmldoc" path="declaration/member[@name='StoppedSignalHandler']/*" />
@@ -224,6 +234,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedStoppedSignalHandler(GISharp.Lib.Gtk.GestureClick.UnmanagedStruct* gestureClick_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureClick = GISharp.Lib.Gtk.GestureClick.GetInstance<GISharp.Lib.Gtk.GestureClick>((System.IntPtr)gestureClick_, GISharp.Runtime.Transfer.None)!;
@@ -234,6 +245,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -247,6 +262,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedUnpairedReleaseSignalHandler(GISharp.Lib.Gtk.GestureClick.UnmanagedStruct* gestureClick_, double x_, double y_, uint button_, GISharp.Lib.Gdk.EventSequence.UnmanagedStruct* sequence_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureClick = GISharp.Lib.Gtk.GestureClick.GetInstance<GISharp.Lib.Gtk.GestureClick>((System.IntPtr)gestureClick_, GISharp.Runtime.Transfer.None)!;
@@ -261,6 +277,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

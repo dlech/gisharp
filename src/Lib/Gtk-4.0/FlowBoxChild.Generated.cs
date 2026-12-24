@@ -468,6 +468,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* flowBoxChild_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var flowBoxChild = GISharp.Lib.Gtk.FlowBoxChild.GetInstance<GISharp.Lib.Gtk.FlowBoxChild>((System.IntPtr)flowBoxChild_, GISharp.Runtime.Transfer.None)!;
@@ -478,6 +479,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

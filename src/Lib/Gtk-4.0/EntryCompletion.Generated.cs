@@ -322,6 +322,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedCursorOnMatchSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var entryCompletion = GISharp.Lib.Gtk.EntryCompletion.GetInstance<GISharp.Lib.Gtk.EntryCompletion>((System.IntPtr)entryCompletion_, GISharp.Runtime.Transfer.None)!;
@@ -337,6 +338,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -351,6 +356,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedInsertPrefixSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, byte* prefix_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var entryCompletion = GISharp.Lib.Gtk.EntryCompletion.GetInstance<GISharp.Lib.Gtk.EntryCompletion>((System.IntPtr)entryCompletion_, GISharp.Runtime.Transfer.None)!;
@@ -364,6 +370,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -379,6 +389,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedMatchSelectedSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* iter_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var entryCompletion = GISharp.Lib.Gtk.EntryCompletion.GetInstance<GISharp.Lib.Gtk.EntryCompletion>((System.IntPtr)entryCompletion_, GISharp.Runtime.Transfer.None)!;
@@ -394,6 +405,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -408,6 +423,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedNoMatchesSignalHandler(GISharp.Lib.Gtk.EntryCompletion.UnmanagedStruct* entryCompletion_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var entryCompletion = GISharp.Lib.Gtk.EntryCompletion.GetInstance<GISharp.Lib.Gtk.EntryCompletion>((System.IntPtr)entryCompletion_, GISharp.Runtime.Transfer.None)!;
@@ -418,6 +434,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

@@ -28,6 +28,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedReadySignalHandler(GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* printOperationPreview_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var printOperationPreview = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IPrintOperationPreview>((System.IntPtr)printOperationPreview_, GISharp.Runtime.Transfer.None)!;
@@ -39,6 +40,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

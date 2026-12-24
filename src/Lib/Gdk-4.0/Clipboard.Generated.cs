@@ -99,6 +99,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedChangedSignalHandler(GISharp.Lib.Gdk.Clipboard.UnmanagedStruct* clipboard_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var clipboard = GISharp.Lib.Gdk.Clipboard.GetInstance<GISharp.Lib.Gdk.Clipboard>((System.IntPtr)clipboard_, GISharp.Runtime.Transfer.None)!;
@@ -109,6 +110,10 @@ namespace GISharp.Lib.Gdk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -300,6 +305,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             var userData = (System.Runtime.InteropServices.GCHandle)userData_;
             var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple<GISharp.Lib.Gio.InputStream, string>>)userData.Target!;
             userData.Free();
@@ -325,6 +331,10 @@ namespace GISharp.Lib.Gdk
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
                 }
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -421,6 +431,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadTextFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             var userData = (System.Runtime.InteropServices.GCHandle)userData_;
             var completionSource = (System.Threading.Tasks.TaskCompletionSource<string?>)userData.Target!;
             userData.Free();
@@ -444,6 +455,10 @@ namespace GISharp.Lib.Gdk
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
                 }
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -540,6 +555,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadTextureFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             var userData = (System.Runtime.InteropServices.GCHandle)userData_;
             var completionSource = (System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.Gdk.Texture>)userData.Target!;
             userData.Free();
@@ -563,6 +579,10 @@ namespace GISharp.Lib.Gdk
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
                 }
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -674,6 +694,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ReadValueFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             var userData = (System.Runtime.InteropServices.GCHandle)userData_;
             var completionSource = (System.Threading.Tasks.TaskCompletionSource<object?>)userData.Target!;
             userData.Free();
@@ -697,6 +718,10 @@ namespace GISharp.Lib.Gdk
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
                 }
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -900,6 +925,7 @@ namespace GISharp.Lib.Gdk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void StoreFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* result_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             var userData = (System.Runtime.InteropServices.GCHandle)userData_;
             var completionSource = (System.Threading.Tasks.TaskCompletionSource<System.ValueTuple>)userData.Target!;
             userData.Free();
@@ -922,6 +948,10 @@ namespace GISharp.Lib.Gdk
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
                 }
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
     }

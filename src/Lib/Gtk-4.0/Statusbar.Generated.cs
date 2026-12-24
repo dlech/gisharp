@@ -452,6 +452,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedTextPoppedSignalHandler(GISharp.Lib.Gtk.Statusbar.UnmanagedStruct* statusbar_, uint contextId_, byte* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var statusbar = GISharp.Lib.Gtk.Statusbar.GetInstance<GISharp.Lib.Gtk.Statusbar>((System.IntPtr)statusbar_, GISharp.Runtime.Transfer.None)!;
@@ -464,6 +465,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -479,6 +484,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedTextPushedSignalHandler(GISharp.Lib.Gtk.Statusbar.UnmanagedStruct* statusbar_, uint contextId_, byte* text_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var statusbar = GISharp.Lib.Gtk.Statusbar.GetInstance<GISharp.Lib.Gtk.Statusbar>((System.IntPtr)statusbar_, GISharp.Runtime.Transfer.None)!;
@@ -491,6 +497,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

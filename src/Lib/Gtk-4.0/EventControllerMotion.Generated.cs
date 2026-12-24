@@ -139,6 +139,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEnterSignalHandler(GISharp.Lib.Gtk.EventControllerMotion.UnmanagedStruct* eventControllerMotion_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerMotion = GISharp.Lib.Gtk.EventControllerMotion.GetInstance<GISharp.Lib.Gtk.EventControllerMotion>((System.IntPtr)eventControllerMotion_, GISharp.Runtime.Transfer.None)!;
@@ -152,6 +153,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="EventControllerMotion.xmldoc" path="declaration/member[@name='LeaveSignalHandler']/*" />
@@ -164,6 +169,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedLeaveSignalHandler(GISharp.Lib.Gtk.EventControllerMotion.UnmanagedStruct* eventControllerMotion_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerMotion = GISharp.Lib.Gtk.EventControllerMotion.GetInstance<GISharp.Lib.Gtk.EventControllerMotion>((System.IntPtr)eventControllerMotion_, GISharp.Runtime.Transfer.None)!;
@@ -174,6 +180,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -187,6 +197,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMotionSignalHandler(GISharp.Lib.Gtk.EventControllerMotion.UnmanagedStruct* eventControllerMotion_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerMotion = GISharp.Lib.Gtk.EventControllerMotion.GetInstance<GISharp.Lib.Gtk.EventControllerMotion>((System.IntPtr)eventControllerMotion_, GISharp.Runtime.Transfer.None)!;
@@ -199,6 +210,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

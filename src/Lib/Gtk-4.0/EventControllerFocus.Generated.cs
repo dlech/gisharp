@@ -139,6 +139,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedEnterSignalHandler(GISharp.Lib.Gtk.EventControllerFocus.UnmanagedStruct* eventControllerFocus_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerFocus = GISharp.Lib.Gtk.EventControllerFocus.GetInstance<GISharp.Lib.Gtk.EventControllerFocus>((System.IntPtr)eventControllerFocus_, GISharp.Runtime.Transfer.None)!;
@@ -149,6 +150,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -162,6 +167,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedLeaveSignalHandler(GISharp.Lib.Gtk.EventControllerFocus.UnmanagedStruct* eventControllerFocus_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerFocus = GISharp.Lib.Gtk.EventControllerFocus.GetInstance<GISharp.Lib.Gtk.EventControllerFocus>((System.IntPtr)eventControllerFocus_, GISharp.Runtime.Transfer.None)!;
@@ -172,6 +178,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

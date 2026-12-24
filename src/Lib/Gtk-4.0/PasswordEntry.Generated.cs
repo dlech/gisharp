@@ -546,6 +546,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.PasswordEntry.UnmanagedStruct* passwordEntry_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var passwordEntry = GISharp.Lib.Gtk.PasswordEntry.GetInstance<GISharp.Lib.Gtk.PasswordEntry>((System.IntPtr)passwordEntry_, GISharp.Runtime.Transfer.None)!;
@@ -556,6 +557,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

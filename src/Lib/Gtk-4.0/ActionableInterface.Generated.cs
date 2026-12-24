@@ -63,6 +63,7 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static byte* Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
@@ -73,6 +74,10 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(byte*);
@@ -112,6 +117,7 @@ byte* actionName);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, byte* actionName_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
@@ -121,6 +127,10 @@ byte* actionName);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -155,6 +165,7 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.GLib.Variant.UnmanagedStruct* Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
@@ -165,6 +176,10 @@ GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.GLib.Variant.UnmanagedStruct*);
@@ -204,6 +219,7 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Actionable.UnmanagedStruct* actionable_, GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var actionable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IActionable>((System.IntPtr)actionable_, GISharp.Runtime.Transfer.None)!;
@@ -213,6 +229,10 @@ GISharp.Lib.GLib.Variant.UnmanagedStruct* targetValue);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

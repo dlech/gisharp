@@ -83,6 +83,7 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item2);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.Ordering Callback(GISharp.Lib.Gtk.Sorter.UnmanagedStruct* self_, GISharp.Lib.GObject.Object.UnmanagedStruct* item1_, GISharp.Lib.GObject.Object.UnmanagedStruct* item2_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.Sorter.GetInstance<GISharp.Lib.Gtk.Sorter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -95,6 +96,10 @@ GISharp.Lib.GObject.Object.UnmanagedStruct* item2);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gtk.Ordering);
@@ -131,6 +136,7 @@ GISharp.Lib.Gtk.Sorter.UnmanagedStruct* self);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Lib.Gtk.SorterOrder Callback(GISharp.Lib.Gtk.Sorter.UnmanagedStruct* self_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var self = GISharp.Lib.Gtk.Sorter.GetInstance<GISharp.Lib.Gtk.Sorter>((System.IntPtr)self_, GISharp.Runtime.Transfer.None)!;
@@ -141,6 +147,10 @@ GISharp.Lib.Gtk.Sorter.UnmanagedStruct* self);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Lib.Gtk.SorterOrder);

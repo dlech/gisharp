@@ -75,6 +75,7 @@ double value);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ScaleButton.UnmanagedStruct* button_, double value_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var button = GISharp.Lib.Gtk.ScaleButton.GetInstance<GISharp.Lib.Gtk.ScaleButton>((System.IntPtr)button_, GISharp.Runtime.Transfer.None)!;
@@ -84,6 +85,10 @@ double value);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

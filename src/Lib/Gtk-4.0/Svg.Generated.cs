@@ -260,6 +260,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedErrorSignalHandler(GISharp.Lib.Gtk.Svg.UnmanagedStruct* svg_, GISharp.Lib.GLib.Error.UnmanagedStruct* error_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var svg = GISharp.Lib.Gtk.Svg.GetInstance<GISharp.Lib.Gtk.Svg>((System.IntPtr)svg_, GISharp.Runtime.Transfer.None)!;
@@ -271,6 +272,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

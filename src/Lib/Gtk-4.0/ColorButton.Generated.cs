@@ -580,6 +580,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedActivateSignalHandler(GISharp.Lib.Gtk.ColorButton.UnmanagedStruct* colorButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var colorButton = GISharp.Lib.Gtk.ColorButton.GetInstance<GISharp.Lib.Gtk.ColorButton>((System.IntPtr)colorButton_, GISharp.Runtime.Transfer.None)!;
@@ -590,6 +591,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -603,6 +608,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedColorSetSignalHandler(GISharp.Lib.Gtk.ColorButton.UnmanagedStruct* colorButton_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var colorButton = GISharp.Lib.Gtk.ColorButton.GetInstance<GISharp.Lib.Gtk.ColorButton>((System.IntPtr)colorButton_, GISharp.Runtime.Transfer.None)!;
@@ -613,6 +619,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

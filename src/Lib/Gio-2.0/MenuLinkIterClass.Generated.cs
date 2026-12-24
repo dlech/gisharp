@@ -54,6 +54,7 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct** value);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gio.MenuLinkIter.UnmanagedStruct* iter_, byte** outLink_, GISharp.Lib.Gio.MenuModel.UnmanagedStruct** value_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var iter = GISharp.Lib.Gio.MenuLinkIter.GetInstance<GISharp.Lib.Gio.MenuLinkIter>((System.IntPtr)iter_, GISharp.Runtime.Transfer.None)!;
@@ -74,6 +75,10 @@ GISharp.Lib.Gio.MenuModel.UnmanagedStruct** value);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

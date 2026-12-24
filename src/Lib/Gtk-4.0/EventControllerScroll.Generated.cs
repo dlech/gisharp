@@ -152,6 +152,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDecelerateSignalHandler(GISharp.Lib.Gtk.EventControllerScroll.UnmanagedStruct* eventControllerScroll_, double velX_, double velY_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerScroll = GISharp.Lib.Gtk.EventControllerScroll.GetInstance<GISharp.Lib.Gtk.EventControllerScroll>((System.IntPtr)eventControllerScroll_, GISharp.Runtime.Transfer.None)!;
@@ -165,6 +166,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="EventControllerScroll.xmldoc" path="declaration/member[@name='ScrollSignalHandler']/*" />
@@ -177,6 +182,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedScrollSignalHandler(GISharp.Lib.Gtk.EventControllerScroll.UnmanagedStruct* eventControllerScroll_, double dx_, double dy_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerScroll = GISharp.Lib.Gtk.EventControllerScroll.GetInstance<GISharp.Lib.Gtk.EventControllerScroll>((System.IntPtr)eventControllerScroll_, GISharp.Runtime.Transfer.None)!;
@@ -192,6 +198,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -206,6 +216,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedScrollBeginSignalHandler(GISharp.Lib.Gtk.EventControllerScroll.UnmanagedStruct* eventControllerScroll_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerScroll = GISharp.Lib.Gtk.EventControllerScroll.GetInstance<GISharp.Lib.Gtk.EventControllerScroll>((System.IntPtr)eventControllerScroll_, GISharp.Runtime.Transfer.None)!;
@@ -216,6 +227,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -229,6 +244,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedScrollEndSignalHandler(GISharp.Lib.Gtk.EventControllerScroll.UnmanagedStruct* eventControllerScroll_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var eventControllerScroll = GISharp.Lib.Gtk.EventControllerScroll.GetInstance<GISharp.Lib.Gtk.EventControllerScroll>((System.IntPtr)eventControllerScroll_, GISharp.Runtime.Transfer.None)!;
@@ -239,6 +255,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

@@ -72,6 +72,7 @@ GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* child);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* child_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var child = GISharp.Lib.Gtk.FlowBoxChild.GetInstance<GISharp.Lib.Gtk.FlowBoxChild>((System.IntPtr)child_, GISharp.Runtime.Transfer.None)!;
@@ -80,6 +81,10 @@ GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct* child);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

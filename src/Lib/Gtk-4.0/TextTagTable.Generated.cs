@@ -109,6 +109,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedTagAddedSignalHandler(GISharp.Lib.Gtk.TextTagTable.UnmanagedStruct* textTagTable_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var textTagTable = GISharp.Lib.Gtk.TextTagTable.GetInstance<GISharp.Lib.Gtk.TextTagTable>((System.IntPtr)textTagTable_, GISharp.Runtime.Transfer.None)!;
@@ -120,6 +121,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -133,6 +138,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedTagChangedSignalHandler(GISharp.Lib.Gtk.TextTagTable.UnmanagedStruct* textTagTable_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, GISharp.Runtime.Boolean sizeChanged_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var textTagTable = GISharp.Lib.Gtk.TextTagTable.GetInstance<GISharp.Lib.Gtk.TextTagTable>((System.IntPtr)textTagTable_, GISharp.Runtime.Transfer.None)!;
@@ -146,6 +152,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="TextTagTable.xmldoc" path="declaration/member[@name='TagRemovedSignalHandler']/*" />
@@ -158,6 +168,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedTagRemovedSignalHandler(GISharp.Lib.Gtk.TextTagTable.UnmanagedStruct* textTagTable_, GISharp.Lib.Gtk.TextTag.UnmanagedStruct* tag_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var textTagTable = GISharp.Lib.Gtk.TextTagTable.GetInstance<GISharp.Lib.Gtk.TextTagTable>((System.IntPtr)textTagTable_, GISharp.Runtime.Transfer.None)!;
@@ -169,6 +180,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

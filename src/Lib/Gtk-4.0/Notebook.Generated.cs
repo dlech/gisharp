@@ -539,6 +539,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedChangeCurrentPageSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, int page_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -552,6 +553,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -567,6 +572,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Lib.Gtk.Notebook.UnmanagedStruct* ManagedCreateWindowSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* page_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -580,6 +586,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Lib.Gtk.Notebook.UnmanagedStruct*);
@@ -595,6 +605,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedFocusTabSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.NotebookTab tab_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -608,6 +619,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -623,6 +638,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedMoveFocusOutSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.DirectionType direction_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -634,6 +650,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -647,6 +667,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPageAddedSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* child_, uint pageNum_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -660,6 +681,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Notebook.xmldoc" path="declaration/member[@name='PageRemovedSignalHandler']/*" />
@@ -672,6 +697,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPageRemovedSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* child_, uint pageNum_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -685,6 +711,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Notebook.xmldoc" path="declaration/member[@name='PageReorderedSignalHandler']/*" />
@@ -697,6 +727,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPageReorderedSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* child_, uint pageNum_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -710,6 +741,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Notebook.xmldoc" path="declaration/member[@name='ReorderTabSignalHandler']/*" />
@@ -722,6 +757,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedReorderTabSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.DirectionType direction_, GISharp.Runtime.Boolean moveToLast_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -737,6 +773,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
 
             return default(GISharp.Runtime.Boolean);
         }
@@ -751,6 +791,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static GISharp.Runtime.Boolean ManagedSelectPageSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Runtime.Boolean moveFocus_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -764,6 +805,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
 
             return default(GISharp.Runtime.Boolean);
@@ -779,6 +824,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedSwitchPageSignalHandler(GISharp.Lib.Gtk.Notebook.UnmanagedStruct* notebook_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* page_, uint pageNum_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var notebook = GISharp.Lib.Gtk.Notebook.GetInstance<GISharp.Lib.Gtk.Notebook>((System.IntPtr)notebook_, GISharp.Runtime.Transfer.None)!;
@@ -791,6 +837,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

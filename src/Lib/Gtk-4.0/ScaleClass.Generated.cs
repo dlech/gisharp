@@ -78,6 +78,7 @@ int* y);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Scale.UnmanagedStruct* scale_, int* x_, int* y_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var scale = GISharp.Lib.Gtk.Scale.GetInstance<GISharp.Lib.Gtk.Scale>((System.IntPtr)scale_, GISharp.Runtime.Transfer.None)!;
@@ -95,6 +96,10 @@ int* y);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

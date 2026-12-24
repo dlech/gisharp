@@ -90,6 +90,7 @@ GISharp.Lib.Gtk.Range.UnmanagedStruct* range);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -98,6 +99,10 @@ GISharp.Lib.Gtk.Range.UnmanagedStruct* range);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -135,6 +140,7 @@ double newValue);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, double newValue_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -144,6 +150,10 @@ double newValue);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -181,6 +191,7 @@ GISharp.Lib.Gtk.ScrollType scroll);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -190,6 +201,10 @@ GISharp.Lib.Gtk.ScrollType scroll);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -230,6 +245,7 @@ double newValue);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.Range.UnmanagedStruct* range_, GISharp.Lib.Gtk.ScrollType scroll_, double newValue_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var range = GISharp.Lib.Gtk.Range.GetInstance<GISharp.Lib.Gtk.Range>((System.IntPtr)range_, GISharp.Runtime.Transfer.None)!;
@@ -242,6 +258,10 @@ double newValue);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

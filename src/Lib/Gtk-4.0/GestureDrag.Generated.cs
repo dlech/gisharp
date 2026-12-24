@@ -171,6 +171,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDragBeginSignalHandler(GISharp.Lib.Gtk.GestureDrag.UnmanagedStruct* gestureDrag_, double startX_, double startY_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureDrag = GISharp.Lib.Gtk.GestureDrag.GetInstance<GISharp.Lib.Gtk.GestureDrag>((System.IntPtr)gestureDrag_, GISharp.Runtime.Transfer.None)!;
@@ -184,6 +185,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="GestureDrag.xmldoc" path="declaration/member[@name='DragEndSignalHandler']/*" />
@@ -196,6 +201,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDragEndSignalHandler(GISharp.Lib.Gtk.GestureDrag.UnmanagedStruct* gestureDrag_, double offsetX_, double offsetY_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureDrag = GISharp.Lib.Gtk.GestureDrag.GetInstance<GISharp.Lib.Gtk.GestureDrag>((System.IntPtr)gestureDrag_, GISharp.Runtime.Transfer.None)!;
@@ -209,6 +215,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="GestureDrag.xmldoc" path="declaration/member[@name='DragUpdateSignalHandler']/*" />
@@ -221,6 +231,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDragUpdateSignalHandler(GISharp.Lib.Gtk.GestureDrag.UnmanagedStruct* gestureDrag_, double offsetX_, double offsetY_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureDrag = GISharp.Lib.Gtk.GestureDrag.GetInstance<GISharp.Lib.Gtk.GestureDrag>((System.IntPtr)gestureDrag_, GISharp.Runtime.Transfer.None)!;
@@ -233,6 +244,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

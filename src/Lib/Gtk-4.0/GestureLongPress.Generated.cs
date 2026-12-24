@@ -186,6 +186,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedCancelledSignalHandler(GISharp.Lib.Gtk.GestureLongPress.UnmanagedStruct* gestureLongPress_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureLongPress = GISharp.Lib.Gtk.GestureLongPress.GetInstance<GISharp.Lib.Gtk.GestureLongPress>((System.IntPtr)gestureLongPress_, GISharp.Runtime.Transfer.None)!;
@@ -196,6 +197,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -209,6 +214,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedPressedSignalHandler(GISharp.Lib.Gtk.GestureLongPress.UnmanagedStruct* gestureLongPress_, double x_, double y_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var gestureLongPress = GISharp.Lib.Gtk.GestureLongPress.GetInstance<GISharp.Lib.Gtk.GestureLongPress>((System.IntPtr)gestureLongPress_, GISharp.Runtime.Transfer.None)!;
@@ -221,6 +227,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

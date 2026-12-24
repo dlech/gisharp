@@ -46,6 +46,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedChangedSignalHandler(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
@@ -56,6 +57,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -69,6 +74,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedDeleteTextSignalHandler(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, int startPos_, int endPos_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
@@ -82,6 +88,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="Editable.xmldoc" path="declaration/member[@name='InsertTextSignalHandler']/*" />
@@ -94,6 +104,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedInsertTextSignalHandler(GISharp.Lib.Gtk.Editable.UnmanagedStruct* editable_, byte* text_, int length_, int* position_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var editable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.IEditable>((System.IntPtr)editable_, GISharp.Runtime.Transfer.None)!;
@@ -109,6 +120,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

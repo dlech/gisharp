@@ -73,6 +73,7 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
@@ -81,6 +82,10 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -121,6 +126,7 @@ GISharp.Lib.Gtk.SortType* order);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int* sortColumnId_, GISharp.Lib.Gtk.SortType* order_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
@@ -141,6 +147,10 @@ GISharp.Lib.Gtk.SortType* order);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -183,6 +193,7 @@ GISharp.Lib.Gtk.SortType order);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, GISharp.Lib.Gtk.SortType order_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
@@ -193,6 +204,10 @@ GISharp.Lib.Gtk.SortType order);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -239,6 +254,7 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, int sortColumnId_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
@@ -249,6 +265,10 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -292,6 +312,7 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_, delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.TreeModel.UnmanagedStruct*, GISharp.Lib.Gtk.TreeIter*, GISharp.Lib.Gtk.TreeIter*, System.IntPtr, int> sortFunc_, System.IntPtr userData_, delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
@@ -301,6 +322,10 @@ delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -335,6 +360,7 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var sortable = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gtk.ITreeSortable>((System.IntPtr)sortable_, GISharp.Runtime.Transfer.None)!;
@@ -345,6 +371,10 @@ GISharp.Lib.Gtk.TreeSortable.UnmanagedStruct* sortable);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

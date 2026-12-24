@@ -138,6 +138,7 @@ namespace GISharp.Lib.GObject
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedBindSignalHandler(GISharp.Lib.GObject.SignalGroup.UnmanagedStruct* signalGroup_, GISharp.Lib.GObject.Object.UnmanagedStruct* instance_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var signalGroup = GISharp.Lib.GObject.SignalGroup.GetInstance<GISharp.Lib.GObject.SignalGroup>((System.IntPtr)signalGroup_, GISharp.Runtime.Transfer.None)!;
@@ -149,6 +150,10 @@ namespace GISharp.Lib.GObject
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
@@ -163,6 +168,7 @@ namespace GISharp.Lib.GObject
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedUnbindSignalHandler(GISharp.Lib.GObject.SignalGroup.UnmanagedStruct* signalGroup_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var signalGroup = GISharp.Lib.GObject.SignalGroup.GetInstance<GISharp.Lib.GObject.SignalGroup>((System.IntPtr)signalGroup_, GISharp.Runtime.Transfer.None)!;
@@ -173,6 +179,10 @@ namespace GISharp.Lib.GObject
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 

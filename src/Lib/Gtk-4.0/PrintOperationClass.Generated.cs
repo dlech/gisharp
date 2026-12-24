@@ -119,6 +119,7 @@ GISharp.Lib.Gtk.PrintOperationResult result);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.PrintOperationResult result_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -128,6 +129,10 @@ GISharp.Lib.Gtk.PrintOperationResult result);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -165,6 +170,7 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -174,6 +180,10 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -211,6 +221,7 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -222,6 +233,10 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);
@@ -264,6 +279,7 @@ int pageNr);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_, int pageNr_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -274,6 +290,10 @@ int pageNr);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -311,6 +331,7 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -320,6 +341,10 @@ GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -354,6 +379,7 @@ GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -362,6 +388,10 @@ GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -399,6 +429,7 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -408,6 +439,10 @@ GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 
@@ -451,6 +486,7 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* parent);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static GISharp.Runtime.Boolean Callback(GISharp.Lib.Gtk.PrintOperation.UnmanagedStruct* operation_, GISharp.Lib.Gtk.PrintOperationPreview.UnmanagedStruct* preview_, GISharp.Lib.Gtk.PrintContext.UnmanagedStruct* context_, GISharp.Lib.Gtk.Window.UnmanagedStruct* parent_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var operation = GISharp.Lib.Gtk.PrintOperation.GetInstance<GISharp.Lib.Gtk.PrintOperation>((System.IntPtr)operation_, GISharp.Runtime.Transfer.None)!;
@@ -464,6 +500,10 @@ GISharp.Lib.Gtk.Window.UnmanagedStruct* parent);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
 
                 return default(GISharp.Runtime.Boolean);

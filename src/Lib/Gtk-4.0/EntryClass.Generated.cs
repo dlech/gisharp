@@ -72,6 +72,7 @@ GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var entry = GISharp.Lib.Gtk.Entry.GetInstance<GISharp.Lib.Gtk.Entry>((System.IntPtr)entry_, GISharp.Runtime.Transfer.None)!;
@@ -80,6 +81,10 @@ GISharp.Lib.Gtk.Entry.UnmanagedStruct* entry);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

@@ -72,6 +72,7 @@ GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton);
             [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
             static void Callback(GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton_)
             {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
                 try
                 {
                     var toggleButton = GISharp.Lib.Gtk.ToggleButton.GetInstance<GISharp.Lib.Gtk.ToggleButton>((System.IntPtr)toggleButton_, GISharp.Runtime.Transfer.None)!;
@@ -80,6 +81,10 @@ GISharp.Lib.Gtk.ToggleButton.UnmanagedStruct* toggleButton);
                 catch (System.Exception ex)
                 {
                     GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
                 }
             }
 

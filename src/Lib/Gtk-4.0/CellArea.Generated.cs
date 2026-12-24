@@ -107,6 +107,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedAddEditableSignalHandler(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* cellArea_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* renderer_, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable_, GISharp.Lib.Gdk.Rectangle* area_, byte* path_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellArea = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)cellArea_, GISharp.Runtime.Transfer.None)!;
@@ -122,6 +123,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='ApplyAttributesSignalHandler']/*" />
@@ -134,6 +139,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedApplyAttributesSignalHandler(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* cellArea_, GISharp.Lib.Gtk.TreeModel.UnmanagedStruct* model_, GISharp.Lib.Gtk.TreeIter* iter_, GISharp.Runtime.Boolean isExpander_, GISharp.Runtime.Boolean isExpanded_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellArea = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)cellArea_, GISharp.Runtime.Transfer.None)!;
@@ -149,6 +155,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='FocusChangedSignalHandler']/*" />
@@ -161,6 +171,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedFocusChangedSignalHandler(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* cellArea_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* renderer_, byte* path_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellArea = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)cellArea_, GISharp.Runtime.Transfer.None)!;
@@ -174,6 +185,10 @@ namespace GISharp.Lib.Gtk
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <include file="CellArea.xmldoc" path="declaration/member[@name='RemoveEditableSignalHandler']/*" />
@@ -186,6 +201,7 @@ namespace GISharp.Lib.Gtk
         [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
         private static void ManagedRemoveEditableSignalHandler(GISharp.Lib.Gtk.CellArea.UnmanagedStruct* cellArea_, GISharp.Lib.Gtk.CellRenderer.UnmanagedStruct* renderer_, GISharp.Lib.Gtk.CellEditable.UnmanagedStruct* editable_, System.IntPtr userData_)
         {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
             try
             {
                 var cellArea = GISharp.Lib.Gtk.CellArea.GetInstance<GISharp.Lib.Gtk.CellArea>((System.IntPtr)cellArea_, GISharp.Runtime.Transfer.None)!;
@@ -198,6 +214,10 @@ namespace GISharp.Lib.Gtk
             catch (System.Exception ex)
             {
                 GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
             }
         }
 
