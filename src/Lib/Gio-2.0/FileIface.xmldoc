@@ -479,13 +479,13 @@ Finishes mounting a specified location.
 
 <member name='UnmanagedStruct.MonitorDir'>
 <summary>
-Creates a #GFileMonitor for the location.
+Creates a <see cref="FileMonitor"/> for the location.
 </summary>
 </member>
 
 <member name='UnmanagedStruct.MonitorFile'>
 <summary>
-Creates a #GFileMonitor for the location.
+Creates a <see cref="FileMonitor"/> for the location.
 </summary>
 </member>
 

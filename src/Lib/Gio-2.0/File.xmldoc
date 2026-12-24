@@ -1265,6 +1265,79 @@ On error
 </exception>
 </member>
 
+<member name='IFileImplementation.DoMonitorDir(GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Obtains a directory monitor for the given file.
+This may fail if directory monitoring is not supported.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
+</para>
+<para>
+It does not make sense for <paramref name="flags"/> to contain
+<see cref="FileMonitorFlags.WatchHardLinks"/>, since hard links can not be made to
+directories.  It is not possible to monitor all the files in a
+directory for changes made via hard links; if you want to do this then
+you must register individual watches with <see cref="File.Monitor(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="flags">
+a set of <see cref="FileMonitorFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+a <see cref="FileMonitor"/> for the given this instance,
+  or <c>null</c> on error. Free the returned object with g_object_unref().
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='IFileImplementation.DoMonitorFile(GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Obtains a file monitor for the given file. If no file notification
+mechanism exists, then regular polling of the file is used.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
+</para>
+<para>
+If <paramref name="flags"/> contains <see cref="FileMonitorFlags.WatchHardLinks"/> then the monitor
+will also attempt to report changes made to the file via another
+filename (ie, a hard link). Without this flag, you can only rely on
+changes made through the filename contained in this instance to be
+reported. Using this flag may result in an increase in resource
+usage, and may not have any effect depending on the <see cref="FileMonitor"/>
+backend and/or filesystem type.
+</para>
+</remarks>
+<param name="flags">
+a set of <see cref="FileMonitorFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+a <see cref="FileMonitor"/> for the given this instance,
+  or <c>null</c> on error.
+  Free the returned object with g_object_unref().
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 <member name='IFileImplementation.DoMountEnclosingVolumeFinish(GISharp.Lib.Gio.IAsyncResult)'>
 <summary>
 Finishes a mount operation started by g_file_mount_enclosing_volume().
@@ -3749,6 +3822,117 @@ the number of directories encountered
 <param name="numFiles">
 the number of non-directories encountered
 </param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='File.Monitor(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Obtains a file or directory monitor for the given file,
+depending on the type of the file.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<param name="flags">
+a set of <see cref="FileMonitorFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+a <see cref="FileMonitor"/> for the given <paramref name="file"/>,
+  or <c>null</c> on error.
+  Free the returned object with g_object_unref().
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='File.MonitorDirectory(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Obtains a directory monitor for the given file.
+This may fail if directory monitoring is not supported.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
+</para>
+<para>
+It does not make sense for <paramref name="flags"/> to contain
+<see cref="FileMonitorFlags.WatchHardLinks"/>, since hard links can not be made to
+directories.  It is not possible to monitor all the files in a
+directory for changes made via hard links; if you want to do this then
+you must register individual watches with <see cref="File.Monitor(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<param name="flags">
+a set of <see cref="FileMonitorFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+a <see cref="FileMonitor"/> for the given <paramref name="file"/>,
+  or <c>null</c> on error. Free the returned object with g_object_unref().
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='File.MonitorFile(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Obtains a file monitor for the given file. If no file notification
+mechanism exists, then regular polling of the file is used.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned.
+</para>
+<para>
+If <paramref name="flags"/> contains <see cref="FileMonitorFlags.WatchHardLinks"/> then the monitor
+will also attempt to report changes made to the file via another
+filename (ie, a hard link). Without this flag, you can only rely on
+changes made through the filename contained in <paramref name="file"/> to be
+reported. Using this flag may result in an increase in resource
+usage, and may not have any effect depending on the <see cref="FileMonitor"/>
+backend and/or filesystem type.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<param name="flags">
+a set of <see cref="FileMonitorFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+a <see cref="FileMonitor"/> for the given <paramref name="file"/>,
+  or <c>null</c> on error.
+  Free the returned object with g_object_unref().
+</returns>
 <exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>

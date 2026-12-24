@@ -1,0 +1,30 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.Changed'>
+</member>
+
+<member name='UnmanagedStruct.Cancel'>
+</member>
+
+<member name='UnmanagedStruct.GReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GReserved4'>
+</member>
+
+<member name='UnmanagedStruct.GReserved5'>
+</member>
+
+<member name='FileMonitorClass'>
+</member>
+
+</declaration>

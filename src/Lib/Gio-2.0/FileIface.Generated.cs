@@ -251,10 +251,10 @@ namespace GISharp.Lib.Gio
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean> MountEnclosingVolumeFinish;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.MonitorDir']/*" />
-            public readonly System.IntPtr MonitorDir;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.FileMonitorFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*> MonitorDir;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.MonitorFile']/*" />
-            public readonly System.IntPtr MonitorFile;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.FileMonitorFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*> MonitorFile;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.OpenReadwrite']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileIOStream.UnmanagedStruct*> OpenReadwrite;
@@ -469,6 +469,10 @@ namespace GISharp.Lib.Gio
             RegisterVirtualMethod<UnmanagedEjectMountableFinish>(ejectMountableFinishOffset);
             int mountEnclosingVolumeFinishOffset = (int)((byte*)&layout.MountEnclosingVolumeFinish - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedMountEnclosingVolumeFinish>(mountEnclosingVolumeFinishOffset);
+            int monitorDirOffset = (int)((byte*)&layout.MonitorDir - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedMonitorDir>(monitorDirOffset);
+            int monitorFileOffset = (int)((byte*)&layout.MonitorFile - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedMonitorFile>(monitorFileOffset);
             int openReadwriteOffset = (int)((byte*)&layout.OpenReadwrite - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedOpenReadwrite>(openReadwriteOffset);
             int openReadwriteAsyncOffset = (int)((byte*)&layout.OpenReadwriteAsync - (byte*)&layout);
@@ -4726,6 +4730,138 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
             public static void Override(System.IntPtr struct_)
             {
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Runtime.Boolean>*)&((UnmanagedStruct*)struct_)->MountEnclosingVolumeFinish = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileMonitor" type="GFileMonitor*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        public unsafe delegate GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* UnmanagedMonitorDir(
+/* <type name="File" type="GFile*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.File.UnmanagedStruct* file,
+/* <type name="FileMonitorFlags" type="GFileMonitorFlags" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.FileMonitorFlags flags,
+/* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+/* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+/* direction:inout transfer-ownership:full */
+GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedMonitorDir"/> methods.
+        /// </summary>
+        public static unsafe class MonitorDirMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* Callback(GISharp.Lib.Gio.File.UnmanagedStruct* file_, GISharp.Lib.Gio.FileMonitorFlags flags_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
+                try
+                {
+                    var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                    var flags = (GISharp.Lib.Gio.FileMonitorFlags)flags_;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    var ret = ((GISharp.Lib.Gio.IFileImplementation)file!).DoMonitorDir(flags, cancellable);
+                    var ret_ = (GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+                }
+
+                return default(GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMonitorDir</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.FileMonitorFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->MonitorDir = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileMonitor" type="GFileMonitor*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        public unsafe delegate GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* UnmanagedMonitorFile(
+/* <type name="File" type="GFile*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.File.UnmanagedStruct* file,
+/* <type name="FileMonitorFlags" type="GFileMonitorFlags" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.FileMonitorFlags flags,
+/* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+/* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+/* direction:inout transfer-ownership:full */
+GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedMonitorFile"/> methods.
+        /// </summary>
+        public static unsafe class MonitorFileMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* Callback(GISharp.Lib.Gio.File.UnmanagedStruct* file_, GISharp.Lib.Gio.FileMonitorFlags flags_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
+                try
+                {
+                    var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                    var flags = (GISharp.Lib.Gio.FileMonitorFlags)flags_;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    var ret = ((GISharp.Lib.Gio.IFileImplementation)file!).DoMonitorFile(flags, cancellable);
+                    var ret_ = (GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+                }
+
+                return default(GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoMonitorFile</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.FileMonitorFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileMonitor.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->MonitorFile = &Callback;
             }
         }
 

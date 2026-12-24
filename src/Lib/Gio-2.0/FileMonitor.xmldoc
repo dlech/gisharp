@@ -1,0 +1,164 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='FileMonitor.RateLimit'>
+<summary>
+The limit of the monitor to watch for changes, in milliseconds.
+</summary>
+<remarks>
+<para>
+The default value is 800.
+</para>
+</remarks>
+</member>
+
+<member name='FileMonitor.IsCancelled'>
+<summary>
+Returns whether the monitor is canceled.
+</summary>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted when <paramref name="file"/> has been changed.
+</summary>
+<remarks>
+<para>
+If using <see cref="FileMonitorFlags.WatchMoves"/> on a directory monitor, and
+the information is available (and if supported by the backend),
+<paramref name="eventType"/> may be <see cref="FileMonitorEvent.Renamed"/>,
+<see cref="FileMonitorEvent.MovedIn"/> or <see cref="FileMonitorEvent.MovedOut"/>.
+</para>
+<para>
+In all cases <paramref name="file"/> will be a child of the monitored directory.  For
+renames, <paramref name="file"/> will be the old name and <paramref name="otherFile"/> is the new
+name.  For "moved in" events, <paramref name="file"/> is the name of the file that
+appeared and <paramref name="otherFile"/> is the old name that it was moved from (in
+another directory).  For "moved out" events, <paramref name="file"/> is the name of
+the file that used to be in this directory and <paramref name="otherFile"/> is the
+name of the file at its new location.
+</para>
+<para>
+It makes sense to treat <see cref="FileMonitorEvent.MovedIn"/> as
+equivalent to <see cref="FileMonitorEvent.Created"/> and
+<see cref="FileMonitorEvent.MovedOut"/> as equivalent to
+<see cref="FileMonitorEvent.Deleted"/>, with extra information.
+<see cref="FileMonitorEvent.Renamed"/> is equivalent to a delete/create
+pair.  This is exactly how the events will be reported in the case
+that the <see cref="FileMonitorFlags.WatchMoves"/> flag is not in use.
+</para>
+<para>
+If using the deprecated flag <see cref="FileMonitorFlags.SendMoved"/> flag and <paramref name="eventType"/> is
+<see cref="FileMonitorEvent.Moved"/>, <paramref name="file"/> will be set to a <see cref="IFile"/> containing the
+old path, and <paramref name="otherFile"/> will be set to a <see cref="IFile"/> containing the new path.
+</para>
+<para>
+In all the other cases, <paramref name="otherFile"/> will be set to #NULL.
+</para>
+</remarks>
+<param name="fileMonitor">
+the instance on which the signal was invoked
+</param>
+<param name="file">
+a <see cref="IFile"/>.
+</param>
+<param name="otherFile">
+a <see cref="IFile"/> or #NULL.
+</param>
+<param name="eventType">
+a <see cref="FileMonitorEvent"/>.
+</param>
+</member>
+
+<member name='FileMonitor.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='FileMonitor.Cancel()'>
+<summary>
+Cancels a file monitor.
+</summary>
+<returns>
+always <c>true</c>
+</returns>
+</member>
+
+<member name='FileMonitor.EmitEvent(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile?,GISharp.Lib.Gio.FileMonitorEvent)'>
+<summary>
+Emits the <see cref="FileMonitor"/>::changed signal if a change
+has taken place. Should be called from file monitor
+implementations only.
+</summary>
+<remarks>
+<para>
+Implementations are responsible to call this method from the
+thread-default main context (see <see cref="GLib.MainContext.PushThreadDefault()"/>)
+of the thread that the monitor was created in.
+</para>
+</remarks>
+<param name="child">
+a <see cref="IFile"/>.
+</param>
+<param name="otherFile">
+a <see cref="IFile"/>, or <c>null</c>.
+</param>
+<param name="eventType">
+a set of <see cref="FileMonitorEvent"/> flags.
+</param>
+</member>
+
+<member name='FileMonitor.SetRateLimit(int)'>
+<summary>
+Sets the rate limit to which this instance will report
+consecutive change events to the same file.
+</summary>
+<param name="limitMsecs">
+a non-negative integer with the limit in milliseconds
+    to poll for changes
+</param>
+</member>
+
+<member name='FileMonitor.DoCancel()'>
+<summary>
+Cancels a file monitor.
+</summary>
+<returns>
+always <c>true</c>
+</returns>
+</member>
+
+<member name='FileMonitor.DoChanged(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile?,GISharp.Lib.Gio.FileMonitorEvent)'>
+</member>
+
+<member name='FileMonitor'>
+<summary>
+Monitors a file or directory for changes.
+</summary>
+<remarks>
+<para>
+To obtain a `GFileMonitor` for a file or directory, use
+<see cref="File.Monitor(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable)"/>, <see cref="File.MonitorFile(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable)"/>, or
+<see cref="File.MonitorDirectory(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable)"/>.
+</para>
+<para>
+Keep a reference to it, e.g. in a field: when nothing references it any more, it
+is freed and there are no more signals.
+</para>
+<para>
+To get informed about changes to the file or directory you are
+monitoring, connect to the <see cref="FileMonitor.ChangedSignal"/> signal. The
+signal will be emitted in the thread-default main context (see
+<see cref="GLib.MainContext.PushThreadDefault()"/>) of the thread that the monitor
+was created in (though if the global default main context is blocked, this
+may cause notifications to be blocked even if the thread-default
+context is still running).
+</para>
+</remarks>
+</member>
+
+</declaration>

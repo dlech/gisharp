@@ -284,6 +284,9 @@ public static class File
     public static System.Threading.Tasks.Task MakeSymbolicLinkAsync(this IFile file, Filename symlinkValue, int ioPriority = 0, Cancellable? cancellable = null)
     public static void MeasureDiskUsage(this IFile file, FileMeasureFlags flags, FileMeasureProgressCallback? progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles, Cancellable? cancellable = null)
     public static void MeasureDiskUsageFinish(this IFile file, IAsyncResult result, out ulong diskUsage, out ulong numDirs, out ulong numFiles)
+    public static FileMonitor Monitor(this IFile file, FileMonitorFlags flags, Cancellable? cancellable = null)
+    public static FileMonitor MonitorDirectory(this IFile file, FileMonitorFlags flags, Cancellable? cancellable = null)
+    public static FileMonitor MonitorFile(this IFile file, FileMonitorFlags flags, Cancellable? cancellable = null)
     public static void MountEnclosingVolumeFinish(this IFile location, IAsyncResult result)
     public static IFile MountMountableFinish(this IFile file, IAsyncResult result)
     public static void Move(this IFile source, IFile destination, FileCopyFlags flags, FileProgressCallback? progressCallback, Cancellable? cancellable = null)
@@ -629,6 +632,36 @@ public enum FileMeasureFlags : uint
 
 public delegate void FileMeasureProgressCallback(bool reporting, ulong currentSize, ulong numDirs, ulong numFiles)
 
+public abstract class FileMonitor : GObject.Object
+    public bool IsCancelled { get; }
+    public int RateLimit { get; set; }
+    public event FileMonitor.ChangedSignalHandler ChangedSignal
+    public bool Cancel()
+    protected internal virtual bool DoCancel()
+    protected internal virtual void DoChanged(IFile file, IFile? otherFile, FileMonitorEvent eventType)
+    public void EmitEvent(IFile child, IFile? otherFile, FileMonitorEvent eventType)
+    public void SetRateLimit(int limitMsecs)
+
+    public delegate void FileMonitor.ChangedSignalHandler(FileMonitor fileMonitor, IFile file, IFile? otherFile, FileMonitorEvent eventType)
+
+    public struct ConstructProperties
+        public int RateLimit { init; }
+
+public class FileMonitorClass : GObject.ObjectClass
+
+public enum FileMonitorEvent
+    Changed = 0
+    ChangesDoneHint = 1
+    Deleted = 2
+    Created = 3
+    AttributeChanged = 4
+    PreUnmount = 5
+    Unmounted = 6
+    Moved = 7
+    Renamed = 8
+    MovedIn = 9
+    MovedOut = 10
+
 [Flags]
 public enum FileMonitorFlags : uint
     None = 0
@@ -817,6 +850,8 @@ public interface IFileImplementation : IFile
     void DoMakeSymbolicLinkFinish(IAsyncResult result)
     void DoMeasureDiskUsage(FileMeasureFlags flags, FileMeasureProgressCallback? progressCallback, out ulong diskUsage, out ulong numDirs, out ulong numFiles, Cancellable? cancellable = null)
     void DoMeasureDiskUsageFinish(IAsyncResult result, out ulong diskUsage, out ulong numDirs, out ulong numFiles)
+    FileMonitor DoMonitorDir(FileMonitorFlags flags, Cancellable? cancellable = null)
+    FileMonitor DoMonitorFile(FileMonitorFlags flags, Cancellable? cancellable = null)
     void DoMountEnclosingVolumeFinish(IAsyncResult result)
     IFile DoMountMountableFinish(IAsyncResult result)
     void DoMove(IFile destination, FileCopyFlags flags, FileProgressCallback? progressCallback, Cancellable? cancellable = null)

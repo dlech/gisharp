@@ -33,15 +33,15 @@ Watch for changes to the file made
 <member name='FileMonitorFlags.WatchMoves'>
 <summary>
 Watch for rename operations on a
-  monitored directory.  This causes %G_FILE_MONITOR_EVENT_RENAMED,
-  %G_FILE_MONITOR_EVENT_MOVED_IN and %G_FILE_MONITOR_EVENT_MOVED_OUT
+  monitored directory.  This causes <see cref="FileMonitorEvent.Renamed"/>,
+  <see cref="FileMonitorEvent.MovedIn"/> and <see cref="FileMonitorEvent.MovedOut"/>
   events to be emitted when possible.
 </summary>
 </member>
 
 <member name='FileMonitorFlags'>
 <summary>
-Flags used to set what a #GFileMonitor will watch for.
+Flags used to set what a <see cref="FileMonitor"/> will watch for.
 </summary>
 </member>
 

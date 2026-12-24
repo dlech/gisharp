@@ -61,7 +61,7 @@ types with the runtime](registration.md).
 `Application`, `ApplicationCommandLine`, `Cancellable`,
 `FileAttributeInfoList`, `FileAttributeMatcher`, `FileEnumerator`,
 `FileIOStream`, `FileInfo`,
-`FileInputStream`, `FileOutputStream`, `IAction`, `IActionGroup`,
+`FileInputStream`, `FileMonitor`, `FileOutputStream`, `IAction`, `IActionGroup`,
 `IActionMap`, `IAsyncInitable`, `IAsyncResult`, `IConverter`,
 `IDebugController`, `IFile`, `IIcon`, `IInitable`, `IListModel`,
 `ILoadableIcon`, `IOStream`, `ISeekable`, `InputStream`, `ListStore`, `Menu`,

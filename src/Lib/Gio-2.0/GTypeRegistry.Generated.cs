@@ -12,6 +12,7 @@ namespace GISharp.Lib.Gio
         {
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.Application), new string[] { "action-group", "application-id", "flags", "inactivity-timeout", "is-busy", "is-registered", "is-remote", "resource-base-path", "version" }, new string[] { "ActionGroup", "ApplicationId", "Flags", "InactivityTimeout", "IsBusy", "IsRegistered", "IsRemote", "ResourceBasePath", "Version" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.ApplicationCommandLine), new string[] { "is-remote" }, new string[] { "IsRemote" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.FileMonitor), new string[] { "rate-limit", "cancelled" }, new string[] { "RateLimit", "IsCancelled" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.IAction), new string[] { "enabled", "name", "parameter-type", "state", "state-type" }, new string[] { "Enabled", "Name", "ParameterType", "State", "StateType" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.IDebugController), new string[] { "debug-enabled" }, new string[] { "DebugEnabled" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.IOStream), new string[] { "input-stream", "output-stream", "closed" }, new string[] { "InputStream", "OutputStream", "IsClosed" });
@@ -23,6 +24,7 @@ namespace GISharp.Lib.Gio
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gio.ThemedIcon), new string[] { "use-default-fallbacks", "names" }, new string[] { "UseDefaultFallbacks", "Names" });
             GISharp.Lib.Gio.Application.__RegisterApplicationSignalCallbacks();
             GISharp.Lib.Gio.Cancellable.__RegisterCancellableSignalCallbacks();
+            GISharp.Lib.Gio.FileMonitor.__RegisterFileMonitorSignalCallbacks();
             GISharp.Lib.Gio.IActionGroup.__RegisterIActionGroupSignalCallbacks();
             GISharp.Lib.Gio.IListModel.__RegisterIListModelSignalCallbacks();
             GISharp.Lib.Gio.MenuModel.__RegisterMenuModelSignalCallbacks();
@@ -53,6 +55,8 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.GTypeRegistry.Register("GFileInfo", typeof(GISharp.Lib.Gio.FileInfo), static () => GISharp.Lib.Gio.FileInfo._GType, static (handle, ownership) => new GISharp.Lib.Gio.FileInfo(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GFileInputStream", typeof(GISharp.Lib.Gio.FileInputStream), static () => GISharp.Lib.Gio.FileInputStream._GType, static (handle, ownership) => new GISharp.Lib.Gio.FileInputStream(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GFileMeasureFlags", typeof(GISharp.Lib.Gio.FileMeasureFlags), static () => GISharp.Lib.Gio.FileMeasureFlagsExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GFileMonitor", typeof(GISharp.Lib.Gio.FileMonitor), static () => GISharp.Lib.Gio.FileMonitor._GType, static (handle, ownership) => new GISharp.Lib.Gio.FileMonitor.Proxy(handle, ownership), typeof(GISharp.Lib.Gio.FileMonitor));
+            GISharp.Runtime.GTypeRegistry.Register("GFileMonitorEvent", typeof(GISharp.Lib.Gio.FileMonitorEvent), static () => GISharp.Lib.Gio.FileMonitorEventExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GFileMonitorFlags", typeof(GISharp.Lib.Gio.FileMonitorFlags), static () => GISharp.Lib.Gio.FileMonitorFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GFileOutputStream", typeof(GISharp.Lib.Gio.FileOutputStream), static () => GISharp.Lib.Gio.FileOutputStream._GType, static (handle, ownership) => new GISharp.Lib.Gio.FileOutputStream(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GFileQueryInfoFlags", typeof(GISharp.Lib.Gio.FileQueryInfoFlags), static () => GISharp.Lib.Gio.FileQueryInfoFlagsExtensions._GType, null);
@@ -105,6 +109,7 @@ namespace GISharp.Lib.Gio
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileIface), static (handle, ownership) => new GISharp.Lib.Gio.FileIface(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileInfoClass), static (handle, ownership) => new GISharp.Lib.Gio.FileInfoClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileInputStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.FileInputStreamClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileMonitorClass), static (handle, ownership) => new GISharp.Lib.Gio.FileMonitorClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.FileOutputStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.FileOutputStreamClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.IOStreamClass), static (handle, ownership) => new GISharp.Lib.Gio.IOStreamClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gio.IconIface), static (handle, ownership) => new GISharp.Lib.Gio.IconIface(handle, ownership));

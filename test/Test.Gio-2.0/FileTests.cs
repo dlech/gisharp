@@ -506,5 +506,36 @@ namespace GISharp.Test.Gio
                 Throws.TypeOf<GISharp.Lib.GLib.Error.Exception>()
             );
         }
+
+        [Test]
+        public void TestMonitorDirectory()
+        {
+            using var folder = IFile.NewForPath(dir);
+            using var monitor = folder.MonitorDirectory(FileMonitorFlags.WatchMoves);
+            var events = new System.Collections.Generic.List<string>();
+            monitor.ChangedSignal += (_, file, otherFile, eventType) =>
+                events.Add($"{eventType} {file.Basename} {otherFile?.Basename}".Trim());
+            using var context = GISharp.Lib.GLib.MainContext.Default;
+            void WaitFor(string expected)
+            {
+                var timeout = System.Diagnostics.Stopwatch.StartNew();
+                while (!events.Contains(expected) && timeout.ElapsedMilliseconds < 10000)
+                {
+                    context.Iteration(false);
+                }
+                Assert.That(events, Does.Contain(expected));
+            }
+
+            System.IO.File.WriteAllText(Path.Combine(dir, "new"), "text");
+            WaitFor("Created new");
+            System.IO.File.Move(Path.Combine(dir, "new"), Path.Combine(dir, "other"));
+            WaitFor("Renamed new other");
+            System.IO.File.Delete(Path.Combine(dir, "other"));
+            WaitFor("Deleted other");
+
+            Assert.That(monitor.IsCancelled, Is.False);
+            monitor.Cancel();
+            Assert.That(monitor.IsCancelled);
+        }
     }
 }

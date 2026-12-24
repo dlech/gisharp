@@ -1,0 +1,82 @@
+<declaration>
+
+<member name='FileMonitorEvent.Changed'>
+<summary>
+a file changed.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.ChangesDoneHint'>
+<summary>
+a hint that this was probably the last change in a set of changes.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.Deleted'>
+<summary>
+a file was deleted.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.Created'>
+<summary>
+a file was created.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.AttributeChanged'>
+<summary>
+a file attribute was changed.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.PreUnmount'>
+<summary>
+the file location will soon be unmounted.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.Unmounted'>
+<summary>
+the file location was unmounted.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.Moved'>
+<summary>
+the file was moved -- only sent if the
+  (deprecated) <see cref="FileMonitorFlags.SendMoved"/> flag is set
+</summary>
+</member>
+
+<member name='FileMonitorEvent.Renamed'>
+<summary>
+the file was renamed within the
+  current directory -- only sent if the <see cref="FileMonitorFlags.WatchMoves"/>
+  flag is set.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.MovedIn'>
+<summary>
+the file was moved into the
+  monitored directory from another location -- only sent if the
+  <see cref="FileMonitorFlags.WatchMoves"/> flag is set.
+</summary>
+</member>
+
+<member name='FileMonitorEvent.MovedOut'>
+<summary>
+the file was moved out of the
+  monitored directory to another location -- only sent if the
+  <see cref="FileMonitorFlags.WatchMoves"/> flag is set.
+</summary>
+</member>
+
+<member name='FileMonitorEvent'>
+<summary>
+Specifies what type of event a monitor event is.
+</summary>
+</member>
+
+</declaration>

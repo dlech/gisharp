@@ -814,6 +814,14 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMeasureDiskUsageFinish), Marshal = typeof(FileIface.MeasureDiskUsageFinishMarshal))]
         void DoMeasureDiskUsageFinish(GISharp.Lib.Gio.IAsyncResult result, out ulong diskUsage, out ulong numDirs, out ulong numFiles);
 
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMonitorDir(GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMonitorDir), Marshal = typeof(FileIface.MonitorDirMarshal))]
+        GISharp.Lib.Gio.FileMonitor DoMonitorDir(GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMonitorFile(GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMonitorFile), Marshal = typeof(FileIface.MonitorFileMarshal))]
+        GISharp.Lib.Gio.FileMonitor DoMonitorFile(GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
         /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoMountEnclosingVolumeFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedMountEnclosingVolumeFinish), Marshal = typeof(FileIface.MountEnclosingVolumeFinishMarshal))]
         void DoMountEnclosingVolumeFinish(GISharp.Lib.Gio.IAsyncResult result);
@@ -4744,6 +4752,230 @@ namespace GISharp.Lib.Gio
             numFiles = (ulong)numFiles_;
             System.GC.KeepAlive(file);
             System.GC.KeepAlive(result);
+        }
+
+        /// <summary>
+        /// Obtains a file or directory monitor for the given file,
+        /// depending on the type of the file.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @cancellable is not %NULL, then the operation can be cancelled by
+        /// triggering the cancellable object from another thread. If the operation
+        /// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+        /// </para>
+        /// </remarks>
+        /// <param name="file">
+        /// input #GFile
+        /// </param>
+        /// <param name="flags">
+        /// a set of #GFileMonitorFlags
+        /// </param>
+        /// <param name="cancellable">
+        /// optional #GCancellable object,
+        ///   %NULL to ignore
+        /// </param>
+        /// <param name="error">
+        /// return location for a #GError
+        /// </param>
+        /// <returns>
+        /// a #GFileMonitor for the given @file,
+        ///   or %NULL on error.
+        ///   Free the returned object with g_object_unref().
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("2.18")]
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileMonitor" type="GFileMonitor*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* g_file_monitor(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="FileMonitorFlags" type="GFileMonitorFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileMonitorFlags flags,
+        /* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+        /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+        /* direction:inout transfer-ownership:full */
+        GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+        static partial void CheckMonitorArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.Monitor(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.SinceAttribute("2.18")]
+        public static GISharp.Lib.Gio.FileMonitor Monitor(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        {
+            CheckMonitorArgs(file, flags, cancellable);
+            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gio.FileMonitorFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
+            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+            var ret_ = g_file_monitor(file_,flags_,cancellable_,&error_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            if (error_ is not null)
+            {
+                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                throw new GISharp.Lib.GLib.Error.Exception(error);
+            }
+
+            var ret = GISharp.Lib.Gio.FileMonitor.GetInstance<GISharp.Lib.Gio.FileMonitor>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
+            return ret;
+        }
+
+        /// <summary>
+        /// Obtains a directory monitor for the given file.
+        /// This may fail if directory monitoring is not supported.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @cancellable is not %NULL, then the operation can be cancelled by
+        /// triggering the cancellable object from another thread. If the operation
+        /// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+        /// </para>
+        /// <para>
+        /// It does not make sense for @flags to contain
+        /// %G_FILE_MONITOR_WATCH_HARD_LINKS, since hard links can not be made to
+        /// directories.  It is not possible to monitor all the files in a
+        /// directory for changes made via hard links; if you want to do this then
+        /// you must register individual watches with g_file_monitor().
+        /// </para>
+        /// </remarks>
+        /// <param name="file">
+        /// input #GFile
+        /// </param>
+        /// <param name="flags">
+        /// a set of #GFileMonitorFlags
+        /// </param>
+        /// <param name="cancellable">
+        /// optional #GCancellable object,
+        ///   %NULL to ignore
+        /// </param>
+        /// <param name="error">
+        /// return location for a #GError
+        /// </param>
+        /// <returns>
+        /// a #GFileMonitor for the given @file,
+        ///   or %NULL on error. Free the returned object with g_object_unref().
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileMonitor" type="GFileMonitor*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* g_file_monitor_directory(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="FileMonitorFlags" type="GFileMonitorFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileMonitorFlags flags,
+        /* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+        /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+        /* direction:inout transfer-ownership:full */
+        GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+        static partial void CheckMonitorDirectoryArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.MonitorDirectory(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        public static GISharp.Lib.Gio.FileMonitor MonitorDirectory(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        {
+            CheckMonitorDirectoryArgs(file, flags, cancellable);
+            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gio.FileMonitorFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
+            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+            var ret_ = g_file_monitor_directory(file_,flags_,cancellable_,&error_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            if (error_ is not null)
+            {
+                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                throw new GISharp.Lib.GLib.Error.Exception(error);
+            }
+
+            var ret = GISharp.Lib.Gio.FileMonitor.GetInstance<GISharp.Lib.Gio.FileMonitor>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
+            return ret;
+        }
+
+        /// <summary>
+        /// Obtains a file monitor for the given file. If no file notification
+        /// mechanism exists, then regular polling of the file is used.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// If @cancellable is not %NULL, then the operation can be cancelled by
+        /// triggering the cancellable object from another thread. If the operation
+        /// was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+        /// </para>
+        /// <para>
+        /// If @flags contains %G_FILE_MONITOR_WATCH_HARD_LINKS then the monitor
+        /// will also attempt to report changes made to the file via another
+        /// filename (ie, a hard link). Without this flag, you can only rely on
+        /// changes made through the filename contained in @file to be
+        /// reported. Using this flag may result in an increase in resource
+        /// usage, and may not have any effect depending on the #GFileMonitor
+        /// backend and/or filesystem type.
+        /// </para>
+        /// </remarks>
+        /// <param name="file">
+        /// input #GFile
+        /// </param>
+        /// <param name="flags">
+        /// a set of #GFileMonitorFlags
+        /// </param>
+        /// <param name="cancellable">
+        /// optional #GCancellable object,
+        ///   %NULL to ignore
+        /// </param>
+        /// <param name="error">
+        /// return location for a #GError
+        /// </param>
+        /// <returns>
+        /// a #GFileMonitor for the given @file,
+        ///   or %NULL on error.
+        ///   Free the returned object with g_object_unref().
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileMonitor" type="GFileMonitor*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.FileMonitor.UnmanagedStruct* g_file_monitor_file(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="FileMonitorFlags" type="GFileMonitorFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileMonitorFlags flags,
+        /* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+        /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+        /* direction:inout transfer-ownership:full */
+        GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+        static partial void CheckMonitorFileArgs(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.MonitorFile(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.FileMonitorFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        public static GISharp.Lib.Gio.FileMonitor MonitorFile(this GISharp.Lib.Gio.IFile file, GISharp.Lib.Gio.FileMonitorFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        {
+            CheckMonitorFileArgs(file, flags, cancellable);
+            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gio.FileMonitorFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
+            var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+            var ret_ = g_file_monitor_file(file_,flags_,cancellable_,&error_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            if (error_ is not null)
+            {
+                var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                throw new GISharp.Lib.GLib.Error.Exception(error);
+            }
+
+            var ret = GISharp.Lib.Gio.FileMonitor.GetInstance<GISharp.Lib.Gio.FileMonitor>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(file);
+            System.GC.KeepAlive(cancellable);
+            return ret;
         }
 
         /// <summary>

@@ -10829,6 +10829,109 @@ more information.</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
+      <virtual-method name="monitor_dir" invoker="monitor_directory" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoMonitorDir">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="5993">Obtains a directory monitor for the given file.
+This may fail if directory monitoring is not supported.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+
+It does not make sense for @flags to contain
+%G_FILE_MONITOR_WATCH_HARD_LINKS, since hard links can not be made to
+directories.  It is not possible to monitor all the files in a
+directory for changes made via hard links; if you want to do this then
+you must register individual watches with g_file_monitor().</doc>
+        <source-position filename="gio/gfile.h" line="478" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="6014">a #GFileMonitor for the given @file,
+  or %NULL on error. Free the returned object with g_object_unref().</doc>
+          <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5995">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5996">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5997">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5996">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5997">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="monitor_file" invoker="monitor_file" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoMonitorFile">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="6044">Obtains a file monitor for the given file. If no file notification
+mechanism exists, then regular polling of the file is used.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+
+If @flags contains %G_FILE_MONITOR_WATCH_HARD_LINKS then the monitor
+will also attempt to report changes made to the file via another
+filename (ie, a hard link). Without this flag, you can only rely on
+changes made through the filename contained in @file to be
+reported. Using this flag may result in an increase in resource
+usage, and may not have any effect depending on the #GFileMonitor
+backend and/or filesystem type.</doc>
+        <source-position filename="gio/gfile.h" line="482" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="6067">a #GFileMonitor for the given @file,
+  or %NULL on error.
+  Free the returned object with g_object_unref().</doc>
+          <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6046">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6047">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6048">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6047">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6048">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
       <virtual-method name="mount_enclosing_volume_finish" invoker="mount_enclosing_volume_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoMountEnclosingVolumeFinish">
         <doc xml:space="preserve" filename="gio/gfile.c" line="7798">Finishes a mount operation started by g_file_mount_enclosing_volume().</doc>
         <source-position filename="gio/gfile.h" line="474" />
@@ -15697,6 +15800,166 @@ more information.</doc>
           <parameter name="num_files" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="numFiles">
             <doc xml:space="preserve" filename="gio/gfile.c" line="9146">the number of non-directories encountered</doc>
             <type name="guint64" c:type="guint64*" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="monitor" c:identifier="g_file_monitor" version="2.18" throws="1" gs:dll-name="gio-2.0" gs:managed-name="Monitor" gs:extension-method="1">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="6099">Obtains a file or directory monitor for the given file,
+depending on the type of the file.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.</doc>
+        <source-position filename="gio/gfile.h" line="1197" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="6114">a #GFileMonitor for the given @file,
+  or %NULL on error.
+  Free the returned object with g_object_unref().</doc>
+          <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6101">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6102">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6103">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6101">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6102">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6103">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="monitor_directory" c:identifier="g_file_monitor_directory" throws="1" gs:dll-name="gio-2.0" gs:managed-name="MonitorDirectory" gs:extension-method="1">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="5993">Obtains a directory monitor for the given file.
+This may fail if directory monitoring is not supported.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+
+It does not make sense for @flags to contain
+%G_FILE_MONITOR_WATCH_HARD_LINKS, since hard links can not be made to
+directories.  It is not possible to monitor all the files in a
+directory for changes made via hard links; if you want to do this then
+you must register individual watches with g_file_monitor().</doc>
+        <source-position filename="gio/gfile.h" line="1187" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="6014">a #GFileMonitor for the given @file,
+  or %NULL on error. Free the returned object with g_object_unref().</doc>
+          <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5995">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5996">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5997">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5995">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5996">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="5997">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="monitor_file" c:identifier="g_file_monitor_file" throws="1" gs:dll-name="gio-2.0" gs:managed-name="MonitorFile" gs:extension-method="1">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="6044">Obtains a file monitor for the given file. If no file notification
+mechanism exists, then regular polling of the file is used.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned.
+
+If @flags contains %G_FILE_MONITOR_WATCH_HARD_LINKS then the monitor
+will also attempt to report changes made to the file via another
+filename (ie, a hard link). Without this flag, you can only rely on
+changes made through the filename contained in @file to be
+reported. Using this flag may result in an increase in resource
+usage, and may not have any effect depending on the #GFileMonitor
+backend and/or filesystem type.</doc>
+        <source-position filename="gio/gfile.h" line="1192" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="6067">a #GFileMonitor for the given @file,
+  or %NULL on error.
+  Free the returned object with g_object_unref().</doc>
+          <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6046">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6047">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6048">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6046">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6047">a set of #GFileMonitorFlags</doc>
+            <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6048">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </method>
@@ -24094,13 +24357,96 @@ by g_file_io_stream_query_info_async().</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="monitor_dir" introspectable="1" gs:managed-name="MonitorDir">
+      <field name="monitor_dir" gs:managed-name="MonitorDir">
         <doc xml:space="preserve" filename="gio/gfile.h" line="126">Creates a #GFileMonitor for the location.</doc>
-        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        <callback name="monitor_dir" throws="1" gs:dll-name="gio-2.0" gs:managed-name="MonitorDir">
+          <source-position filename="gio/gfile.h" line="478" />
+          <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6014">a #GFileMonitor for the given @file,
+  or %NULL on error. Free the returned object with g_object_unref().</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </return-value>
+          <parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="5995">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="5996">a set of #GFileMonitorFlags</doc>
+              <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="5997">optional #GCancellable object,
+  %NULL to ignore</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="5995">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="5996">a set of #GFileMonitorFlags</doc>
+              <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="5997">optional #GCancellable object,
+  %NULL to ignore</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
       </field>
-      <field name="monitor_file" introspectable="1" gs:managed-name="MonitorFile">
+      <field name="monitor_file" gs:managed-name="MonitorFile">
         <doc xml:space="preserve" filename="gio/gfile.h" line="127">Creates a #GFileMonitor for the location.</doc>
-        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        <callback name="monitor_file" throws="1" gs:dll-name="gio-2.0" gs:managed-name="MonitorFile">
+          <source-position filename="gio/gfile.h" line="482" />
+          <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="6067">a #GFileMonitor for the given @file,
+  or %NULL on error.
+  Free the returned object with g_object_unref().</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </return-value>
+          <parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="6046">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="6047">a set of #GFileMonitorFlags</doc>
+              <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="6048">optional #GCancellable object,
+  %NULL to ignore</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="6046">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="6047">a set of #GFileMonitorFlags</doc>
+              <type name="FileMonitorFlags" c:type="GFileMonitorFlags" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="6048">optional #GCancellable object,
+  %NULL to ignore</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
       </field>
       <field name="open_readwrite" gs:managed-name="OpenReadwrite">
         <doc xml:space="preserve" filename="gio/gfile.h" line="128">Open file read/write. Since 2.22.</doc>
@@ -27836,6 +28182,405 @@ result.  Always check the async result to get the final value.</doc>
         </parameter>
       </gs:managed-parameters>
     </callback>
+    <class name="FileMonitor" c:symbol-prefix="file_monitor" c:type="GFileMonitor" parent="GObject.Object" abstract="1" glib:type-name="GFileMonitor" glib:get-type="g_file_monitor_get_type" glib:type-struct="FileMonitorClass" gs:managed-name="FileMonitor">
+      <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="34">Monitors a file or directory for changes.
+
+To obtain a `GFileMonitor` for a file or directory, use
+[method@Gio.File.monitor], [method@Gio.File.monitor_file], or
+[method@Gio.File.monitor_directory].
+
+To get informed about changes to the file or directory you are
+monitoring, connect to the [signal@Gio.FileMonitor::changed] signal. The
+signal will be emitted in the thread-default main context (see
+[method@GLib.MainContext.push_thread_default]) of the thread that the monitor
+was created in (though if the global default main context is blocked, this
+may cause notifications to be blocked even if the thread-default
+context is still running).</doc>
+      <source-position filename="gio/gfilemonitor.h" line="72" />
+      <virtual-method name="cancel" invoker="cancel" gs:dll-name="gio-2.0" gs:managed-name="DoCancel">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="237">Cancels a file monitor.</doc>
+        <source-position filename="gio/gfilemonitor.h" line="63" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="243">always %TRUE</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="239">a #GFileMonitor.</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </virtual-method>
+      <virtual-method name="changed" gs:dll-name="gio-2.0" gs:managed-name="DoChanged">
+        <source-position filename="gio/gfilemonitor.h" line="57" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="other_file" transfer-ownership="none" nullable="1" gs:managed-name="otherFile" direction="in">
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+            <type name="FileMonitorEvent" c:type="GFileMonitorEvent" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="other_file" transfer-ownership="none" nullable="1" gs:managed-name="otherFile" direction="in">
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+            <type name="FileMonitorEvent" c:type="GFileMonitorEvent" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <method name="cancel" c:identifier="g_file_monitor_cancel" gs:dll-name="gio-2.0" gs:managed-name="Cancel">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="237">Cancels a file monitor.</doc>
+        <source-position filename="gio/gfilemonitor.h" line="78" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="243">always %TRUE</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="239">a #GFileMonitor.</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="emit_event" c:identifier="g_file_monitor_emit_event" gs:dll-name="gio-2.0" gs:managed-name="EmitEvent">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="279">Emits the #GFileMonitor::changed signal if a change
+has taken place. Should be called from file monitor
+implementations only.
+
+Implementations are responsible to call this method from the
+thread-default main context (see [method@GLib.MainContext.push_thread_default])
+of the thread that the monitor was created in.</doc>
+        <source-position filename="gio/gfilemonitor.h" line="88" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="281">a #GFileMonitor.</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="282">a #GFile.</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="other_file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="otherFile" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="283">a #GFile, or %NULL.</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="284">a set of #GFileMonitorEvent flags.</doc>
+            <type name="FileMonitorEvent" c:type="GFileMonitorEvent" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="282">a #GFile.</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="other_file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="otherFile" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="283">a #GFile, or %NULL.</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="284">a set of #GFileMonitorEvent flags.</doc>
+            <type name="FileMonitorEvent" c:type="GFileMonitorEvent" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="is_cancelled" glib:get-property="cancelled" gs:dll-name="gio-2.0" gs:managed-name="IsCancelled" gs:gobject-property="cancelled">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="221">Returns whether the monitor is canceled.</doc>
+        <source-position filename="gio/gfilemonitor.h" line="80" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="227">%TRUE if monitor is canceled. %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="223">a #GFileMonitor</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="is_cancelled" c:identifier="g_file_monitor_is_cancelled" glib:get-property="cancelled" gs:dll-name="gio-2.0" gs:managed-name="GetIsCancelled" gs:property-getter-for="IsCancelled" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="221">Returns whether the monitor is canceled.</doc>
+        <source-position filename="gio/gfilemonitor.h" line="80" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="227">%TRUE if monitor is canceled. %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="223">a #GFileMonitor</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="set_rate_limit" c:identifier="g_file_monitor_set_rate_limit" glib:set-property="rate-limit" gs:dll-name="gio-2.0" gs:managed-name="SetRateLimit">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="263">Sets the rate limit to which the @monitor will report
+consecutive change events to the same file.</doc>
+        <source-position filename="gio/gfilemonitor.h" line="82" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="265">a #GFileMonitor.</doc>
+            <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="limit_msecs" transfer-ownership="none" gs:managed-name="limitMsecs" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="266">a non-negative integer with the limit in milliseconds
+    to poll for changes</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="limit_msecs" transfer-ownership="none" gs:managed-name="limitMsecs" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="266">a non-negative integer with the limit in milliseconds
+    to poll for changes</doc>
+            <type name="gint" c:type="gint" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="cancelled" transfer-ownership="none" getter="is_cancelled" default-value="FALSE" gs:managed-name="Cancelled" gs:merged="1">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="209">Whether the monitor has been cancelled.</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </property>
+      <property name="rate-limit" writable="1" transfer-ownership="none" setter="set_rate_limit" default-value="800" gs:managed-name="RateLimit">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="199">The limit of the monitor to watch for changes, in milliseconds.</doc>
+        <type name="gint" c:type="gint" />
+      </property>
+      <field name="parent_instance" gs:managed-name="ParentInstance">
+        <type name="GObject.Object" c:type="GObject" />
+      </field>
+      <field name="priv" readable="0" private="1" gs:managed-name="Priv">
+        <type name="FileMonitorPrivate" c:type="GFileMonitorPrivate*" gs:is-pointer="1" />
+      </field>
+      <glib:signal name="changed" when="last" gs:dll-name="gio-2.0" gs:managed-name="ChangedSignal">
+        <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="151">Emitted when @file has been changed.
+
+If using %G_FILE_MONITOR_WATCH_MOVES on a directory monitor, and
+the information is available (and if supported by the backend),
+@event_type may be %G_FILE_MONITOR_EVENT_RENAMED,
+%G_FILE_MONITOR_EVENT_MOVED_IN or %G_FILE_MONITOR_EVENT_MOVED_OUT.
+
+In all cases @file will be a child of the monitored directory.  For
+renames, @file will be the old name and @other_file is the new
+name.  For "moved in" events, @file is the name of the file that
+appeared and @other_file is the old name that it was moved from (in
+another directory).  For "moved out" events, @file is the name of
+the file that used to be in this directory and @other_file is the
+name of the file at its new location.
+
+It makes sense to treat %G_FILE_MONITOR_EVENT_MOVED_IN as
+equivalent to %G_FILE_MONITOR_EVENT_CREATED and
+%G_FILE_MONITOR_EVENT_MOVED_OUT as equivalent to
+%G_FILE_MONITOR_EVENT_DELETED, with extra information.
+%G_FILE_MONITOR_EVENT_RENAMED is equivalent to a delete/create
+pair.  This is exactly how the events will be reported in the case
+that the %G_FILE_MONITOR_WATCH_MOVES flag is not in use.
+
+If using the deprecated flag %G_FILE_MONITOR_SEND_MOVED flag and @event_type is
+%G_FILE_MONITOR_EVENT_MOVED, @file will be set to a #GFile containing the
+old path, and @other_file will be set to a #GFile containing the new path.
+
+In all the other cases, @other_file will be set to #NULL.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file_monitor" transfer-ownership="none" gs:managed-name="fileMonitor" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="FileMonitor" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="154">a #GFile.</doc>
+            <type name="File" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="other_file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="otherFile" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="155">a #GFile or #NULL.</doc>
+            <type name="File" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="156">a #GFileMonitorEvent.</doc>
+            <type name="FileMonitorEvent" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="3" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file_monitor" transfer-ownership="none" gs:managed-name="fileMonitor" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="FileMonitor" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="154">a #GFile.</doc>
+            <type name="File" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="other_file" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="otherFile" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="155">a #GFile or #NULL.</doc>
+            <type name="File" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="156">a #GFileMonitorEvent.</doc>
+            <type name="FileMonitorEvent" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_file_monitor_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="FileMonitorClass" c:type="GFileMonitorClass" glib:is-gtype-struct-for="FileMonitor" gs:managed-name="FileMonitorClass">
+      <source-position filename="gio/gfilemonitor.h" line="72" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="GObject.ObjectClass" c:type="GObjectClass" />
+      </field>
+      <field name="changed" gs:managed-name="Changed">
+        <callback name="changed" gs:dll-name="gio-2.0" gs:managed-name="Changed">
+          <source-position filename="gio/gfilemonitor.h" line="57" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+            <type name="none" c:type="void" />
+          </return-value>
+          <parameters>
+            <parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+              <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="other_file" transfer-ownership="none" nullable="1" gs:managed-name="otherFile" direction="in">
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+              <type name="FileMonitorEvent" c:type="GFileMonitorEvent" />
+            </parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+              <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="other_file" transfer-ownership="none" nullable="1" gs:managed-name="otherFile" direction="in">
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="event_type" transfer-ownership="none" gs:managed-name="eventType" direction="in">
+              <type name="FileMonitorEvent" c:type="GFileMonitorEvent" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="cancel" gs:managed-name="Cancel">
+        <callback name="cancel" gs:dll-name="gio-2.0" gs:managed-name="Cancel">
+          <source-position filename="gio/gfilemonitor.h" line="63" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="243">always %TRUE</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </return-value>
+          <parameters>
+            <parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+              <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="239">a #GFileMonitor.</doc>
+              <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+            </parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="monitor" transfer-ownership="none" gs:managed-name="monitor" direction="in">
+              <doc xml:space="preserve" filename="gio/gfilemonitor.c" line="239">a #GFileMonitor.</doc>
+              <type name="FileMonitor" c:type="GFileMonitor*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="_g_reserved1" introspectable="1" gs:managed-name="GReserved1">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved2" introspectable="1" gs:managed-name="GReserved2">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved3" introspectable="1" gs:managed-name="GReserved3">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved4" introspectable="1" gs:managed-name="GReserved4">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved5" introspectable="1" gs:managed-name="GReserved5">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+    </record>
+    <enumeration name="FileMonitorEvent" glib:type-name="GFileMonitorEvent" glib:get-type="g_file_monitor_event_get_type" c:type="GFileMonitorEvent" gs:managed-name="FileMonitorEvent">
+      <doc xml:space="preserve" filename="gio/gioenums.h" line="413">Specifies what type of event a monitor event is.</doc>
+      <member name="changed" value="0" c:identifier="G_FILE_MONITOR_EVENT_CHANGED" glib:nick="changed" glib:name="G_FILE_MONITOR_EVENT_CHANGED" gs:managed-name="Changed">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="415">a file changed.</doc>
+      </member>
+      <member name="changes_done_hint" value="1" c:identifier="G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT" glib:nick="changes-done-hint" glib:name="G_FILE_MONITOR_EVENT_CHANGES_DONE_HINT" gs:managed-name="ChangesDoneHint">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="416">a hint that this was probably the last change in a set of changes.</doc>
+      </member>
+      <member name="deleted" value="2" c:identifier="G_FILE_MONITOR_EVENT_DELETED" glib:nick="deleted" glib:name="G_FILE_MONITOR_EVENT_DELETED" gs:managed-name="Deleted">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="417">a file was deleted.</doc>
+      </member>
+      <member name="created" value="3" c:identifier="G_FILE_MONITOR_EVENT_CREATED" glib:nick="created" glib:name="G_FILE_MONITOR_EVENT_CREATED" gs:managed-name="Created">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="418">a file was created.</doc>
+      </member>
+      <member name="attribute_changed" value="4" c:identifier="G_FILE_MONITOR_EVENT_ATTRIBUTE_CHANGED" glib:nick="attribute-changed" glib:name="G_FILE_MONITOR_EVENT_ATTRIBUTE_CHANGED" gs:managed-name="AttributeChanged">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="419">a file attribute was changed.</doc>
+      </member>
+      <member name="pre_unmount" value="5" c:identifier="G_FILE_MONITOR_EVENT_PRE_UNMOUNT" glib:nick="pre-unmount" glib:name="G_FILE_MONITOR_EVENT_PRE_UNMOUNT" gs:managed-name="PreUnmount">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="420">the file location will soon be unmounted.</doc>
+      </member>
+      <member name="unmounted" value="6" c:identifier="G_FILE_MONITOR_EVENT_UNMOUNTED" glib:nick="unmounted" glib:name="G_FILE_MONITOR_EVENT_UNMOUNTED" gs:managed-name="Unmounted">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="421">the file location was unmounted.</doc>
+      </member>
+      <member name="moved" value="7" c:identifier="G_FILE_MONITOR_EVENT_MOVED" glib:nick="moved" glib:name="G_FILE_MONITOR_EVENT_MOVED" gs:managed-name="Moved">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="422">the file was moved -- only sent if the
+  (deprecated) %G_FILE_MONITOR_SEND_MOVED flag is set</doc>
+      </member>
+      <member name="renamed" value="8" c:identifier="G_FILE_MONITOR_EVENT_RENAMED" glib:nick="renamed" glib:name="G_FILE_MONITOR_EVENT_RENAMED" version="2.46" gs:managed-name="Renamed">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="424">the file was renamed within the
+  current directory -- only sent if the %G_FILE_MONITOR_WATCH_MOVES
+  flag is set.</doc>
+      </member>
+      <member name="moved_in" value="9" c:identifier="G_FILE_MONITOR_EVENT_MOVED_IN" glib:nick="moved-in" glib:name="G_FILE_MONITOR_EVENT_MOVED_IN" version="2.46" gs:managed-name="MovedIn">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="427">the file was moved into the
+  monitored directory from another location -- only sent if the
+  %G_FILE_MONITOR_WATCH_MOVES flag is set.</doc>
+      </member>
+      <member name="moved_out" value="10" c:identifier="G_FILE_MONITOR_EVENT_MOVED_OUT" glib:nick="moved-out" glib:name="G_FILE_MONITOR_EVENT_MOVED_OUT" version="2.46" gs:managed-name="MovedOut">
+        <doc xml:space="preserve" filename="gio/gioenums.h" line="430">the file was moved out of the
+  monitored directory to another location -- only sent if the
+  %G_FILE_MONITOR_WATCH_MOVES flag is set.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_file_monitor_event_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
     <bitfield name="FileMonitorFlags" glib:type-name="GFileMonitorFlags" glib:get-type="g_file_monitor_flags_get_type" c:type="GFileMonitorFlags" gs:managed-name="FileMonitorFlags">
       <doc xml:space="preserve" filename="gio/gioenums.h" line="334">Flags used to set what a #GFileMonitor will watch for.</doc>
       <member name="none" value="0" c:identifier="G_FILE_MONITOR_NONE" glib:nick="none" glib:name="G_FILE_MONITOR_NONE" gs:managed-name="None">
