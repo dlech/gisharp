@@ -1,0 +1,15 @@
+### ContentType ###
+
+# the functions for content types, e.g. g_content_type_get_description() is
+# ContentType.GetDescription()
+- !add-element
+  xml: <gs:static-class name='ContentType' />
+  xpath: gi:repository/gi:namespace
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:function[starts-with(@name,'content_type_') or @name='content_types_get_registered']
+  new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='ContentType']
+- !change-attribute
+  name: name
+  regex: content_types?_(.*)
+  replace: $1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='ContentType']/gi:function
