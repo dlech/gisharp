@@ -71,23 +71,6 @@ public static class Program
     }
 }
 
-public static class ErrorReporting
-{
-    public static int RunReportingErrors(GISharp.Lib.Gio.Application app, string[] args)
-    {
-        try
-        {
-            return app.Run(args);
-        }
-        catch (UnhandledException ex)
-        {
-            // (ex.InnerException is the exception of the override or handler)
-            Console.Error.WriteLine(ex.InnerException);
-            return 1;
-        }
-    }
-}
-
 public static class Background
 {
     // the application runs at least until this is done

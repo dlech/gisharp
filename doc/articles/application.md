@@ -135,40 +135,49 @@ in any case.
 ## Exceptions in overrides and signal handlers
 
 GLib calls an override or a signal handler from C, which an exception
-can't unwind. GISharp catches it there and keeps it for the thread; the
-next call of the bindings on that thread that returns from C throws it,
-as a `GISharp.Runtime.UnhandledException` whose `InnerException` is the
-exception. That call is often not where the exception happened:
+can't unwind. GISharp catches it there and passes it on to the managed code
+that is waiting:
 
-- When nothing else runs, it is `Run()`: for example an exception of
-  `DoActivate()` comes out of `Run()` once the application stops.
-- Otherwise it is whichever binding call comes next on the thread, e.g.
-  `Quit()` in a later callback. If that callback doesn't catch it, the
-  exception goes on to the next one.
-- An exception after an `await` in an async method that the main loop
-  resumes (an `async void` handler, for example) is kept the same way. If
-  no binding call comes before, it comes out of `Run()` when the
-  application stops, which a held application (`Hold()`) doesn't.
+- If the callback was called because of a call of yours, that call throws
+  it: for example `Emit()`, or a method that runs a filter function.
+- Otherwise the main loop called it, for example for a click, a timeout, or
+  the code after an `await` in an `async void` handler. The application
+  stops, and `Run()` throws it at once.
 
-An exception that leaves `Main()` ends the process. Catch exceptions in
-handlers where you can handle them; to report the rest, catch them around
-`Run()`:
+Either throws a `GISharp.Runtime.UnhandledException` whose `InnerException`
+is the exception, with its stack trace. If several callbacks of the call
+threw, it is an `AggregateException`. Since an exception that leaves
+`Main()` ends the process, an exception that nothing catches in a handler
+ends an application with a full report, as in any other .NET program.
+
+To log such exceptions, or to go on after some of them, handle
+`MainLoop.UnhandledException`. It is raised before the loop stops, and the
+application goes on if a handler sets `Handled`:
 
 ```csharp
+using System;
+using GISharp.Lib.GLib;
+
 public static class ErrorReporting
 {
-    public static int RunReportingErrors(GISharp.Lib.Gio.Application app, string[] args)
+    // call it once, before Run()
+    public static void Start() => MainLoop.UnhandledException += OnUnhandledException;
+
+    public static void OnUnhandledException(object? sender, MainLoopUnhandledExceptionEventArgs e)
     {
-        try
-        {
-            return app.Run(args);
-        }
-        catch (UnhandledException ex)
-        {
-            // (ex.InnerException is the exception of the override or handler)
-            Console.Error.WriteLine(ex.InnerException);
-            return 1;
-        }
+        Console.Error.WriteLine(e.Exception);
+        // go on after errors that the application can live with
+        e.Handled = e.Exception is System.IO.IOException;
     }
 }
 ```
+
+- After `Handled`, the handler that threw isn't resumed: what it hadn't done
+  yet isn't done. A timeout is called again after its next interval; an idle
+  function, or that of another source, counts as having returned `false`.
+- An exception that the handler of the event throws stops the application
+  too; `Run()` then throws both.
+- After `Run()` threw, the application can't be run again (a `MainLoop` can).
+- The event isn't raised for an exception that a call of yours throws, nor
+  for a `Task` that nobody awaits (that is
+  `TaskScheduler.UnobservedTaskException`, as anywhere in .NET).

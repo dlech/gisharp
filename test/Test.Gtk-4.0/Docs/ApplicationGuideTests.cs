@@ -153,25 +153,36 @@ public class ApplicationGuideTests
     }
 
     [Test]
-    public void TestRunReportingErrors()
+    public void TestErrorReporting([Values] bool isHandled)
     {
-        // (the exception of DoActivate() comes out of Run(), as the inner
-        // exception)
-        using var app = new FailingApplication { Flags = ApplicationFlags.NonUnique };
         var error = Console.Error;
         using var writer = new StringWriter();
         Console.SetError(writer);
+        ErrorReporting.Start();
         try
         {
-            Assert.That(ErrorReporting.RunReportingErrors(app, []), Is.EqualTo(1));
+            using var app = new GISharp.Lib.Gio.Application(null, ApplicationFlags.NonUnique);
+            app.ActivateSignal += _ =>
+                throw (isHandled ? new IOException("a") : new InvalidOperationException("a"));
+            if (isHandled)
+            {
+                Assert.That(app.Run(), Is.Zero);
+            }
+            else
+            {
+                Assert.Throws<UnhandledException>(() => app.Run());
+            }
         }
         finally
         {
+            MainLoop.UnhandledException -= ErrorReporting.OnUnhandledException;
             Console.SetError(error);
         }
         Assert.That(
             writer.ToString(),
-            Does.StartWith("System.InvalidOperationException: from DoActivate")
+            Does.StartWith(
+                isHandled ? "System.IO.IOException: a" : "System.InvalidOperationException: a"
+            )
         );
     }
 }
