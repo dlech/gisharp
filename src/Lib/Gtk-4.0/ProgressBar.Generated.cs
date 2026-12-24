@@ -17,6 +17,10 @@ namespace GISharp.Lib.Gtk
         {
         }
 
+        /// <include file="ProgressBar.xmldoc" path="declaration/member[@name='ProgressBar.Ellipsize']/*" />
+        [GISharp.Runtime.GPropertyAttribute("ellipsize")]
+        public GISharp.Lib.Pango.EllipsizeMode Ellipsize { get => GetEllipsize(); set => SetEllipsize(value); }
+
         /// <include file="ProgressBar.xmldoc" path="declaration/member[@name='ProgressBar.Fraction']/*" />
         [GISharp.Runtime.GPropertyAttribute("fraction")]
         public double Fraction { get => GetFraction(); set => SetFraction(value); }
@@ -53,6 +57,27 @@ namespace GISharp.Lib.Gtk
         public new struct ConstructProperties
         {
             GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The preferred place to ellipsize the string.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The text will be ellipsized if the progress bar does not have enough room
+            /// to display the entire string, specified as a `PangoEllipsizeMode`.
+            /// </para>
+            /// <para>
+            /// Note that setting this property to a value other than
+            /// %PANGO_ELLIPSIZE_NONE has the side-effect that the progress bar requests
+            /// only enough space to display the ellipsis ("..."). Another means to set a
+            /// progress bar's width is <see cref="Widget.SetSizeRequest(int,int)"/>.
+            /// </para>
+            /// <para>
+            /// The default value is %PANGO_ELLIPSIZE_NONE.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("ellipsize")]
+            public GISharp.Lib.Pango.EllipsizeMode Ellipsize { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ellipsize", value); }
 
             /// <summary>
             /// The fraction of total work that has been completed.
@@ -516,6 +541,40 @@ namespace GISharp.Lib.Gtk
         private static extern GISharp.Runtime.GType gtk_progress_bar_get_type();
 
         /// <summary>
+        /// Returns the ellipsizing position of the progress bar.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [method@Gtk.ProgressBar.set_ellipsize].
+        /// </para>
+        /// </remarks>
+        /// <param name="pbar">
+        /// a `GtkProgressBar`
+        /// </param>
+        /// <returns>
+        /// `PangoEllipsizeMode`
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Pango.EllipsizeMode" type="PangoEllipsizeMode" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Pango.EllipsizeMode gtk_progress_bar_get_ellipsize(
+        /* <type name="ProgressBar" type="GtkProgressBar*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ProgressBar.UnmanagedStruct* pbar);
+        partial void CheckGetEllipsizeArgs();
+
+        private GISharp.Lib.Pango.EllipsizeMode GetEllipsize()
+        {
+            CheckGetEllipsizeArgs();
+            var pbar_ = (GISharp.Lib.Gtk.ProgressBar.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_progress_bar_get_ellipsize(pbar_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (GISharp.Lib.Pango.EllipsizeMode)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Returns the current fraction of the task that’s been completed.
         /// </summary>
         /// <param name="pbar">
@@ -705,6 +764,43 @@ namespace GISharp.Lib.Gtk
             CheckPulseArgs();
             var pbar_ = (GISharp.Lib.Gtk.ProgressBar.UnmanagedStruct*)UnsafeHandle;
             gtk_progress_bar_pulse(pbar_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the mode used to ellipsize the text.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The text is ellipsized if there is not enough space
+        /// to render the entire string.
+        /// </para>
+        /// </remarks>
+        /// <param name="pbar">
+        /// a `GtkProgressBar`
+        /// </param>
+        /// <param name="mode">
+        /// a `PangoEllipsizeMode`
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_progress_bar_set_ellipsize(
+        /* <type name="ProgressBar" type="GtkProgressBar*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ProgressBar.UnmanagedStruct* pbar,
+        /* <type name="Pango.EllipsizeMode" type="PangoEllipsizeMode" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Pango.EllipsizeMode mode);
+        partial void CheckSetEllipsizeArgs(GISharp.Lib.Pango.EllipsizeMode mode);
+
+        private void SetEllipsize(GISharp.Lib.Pango.EllipsizeMode mode)
+        {
+            CheckSetEllipsizeArgs(mode);
+            var pbar_ = (GISharp.Lib.Gtk.ProgressBar.UnmanagedStruct*)UnsafeHandle;
+            var mode_ = (GISharp.Lib.Pango.EllipsizeMode)mode;
+            gtk_progress_bar_set_ellipsize(pbar_, mode_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

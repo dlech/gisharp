@@ -20,6 +20,10 @@ namespace GISharp.Lib.Gtk
         /// <include file="Label.xmldoc" path="declaration/member[@name='Label.CurrentUri']/*" />
         public string? CurrentUri { get => GetCurrentUri(); }
 
+        /// <include file="Label.xmldoc" path="declaration/member[@name='Label.Ellipsize']/*" />
+        [GISharp.Runtime.GPropertyAttribute("ellipsize")]
+        public GISharp.Lib.Pango.EllipsizeMode Ellipsize { get => GetEllipsize(); set => SetEllipsize(value); }
+
         /// <include file="Label.xmldoc" path="declaration/member[@name='Label.ExtraMenu']/*" />
         [GISharp.Runtime.GPropertyAttribute("extra-menu")]
         public GISharp.Lib.Gio.MenuModel? ExtraMenu { get => GetExtraMenu(); set => SetExtraMenu(value); }
@@ -75,6 +79,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("wrap")]
         public bool Wrap { get => GetWrap(); set => SetWrap(value); }
 
+        /// <include file="Label.xmldoc" path="declaration/member[@name='Label.WrapMode']/*" />
+        [GISharp.Runtime.GPropertyAttribute("wrap-mode")]
+        public GISharp.Lib.Pango.WrapMode WrapMode { get => GetWrapMode(); set => SetWrapMode(value); }
+
         /// <include file="Label.xmldoc" path="declaration/member[@name='Label.Xalign']/*" />
         [GISharp.Runtime.GPropertyAttribute("xalign")]
         public float Xalign { get => GetXalign(); set => SetXalign(value); }
@@ -99,6 +107,29 @@ namespace GISharp.Lib.Gtk
         public new struct ConstructProperties
         {
             GISharp.Lib.GObject.Object.PropertyValues? values;
+
+            /// <summary>
+            /// The preferred place to ellipsize the string, if the label does
+            /// not have enough room to display the entire string.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// Note that setting this property to a value other than
+            /// [enum.Pango.EllipsizeMode.none] has the side-effect that the label requests
+            /// only enough space to display the ellipsis "...". In particular, this
+            /// means that ellipsizing labels do not work well in notebook tabs, unless
+            /// the <see cref="NotebookPage.TabExpand"/> child property is set to true.
+            /// </para>
+            /// <para>
+            /// Other ways to set a label's width are <see cref="Widget.SetSizeRequest(int,int)"/>
+            /// and <see cref="Label.WidthChars"/>.
+            /// </para>
+            /// <para>
+            /// The default value is %PANGO_ELLIPSIZE_NONE.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("ellipsize")]
+            public GISharp.Lib.Pango.EllipsizeMode Ellipsize { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ellipsize", value); }
 
             /// <summary>
             /// A menu model whose contents will be appended to the context menu.
@@ -254,6 +285,26 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("wrap")]
             public bool Wrap { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "wrap", value); }
+
+            /// <summary>
+            /// Controls how the line wrapping is done.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// This only affects the formatting if line wrapping is on (see the
+            /// <see cref="Label.Wrap"/> property). The default is <see cref="Pango.WrapMode.Word"/>,
+            /// which means wrap on word boundaries.
+            /// </para>
+            /// <para>
+            /// For sizing behavior, also consider the <c>Gtk.Label:natural-wrap-mode</c>
+            /// property.
+            /// </para>
+            /// <para>
+            /// The default value is %PANGO_WRAP_WORD.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("wrap-mode")]
+            public GISharp.Lib.Pango.WrapMode WrapMode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "wrap-mode", value); }
 
             /// <summary>
             /// The horizontal alignment of the label text inside its size allocation.
@@ -935,6 +986,40 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns the ellipsization mode of the label.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [method@Gtk.Label.set_ellipsize].
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a label
+        /// </param>
+        /// <returns>
+        /// the ellipsization mode
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Pango.EllipsizeMode" type="PangoEllipsizeMode" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Pango.EllipsizeMode gtk_label_get_ellipsize(
+        /* <type name="Label" type="GtkLabel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Label.UnmanagedStruct* self);
+        partial void CheckGetEllipsizeArgs();
+
+        private GISharp.Lib.Pango.EllipsizeMode GetEllipsize()
+        {
+            CheckGetEllipsizeArgs();
+            var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_label_get_ellipsize(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (GISharp.Lib.Pango.EllipsizeMode)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Gets the extra menu model of the label.
         /// </summary>
         /// <remarks>
@@ -1509,6 +1594,40 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Returns line wrap mode used by the label.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// See [method@Gtk.Label.set_wrap_mode].
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a label
+        /// </param>
+        /// <returns>
+        /// the line wrap mode
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Pango.WrapMode" type="PangoWrapMode" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern GISharp.Lib.Pango.WrapMode gtk_label_get_wrap_mode(
+        /* <type name="Label" type="GtkLabel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Label.UnmanagedStruct* self);
+        partial void CheckGetWrapModeArgs();
+
+        private GISharp.Lib.Pango.WrapMode GetWrapMode()
+        {
+            CheckGetWrapModeArgs();
+            var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_label_get_wrap_mode(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (GISharp.Lib.Pango.WrapMode)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Gets the `xalign` of the label.
         /// </summary>
         /// <remarks>
@@ -1618,6 +1737,43 @@ namespace GISharp.Lib.Gtk
             var startOffset_ = (int)startOffset;
             var endOffset_ = (int)endOffset;
             gtk_label_select_region(self_, startOffset_, endOffset_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets the mode used to ellipsize the text.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The text will be ellipsized if there is not
+        /// enough space to render the entire string.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a label
+        /// </param>
+        /// <param name="mode">
+        /// the ellipsization mode
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_label_set_ellipsize(
+        /* <type name="Label" type="GtkLabel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Label.UnmanagedStruct* self,
+        /* <type name="Pango.EllipsizeMode" type="PangoEllipsizeMode" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Pango.EllipsizeMode mode);
+        partial void CheckSetEllipsizeArgs(GISharp.Lib.Pango.EllipsizeMode mode);
+
+        private void SetEllipsize(GISharp.Lib.Pango.EllipsizeMode mode)
+        {
+            CheckSetEllipsizeArgs(mode);
+            var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
+            var mode_ = (GISharp.Lib.Pango.EllipsizeMode)mode;
+            gtk_label_set_ellipsize(self_, mode_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
@@ -2302,6 +2458,51 @@ namespace GISharp.Lib.Gtk
             var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
             var wrap_ = GISharp.Runtime.BooleanExtensions.ToBoolean(wrap);
             gtk_label_set_wrap(self_, wrap_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Controls how line wrapping is done.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// This only affects the label if line wrapping is on. (See
+        /// [method@Gtk.Label.set_wrap])
+        /// </para>
+        /// <para>
+        /// The default is [enum@Pango.WrapMode.word], which means
+        /// wrap on word boundaries.
+        /// </para>
+        /// <para>
+        /// For sizing behavior, also consider the
+        /// [property@Gtk.Label:natural-wrap-mode] property.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// a label
+        /// </param>
+        /// <param name="wrapMode">
+        /// the line wrapping mode
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_label_set_wrap_mode(
+        /* <type name="Label" type="GtkLabel*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Label.UnmanagedStruct* self,
+        /* <type name="Pango.WrapMode" type="PangoWrapMode" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Pango.WrapMode wrapMode);
+        partial void CheckSetWrapModeArgs(GISharp.Lib.Pango.WrapMode wrapMode);
+
+        private void SetWrapMode(GISharp.Lib.Pango.WrapMode wrapMode)
+        {
+            CheckSetWrapModeArgs(wrapMode);
+            var self_ = (GISharp.Lib.Gtk.Label.UnmanagedStruct*)UnsafeHandle;
+            var wrapMode_ = (GISharp.Lib.Pango.WrapMode)wrapMode;
+            gtk_label_set_wrap_mode(self_, wrapMode_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

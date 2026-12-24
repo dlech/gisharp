@@ -1,0 +1,43 @@
+<declaration>
+
+<member name='WrapMode.Word'>
+<summary>
+wrap lines at word boundaries.
+</summary>
+</member>
+
+<member name='WrapMode.Char'>
+<summary>
+wrap lines at character boundaries.
+</summary>
+</member>
+
+<member name='WrapMode.WordChar'>
+<summary>
+wrap lines at word boundaries, but fall back to
+  character boundaries if there is not enough space for a full word.
+</summary>
+</member>
+
+<member name='WrapMode.None'>
+<summary>
+do not wrap.
+</summary>
+</member>
+
+<member name='WrapMode'>
+<summary>
+`PangoWrapMode` describes how to wrap the lines of a `PangoLayout`
+to the desired width.
+</summary>
+<remarks>
+<para>
+For <c>pangoWrapWord</c>, Pango uses break opportunities that are determined
+by the Unicode line breaking algorithm. For <c>pangoWrapChar</c>, Pango allows
+breaking at grapheme boundaries that are determined by the Unicode text
+segmentation algorithm.
+</para>
+</remarks>
+</member>
+
+</declaration>

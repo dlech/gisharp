@@ -1305,6 +1305,7 @@ public class CellRendererText : CellRenderer
     public bool BackgroundSet { get; set; }
     public bool Editable { get; set; }
     public bool EditableSet { get; set; }
+    public Pango.EllipsizeMode Ellipsize { get; set; }
     public bool EllipsizeSet { get; set; }
     public string? Family { get; set; }
     public bool FamilySet { get; set; }
@@ -1339,6 +1340,7 @@ public class CellRendererText : CellRenderer
     public int Weight { get; set; }
     public bool WeightSet { get; set; }
     public int WidthChars { get; set; }
+    public Pango.WrapMode WrapMode { get; set; }
     public int WrapWidth { get; set; }
     public event CellRendererText.EditedSignalHandler EditedSignal
     protected internal virtual void DoEdited(string path, string newText)
@@ -1355,6 +1357,7 @@ public class CellRendererText : CellRenderer
         public bool CellBackgroundSet { init; }
         public bool Editable { init; }
         public bool EditableSet { init; }
+        public Pango.EllipsizeMode Ellipsize { init; }
         public bool EllipsizeSet { init; }
         public string? Family { init; }
         public bool FamilySet { init; }
@@ -1396,6 +1399,7 @@ public class CellRendererText : CellRenderer
         public bool WeightSet { init; }
         public int Width { init; }
         public int WidthChars { init; }
+        public Pango.WrapMode WrapMode { init; }
         public int WrapWidth { init; }
         public float Xalign { init; }
         public uint Xpad { init; }
@@ -4609,6 +4613,7 @@ public sealed class Label : Widget, IAccessibleHypertext, IAccessibleText
     public Label(Label.ConstructProperties properties)
     public Label(string? str)
     public string? CurrentUri { get; }
+    public Pango.EllipsizeMode Ellipsize { get; set; }
     public Gio.MenuModel? ExtraMenu { get; set; }
     public Justification Justify { get; set; }
     public string LabelText { get; set; }
@@ -4623,6 +4628,7 @@ public sealed class Label : Widget, IAccessibleHypertext, IAccessibleText
     public bool UseUnderline { get; set; }
     public int WidthChars { get; set; }
     public bool Wrap { get; set; }
+    public Pango.WrapMode WrapMode { get; set; }
     public float Xalign { get; set; }
     public float Yalign { get; set; }
     public event Label.ActivateCurrentLinkSignalHandler ActivateCurrentLinkSignal
@@ -4648,6 +4654,7 @@ public sealed class Label : Widget, IAccessibleHypertext, IAccessibleText
         public string[]? CssClasses { init; }
         public string? CssName { init; }
         public Gdk.Cursor? Cursor { init; }
+        public Pango.EllipsizeMode Ellipsize { init; }
         public Gio.MenuModel? ExtraMenu { init; }
         public bool FocusOnClick { init; }
         public bool Focusable { init; }
@@ -4684,6 +4691,7 @@ public sealed class Label : Widget, IAccessibleHypertext, IAccessibleText
         public int WidthChars { init; }
         public int WidthRequest { init; }
         public bool Wrap { init; }
+        public Pango.WrapMode WrapMode { init; }
         public float Xalign { init; }
         public float Yalign { init; }
 
@@ -6297,6 +6305,7 @@ public static class Priority
 public sealed class ProgressBar : Widget, IAccessibleRange, IOrientable
     public ProgressBar()
     public ProgressBar(ProgressBar.ConstructProperties properties)
+    public Pango.EllipsizeMode Ellipsize { get; set; }
     public double Fraction { get; set; }
     public bool Inverted { get; set; }
     public Orientation Orientation { get; set; }
@@ -6312,6 +6321,7 @@ public sealed class ProgressBar : Widget, IAccessibleRange, IOrientable
         public string[]? CssClasses { init; }
         public string? CssName { init; }
         public Gdk.Cursor? Cursor { init; }
+        public Pango.EllipsizeMode Ellipsize { init; }
         public bool FocusOnClick { init; }
         public bool Focusable { init; }
         public double Fraction { init; }

@@ -1,5 +1,19 @@
 <declaration>
 
+<member name='ProgressBar.Ellipsize'>
+<summary>
+Returns the ellipsizing position of the progress bar.
+</summary>
+<remarks>
+<para>
+See <see cref="ProgressBar.Ellipsize"/>.
+</para>
+<para>
+The default value is %PANGO_ELLIPSIZE_NONE.
+</para>
+</remarks>
+</member>
+
 <member name='ProgressBar.Fraction'>
 <summary>
 Returns the current fraction of the task that’s been completed.

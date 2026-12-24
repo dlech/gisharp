@@ -22082,7 +22082,7 @@ on the other hand, sets the horizontal alignment of the whole text.</doc>
       <property name="editable-set" writable="1" transfer-ownership="none" default-value="FALSE" gs:managed-name="EditableSet">
         <type name="gboolean" c:type="gboolean" />
       </property>
-      <property name="ellipsize" writable="1" transfer-ownership="none" default-value="PANGO_ELLIPSIZE_NONE" gs:managed-name="Ellipsize" gs:failed-to-generate="1">
+      <property name="ellipsize" writable="1" transfer-ownership="none" default-value="PANGO_ELLIPSIZE_NONE" gs:managed-name="Ellipsize">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellrenderertext.c" line="390">Specifies the preferred place to ellipsize the string, if the cell renderer
 does not have enough room to display the entire string. Setting it to
 %PANGO_ELLIPSIZE_NONE turns off ellipsizing. See the wrap-width property
@@ -22208,7 +22208,7 @@ have received their natural width.</doc>
 request either 3 characters or the property value, whichever is greater.</doc>
         <type name="gint" c:type="gint" />
       </property>
-      <property name="wrap-mode" writable="1" transfer-ownership="none" default-value="PANGO_WRAP_CHAR" gs:managed-name="WrapMode" gs:failed-to-generate="1">
+      <property name="wrap-mode" writable="1" transfer-ownership="none" default-value="PANGO_WRAP_CHAR" gs:managed-name="WrapMode">
         <doc xml:space="preserve" filename="gtk/deprecated/gtkcellrenderertext.c" line="435">Specifies how to break the string into multiple lines, if the cell
 renderer does not have enough room to display the entire string.
 This property has no effect unless the wrap-width property is set.</doc>
@@ -58099,7 +58099,7 @@ handler or for use in a [signal@Gtk.Widget::query-tooltip] handler.</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="Ellipsize" gs:gobject-property="ellipsize" gs:failed-to-generate="1">
+      <gs:managed-property name="get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="Ellipsize" gs:gobject-property="ellipsize">
         <doc xml:space="preserve" filename="gtk/gtklabel.c" line="4162">Returns the ellipsization mode of the label.
 
 See [method@Gtk.Label.set_ellipsize].</doc>
@@ -58116,7 +58116,7 @@ See [method@Gtk.Label.set_ellipsize].</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_ellipsize" c:identifier="gtk_label_get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="GetEllipsize" gs:property-getter-for="Ellipsize" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_ellipsize" c:identifier="gtk_label_get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="GetEllipsize" gs:property-getter-for="Ellipsize" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtklabel.c" line="4162">Returns the ellipsization mode of the label.
 
 See [method@Gtk.Label.set_ellipsize].</doc>
@@ -58798,7 +58798,7 @@ See [method@Gtk.Label.set_wrap].</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_wrap_mode" glib:get-property="wrap-mode" gs:dll-name="gtk-4" gs:managed-name="WrapMode" gs:gobject-property="wrap-mode" gs:failed-to-generate="1">
+      <gs:managed-property name="get_wrap_mode" glib:get-property="wrap-mode" gs:dll-name="gtk-4" gs:managed-name="WrapMode" gs:gobject-property="wrap-mode">
         <doc xml:space="preserve" filename="gtk/gtklabel.c" line="4344">Returns line wrap mode used by the label.
 
 See [method@Gtk.Label.set_wrap_mode].</doc>
@@ -58815,7 +58815,7 @@ See [method@Gtk.Label.set_wrap_mode].</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_wrap_mode" c:identifier="gtk_label_get_wrap_mode" glib:get-property="wrap-mode" gs:dll-name="gtk-4" gs:managed-name="GetWrapMode" gs:property-getter-for="WrapMode" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_wrap_mode" c:identifier="gtk_label_get_wrap_mode" glib:get-property="wrap-mode" gs:dll-name="gtk-4" gs:managed-name="GetWrapMode" gs:property-getter-for="WrapMode" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtklabel.c" line="4344">Returns line wrap mode used by the label.
 
 See [method@Gtk.Label.set_wrap_mode].</doc>
@@ -58967,7 +58967,7 @@ to the label after the markup string is parsed.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_ellipsize" c:identifier="gtk_label_set_ellipsize" glib:set-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="SetEllipsize" gs:property-setter-for="Ellipsize" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="set_ellipsize" c:identifier="gtk_label_set_ellipsize" glib:set-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="SetEllipsize" gs:property-setter-for="Ellipsize" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtklabel.c" line="4133">Sets the mode used to ellipsize the text.
 
 The text will be ellipsized if there is not
@@ -59499,7 +59499,7 @@ using [method@Gtk.Widget.set_size_request].</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_wrap_mode" c:identifier="gtk_label_set_wrap_mode" glib:set-property="wrap-mode" gs:dll-name="gtk-4" gs:managed-name="SetWrapMode" gs:property-setter-for="WrapMode" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="set_wrap_mode" c:identifier="gtk_label_set_wrap_mode" glib:set-property="wrap-mode" gs:dll-name="gtk-4" gs:managed-name="SetWrapMode" gs:property-setter-for="WrapMode" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtklabel.c" line="4312">Controls how line wrapping is done.
 
 This only affects the label if line wrapping is on. (See
@@ -77692,7 +77692,7 @@ the progress.</doc>
         <parameters />
         <gs:managed-parameters />
       </constructor>
-      <gs:managed-property name="get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="Ellipsize" gs:gobject-property="ellipsize" gs:failed-to-generate="1">
+      <gs:managed-property name="get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="Ellipsize" gs:gobject-property="ellipsize">
         <doc xml:space="preserve" filename="gtk/gtkprogressbar.c" line="1144">Returns the ellipsizing position of the progress bar.
 
 See [method@Gtk.ProgressBar.set_ellipsize].</doc>
@@ -77709,7 +77709,7 @@ See [method@Gtk.ProgressBar.set_ellipsize].</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_ellipsize" c:identifier="gtk_progress_bar_get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="GetEllipsize" gs:property-getter-for="Ellipsize" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_ellipsize" c:identifier="gtk_progress_bar_get_ellipsize" glib:get-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="GetEllipsize" gs:property-getter-for="Ellipsize" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkprogressbar.c" line="1144">Returns the ellipsizing position of the progress bar.
 
 See [method@Gtk.ProgressBar.set_ellipsize].</doc>
@@ -77909,7 +77909,7 @@ per pulse is determined by [method@Gtk.ProgressBar.set_pulse_step]).</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <method name="set_ellipsize" c:identifier="gtk_progress_bar_set_ellipsize" glib:set-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="SetEllipsize" gs:property-setter-for="Ellipsize" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="set_ellipsize" c:identifier="gtk_progress_bar_set_ellipsize" glib:set-property="ellipsize" gs:dll-name="gtk-4" gs:managed-name="SetEllipsize" gs:property-setter-for="Ellipsize" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkprogressbar.c" line="1115">Sets the mode used to ellipsize the text.
 
 The text is ellipsized if there is not enough space

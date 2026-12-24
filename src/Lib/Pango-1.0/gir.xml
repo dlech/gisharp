@@ -11,6 +11,33 @@ and/or use gtk-doc annotations.  -->
   <c:include name="pango/pango.h" gs:managed-name="Pango/pango.h" />
   <doc:format name="gi-docgen" gs:managed-name="GiDocgen" />
   <namespace name="Pango" version="1.0" shared-library="libpango-1.0.so.0" c:identifier-prefixes="Pango" c:symbol-prefixes="pango" gs:managed-name="Pango">
+    <enumeration name="EllipsizeMode" glib:type-name="PangoEllipsizeMode" glib:get-type="pango_ellipsize_mode_get_type" c:type="PangoEllipsizeMode" gs:managed-name="EllipsizeMode">
+      <doc xml:space="preserve" filename="pango/pango-layout.h" line="97">`PangoEllipsizeMode` describes what sort of ellipsization
+should be applied to text.
+
+In the ellipsization process characters are removed from the
+text in order to make it fit to a given width and replaced
+with an ellipsis.</doc>
+      <member name="none" value="0" c:identifier="PANGO_ELLIPSIZE_NONE" glib:nick="none" glib:name="PANGO_ELLIPSIZE_NONE" gs:managed-name="None">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="99">No ellipsization</doc>
+      </member>
+      <member name="start" value="1" c:identifier="PANGO_ELLIPSIZE_START" glib:nick="start" glib:name="PANGO_ELLIPSIZE_START" gs:managed-name="Start">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="100">Omit characters at the start of the text</doc>
+      </member>
+      <member name="middle" value="2" c:identifier="PANGO_ELLIPSIZE_MIDDLE" glib:nick="middle" glib:name="PANGO_ELLIPSIZE_MIDDLE" gs:managed-name="Middle">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="101">Omit characters in the middle of the text</doc>
+      </member>
+      <member name="end" value="3" c:identifier="PANGO_ELLIPSIZE_END" glib:nick="end" glib:name="PANGO_ELLIPSIZE_END" gs:managed-name="End">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="102">Omit characters at the end of the text</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_ellipsize_mode_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
     <glib:boxed name="FontDescription" c:type="PangoFontDescription" opaque="1" glib:type-name="PangoFontDescription" glib:get-type="pango_font_description_get_type" c:symbol-prefix="font_description" gs:managed-name="FontDescription">
       <doc xml:space="preserve" filename="pango/pango-font.h" line="33">A `PangoFontDescription` describes a font in an implementation-independent
 manner.
@@ -1307,6 +1334,35 @@ This enumeration simply provides some common, predefined values.</doc>
         <doc xml:space="preserve" filename="pango/pango-font.h" line="123">the ultraheavy weight (= 1000)</doc>
       </member>
       <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_weight_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </enumeration>
+    <enumeration name="WrapMode" glib:type-name="PangoWrapMode" glib:get-type="pango_wrap_mode_get_type" c:type="PangoWrapMode" gs:managed-name="WrapMode">
+      <doc xml:space="preserve" filename="pango/pango-layout.h" line="67">`PangoWrapMode` describes how to wrap the lines of a `PangoLayout`
+to the desired width.
+
+For @PANGO_WRAP_WORD, Pango uses break opportunities that are determined
+by the Unicode line breaking algorithm. For @PANGO_WRAP_CHAR, Pango allows
+breaking at grapheme boundaries that are determined by the Unicode text
+segmentation algorithm.</doc>
+      <member name="word" value="0" c:identifier="PANGO_WRAP_WORD" glib:nick="word" glib:name="PANGO_WRAP_WORD" gs:managed-name="Word">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="69">wrap lines at word boundaries.</doc>
+      </member>
+      <member name="char" value="1" c:identifier="PANGO_WRAP_CHAR" glib:nick="char" glib:name="PANGO_WRAP_CHAR" gs:managed-name="Char">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="70">wrap lines at character boundaries.</doc>
+      </member>
+      <member name="word_char" value="2" c:identifier="PANGO_WRAP_WORD_CHAR" glib:nick="word-char" glib:name="PANGO_WRAP_WORD_CHAR" gs:managed-name="WordChar">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="71">wrap lines at word boundaries, but fall back to
+  character boundaries if there is not enough space for a full word.</doc>
+      </member>
+      <member name="none" value="3" c:identifier="PANGO_WRAP_NONE" version="1.56" glib:nick="none" glib:name="PANGO_WRAP_NONE" gs:managed-name="None">
+        <doc xml:space="preserve" filename="pango/pango-layout.h" line="83">do not wrap.</doc>
+      </member>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="pango_wrap_mode_get_type" gs:access-modifiers="private" gs:dll-name="pango-1.0" gs:managed-name="GetGType">
         <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
           <type name="GType" c:type="GType" />
         </return-value>

@@ -17,6 +17,20 @@ handler or for use in a <see cref="Widget.QueryTooltipSignal"/> handler.
 </remarks>
 </member>
 
+<member name='Label.Ellipsize'>
+<summary>
+Returns the ellipsization mode of the label.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.Ellipsize"/>.
+</para>
+<para>
+The default value is %PANGO_ELLIPSIZE_NONE.
+</para>
+</remarks>
+</member>
+
 <member name='Label.ExtraMenu'>
 <summary>
 Gets the extra menu model of the label.
@@ -175,6 +189,20 @@ Returns whether lines in the label are automatically wrapped.
 <remarks>
 <para>
 See <see cref="Label.Wrap"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.WrapMode'>
+<summary>
+Returns line wrap mode used by the label.
+</summary>
+<remarks>
+<para>
+See <see cref="Label.WrapMode"/>.
+</para>
+<para>
+The default value is %PANGO_WRAP_WORD.
 </para>
 </remarks>
 </member>

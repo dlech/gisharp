@@ -1,0 +1,41 @@
+<declaration>
+
+<member name='EllipsizeMode.None'>
+<summary>
+No ellipsization
+</summary>
+</member>
+
+<member name='EllipsizeMode.Start'>
+<summary>
+Omit characters at the start of the text
+</summary>
+</member>
+
+<member name='EllipsizeMode.Middle'>
+<summary>
+Omit characters in the middle of the text
+</summary>
+</member>
+
+<member name='EllipsizeMode.End'>
+<summary>
+Omit characters at the end of the text
+</summary>
+</member>
+
+<member name='EllipsizeMode'>
+<summary>
+`PangoEllipsizeMode` describes what sort of ellipsization
+should be applied to text.
+</summary>
+<remarks>
+<para>
+In the ellipsization process characters are removed from the
+text in order to make it fit to a given width and replaced
+with an ellipsis.
+</para>
+</remarks>
+</member>
+
+</declaration>

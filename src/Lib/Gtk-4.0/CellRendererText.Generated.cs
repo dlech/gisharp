@@ -48,6 +48,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("editable-set")]
         public bool EditableSet { get => (bool)GetProperty("editable-set")!; set => SetProperty("editable-set", value); }
 
+        /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.Ellipsize']/*" />
+        [GISharp.Runtime.GPropertyAttribute("ellipsize")]
+        public GISharp.Lib.Pango.EllipsizeMode Ellipsize { get => (GISharp.Lib.Pango.EllipsizeMode)GetProperty("ellipsize")!; set => SetProperty("ellipsize", value); }
+
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.EllipsizeSet']/*" />
         [GISharp.Runtime.GPropertyAttribute("ellipsize-set")]
         public bool EllipsizeSet { get => (bool)GetProperty("ellipsize-set")!; set => SetProperty("ellipsize-set", value); }
@@ -184,6 +188,10 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("width-chars")]
         public int WidthChars { get => (int)GetProperty("width-chars")!; set => SetProperty("width-chars", value); }
 
+        /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.WrapMode']/*" />
+        [GISharp.Runtime.GPropertyAttribute("wrap-mode")]
+        public GISharp.Lib.Pango.WrapMode WrapMode { get => (GISharp.Lib.Pango.WrapMode)GetProperty("wrap-mode")!; set => SetProperty("wrap-mode", value); }
+
         /// <include file="CellRendererText.xmldoc" path="declaration/member[@name='CellRendererText.WrapWidth']/*" />
         [GISharp.Runtime.GPropertyAttribute("wrap-width")]
         public int WrapWidth { get => (int)GetProperty("wrap-width")!; set => SetProperty("wrap-width", value); }
@@ -240,6 +248,20 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             [GISharp.Runtime.GProperty("editable-set")]
             public bool EditableSet { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "editable-set", value); }
+
+            /// <summary>
+            /// Specifies the preferred place to ellipsize the string, if the cell renderer
+            /// does not have enough room to display the entire string. Setting it to
+            /// %PANGO_ELLIPSIZE_NONE turns off ellipsizing. See the wrap-width property
+            /// for another way of making the text fit into a given width.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %PANGO_ELLIPSIZE_NONE.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("ellipsize")]
+            public GISharp.Lib.Pango.EllipsizeMode Ellipsize { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "ellipsize", value); }
 
             /// <summary>
             /// The <c>ellipsize-set</c> property.
@@ -465,6 +487,19 @@ namespace GISharp.Lib.Gtk
             /// </remarks>
             [GISharp.Runtime.GProperty("width-chars")]
             public int WidthChars { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "width-chars", value); }
+
+            /// <summary>
+            /// Specifies how to break the string into multiple lines, if the cell
+            /// renderer does not have enough room to display the entire string.
+            /// This property has no effect unless the wrap-width property is set.
+            /// </summary>
+            /// <remarks>
+            /// <para>
+            /// The default value is %PANGO_WRAP_CHAR.
+            /// </para>
+            /// </remarks>
+            [GISharp.Runtime.GProperty("wrap-mode")]
+            public GISharp.Lib.Pango.WrapMode WrapMode { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "wrap-mode", value); }
 
             /// <summary>
             /// Specifies the minimum width at which the text is wrapped. The wrap-mode property can

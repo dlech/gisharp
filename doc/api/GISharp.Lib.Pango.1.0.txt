@@ -9,6 +9,12 @@
 
 namespace GISharp.Lib.Pango
 
+public enum EllipsizeMode
+    None = 0
+    Start = 1
+    Middle = 2
+    End = 3
+
 public sealed class FontDescription : Boxed, IEquatable<FontDescription>
     public const int Scale = 1024
     public FontDescription()
@@ -91,3 +97,9 @@ public enum Weight
     Ultrabold = 800
     Heavy = 900
     Ultraheavy = 1000
+
+public enum WrapMode
+    Word = 0
+    Char = 1
+    WordChar = 2
+    None = 3

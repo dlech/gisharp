@@ -285,5 +285,19 @@ namespace GISharp.Test.Gtk
             var gtype = typeof(Align).ToGType();
             Assert.That(gtype.Name, Is.EqualTo("GtkAlign"));
         }
+
+        [Test]
+        public void TestLabelEllipsizeAndWrapMode()
+        {
+            using var label = new Label("text")
+            {
+                Ellipsize = Lib.Pango.EllipsizeMode.Middle,
+                WrapMode = Lib.Pango.WrapMode.WordChar,
+            };
+            Assert.That(label.Ellipsize, Is.EqualTo(Lib.Pango.EllipsizeMode.Middle));
+            Assert.That(label.GetProperty("ellipsize"), Is.EqualTo(Lib.Pango.EllipsizeMode.Middle));
+            Assert.That(label.WrapMode, Is.EqualTo(Lib.Pango.WrapMode.WordChar));
+            Assert.That(label.GetProperty("wrap-mode"), Is.EqualTo(Lib.Pango.WrapMode.WordChar));
+        }
     }
 }

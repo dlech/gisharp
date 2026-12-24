@@ -10,6 +10,7 @@ namespace GISharp.Lib.Pango
 #pragma warning restore CA2255
         internal static void Register()
         {
+            GISharp.Runtime.GTypeRegistry.Register("PangoEllipsizeMode", typeof(GISharp.Lib.Pango.EllipsizeMode), static () => GISharp.Lib.Pango.EllipsizeModeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("PangoFontDescription", typeof(GISharp.Lib.Pango.FontDescription), static () => GISharp.Lib.Pango.FontDescription._GType, static (handle, ownership) => new GISharp.Lib.Pango.FontDescription(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("PangoFontMask", typeof(GISharp.Lib.Pango.FontMask), static () => GISharp.Lib.Pango.FontMaskExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("PangoGravity", typeof(GISharp.Lib.Pango.Gravity), static () => GISharp.Lib.Pango.GravityExtensions._GType, null);
@@ -17,6 +18,7 @@ namespace GISharp.Lib.Pango
             GISharp.Runtime.GTypeRegistry.Register("PangoStyle", typeof(GISharp.Lib.Pango.Style), static () => GISharp.Lib.Pango.StyleExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("PangoVariant", typeof(GISharp.Lib.Pango.Variant), static () => GISharp.Lib.Pango.VariantExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("PangoWeight", typeof(GISharp.Lib.Pango.Weight), static () => GISharp.Lib.Pango.WeightExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("PangoWrapMode", typeof(GISharp.Lib.Pango.WrapMode), static () => GISharp.Lib.Pango.WrapModeExtensions._GType, null);
         }
     }
 }

@@ -36,6 +36,8 @@ classes. `GISharp.Lib.GIRepository`, `GISharp.Lib.GdkPixbuf` and
 | `Utf8Extensions` | `GISharp.Lib.GLib`, `GISharp.Runtime` |
 | `Variant` | `GISharp.Lib.GLib`, `GISharp.Lib.Pango` |
 | `Version` | `GISharp.Lib.GLib`, `GISharp.Lib.Gtk`, `System` |
+| `WrapMode` | `GISharp.Lib.Gtk`, `GISharp.Lib.Pango` |
+| `WrapModeExtensions` | `GISharp.Lib.Gtk`, `GISharp.Lib.Pango` |
 
 Many of them are in `GISharp.Lib.GLib`, which a program needs few types of. So
 in practice, leave out `using GISharp.Lib.GLib;`, and give each type of it that

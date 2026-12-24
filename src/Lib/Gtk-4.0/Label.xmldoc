@@ -17,6 +17,18 @@ handler or for use in a <see cref="Widget.QueryTooltipSignal"/> handler.
 </remarks>
 </member>
 
+<member name='Label.Ellipsize'>
+<summary>
+Where the label leaves out text, with an ellipsis in its place, if there is not
+enough space for all of it.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="Pango.EllipsizeMode.None"/>.
+</para>
+</remarks>
+</member>
+
 <member name='Label.ExtraMenu'>
 <summary>
 Gets the extra menu model of the label.
@@ -175,6 +187,17 @@ Returns whether lines in the label are automatically wrapped.
 <remarks>
 <para>
 See <see cref="Label.Wrap"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Label.WrapMode'>
+<summary>
+Where the label breaks lines, if <see cref="Label.Wrap"/> is <c>true</c>.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="Pango.WrapMode.Word"/>.
 </para>
 </remarks>
 </member>
