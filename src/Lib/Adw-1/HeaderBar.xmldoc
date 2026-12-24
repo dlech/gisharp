@@ -1,0 +1,228 @@
+<declaration>
+
+<member name='HeaderBar.CenteringPolicy'>
+<summary>
+Gets the policy for aligning the center widget.
+</summary>
+</member>
+
+<member name='HeaderBar.DecorationLayout'>
+<summary>
+Gets the decoration layout for this instance.
+</summary>
+</member>
+
+<member name='HeaderBar.ShowBackButton'>
+<summary>
+Gets whether this instance can show the back button.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='HeaderBar.ShowEndTitleButtons'>
+<summary>
+Gets whether to show title buttons at the end of this instance.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='HeaderBar.ShowStartTitleButtons'>
+<summary>
+Gets whether to show title buttons at the start of this instance.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='HeaderBar.ShowTitle'>
+<summary>
+Gets whether the title widget should be shown.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='HeaderBar.TitleWidget'>
+<summary>
+Gets the title widget widget of this instance.
+</summary>
+</member>
+
+<member name='HeaderBar.HeaderBar()'>
+<summary>
+Creates a new `AdwHeaderBar`.
+</summary>
+</member>
+
+<member name='HeaderBar.PackEnd(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds <paramref name="child"/> to this instance, packed with reference to the end of this instance.
+</summary>
+<param name="child">
+the widget to be added to this instance
+</param>
+</member>
+
+<member name='HeaderBar.PackStart(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds <paramref name="child"/> to this instance, packed with reference to the start of this instance.
+</summary>
+<param name="child">
+the widget to be added to this instance
+</param>
+</member>
+
+<member name='HeaderBar.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<remarks>
+<para>
+The child must have been added with <see cref="HeaderBar.PackStart(GISharp.Lib.Gtk.Widget)"/>,
+<see cref="HeaderBar.PackEnd(GISharp.Lib.Gtk.Widget)"/> or <see cref="HeaderBar.TitleWidget"/>.
+</para>
+</remarks>
+<param name="child">
+the child to remove
+</param>
+</member>
+
+<member name='HeaderBar'>
+<summary>
+A title bar widget.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="header-bar-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="header-bar.png" alt="header-bar"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwHeaderBar` is similar to <see cref="Gtk.HeaderBar"/>, but provides additional
+features compared to it. Refer to `GtkHeaderBar` for details. It is typically
+used as a top bar within <see cref="ToolbarView"/>.
+</para>
+<para>
+## Dialog Integration
+</para>
+<para>
+When placed inside an <c>Dialog</c>, `AdwHeaderBar` will display the dialog
+title instead of window title. It will also adjust the decoration layout to
+ensure it always has a close button and nothing else. Set
+<see cref="HeaderBar.ShowStartTitleButtons"/> and
+<see cref="HeaderBar.ShowEndTitleButtons"/> to `FALSE` to remove it if it's
+unwanted.
+</para>
+<para>
+## Navigation View Integration
+</para>
+<para>
+When placed inside an <c>NavigationPage</c>, `AdwHeaderBar` will display the
+page title instead of window title.
+</para>
+<para>
+When used together with <c>NavigationView</c> or <c>NavigationSplitView</c>,
+it will also display a back button that can be used to go back to the previous
+page. The button also has a context menu, allowing to pop multiple pages at
+once, potentially across multiple navigation views.
+</para>
+<para>
+Set <see cref="HeaderBar.ShowBackButton"/> to `FALSE` to disable this behavior
+in rare scenarios where it's unwanted.
+</para>
+<para>
+## Split View Integration
+</para>
+<para>
+When placed inside <c>NavigationSplitView</c> or <c>OverlaySplitView</c>,
+`AdwHeaderBar` will automatically hide the title buttons other than at the
+edges of the window.
+</para>
+<para>
+## Bottom Sheet Integration
+</para>
+<para>
+When played inside <c>BottomSheet</c>, `AdwHeaderBar` will not show the title
+unless <c>BottomSheet:show-drag-handle</c> is set to `FALSE`, regardless
+of <see cref="HeaderBar.ShowTitle"/>. This only applies to the default title,
+titles set with <see cref="HeaderBar.TitleWidget"/> will still be shown.
+</para>
+<para>
+## Centering Policy
+</para>
+<para>
+<see cref="HeaderBar.CenteringPolicy"/> allows to enforce strict centering of
+the title widget. This can be useful for entries inside <see cref="Clamp"/>.
+</para>
+<para>
+## Title Buttons
+</para>
+<para>
+Unlike `GtkHeaderBar`, `AdwHeaderBar` allows to toggle title button
+visibility for each side individually, using the
+<see cref="HeaderBar.ShowStartTitleButtons"/> and
+<see cref="HeaderBar.ShowEndTitleButtons"/> properties.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+```
+headerbar
+╰── windowhandle
+    ╰── box
+        ├── widget
+        │   ╰── box.start
+        │       ├── windowcontrols.start
+        │       ├── widget
+        │       │   ╰── [button.back]
+        │       ╰── [other children]
+        ├── widget
+        │   ╰── [Title Widget]
+        ╰── widget
+            ╰── box.end
+                ├── [other children]
+                ╰── windowcontrols.end
+```
+</para>
+<para>
+`AdwHeaderBar`'s CSS node is called `headerbar`. It contains a `windowhandle`
+subnode, which contains a `box` subnode, which contains three `widget`
+subnodes at the start, center and end of the header bar. The start and end
+subnodes contain a `box` subnode with the `.start` and `.end` style classes
+respectively, and the center node contains a node that represents the title.
+</para>
+<para>
+Each of the boxes contains a `windowcontrols` subnode, see
+<see cref="Gtk.WindowControls"/> for details, as well as other children.
+</para>
+<para>
+When <see cref="HeaderBar.ShowBackButton"/> is `TRUE`, the start box also
+contains a node with the name `widget` that contains a node with the name
+`button` and `.back` style class.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwHeaderBar` uses the <see cref="Gtk.AccessibleRole.Group"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

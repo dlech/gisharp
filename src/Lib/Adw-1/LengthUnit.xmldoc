@@ -1,0 +1,75 @@
+<declaration>
+
+<member name='LengthUnit.Px'>
+<summary>
+pixels
+</summary>
+</member>
+
+<member name='LengthUnit.Pt'>
+<summary>
+points, changes with text scale factor
+</summary>
+</member>
+
+<member name='LengthUnit.Sp'>
+<summary>
+scale independent pixels, changes with text scale factor
+</summary>
+</member>
+
+<member name='LengthUnit'>
+<summary>
+Describes length units.
+</summary>
+<remarks>
+<para>
+| Unit | Regular Text | Large Text |
+| ---- | ------------ | ---------- |
+| 1px  | 1px          | 1px        |
+| 1pt  | 1.333333px   | 1.666667px |
+| 1sp  | 1px          | 1.25px     |
+</para>
+<para>
+New values may be added to this enumeration over time.
+</para>
+</remarks>
+</member>
+
+<member name='LengthUnitExtensions.FromPx(GISharp.Lib.Adw.LengthUnit,double,GISharp.Lib.Gtk.Settings?)'>
+<summary>
+Converts <paramref name="value"/> from pixels to <paramref name="unit"/>.
+</summary>
+<param name="unit">
+a length unit
+</param>
+<param name="value">
+a value in pixels
+</param>
+<param name="settings">
+settings to use, or `NULL` for default settings
+</param>
+<returns>
+the length in <paramref name="unit"/>
+</returns>
+</member>
+
+<member name='LengthUnitExtensions.ToPx(GISharp.Lib.Adw.LengthUnit,double,GISharp.Lib.Gtk.Settings?)'>
+<summary>
+Converts <paramref name="value"/> from <paramref name="unit"/> to pixels.
+</summary>
+<param name="unit">
+a length unit
+</param>
+<param name="value">
+a value in <paramref name="unit"/>
+</param>
+<param name="settings">
+settings to use, or `NULL` for default settings
+</param>
+<returns>
+the length in pixels
+</returns>
+</member>
+
+</declaration>

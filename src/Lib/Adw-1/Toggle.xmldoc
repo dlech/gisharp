@@ -1,0 +1,81 @@
+<declaration>
+
+<member name='Toggle.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Toggle.Description'>
+<summary>
+Gets the description of this instance.
+</summary>
+</member>
+
+<member name='Toggle.Enabled'>
+<summary>
+Gets whether this instance is enabled.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Toggle.IconName'>
+<summary>
+Gets the icon name of this instance.
+</summary>
+</member>
+
+<member name='Toggle.Index'>
+<summary>
+Gets the index of this instance within its toggle group.
+</summary>
+</member>
+
+<member name='Toggle.Label'>
+<summary>
+Gets the label of this instance.
+</summary>
+</member>
+
+<member name='Toggle.Name'>
+<summary>
+Gets the name of this instance.
+</summary>
+</member>
+
+<member name='Toggle.Tooltip'>
+<summary>
+Gets the tooltip of this instance.
+</summary>
+</member>
+
+<member name='Toggle.UseUnderline'>
+<summary>
+Gets whether this instance uses underlines.
+</summary>
+</member>
+
+<member name='Toggle.Toggle()'>
+<summary>
+Creates a new `AdwToggle`.
+</summary>
+</member>
+
+<member name='Toggle'>
+<summary>
+A toggle within <see cref="ToggleGroup"/>.
+</summary>
+<remarks>
+<para>
+`AdwToggle` can optionally have a name, set with <see cref="Toggle.Name"/>.
+If the name is set, <see cref="ToggleGroup.ActiveName"/> can be used to access
+toggles instead of index.
+</para>
+</remarks>
+</member>
+
+</declaration>

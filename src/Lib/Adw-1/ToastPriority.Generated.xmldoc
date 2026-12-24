@@ -1,0 +1,23 @@
+<declaration>
+
+<member name='ToastPriority.Normal'>
+<summary>
+the toast will be queued if another toast is
+  already displayed.
+</summary>
+</member>
+
+<member name='ToastPriority.High'>
+<summary>
+the toast will be displayed immediately, pushing
+  the previous toast into the queue instead.
+</summary>
+</member>
+
+<member name='ToastPriority'>
+<summary>
+<see cref="Toast"/> behavior when another toast is already displayed.
+</summary>
+</member>
+
+</declaration>

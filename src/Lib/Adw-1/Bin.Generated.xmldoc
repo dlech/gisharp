@@ -1,0 +1,40 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Bin.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Bin.Bin()'>
+<summary>
+Creates a new `AdwBin`.
+</summary>
+</member>
+
+<member name='Bin'>
+<summary>
+A widget with one child.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="bin-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="bin.png" alt="bin"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `AdwBin` widget has only one child, set with the <see cref="Bin.Child"/>
+property.
+</para>
+<para>
+It is useful for deriving subclasses, since it provides common code needed
+for handling a single child widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,101 @@
+<declaration>
+
+<member name='AccentColor.Blue'>
+<summary>
+Use a blue color (`#3584e4`). This is the default value.
+</summary>
+</member>
+
+<member name='AccentColor.Teal'>
+<summary>
+Use a teal color (`#2190a4`).
+</summary>
+</member>
+
+<member name='AccentColor.Green'>
+<summary>
+Use a green color (`#3a944a`).
+</summary>
+</member>
+
+<member name='AccentColor.Yellow'>
+<summary>
+Use a yellow color (`#c88800`).
+</summary>
+</member>
+
+<member name='AccentColor.Orange'>
+<summary>
+Use a orange color (`#ed5b00`).
+</summary>
+</member>
+
+<member name='AccentColor.Red'>
+<summary>
+Use a red color (`#e62d42`).
+</summary>
+</member>
+
+<member name='AccentColor.Pink'>
+<summary>
+Use a pink color (`#d56199`).
+</summary>
+</member>
+
+<member name='AccentColor.Purple'>
+<summary>
+Use a purple color (`#9141ac`).
+</summary>
+</member>
+
+<member name='AccentColor.Slate'>
+<summary>
+Use a slate color (`#6f8396`).
+</summary>
+</member>
+
+<member name='AccentColor'>
+<summary>
+Describes the available system accent colors.
+</summary>
+</member>
+
+<member name='AccentColorExtensions.ToRgba(GISharp.Lib.Adw.AccentColor,GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Converts <paramref name="self"/> to a `GdkRGBA` representing its background color.
+</summary>
+<remarks>
+<para>
+The matching foreground color is white.
+</para>
+</remarks>
+<param name="self">
+an accent color
+</param>
+<param name="rgba">
+return location for the color
+</param>
+</member>
+
+<member name='AccentColorExtensions.ToStandaloneRgba(GISharp.Lib.Adw.AccentColor,bool,GISharp.Lib.Gdk.Rgba)'>
+<summary>
+Converts <paramref name="self"/> to a `GdkRGBA` representing its standalone color.
+</summary>
+<remarks>
+<para>
+It will typically be darker for light background, and lighter for dark
+background, ensuring contrast.
+</para>
+</remarks>
+<param name="self">
+an accent color
+</param>
+<param name="dark">
+Whether to calculate standalone color for light or dark background
+</param>
+<param name="rgba">
+return location for the color
+</param>
+</member>
+
+</declaration>

@@ -1,0 +1,89 @@
+<declaration>
+
+<member name='Clamp.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Clamp.MaximumSize'>
+<summary>
+Gets the maximum size allocated to the child.
+</summary>
+<remarks>
+<para>
+The default value is 600.
+</para>
+</remarks>
+</member>
+
+<member name='Clamp.TighteningThreshold'>
+<summary>
+Gets the size above which the child is clamped.
+</summary>
+<remarks>
+<para>
+The default value is 400.
+</para>
+</remarks>
+</member>
+
+<member name='Clamp.Unit'>
+<summary>
+Gets the length unit for maximum size and tightening threshold.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="LengthUnit.Sp"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Clamp.Clamp()'>
+<summary>
+Creates a new `AdwClamp`.
+</summary>
+</member>
+
+<member name='Clamp'>
+<summary>
+A widget constraining its child to a given size.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="clamp-wide-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="clamp-wide.png" alt="clamp-wide"&gt;
+&lt;/picture&gt;
+&lt;picture&gt;
+  &lt;source srcset="clamp-narrow-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="clamp-narrow.png" alt="clamp-narrow"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `AdwClamp` widget constrains the size of the widget it contains to a
+given maximum size. It will constrain the width if it is horizontal, or the
+height if it is vertical. The expansion of the child from its minimum to its
+maximum size is eased out for a smooth transition.
+</para>
+<para>
+If the child requires more than the requested maximum size, it will be
+allocated the minimum size it can fit in instead.
+</para>
+<para>
+`AdwClamp` can scale with the text scale factor, use the
+<see cref="Clamp.Unit"/> property to enable that behavior.
+</para>
+<para>
+See also: <c>ClampLayout</c>, <c>ClampScrollable</c>.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwClamp` has a single CSS node with name `clamp`.
+</para>
+</remarks>
+</member>
+
+</declaration>

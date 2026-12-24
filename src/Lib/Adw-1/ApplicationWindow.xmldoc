@@ -1,0 +1,87 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='ApplicationWindow.AdaptivePreview'>
+<summary>
+Gets whether adaptive preview for this instance is currently open.
+</summary>
+</member>
+
+<member name='ApplicationWindow.Content'>
+<summary>
+Gets the content widget of this instance.
+</summary>
+<remarks>
+<para>
+This method should always be used instead of <see cref="Gtk.Window.Child"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ApplicationWindow.Dialogs'>
+<summary>
+Returns a <see cref="Gio.IListModel"/> that contains the open dialogs of this instance.
+</summary>
+<remarks>
+<para>
+This can be used to keep an up-to-date view.
+</para>
+</remarks>
+</member>
+
+<member name='ApplicationWindow.ApplicationWindow(GISharp.Lib.Gtk.Application)'>
+<summary>
+Creates a new `AdwApplicationWindow` for <paramref name="app"/>.
+</summary>
+<param name="app">
+an application instance
+</param>
+</member>
+
+<member name='ApplicationWindow'>
+<summary>
+A freeform application window.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="application-window-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="application-window.png" alt="application-window"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwApplicationWindow` is a <see cref="Gtk.ApplicationWindow"/> subclass providing
+the same features as <c>Window</c>.
+</para>
+<para>
+See <c>Window</c> for details.
+</para>
+<para>
+Example of an `AdwApplicationWindow` UI definition:
+</para>
+<para>
+```xml
+&lt;object class="AdwApplicationWindow"&gt;
+  &lt;property name="content"&gt;
+    &lt;object class="AdwToolbarView"&gt;
+      &lt;child type="top"&gt;
+        &lt;object class="AdwHeaderBar"/&gt;
+      &lt;/child&gt;
+      &lt;property name="content"&gt;
+        &lt;!-- ... --&gt;
+      &lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+Using <see cref="Gtk.Application.Menubar"/> is not supported and may result in
+visual glitches.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,249 @@
+<declaration>
+
+<member name='ToggleGroup.Active'>
+<summary>
+Gets the index of the active toggle in this instance.
+</summary>
+<remarks>
+<para>
+Returns <c>Gtk.INVALID_LIST_POSITION</c> if no toggle is active.
+</para>
+<para>
+The default value is <see cref="uint.MaxValue"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ToggleGroup.ActiveName'>
+<summary>
+Gets the name of the active toggle in this instance.
+</summary>
+<remarks>
+<para>
+Can be `NULL` if the currently active toggle doesn't have a name.
+</para>
+<para>
+See <see cref="Toggle.Name"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ToggleGroup.CanShrink'>
+<summary>
+Gets whether the toggles can be smaller than the natural size of their
+contents.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ToggleGroup.Homogeneous'>
+<summary>
+Gets whether all toggles take the same size.
+</summary>
+</member>
+
+<member name='ToggleGroup.NToggles'>
+<summary>
+Gets the number of toggles within this instance.
+</summary>
+</member>
+
+<member name='ToggleGroup.Toggles'>
+<summary>
+Returns a <see cref="Gio.IListModel"/> that contains the toggles of the group.
+</summary>
+<remarks>
+<para>
+This can be used to keep an up-to-date view. The model also implements
+<see cref="Gtk.ISelectionModel"/> and can be used to track and change the active
+toggle.
+</para>
+</remarks>
+</member>
+
+<member name='ToggleGroup.ToggleGroup()'>
+<summary>
+Creates a new `AdwToggleGroup`.
+</summary>
+</member>
+
+<member name='ToggleGroup.Add(GISharp.Lib.Adw.Toggle)'>
+<summary>
+Adds a toggle to this instance.
+</summary>
+<param name="toggle">
+the toggle to add
+</param>
+</member>
+
+<member name='ToggleGroup.GetToggle(uint)'>
+<summary>
+Gets the toggle with <paramref name="index"/> from this instance.
+</summary>
+<param name="index">
+toggle's index
+</param>
+<returns>
+the toggle
+</returns>
+</member>
+
+<member name='ToggleGroup.GetToggleByName(string)'>
+<summary>
+Gets the toggle with the name <paramref name="name"/> from this instance.
+</summary>
+<param name="name">
+toggle name
+</param>
+<returns>
+the toggle
+</returns>
+</member>
+
+<member name='ToggleGroup.Remove(GISharp.Lib.Adw.Toggle)'>
+<summary>
+Removes <paramref name="toggle"/> from this instance.
+</summary>
+<param name="toggle">
+a toggle to remove
+</param>
+</member>
+
+<member name='ToggleGroup.RemoveAll()'>
+<summary>
+Removes all toggles from this instance.
+</summary>
+</member>
+
+<member name='ToggleGroup'>
+<summary>
+A group of exclusive toggles.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toggle-group-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toggle-group.png" alt="toggle-group"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwToggleGroup` presents a set of exclusive toggles, represented as
+<see cref="Toggle"/> objects. Each toggle can display an icon, a label, an icon
+and a label, or a custom child.
+</para>
+<para>
+Toggles are indexed by their position, with the first toggle being equivalent
+to 0, and so on. Use the <see cref="ToggleGroup.Active"/> to get that position.
+</para>
+<para>
+Toggles can also have optional names, set via the <see cref="Toggle.Name"/>
+property. The name of the active toggle can be accessed via the
+<see cref="ToggleGroup.ActiveName"/> property.
+</para>
+<para>
+`AdwToggle` objects can be retrieved via their index or name, using
+<see cref="ToggleGroup.GetToggle(uint)"/> or <see cref="ToggleGroup.GetToggleByName(string)"/>
+respectively. `AdwToggleGroup` also provides a <see cref="Gtk.ISelectionModel"/> of
+its toggles via the <see cref="ToggleGroup.Toggles"/> property.
+</para>
+<para>
+`AdwToggleGroup` is orientable, and the toggles can be displayed horizontally
+or vertically. This is mostly useful for icon-only toggles.
+</para>
+<para>
+Use the <see cref="ToggleGroup.Homogeneous"/> property to make the toggles take
+the same size, and the <see cref="ToggleGroup.CanShrink"/> to control whether
+the toggles can ellipsize.
+</para>
+<para>
+Example of an `AdwToggleGroup` UI definition:
+</para>
+<para>
+```xml
+ &lt;object class="AdwToggleGroup"&gt;
+   &lt;property name="active-name"&gt;picture&lt;/property&gt;
+   &lt;child&gt;
+     &lt;object class="AdwToggle"&gt;
+       &lt;property name="icon-name"&gt;camera-photo-symbolic&lt;/property&gt;
+       &lt;property name="tooltip" translatable="yes"&gt;Picture Mode&lt;/property&gt;
+       &lt;property name="name"&gt;picture&lt;/property&gt;
+     &lt;/object&gt;
+   &lt;/child&gt;
+   &lt;child&gt;
+     &lt;object class="AdwToggle"&gt;
+       &lt;property name="icon-name"&gt;camera-video-symbolic&lt;/property&gt;
+       &lt;property name="tooltip" translatable="yes"&gt;Recording Mode&lt;/property&gt;
+       &lt;property name="name"&gt;recording&lt;/property&gt;
+     &lt;/object&gt;
+   &lt;/child&gt;
+ &lt;/object&gt;
+```
+</para>
+<para>
+See also: <c>InlineViewSwitcher</c>.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwToggleGroup` has a main CSS node with the name `toggle-group`.
+</para>
+<para>
+Its toggles have CSS nodes with the name `toggle`, and its separators have nodes
+with the name `separator`.
+</para>
+<para>
+Toggle nodes will have a different style classes depending on their content:
+`.text-button` for labels, `.image-button` for icons, `.image-text-button`
+for both or no style class for custom children.
+</para>
+<para>
+The hidden separators use the `.hidden` style class.
+</para>
+<para>
+## Style classes
+</para>
+<para>
+`AdwToggleGroup` can use the [`.flat`](style-classes.html#flat_1) style class
+to remove its background and make it look like a group of buttons.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toggle-group-flat-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toggle-group-flat.png" alt="toggle-group-flat"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+It can also use the [`.round`](style-classes.html#round) style class to make
+its toggles and the group itself rounded.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toggle-group-round-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toggle-group-round.png" alt="toggle-group-round"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+They can also be combined with each other.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toggle-group-flat-round-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toggle-group-flat-round.png" alt="toggle-group-flat-round"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwToggleGroup` uses the <c>Gtk.AccessibleRole.radio-group</c> role. Its
+toggles use the <see cref="Gtk.AccessibleRole.Radio"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

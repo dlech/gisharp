@@ -1,0 +1,187 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='EntryRow.ActivatesDefault'>
+<summary>
+Gets whether activating the embedded entry can activate the default widget.
+</summary>
+</member>
+
+<member name='EntryRow.EnableEmojiCompletion'>
+<summary>
+Gets whether to suggest emoji replacements on this instance.
+</summary>
+</member>
+
+<member name='EntryRow.InputHints'>
+<summary>
+Gets the additional input hints of this instance.
+</summary>
+<remarks>
+<para>
+The default value is %GTK_INPUT_HINT_NONE.
+</para>
+</remarks>
+</member>
+
+<member name='EntryRow.InputPurpose'>
+<summary>
+Gets the input purpose of this instance.
+</summary>
+<remarks>
+<para>
+The default value is %GTK_INPUT_PURPOSE_FREE_FORM.
+</para>
+</remarks>
+</member>
+
+<member name='EntryRow.MaxLength'>
+<summary>
+Retrieves the maximum length of the entry.
+</summary>
+</member>
+
+<member name='EntryRow.ShowApplyButton'>
+<summary>
+Gets whether this instance can show the apply button.
+</summary>
+</member>
+
+<member name='EntryRow.TextLength'>
+<summary>
+Retrieves the current length of the text in this instance.
+</summary>
+</member>
+
+<member name='EntryRow.EntryRow()'>
+<summary>
+Creates a new `AdwEntryRow`.
+</summary>
+</member>
+
+<member name='ApplySignalHandler'>
+<summary>
+Emitted when the apply button is pressed.
+</summary>
+<remarks>
+<para>
+See <see cref="EntryRow.ShowApplyButton"/>.
+</para>
+</remarks>
+<param name="entryRow">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EntryRow.ApplySignal'>
+<seealso cref="ApplySignalHandler"/>
+</member>
+
+<member name='EntryActivatedSignalHandler'>
+<summary>
+Emitted when the embedded entry is activated.
+</summary>
+<param name="entryRow">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='EntryRow.EntryActivatedSignal'>
+<seealso cref="EntryActivatedSignalHandler"/>
+</member>
+
+<member name='EntryRow.AddPrefix(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a prefix widget to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='EntryRow.AddSuffix(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a suffix widget to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='EntryRow.GrabFocusWithoutSelecting()'>
+<summary>
+Causes this instance to have keyboard focus without selecting the text.
+</summary>
+<remarks>
+<para>
+See <see cref="Gtk.Text.GrabFocusWithoutSelecting()"/> for more information.
+</para>
+</remarks>
+<returns>
+whether the focus is now inside this instance
+</returns>
+</member>
+
+<member name='EntryRow.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<param name="widget">
+the child to be removed
+</param>
+</member>
+
+<member name='EntryRow'>
+<summary>
+A <see cref="Gtk.ListBoxRow"/> with an embedded text entry.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="entry-row-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="entry-row.png" alt="entry-row"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwEntryRow` has a title that doubles as placeholder text. It shows an icon
+indicating that it's editable and can receive additional widgets before or
+after the editable part.
+</para>
+<para>
+If <see cref="EntryRow.ShowApplyButton"/> is set to `TRUE`, `AdwEntryRow` can
+show an apply button when editing its contents. This can be useful if
+changing its contents can result in an expensive operation, such as network
+activity.
+</para>
+<para>
+`AdwEntryRow` provides only minimal API and should be used with the
+<see cref="Gtk.IEditable"/> API.
+</para>
+<para>
+See also <c>PasswordEntryRow</c>.
+</para>
+<para>
+## AdwEntryRow as GtkBuildable
+</para>
+<para>
+The `AdwEntryRow` implementation of the <see cref="Gtk.IBuildable"/> interface
+supports adding a child at its end by specifying “suffix” or omitting the
+“type” attribute of a &lt;child&gt; element.
+</para>
+<para>
+It also supports adding a child as a prefix widget by specifying “prefix” as
+the “type” attribute of a &lt;child&gt; element.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwEntryRow` has a single CSS node with name `row` and the `.entry` style
+class.
+</para>
+</remarks>
+</member>
+
+</declaration>

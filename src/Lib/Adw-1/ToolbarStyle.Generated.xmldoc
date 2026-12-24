@@ -1,0 +1,75 @@
+<declaration>
+
+<member name='ToolbarStyle.Flat'>
+<summary>
+No background, shadow only for scrolled content
+</summary>
+</member>
+
+<member name='ToolbarStyle.Raised'>
+<summary>
+Opaque background with a persistent shadow
+</summary>
+</member>
+
+<member name='ToolbarStyle.RaisedBorder'>
+<summary>
+Opaque background with a persistent border
+</summary>
+</member>
+
+<member name='ToolbarStyle'>
+<summary>
+Describes the possible top or bottom bar styles in an <see cref="ToolbarView"/>
+widget.
+</summary>
+<remarks>
+<para>
+<see cref="ToolbarStyle.Flat"/> is suitable for simple content, such as
+<see cref="StatusPage"/> or <c>PreferencesPage</c>, where the background at the
+top and bottom parts of the page is uniform. Additionally, windows with
+sidebars should always use this style.
+</para>
+<para>
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-flat-1-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-flat-1.png" alt="toolbar-view-flat-1"&gt;
+&lt;/picture&gt;
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-flat-2-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-flat-2.png" alt="toolbar-view-flat-2"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+<see cref="ToolbarStyle.Raised"/> style is suitable for content such as
+[utility panes](https://developer.gnome.org/hig/patterns/containers/utility-panes.html),
+where some elements are directly adjacent to the top/bottom bars, or
+<c>TabView</c>, where each page can have a different background.
+</para>
+<para>
+<c>Adw.ToolbarStyle.raised-border</c> style is similar to
+<see cref="ToolbarStyle.Raised"/>, but with the shadow replaced with a more
+subtle border. It's intended to be used in applications like image viewers,
+where a shadow over the content might be undesired.
+</para>
+<para>
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-raised-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-raised.png" alt="toolbar-view-raised"&gt;
+&lt;/picture&gt;
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-raised-border-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-raised-border.png" alt="toolbar-view-raised-border"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+See <see cref="ToolbarView.TopBarStyle"/> and
+<see cref="ToolbarView.BottomBarStyle"/>.
+</para>
+<para>
+New values may be added to this enumeration over time.
+</para>
+</remarks>
+</member>
+
+</declaration>

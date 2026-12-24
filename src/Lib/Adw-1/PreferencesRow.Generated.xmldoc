@@ -1,0 +1,59 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='PreferencesRow.Title'>
+<summary>
+Gets the title of the preference represented by this instance.
+</summary>
+</member>
+
+<member name='PreferencesRow.TitleSelectable'>
+<summary>
+Gets whether the user can copy the title from the label
+</summary>
+</member>
+
+<member name='PreferencesRow.UseMarkup'>
+<summary>
+Gets whether to use Pango markup for the title label.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='PreferencesRow.UseUnderline'>
+<summary>
+Gets whether an embedded underline in the title indicates a mnemonic.
+</summary>
+</member>
+
+<member name='PreferencesRow.PreferencesRow()'>
+<summary>
+Creates a new `AdwPreferencesRow`.
+</summary>
+</member>
+
+<member name='PreferencesRow'>
+<summary>
+A <see cref="Gtk.ListBoxRow"/> used to present preferences.
+</summary>
+<remarks>
+<para>
+The `AdwPreferencesRow` widget has a title that <c>PreferencesDialog</c>
+will use to let the user look for a preference. It doesn't present the title
+in any way and lets you present the preference as you please.
+</para>
+<para>
+<see cref="ActionRow"/> and its derivatives are convenient to use as preference
+rows as they take care of presenting the preference's title while letting you
+compose the inputs of the preference around it.
+</para>
+</remarks>
+</member>
+
+</declaration>

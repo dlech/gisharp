@@ -1,0 +1,107 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Application.StyleManager'>
+<summary>
+Gets the style manager for this instance.
+</summary>
+<remarks>
+<para>
+This is a convenience property allowing to access `AdwStyleManager` through
+property bindings or expressions.
+</para>
+</remarks>
+</member>
+
+<member name='Application.Application(string?,GISharp.Lib.Gio.ApplicationFlags)'>
+<summary>
+Creates a new `AdwApplication`.
+</summary>
+<remarks>
+<para>
+If `application_id` is not `NULL`, then it must be valid. See
+<see cref="Gio.Application.IdIsValid(string)"/>.
+</para>
+<para>
+If no application ID is given then some features (most notably application
+uniqueness) will be disabled.
+</para>
+</remarks>
+<param name="applicationId">
+The application ID
+</param>
+<param name="flags">
+The application flags
+</param>
+</member>
+
+<member name='Application'>
+<summary>
+A base class for Adwaita applications.
+</summary>
+<remarks>
+<para>
+`AdwApplication` handles library initialization by calling <see cref="Initialize.Init()"/> in the
+default <see cref="Gio.Application.StartupSignal"/> signal handler, in turn chaining up
+as required by <see cref="Gtk.Application"/>. Therefore, any subclass of
+`AdwApplication` should always chain up its `startup` handler before using
+any Adwaita or GTK API.
+</para>
+<para>
+## Automatic Resources
+</para>
+<para>
+`AdwApplication` will automatically load certain resources located in the
+application's resource base path (see
+<see cref="Gio.Application.ResourceBasePath"/>, if they're present.
+</para>
+<para>
+### Shortcuts Dialog
+</para>
+<para>
+If there's a resource located at `shortcuts-dialog.ui` which defines an
+<c>ShortcutsDialog</c> with the ID `shortcuts_dialog`, `AdwApplication`
+will set up an `app.shortcuts` action that creates and presents this dialog,
+as well as a &lt;kbd&gt;Ctrl&lt;/kbd&gt;&lt;kbd&gt;?&lt;/kbd&gt; accelerator for it.
+</para>
+<para>
+### Stylesheet
+</para>
+<para>
+If there's a resource located at `style.css`, `AdwApplication` will load
+styles from it. This can be used to add custom styles to the application.
+</para>
+<para>
+#### Additional styles (deprecated)
+</para>
+<para>
+`AdwApplication` will also load the following stylesheets conditionally:
+</para>
+<para>
+- `style-dark.css` when <see cref="StyleManager.Dark"/> is `TRUE`.
+</para>
+<para>
+- `style-hc.css` when the system high contrast preference is enabled.
+</para>
+<para>
+- `style-hc-dark.css` when the system high contrast preference is enabled and
+  <see cref="StyleManager.Dark"/> is `TRUE`.
+</para>
+<para>
+:::warning
+    These resources are deprecated since 1.9.
+</para>
+<para>
+    Use `style.css` with the following media queries instead:
+</para>
+<para>
+    - `prefers-color-scheme: dark` for styles used only for dark appearance.
+    - `prefers-contrast: more` for styles used only when the system high
+      contrast preference is enabled.
+</para>
+</remarks>
+</member>
+
+</declaration>

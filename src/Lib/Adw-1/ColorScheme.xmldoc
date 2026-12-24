@@ -1,0 +1,43 @@
+<declaration>
+
+<member name='ColorScheme.Default'>
+<summary>
+Inherit the parent color-scheme. When set on the
+  `AdwStyleManager` returned by <see cref="StyleManager.Default"/>, it's
+  equivalent to <c>Adw.ColorScheme.prefer-light</c>.
+</summary>
+</member>
+
+<member name='ColorScheme.ForceLight'>
+<summary>
+Always use light appearance.
+</summary>
+</member>
+
+<member name='ColorScheme.PreferLight'>
+<summary>
+Use light appearance unless the system
+  prefers dark colors.
+</summary>
+</member>
+
+<member name='ColorScheme.PreferDark'>
+<summary>
+Use dark appearance unless the system prefers
+  prefers light colors.
+</summary>
+</member>
+
+<member name='ColorScheme.ForceDark'>
+<summary>
+Always use dark appearance.
+</summary>
+</member>
+
+<member name='ColorScheme'>
+<summary>
+Application color schemes for <see cref="StyleManager.ColorScheme"/>.
+</summary>
+</member>
+
+</declaration>

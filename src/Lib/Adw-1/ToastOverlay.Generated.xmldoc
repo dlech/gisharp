@@ -1,0 +1,109 @@
+<declaration>
+
+<member name='ToastOverlay.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='ToastOverlay.ToastOverlay()'>
+<summary>
+Creates a new `AdwToastOverlay`.
+</summary>
+</member>
+
+<member name='ToastOverlay.AddToast(GISharp.Lib.Adw.Toast)'>
+<summary>
+Displays <paramref name="toast"/>.
+</summary>
+<remarks>
+<para>
+Only one toast can be shown at a time; if a toast is already being displayed,
+either <paramref name="toast"/> or the original toast will be placed in a queue, depending on
+the priority of <paramref name="toast"/>. See <see cref="Toast.Priority"/>.
+</para>
+<para>
+If called on a toast that's already displayed, its timeout will be reset.
+</para>
+<para>
+If called on a toast currently in the queue, the toast will be bumped
+forward to be shown as soon as possible.
+</para>
+</remarks>
+<param name="toast">
+a toast
+</param>
+</member>
+
+<member name='ToastOverlay.DismissAll()'>
+<summary>
+Dismisses all displayed toasts.
+</summary>
+<remarks>
+<para>
+Use <see cref="Toast.Dismiss()"/> to dismiss a single toast.
+</para>
+</remarks>
+</member>
+
+<member name='ToastOverlay'>
+<summary>
+A widget showing toasts above its content.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toast-overlay-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toast-overlay.png" alt="toast-overlay"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Much like <see cref="Gtk.Overlay"/>, `AdwToastOverlay` is a container with a single
+main child, on top of which it can display a <see cref="Toast"/>, overlaid.
+Toasts can be shown with <see cref="ToastOverlay.AddToast(GISharp.Lib.Adw.Toast)"/>.
+</para>
+<para>
+Use <see cref="ToastOverlay.DismissAll()"/> to dismiss all toasts at once, or
+<see cref="Toast.Dismiss()"/> to dismiss a single toast.
+</para>
+<para>
+See <see cref="Toast"/> for details.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+```
+toastoverlay
+├── [child]
+├── toast
+┊   ├── widget
+┊   │   ├── [label.heading]
+    │   ╰── [custom title]
+    ├── [button]
+    ╰── button.circular.flat
+```
+</para>
+<para>
+`AdwToastOverlay`'s CSS node is called `toastoverlay`. It contains the child,
+as well as zero or more `toast` subnodes.
+</para>
+<para>
+Each of the `toast` nodes contains a `widget` subnode, optionally a `button`
+subnode, and another `button` subnode with `.circular` and `.flat` style
+classes.
+</para>
+<para>
+The `widget` subnode contains a `label` subnode with the `.heading` style
+class, or a custom widget provided by the application.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwToastOverlay` uses the <see cref="Gtk.AccessibleRole.Group"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -1,0 +1,21 @@
+<declaration>
+
+<member name='CenteringPolicy.Loose'>
+<summary>
+Keep the title centered when possible
+</summary>
+</member>
+
+<member name='CenteringPolicy.Strict'>
+<summary>
+Keep the title centered at all cost
+</summary>
+</member>
+
+<member name='CenteringPolicy'>
+<summary>
+Describes title centering behavior of a <see cref="HeaderBar"/> widget.
+</summary>
+</member>
+
+</declaration>

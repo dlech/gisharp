@@ -1,0 +1,12 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The parent class
+</summary>
+</member>
+
+<member name='EntryRowClass'>
+</member>
+
+</declaration>

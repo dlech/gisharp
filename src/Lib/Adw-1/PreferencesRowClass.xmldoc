@@ -1,0 +1,24 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+<summary>
+The parent class
+</summary>
+</member>
+
+<member name='UnmanagedStruct.Padding0'>
+</member>
+
+<member name='UnmanagedStruct.Padding1'>
+</member>
+
+<member name='UnmanagedStruct.Padding2'>
+</member>
+
+<member name='UnmanagedStruct.Padding3'>
+</member>
+
+<member name='PreferencesRowClass'>
+</member>
+
+</declaration>

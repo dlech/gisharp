@@ -1,0 +1,240 @@
+<declaration>
+
+<member name='ToolbarView.BottomBarHeight'>
+<summary>
+Gets the current bottom bar height for this instance.
+</summary>
+<remarks>
+<para>
+Bottom bar height does change depending on
+<see cref="ToolbarView.RevealBottomBars"/>, including during the transition.
+</para>
+<para>
+See <see cref="ToolbarView.TopBarHeight"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ToolbarView.BottomBarStyle'>
+<summary>
+Gets appearance of the bottom bars for this instance.
+</summary>
+</member>
+
+<member name='ToolbarView.Content'>
+<summary>
+Gets the content widget for this instance.
+</summary>
+</member>
+
+<member name='ToolbarView.ExtendContentToBottomEdge'>
+<summary>
+Gets whether the content widget can extend behind bottom bars.
+</summary>
+</member>
+
+<member name='ToolbarView.ExtendContentToTopEdge'>
+<summary>
+Gets whether the content widget can extend behind top bars.
+</summary>
+</member>
+
+<member name='ToolbarView.RevealBottomBars'>
+<summary>
+Gets whether bottom bars are revealed for this instance.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ToolbarView.RevealTopBars'>
+<summary>
+Gets whether top bars are revealed for this instance.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ToolbarView.TopBarHeight'>
+<summary>
+Gets the current top bar height for this instance.
+</summary>
+<remarks>
+<para>
+Top bar height does change depending on
+<see cref="ToolbarView.RevealTopBars"/>, including during the transition.
+</para>
+<para>
+See <see cref="ToolbarView.BottomBarHeight"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ToolbarView.TopBarStyle'>
+<summary>
+Gets appearance of the top bars for this instance.
+</summary>
+</member>
+
+<member name='ToolbarView.ToolbarView()'>
+<summary>
+Creates a new `AdwToolbarView`.
+</summary>
+</member>
+
+<member name='ToolbarView.AddBottomBar(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a bottom bar to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='ToolbarView.AddTopBar(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a top bar to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='ToolbarView.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<param name="widget">
+the child to be removed
+</param>
+</member>
+
+<member name='ToolbarView'>
+<summary>
+A widget containing a page, as well as top and/or bottom bars.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="toolbar-view-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view.png" alt="toolbar-view"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwToolbarView` has a single content widget and one or multiple top and
+bottom bars, shown at the top and bottom sides respectively.
+</para>
+<para>
+Example of an `AdwToolbarView` UI definition:
+```xml
+&lt;object class="AdwToolbarView"&gt;
+  &lt;child type="top"&gt;
+    &lt;object class="AdwHeaderBar"/&gt;
+  &lt;/child&gt;
+  &lt;property name="content"&gt;
+    &lt;object class="AdwPreferencesPage"&gt;
+      &lt;!-- ... --&gt;
+    &lt;/object&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+The following kinds of top and bottom bars are supported:
+</para>
+<para>
+- <see cref="HeaderBar"/>
+- <c>TabBar</c>
+- <c>ViewSwitcherBar</c>
+- <see cref="Gtk.ActionBar"/>
+- <see cref="Gtk.HeaderBar"/>
+- <see cref="Gtk.PopoverMenuBar"/>
+- <see cref="Gtk.SearchBar"/>
+- Any <see cref="Gtk.Box"/> or a similar widget with the
+  [`.toolbar`](style-classes.html#toolbars) style class
+</para>
+<para>
+By default, top and bottom bars are flat and scrolling content has a subtle
+undershoot shadow, same as when using the
+[`.undershoot-top`](style-classes.html#undershoot-indicators) and
+[`.undershoot-bottom`](style-classes.html#undershoot-indicators) style
+classes. This works well in most cases, e.g. with <see cref="StatusPage"/> or
+<c>PreferencesPage</c>, where the background at the top and bottom parts of
+the page is uniform. Additionally, windows with sidebars should always use
+this style.
+</para>
+<para>
+<see cref="ToolbarView.TopBarStyle"/> and
+<see cref="ToolbarView.BottomBarStyle"/> properties can be used add an opaque
+background and a persistent shadow to top and bottom bars, this can be useful
+for content such as [utility panes](https://developer.gnome.org/hig/patterns/containers/utility-panes.html),
+where some elements are adjacent to the top/bottom bars, or <c>TabView</c>,
+where each page can have a different background.
+</para>
+<para>
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-flat-1-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-flat-1.png" alt="toolbar-view-flat-1"&gt;
+&lt;/picture&gt;
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-flat-2-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-flat-2.png" alt="toolbar-view-flat-2"&gt;
+&lt;/picture&gt;
+&lt;picture style="min-width: 33%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-raised-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-raised.png" alt="toolbar-view-raised"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwToolbarView` ensures the top and bottom bars have consistent backdrop
+styles and vertical spacing. For comparison:
+</para>
+<para>
+&lt;picture style="min-width: 40%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-spacing-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-spacing.png" alt="toolbar-view-spacing"&gt;
+&lt;/picture&gt;
+&lt;picture style="min-width: 40%; display: inline-block;"&gt;
+  &lt;source srcset="toolbar-view-spacing-box-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="toolbar-view-spacing-box.png" alt="toolbar-view-spacing-box"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Any top and bottom bars can also be dragged to move the window, equivalent
+to putting them into a <see cref="Gtk.WindowHandle"/>.
+</para>
+<para>
+Content is typically place between top and bottom bars, but can also extend
+behind them. This is controlled with the
+<see cref="ToolbarView.ExtendContentToTopEdge"/> and
+<see cref="ToolbarView.ExtendContentToBottomEdge"/> properties.
+</para>
+<para>
+Top and bottom bars can be hidden and revealed with an animation using the
+<see cref="ToolbarView.RevealTopBars"/> and
+<see cref="ToolbarView.RevealBottomBars"/> properties.
+</para>
+<para>
+## `AdwToolbarView` as `GtkBuildable`
+</para>
+<para>
+The `AdwToolbarView` implementation of the <see cref="Gtk.IBuildable"/> interface
+supports adding a top bar by specifying “top” as the “type” attribute of a
+`&lt;child&gt;` element, or adding a bottom bar by specifying “bottom”.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwToolbarView` uses the <see cref="Gtk.AccessibleRole.Group"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

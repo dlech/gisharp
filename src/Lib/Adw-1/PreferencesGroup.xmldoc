@@ -1,0 +1,125 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='PreferencesGroup.Description'>
+<summary>
+Gets the description of this instance.
+</summary>
+</member>
+
+<member name='PreferencesGroup.HeaderSuffix'>
+<summary>
+Gets the suffix for this instance's header.
+</summary>
+</member>
+
+<member name='PreferencesGroup.SeparateRows'>
+<summary>
+Gets whether this instance's rows are separated.
+</summary>
+</member>
+
+<member name='PreferencesGroup.Title'>
+<summary>
+Gets the title of this instance.
+</summary>
+</member>
+
+<member name='PreferencesGroup.PreferencesGroup()'>
+<summary>
+Creates a new `AdwPreferencesGroup`.
+</summary>
+</member>
+
+<member name='PreferencesGroup.Add(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a child to this instance.
+</summary>
+<param name="child">
+the widget to add
+</param>
+</member>
+
+<member name='PreferencesGroup.GetRow(uint)'>
+<summary>
+Gets the row at <paramref name="index"/>.
+</summary>
+<remarks>
+<para>
+Can return `NULL` if <paramref name="index"/> is larger than the number of rows in the group.
+</para>
+</remarks>
+<param name="index">
+a row index
+</param>
+<returns>
+the row at <paramref name="index"/>
+</returns>
+</member>
+
+<member name='PreferencesGroup.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<param name="child">
+the child to remove
+</param>
+</member>
+
+<member name='PreferencesGroup'>
+<summary>
+A group of preference rows.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="preferences-group-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="preferences-group.png" alt="preferences-group"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+An `AdwPreferencesGroup` represents a group or tightly related preferences,
+which in turn are represented by <see cref="PreferencesRow"/>.
+</para>
+<para>
+To summarize the role of the preferences it gathers, a group can have both a
+title and a description. The title will be used by <c>PreferencesDialog</c>
+to let the user look for a preference.
+</para>
+<para>
+The <see cref="PreferencesGroup.SeparateRows"/> property can be used to
+separate the rows within the group, same as when using the
+[`.boxed-list-separate`](style-classes.html#boxed-lists-cards) style class
+instead of `.boxed-list`.
+</para>
+<para>
+## AdwPreferencesGroup as GtkBuildable
+</para>
+<para>
+The `AdwPreferencesGroup` implementation of the <see cref="Gtk.IBuildable"/> interface
+supports adding <see cref="PreferencesRow"/>s to the list by omitting "type". If "type"
+is omitted and the widget isn't a <see cref="PreferencesRow"/> the child is added to
+a box below the list.
+</para>
+<para>
+When the "type" attribute of a child is `header-suffix`, the child
+is set as the suffix on the end of the title and description.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwPreferencesGroup` has a single CSS node with name `preferencesgroup`.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwPreferencesGroup` uses the <see cref="Gtk.AccessibleRole.Group"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

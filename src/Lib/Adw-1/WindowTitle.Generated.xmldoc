@@ -1,0 +1,51 @@
+<declaration>
+
+<member name='WindowTitle.Subtitle'>
+<summary>
+Gets the subtitle of this instance.
+</summary>
+</member>
+
+<member name='WindowTitle.Title'>
+<summary>
+Gets the title of this instance.
+</summary>
+</member>
+
+<member name='WindowTitle.WindowTitle(string,string)'>
+<summary>
+Creates a new `AdwWindowTitle`.
+</summary>
+<param name="title">
+a title
+</param>
+<param name="subtitle">
+a subtitle
+</param>
+</member>
+
+<member name='WindowTitle'>
+<summary>
+A helper widget for setting a window's title and subtitle.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="window-title-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="window-title.png" alt="window-title"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwWindowTitle` shows a title and subtitle. It's intended to be used as the
+title child of <see cref="Gtk.HeaderBar"/> or <see cref="HeaderBar"/>.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwWindowTitle` has a single CSS node with name `windowtitle`.
+</para>
+</remarks>
+</member>
+
+</declaration>

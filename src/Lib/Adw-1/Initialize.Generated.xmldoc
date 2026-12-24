@@ -1,0 +1,35 @@
+<declaration>
+
+<member name='Initialize.IsInitialized'>
+<summary>
+Use this function to check if libadwaita has been initialized with
+<see cref="Initialize.Init()"/>.
+</summary>
+</member>
+
+<member name='Initialize.Init()'>
+<summary>
+Initializes Libadwaita.
+</summary>
+<remarks>
+<para>
+This function can be used instead of <see cref="Gtk.Initialize.Init()"/> as it initializes GTK
+implicitly.
+</para>
+<para>
+There's no need to call this function if you're using <see cref="Application"/>.
+</para>
+<para>
+If Libadwaita has already been initialized, the function will simply return.
+</para>
+<para>
+This makes sure translations, types, themes, and icons for the Adwaita
+library are set up properly.
+</para>
+</remarks>
+</member>
+
+<member name='Initialize'>
+</member>
+
+</declaration>

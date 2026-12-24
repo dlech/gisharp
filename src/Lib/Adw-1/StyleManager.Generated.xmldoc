@@ -1,0 +1,193 @@
+<declaration>
+
+<member name='StyleManager.Default'>
+<summary>
+Gets the default `AdwStyleManager` instance.
+</summary>
+<remarks>
+<para>
+It manages all <see cref="Gdk.Display"/> instances unless the style manager for
+that display has an override.
+</para>
+<para>
+See <see cref="StyleManager.GetForDisplay(GISharp.Lib.Gdk.Display)"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.AccentColor'>
+<summary>
+Gets the current system accent color.
+</summary>
+<remarks>
+<para>
+See also <see cref="StyleManager.AccentColorRgba"/>.
+</para>
+<para>
+The default value is <see cref="AccentColor.Orange"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.AccentColorRgba'>
+<summary>
+Gets the current system accent color as a `GdkRGBA`.
+</summary>
+<remarks>
+<para>
+Equivalent to calling <c>AccentColor.to_rgba</c> on the value of
+<see cref="StyleManager.AccentColor"/>.
+</para>
+<para>
+This is a background color. The matching foreground color is white.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.ColorScheme'>
+<summary>
+Gets the requested application color scheme.
+</summary>
+</member>
+
+<member name='StyleManager.Dark'>
+<summary>
+Gets whether the application is using dark appearance.
+</summary>
+<remarks>
+<para>
+This can be used to query the current appearance, as requested via
+<see cref="StyleManager.ColorScheme"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.Display'>
+<summary>
+Gets the display the style manager is associated with.
+</summary>
+<remarks>
+<para>
+The display will be `NULL` for the style manager returned by
+<see cref="StyleManager.Default"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.DocumentFontName'>
+<summary>
+Gets the system document font.
+</summary>
+<remarks>
+<para>
+The font is in the same format as <see cref="Gtk.Settings.GtkFontName"/>,
+e.g. "Adwaita Sans 12".
+</para>
+<para>
+Use <see cref="Pango.FontDescription.FromString(string)"/> to parse it.
+</para>
+<para>
+The default value is <c>"Sans 10"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.HighContrast'>
+<summary>
+Gets whether the application is using high contrast appearance.
+</summary>
+<remarks>
+<para>
+This cannot be overridden by applications.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.MonospaceFontName'>
+<summary>
+Gets the system monospace font.
+</summary>
+<remarks>
+<para>
+The font is in the same format as <see cref="Gtk.Settings.GtkFontName"/>,
+e.g. "Adwaita Mono 11".
+</para>
+<para>
+Use <see cref="Pango.FontDescription.FromString(string)"/> to parse it.
+</para>
+<para>
+The default value is <c>"Monospace 10"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.SystemSupportsAccentColors'>
+<summary>
+Gets whether the system supports accent colors.
+</summary>
+<remarks>
+<para>
+This can be used to check if the current environment provides an accent color
+preference. For example, applications might want to show a preference for
+choosing accent color if it's set to `FALSE`.
+</para>
+<para>
+See <see cref="StyleManager.AccentColor"/>.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.SystemSupportsColorSchemes'>
+<summary>
+Gets whether the system supports color schemes.
+</summary>
+<remarks>
+<para>
+This can be used to check if the current environment provides a color scheme
+preference. For example, applications might want to show a separate
+appearance switcher if it's set to `FALSE`.
+</para>
+</remarks>
+</member>
+
+<member name='StyleManager.GetForDisplay(GISharp.Lib.Gdk.Display)'>
+<summary>
+Gets the `AdwStyleManager` instance managing <paramref name="display"/>.
+</summary>
+<remarks>
+<para>
+It can be used to override styles for that specific display instead of the
+whole application.
+</para>
+<para>
+Most applications should use <see cref="StyleManager.Default"/> instead.
+</para>
+</remarks>
+<param name="display">
+a `GdkDisplay`
+</param>
+<returns>
+the style manager for <paramref name="display"/>
+</returns>
+</member>
+
+<member name='StyleManager'>
+<summary>
+A class for managing application-wide styling.
+</summary>
+<remarks>
+<para>
+`AdwStyleManager` provides a way to query and influence the application
+styles, such as whether to use dark style, the system accent color or high
+contrast appearance.
+</para>
+<para>
+It allows to set the color scheme via the
+<see cref="StyleManager.ColorScheme"/> property, and to query the current
+appearance, as well as whether a system-wide color scheme and accent color
+preferences exists.
+</para>
+</remarks>
+</member>
+
+</declaration>
