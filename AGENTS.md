@@ -59,7 +59,7 @@
 
 - `samples/WidgetFactory` is a C# port of GTK's widget-factory demo. It is
   LGPL-2.0-or-later (its own `COPYING`), as the GTK code it is ported from,
-  unlike the rest of the repository (MIT); `data/` is GTK's, unchanged but
+  unlike the rest of the code (MIT); `data/` is GTK's, unchanged but
   `widget-factory.gresource.xml` (no `xml-stripblanks`, which needs `xmllint`,
   and wrapped differently).
 - Run it with `dotnet run --project samples/WidgetFactory`;

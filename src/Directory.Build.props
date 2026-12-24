@@ -35,7 +35,9 @@
     <Authors>GISharp contributors</Authors>
     <Description>.NET bindings of the GLib and GTK libraries (GISharp): $(MSBuildProjectName).</Description>
     <PackageTags>glib;gobject;gtk;gtk4;bindings</PackageTags>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <!-- (the documentation has text of the bound libraries: see NOTICE.md;
+         that of Cairo-1.0 has none) -->
+    <PackageLicenseExpression>MIT AND LGPL-2.1-or-later</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/dlech/gisharp</PackageProjectUrl>
     <RepositoryUrl>https://github.com/dlech/gisharp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -55,9 +57,9 @@
       PackagePath="/"
       Visible="false"
     />
-    <!-- (the MIT license asks for its text in all copies) -->
+    <!-- (both licenses ask for their text in all copies) -->
     <None
-      Include="$(MSBuildThisFileDirectory)../LICENSE.txt"
+      Include="$(MSBuildThisFileDirectory)../LICENSE.txt;$(MSBuildThisFileDirectory)../LGPL-2.1.txt;$(MSBuildThisFileDirectory)../NOTICE.md"
       Pack="true"
       PackagePath="/"
       Visible="false"

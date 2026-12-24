@@ -55,4 +55,7 @@ sets `InvariantGlobalization`.
 ## Source, documentation and license
 
 <https://github.com/dlech/gisharp>. The code of the bindings is under the MIT
-license (`LICENSE.txt`).
+license (`LICENSE.txt`). The documentation, and the messages of deprecated
+members, have text of the documentation of GLib, GTK and the other bound
+libraries, which is under the LGPL, version 2.1 or later; `NOTICE.md` says where
+it is (the package of cairo's bindings has none).

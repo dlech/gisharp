@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- (its documentation has no text of cairo's: see NOTICE.md) -->
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Runtime\Runtime.csproj" />
     <ProjectReference Include="..\GLib-2.0\GLib-2.0.csproj" />

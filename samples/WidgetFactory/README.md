@@ -15,7 +15,7 @@ Debian/Ubuntu), which compiles `data/` into a GResource.
 
 This sample is under the GNU Lesser General Public License, version 2 or
 (at your option) any later version (see `COPYING`), as the GTK demo it is
-ported from, unlike the rest of GISharp (MIT). Its C# code is a port of
+ported from, unlike the rest of the code (MIT). Its C# code is a port of
 `widget-factory.c` (Copyright (C) 2011 Canonical Ltd), and everything under
 `data/` (the UI definition, CSS, icons, images and video) is copied from GTK
 unchanged, except that `widget-factory.gresource.xml` drops the
