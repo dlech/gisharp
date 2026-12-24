@@ -299,5 +299,33 @@ namespace GISharp.Test.Gtk
             Assert.That(label.WrapMode, Is.EqualTo(Lib.Pango.WrapMode.WordChar));
             Assert.That(label.GetProperty("wrap-mode"), Is.EqualTo(Lib.Pango.WrapMode.WordChar));
         }
+
+        [Test]
+        public void TestTryComputePoint()
+        {
+            using var child = new Label("text")
+            {
+                MarginStart = 10,
+                MarginTop = 20,
+                Halign = Align.Start,
+                Valign = Align.Start,
+            };
+            using var box = new Box(Orientation.Vertical, 0);
+            box.Append(child);
+            using var window = new Window { Child = box };
+            window.Present();
+            while (child.Width == 0)
+            {
+                GISharp.Lib.GLib.MainContext.Default.Iteration(true);
+            }
+            Assert.That(child.TryComputePoint(box, 1.5, 2, out var x, out var y));
+            Assert.That((x, y), Is.EqualTo((11.5, 22.0)));
+            Assert.That(box.TryComputePoint(child, x, y, out x, out y));
+            Assert.That((x, y), Is.EqualTo((1.5, 2.0)));
+
+            using var other = new Label("other");
+            Assert.That(child.TryComputePoint(other, 1, 2, out x, out y), Is.False);
+            Assert.That((x, y), Is.EqualTo((0.0, 0.0)));
+        }
     }
 }

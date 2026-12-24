@@ -9824,6 +9824,7 @@ public abstract class Widget : GObject.InitiallyUnowned, IAccessible, IBuildable
     public void Show()
     public void SnapshotChild(Widget child, Snapshot snapshot)
     public void TriggerTooltipQuery()
+    public bool TryComputePoint(Widget target, double x, double y, out double targetX, out double targetY)
     [Obsolete("Use [method@Gtk.Widget.compute_point] instead")]
     public bool TryTranslateCoordinates(Widget destWidget, double srcX, double srcY, out double destX, out double destY)
     public void Unmap()
