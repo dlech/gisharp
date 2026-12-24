@@ -750,15 +750,67 @@ On error
 </exception>
 </member>
 
+<member name='IFileImplementation.DoEnumerateChildren(string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Gets the requested information about the files in a directory.
+The result is a <see cref="FileEnumerator"/> object that will give out
+<see cref="FileInfo"/> objects for all the files in the directory.
+</summary>
+<remarks>
+<para>
+The <paramref name="attributes"/> value is a string that specifies the file
+attributes that should be gathered. It is not an error if
+it's not possible to read a particular requested attribute
+from a file - it just won't be set. <paramref name="attributes"/> should
+be a comma-separated list of attributes or attribute wildcards.
+The wildcard `*` means all attributes, and a wildcard like
+`"standard::*"` means all attributes in the standard namespace.
+An example attribute query be `"standard::*,owner::user"`.
+The standard attributes are available as defines, like
+<see cref="FileAttribute.StandardName"/>. <see cref="FileAttribute.StandardName"/> should
+always be specified if you plan to call <see cref="FileEnumerator.GetChild(GISharp.Lib.Gio.FileInfo)"/>
+on the returned enumerator.
+</para>
+<para>
+If <paramref name="cancellable"/> is not `NULL`, then the operation can be cancelled
+by triggering the cancellable object from another thread. If the
+operation was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be
+returned.
+</para>
+<para>
+If the file does not exist, the <see cref="IOErrorEnum.NotFound"/> error will
+be returned. If the file is not a directory, the <see cref="IOErrorEnum.NotDirectory"/>
+error will be returned. Other errors are possible too.
+</para>
+</remarks>
+<param name="attributes">
+an attribute query string
+</param>
+<param name="flags">
+a set of <see cref="FileQueryInfoFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+A <see cref="FileEnumerator"/> if successful,
+  <c>null</c> on error. Free the returned object with <c>GObject.Object.unref</c>.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
 <member name='IFileImplementation.DoEnumerateChildrenAsync(string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
 <summary>
 Asynchronously gets the requested information about the files
-in a directory. The result is a #GFileEnumerator object that will
+in a directory. The result is a <see cref="FileEnumerator"/> object that will
 give out <see cref="FileInfo"/> objects for all the files in the directory.
 </summary>
 <remarks>
 <para>
-For more details, see g_file_enumerate_children() which is
+For more details, see <see cref="File.EnumerateChildren(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/> which is
 the synchronous version of this call.
 </para>
 </remarks>
@@ -779,6 +831,24 @@ a <see cref="AsyncReadyCallback"/> to call when the
 optional <see cref="Cancellable"/> object,
   <c>null</c> to ignore
 </param>
+</member>
+
+<member name='IFileImplementation.DoEnumerateChildrenFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<summary>
+Finishes an async enumerate children operation.
+See <see cref="File.EnumerateChildrenAsync(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable)"/>.
+</summary>
+<param name="res">
+a <see cref="IAsyncResult"/>
+</param>
+<returns>
+a <see cref="FileEnumerator"/> or <c>null</c>
+  if an error occurred.
+  Free the returned object with g_object_unref().
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
 </member>
 
 <member name='IFileImplementation.DoEqual(GISharp.Lib.Gio.IFile)'>
@@ -3038,6 +3108,96 @@ a <see cref="IAsyncResult"/>
 <exception cref="GISharp.Lib.GLib.Error.Exception">
 On error
 </exception>
+</member>
+
+<member name='File.EnumerateChildren(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Gets the requested information about the files in a directory.
+The result is a <see cref="FileEnumerator"/> object that will give out
+<see cref="FileInfo"/> objects for all the files in the directory.
+</summary>
+<remarks>
+<para>
+The <paramref name="attributes"/> value is a string that specifies the file
+attributes that should be gathered. It is not an error if
+it's not possible to read a particular requested attribute
+from a file - it just won't be set. <paramref name="attributes"/> should
+be a comma-separated list of attributes or attribute wildcards.
+The wildcard `*` means all attributes, and a wildcard like
+`"standard::*"` means all attributes in the standard namespace.
+An example attribute query be `"standard::*,owner::user"`.
+The standard attributes are available as defines, like
+<see cref="FileAttribute.StandardName"/>. <see cref="FileAttribute.StandardName"/> should
+always be specified if you plan to call <see cref="FileEnumerator.GetChild(GISharp.Lib.Gio.FileInfo)"/>
+on the returned enumerator.
+</para>
+<para>
+If <paramref name="cancellable"/> is not `NULL`, then the operation can be cancelled
+by triggering the cancellable object from another thread. If the
+operation was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be
+returned.
+</para>
+<para>
+If the file does not exist, the <see cref="IOErrorEnum.NotFound"/> error will
+be returned. If the file is not a directory, the <see cref="IOErrorEnum.NotDirectory"/>
+error will be returned. Other errors are possible too.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<param name="attributes">
+an attribute query string
+</param>
+<param name="flags">
+a set of <see cref="FileQueryInfoFlags"/>
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
+<returns>
+A <see cref="FileEnumerator"/> if successful,
+  <c>null</c> on error. Free the returned object with <c>GObject.Object.unref</c>.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='File.EnumerateChildrenAsync(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously gets the requested information about the files
+in a directory. The result is a <see cref="FileEnumerator"/> object that will
+give out <see cref="FileInfo"/> objects for all the files in the directory.
+</summary>
+<remarks>
+<para>
+For more details, see <see cref="File.EnumerateChildren(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/> which is
+the synchronous version of this call.
+</para>
+<para>
+When the operation is finished, <c>callback</c> will be called. You can
+then call g_file_enumerate_children_finish() to get the result of
+the operation.
+</para>
+</remarks>
+<param name="file">
+input <see cref="IFile"/>
+</param>
+<param name="attributes">
+an attribute query string
+</param>
+<param name="flags">
+a set of <see cref="FileQueryInfoFlags"/>
+</param>
+<param name="ioPriority">
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object,
+  <c>null</c> to ignore
+</param>
 </member>
 
 <member name='File.Equals(GISharp.Lib.Gio.IFile,GISharp.Lib.Gio.IFile)'>

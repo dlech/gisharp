@@ -1,0 +1,48 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentClass'>
+</member>
+
+<member name='UnmanagedStruct.NextFile'>
+</member>
+
+<member name='UnmanagedStruct.CloseFn'>
+</member>
+
+<member name='UnmanagedStruct.NextFilesAsync'>
+</member>
+
+<member name='UnmanagedStruct.NextFilesFinish'>
+</member>
+
+<member name='UnmanagedStruct.CloseAsync'>
+</member>
+
+<member name='UnmanagedStruct.CloseFinish'>
+</member>
+
+<member name='UnmanagedStruct.GReserved1'>
+</member>
+
+<member name='UnmanagedStruct.GReserved2'>
+</member>
+
+<member name='UnmanagedStruct.GReserved3'>
+</member>
+
+<member name='UnmanagedStruct.GReserved4'>
+</member>
+
+<member name='UnmanagedStruct.GReserved5'>
+</member>
+
+<member name='UnmanagedStruct.GReserved6'>
+</member>
+
+<member name='UnmanagedStruct.GReserved7'>
+</member>
+
+<member name='FileEnumeratorClass'>
+</member>
+
+</declaration>

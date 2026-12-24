@@ -98,13 +98,13 @@ Gets the child <see cref="IFile"/> for a given display name.
 
 <member name='UnmanagedStruct.EnumerateChildren'>
 <summary>
-Gets a <see cref="IFile"/>Enumerator with the children of a <see cref="IFile"/>.
+Gets a <see cref="FileEnumerator"/> with the children of a <see cref="IFile"/>.
 </summary>
 </member>
 
 <member name='UnmanagedStruct.EnumerateChildrenAsync'>
 <summary>
-Asynchronously gets a <see cref="IFile"/>Enumerator with the children of a <see cref="IFile"/>.
+Asynchronously gets a <see cref="FileEnumerator"/> with the children of a <see cref="IFile"/>.
 </summary>
 </member>
 

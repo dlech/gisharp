@@ -59,7 +59,8 @@ types with the runtime](registration.md).
 ## Gio
 
 `Application`, `ApplicationCommandLine`, `Cancellable`,
-`FileAttributeInfoList`, `FileAttributeMatcher`, `FileIOStream`, `FileInfo`,
+`FileAttributeInfoList`, `FileAttributeMatcher`, `FileEnumerator`,
+`FileIOStream`, `FileInfo`,
 `FileInputStream`, `FileOutputStream`, `IAction`, `IActionGroup`,
 `IActionMap`, `IAsyncInitable`, `IAsyncResult`, `IConverter`,
 `IDebugController`, `IFile`, `IIcon`, `IInitable`, `IListModel`,

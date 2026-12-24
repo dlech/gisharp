@@ -415,5 +415,96 @@ namespace GISharp.Test.Gio
                 handle.Free();
             }
         }
+
+        // the names of the files in the folder
+        static readonly string[] names = ["a", "b", "src"];
+
+        IFile NewFolder()
+        {
+            System.IO.File.WriteAllText(Path.Combine(dir, "a"), "a");
+            Directory.CreateDirectory(Path.Combine(dir, "b"));
+            return IFile.NewForPath(dir);
+        }
+
+        [Test]
+        public void TestEnumerateChildren()
+        {
+            using var folder = NewFolder();
+            using var enumerator = folder.EnumerateChildren(
+                "standard::name,standard::type",
+                FileQueryInfoFlags.None
+            );
+            Assert.That(enumerator.Container, Is.SameAs(folder));
+            var found = new System.Collections.Generic.List<string>();
+            while (enumerator.NextFile() is { } info)
+            {
+                using (info)
+                using (var child = enumerator.GetChild(info))
+                {
+                    Assert.That(
+                        info.FileType,
+                        Is.EqualTo(
+                            info.Name.ToString() == "b" ? FileType.Directory : FileType.Regular
+                        )
+                    );
+                    Assert.That(
+                        child.Path?.ToString(),
+                        Is.EqualTo(Path.Combine(dir, info.Name.ToString()))
+                    );
+                    found.Add(info.Name.ToString());
+                }
+            }
+            Assert.That(found, Is.EquivalentTo(names));
+            Assert.That(enumerator.IsClosed, Is.False);
+            enumerator.Close();
+            Assert.That(enumerator.IsClosed);
+            Assert.That(
+                () => enumerator.NextFile(),
+                Throws.TypeOf<GISharp.Lib.GLib.Error.Exception>()
+            );
+        }
+
+        [Test]
+        public void TestEnumerateChildrenAsync()
+        {
+            RunAsyncTest(async () =>
+            {
+                using var folder = NewFolder();
+                using var enumerator = await folder.EnumerateChildrenAsync(
+                    "standard::name",
+                    FileQueryInfoFlags.None
+                );
+                var found = new System.Collections.Generic.List<string>();
+                int count;
+                do
+                {
+                    using var infos = await enumerator.NextFilesAsync(2);
+                    count = 0;
+                    foreach (var info in infos)
+                    {
+                        found.Add(info.Name.ToString());
+                        count++;
+                    }
+                    Assert.That(count, Is.LessThanOrEqualTo(2));
+                } while (count != 0);
+                Assert.That(found, Is.EquivalentTo(names));
+                Assert.That(
+                    () => enumerator.NextFilesAsync(-1),
+                    Throws.TypeOf<ArgumentOutOfRangeException>()
+                );
+                await enumerator.CloseAsync();
+                Assert.That(enumerator.IsClosed);
+            });
+        }
+
+        [Test]
+        public void TestEnumerateChildrenOfMissingFolder()
+        {
+            using var folder = IFile.NewForPath(Path.Combine(dir, "missing"));
+            Assert.That(
+                () => folder.EnumerateChildren("standard::name", FileQueryInfoFlags.None),
+                Throws.TypeOf<GISharp.Lib.GLib.Error.Exception>()
+            );
+        }
     }
 }

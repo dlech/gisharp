@@ -260,6 +260,8 @@ public static class File
     [Obsolete("Use g_file_eject_mountable_with_operation_finish() instead.")]
     public static void EjectMountableFinish(this IFile file, IAsyncResult result)
     public static void EjectMountableWithOperationFinish(this IFile file, IAsyncResult result)
+    public static FileEnumerator EnumerateChildren(this IFile file, string attributes, FileQueryInfoFlags flags, Cancellable? cancellable = null)
+    public static System.Threading.Tasks.Task<FileEnumerator> EnumerateChildrenAsync(this IFile file, string attributes, FileQueryInfoFlags flags, int ioPriority = 0, Cancellable? cancellable = null)
     public static bool Equals(this IFile file1, IFile file2)
     public static IFile GetChild(this IFile file, Filename name)
     public static IFile GetChildForDisplayName(this IFile file, string displayName)
@@ -494,6 +496,29 @@ public enum FileCreateFlags : uint
     None = 0
     Private = 1
     ReplaceDestination = 2
+
+public class FileEnumerator : GObject.Object
+    public FileEnumerator(FileEnumerator.ConstructProperties properties)
+    public IFile Container { get; }
+    public bool IsClosed { get; }
+    public void Close(Cancellable? cancellable = null)
+    public System.Threading.Tasks.Task CloseAsync(int ioPriority = 0, Cancellable? cancellable = null)
+    protected internal virtual void DoCloseAsync(int ioPriority, AsyncReadyCallback? callback, Cancellable? cancellable = null)
+    protected internal virtual void DoCloseFinish(IAsyncResult result)
+    protected internal virtual void DoCloseFn(Cancellable? cancellable = null)
+    protected internal virtual FileInfo? DoNextFile(Cancellable? cancellable = null)
+    protected internal virtual void DoNextFilesAsync(int numFiles, int ioPriority, AsyncReadyCallback? callback, Cancellable? cancellable = null)
+    protected internal virtual GLib.List<FileInfo> DoNextFilesFinish(IAsyncResult result)
+    public IFile GetChild(FileInfo info)
+    public bool HasPending()
+    public FileInfo? NextFile(Cancellable? cancellable = null)
+    public System.Threading.Tasks.Task<GLib.List<FileInfo>> NextFilesAsync(int numFiles, int ioPriority = 0, Cancellable? cancellable = null)
+    public void SetPending(bool pending)
+
+    public struct ConstructProperties
+        public IFile? Container_ { init; }
+
+public class FileEnumeratorClass : GObject.ObjectClass
 
 public class FileIOStream : IOStream, ISeekable
     public FileIOStream(FileIOStream.ConstructProperties properties)
@@ -769,7 +794,9 @@ public interface IFileImplementation : IFile
     [Obsolete("Use g_file_eject_mountable_with_operation_finish() instead.")]
     void DoEjectMountableFinish(IAsyncResult result)
     void DoEjectMountableWithOperationFinish(IAsyncResult result)
+    FileEnumerator DoEnumerateChildren(string attributes, FileQueryInfoFlags flags, Cancellable? cancellable = null)
     void DoEnumerateChildrenAsync(string attributes, FileQueryInfoFlags flags, int ioPriority, AsyncReadyCallback? callback, Cancellable? cancellable = null)
+    FileEnumerator DoEnumerateChildrenFinish(IAsyncResult res)
     bool DoEqual(IFile file2)
     Filename? DoGetBasename()
     IFile DoGetChildForDisplayName(string displayName)

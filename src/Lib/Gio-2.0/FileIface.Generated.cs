@@ -62,13 +62,13 @@ namespace GISharp.Lib.Gio
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, byte*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.File.UnmanagedStruct*> GetChildForDisplayName;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.EnumerateChildren']/*" />
-            public readonly System.IntPtr EnumerateChildren;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, byte*, GISharp.Lib.Gio.FileQueryInfoFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*> EnumerateChildren;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.EnumerateChildrenAsync']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, byte*, GISharp.Lib.Gio.FileQueryInfoFlags, int, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>, System.IntPtr, void> EnumerateChildrenAsync;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.EnumerateChildrenFinish']/*" />
-            public readonly System.IntPtr EnumerateChildrenFinish;
+            public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*> EnumerateChildrenFinish;
 
             /// <include file="FileIface.xmldoc" path="declaration/member[@name='UnmanagedStruct.QueryInfo']/*" />
             public readonly delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, byte*, GISharp.Lib.Gio.FileQueryInfoFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileInfo.UnmanagedStruct*> QueryInfo;
@@ -363,8 +363,12 @@ namespace GISharp.Lib.Gio
             RegisterVirtualMethod<UnmanagedResolveRelativePath>(resolveRelativePathOffset);
             int getChildForDisplayNameOffset = (int)((byte*)&layout.GetChildForDisplayName - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedGetChildForDisplayName>(getChildForDisplayNameOffset);
+            int enumerateChildrenOffset = (int)((byte*)&layout.EnumerateChildren - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedEnumerateChildren>(enumerateChildrenOffset);
             int enumerateChildrenAsyncOffset = (int)((byte*)&layout.EnumerateChildrenAsync - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedEnumerateChildrenAsync>(enumerateChildrenAsyncOffset);
+            int enumerateChildrenFinishOffset = (int)((byte*)&layout.EnumerateChildrenFinish - (byte*)&layout);
+            RegisterVirtualMethod<UnmanagedEnumerateChildrenFinish>(enumerateChildrenFinishOffset);
             int queryInfoOffset = (int)((byte*)&layout.QueryInfo - (byte*)&layout);
             RegisterVirtualMethod<UnmanagedQueryInfo>(queryInfoOffset);
             int queryInfoAsyncOffset = (int)((byte*)&layout.QueryInfoAsync - (byte*)&layout);
@@ -1304,6 +1308,76 @@ GISharp.Lib.GLib.Error.UnmanagedStruct** error);
         /// </summary>
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
         [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileEnumerator" type="GFileEnumerator*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        public unsafe delegate GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct* UnmanagedEnumerateChildren(
+/* <type name="File" type="GFile*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.File.UnmanagedStruct* file,
+/* <type name="utf8" type="const char*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+byte* attributes,
+/* <type name="FileQueryInfoFlags" type="GFileQueryInfoFlags" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.FileQueryInfoFlags flags,
+/* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+/* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+/* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+/* direction:inout transfer-ownership:full */
+GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedEnumerateChildren"/> methods.
+        /// </summary>
+        public static unsafe class EnumerateChildrenMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct* Callback(GISharp.Lib.Gio.File.UnmanagedStruct* file_, byte* attributes_, GISharp.Lib.Gio.FileQueryInfoFlags flags_, GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
+                try
+                {
+                    var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                    var attributes = System.Runtime.InteropServices.Marshal.PtrToStringUTF8((System.IntPtr)attributes_)!;
+                    var flags = (GISharp.Lib.Gio.FileQueryInfoFlags)flags_;
+                    var cancellable = GISharp.Lib.Gio.Cancellable.GetInstance<GISharp.Lib.Gio.Cancellable>((System.IntPtr)cancellable_, GISharp.Runtime.Transfer.None);
+                    var ret = ((GISharp.Lib.Gio.IFileImplementation)file!).DoEnumerateChildren(attributes, flags, cancellable);
+                    var ret_ = (GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+                }
+
+                return default(GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEnumerateChildren</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, byte*, GISharp.Lib.Gio.FileQueryInfoFlags, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->EnumerateChildren = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
         /* <type name="none" type="void" /> */
         /* transfer-ownership:none direction:in */
         public unsafe delegate void UnmanagedEnumerateChildrenAsync(
@@ -1366,6 +1440,68 @@ System.IntPtr userData);
             public static void Override(System.IntPtr struct_)
             {
                 *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, byte*, GISharp.Lib.Gio.FileQueryInfoFlags, int, GISharp.Lib.Gio.Cancellable.UnmanagedStruct*, delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>, System.IntPtr, void>*)&((UnmanagedStruct*)struct_)->EnumerateChildrenAsync = &Callback;
+            }
+        }
+
+        /// <summary>
+        /// Unmanaged callback
+        /// </summary>
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [System.Runtime.InteropServices.UnmanagedFunctionPointerAttribute(System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileEnumerator" type="GFileEnumerator*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        public unsafe delegate GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct* UnmanagedEnumerateChildrenFinish(
+/* <type name="File" type="GFile*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.File.UnmanagedStruct* file,
+/* <type name="AsyncResult" type="GAsyncResult*" is-pointer="1" /> */
+/* transfer-ownership:none direction:in */
+GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res,
+/* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+/* direction:inout transfer-ownership:full */
+GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+
+        /// <summary>
+        /// Class for marshalling <see cref="UnmanagedEnumerateChildrenFinish"/> methods.
+        /// </summary>
+        public static unsafe class EnumerateChildrenFinishMarshal
+        {
+            [System.Runtime.InteropServices.UnmanagedCallersOnly(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+            static GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct* Callback(GISharp.Lib.Gio.File.UnmanagedStruct* file_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, GISharp.Lib.GLib.Error.UnmanagedStruct** error_)
+            {
+                var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
+                try
+                {
+                    var file = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IFile>((System.IntPtr)file_, GISharp.Runtime.Transfer.None)!;
+                    var res = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IAsyncResult>((System.IntPtr)res_, GISharp.Runtime.Transfer.None)!;
+                    var ret = ((GISharp.Lib.Gio.IFileImplementation)file!).DoEnumerateChildrenFinish(res);
+                    var ret_ = (GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*)ret.Take();
+                    return ret_;
+                }
+                catch (GISharp.Lib.GLib.Error.Exception ex)
+                {
+                    GISharp.Lib.GLib.Error.Propagate(error_, ex.Error);
+                }
+                catch (System.Exception ex)
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+                }
+
+                return default(GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*);
+            }
+
+            /// <summary>
+            /// Sets the virtual method of a class (or interface) struct
+            /// to call <c>DoEnumerateChildrenFinish</c>, for class (or interface) init.
+            /// </summary>
+            [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            public static void Override(System.IntPtr struct_)
+            {
+                *(delegate* unmanaged[Cdecl]<GISharp.Lib.Gio.File.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, GISharp.Lib.GLib.Error.UnmanagedStruct**, GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct*>*)&((UnmanagedStruct*)struct_)->EnumerateChildrenFinish = &Callback;
             }
         }
 

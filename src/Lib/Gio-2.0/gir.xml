@@ -9931,6 +9931,77 @@ g_file_eject_mountable_with_operation().</doc>
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
+      <virtual-method name="enumerate_children" invoker="enumerate_children" throws="1" glib:async-func="enumerate_children_async" gs:dll-name="gio-2.0" gs:managed-name="DoEnumerateChildren">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="1054">Gets the requested information about the files in a directory.
+The result is a [class@FileEnumerator] object that will give out
+[class@FileInfo] objects for all the files in the directory.
+
+The @attributes value is a string that specifies the file
+attributes that should be gathered. It is not an error if
+it's not possible to read a particular requested attribute
+from a file - it just won't be set. @attributes should
+be a comma-separated list of attributes or attribute wildcards.
+The wildcard `*` means all attributes, and a wildcard like
+`"standard::*"` means all attributes in the standard namespace.
+An example attribute query be `"standard::*,owner::user"`.
+The standard attributes are available as defines, like
+[const@FILE_ATTRIBUTE_STANDARD_NAME]. [const@FILE_ATTRIBUTE_STANDARD_NAME] should
+always be specified if you plan to call [method@FileEnumerator.get_child] or
+[method@FileEnumerator.iterate] on the returned enumerator.
+
+If @cancellable is not `NULL`, then the operation can be cancelled
+by triggering the cancellable object from another thread. If the
+operation was cancelled, the error [error@Gio.IOErrorEnum.CANCELLED] will be
+returned.
+
+If the file does not exist, the [error@Gio.IOErrorEnum.NOT_FOUND] error will
+be returned. If the file is not a directory, the [error@Gio.IOErrorEnum.NOT_DIRECTORY]
+error will be returned. Other errors are possible too.</doc>
+        <source-position filename="gio/gfile.h" line="184" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="1089">A #GFileEnumerator if successful,
+  %NULL on error. Free the returned object with [method@GObject.Object.unref].</doc>
+          <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1056">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1057">an attribute query string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1058">a set of #GFileQueryInfoFlags</doc>
+            <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1059">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1057">an attribute query string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1058">a set of #GFileQueryInfoFlags</doc>
+            <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1059">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
       <virtual-method name="enumerate_children_async" invoker="enumerate_children_async" glib:finish-func="enumerate_children_finish" glib:sync-func="enumerate_children" gs:dll-name="gio-2.0" gs:managed-name="DoEnumerateChildrenAsync">
         <doc xml:space="preserve" filename="gio/gfile.c" line="1120">Asynchronously gets the requested information about the files
 in a directory. The result is a #GFileEnumerator object that will
@@ -10000,6 +10071,37 @@ the operation.</doc>
             <doc xml:space="preserve" filename="gio/gfile.c" line="1126">optional #GCancellable object,
   %NULL to ignore</doc>
             <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="enumerate_children_finish" invoker="enumerate_children_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoEnumerateChildrenFinish">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="1166">Finishes an async enumerate children operation.
+See g_file_enumerate_children_async().</doc>
+        <source-position filename="gio/gfile.h" line="196" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="1175">a #GFileEnumerator or %NULL
+  if an error occurred.
+  Free the returned object with g_object_unref().</doc>
+          <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1168">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1169">a #GAsyncResult</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1169">a #GAsyncResult</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
       </virtual-method>
@@ -13919,6 +14021,187 @@ g_file_eject_mountable_with_operation().</doc>
           </instance-parameter>
           <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
             <doc xml:space="preserve" filename="gio/gfile.c" line="5960">a #GAsyncResult</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="enumerate_children" c:identifier="g_file_enumerate_children" throws="1" glib:async-func="enumerate_children_async" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildren" gs:extension-method="1">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="1054">Gets the requested information about the files in a directory.
+The result is a [class@FileEnumerator] object that will give out
+[class@FileInfo] objects for all the files in the directory.
+
+The @attributes value is a string that specifies the file
+attributes that should be gathered. It is not an error if
+it's not possible to read a particular requested attribute
+from a file - it just won't be set. @attributes should
+be a comma-separated list of attributes or attribute wildcards.
+The wildcard `*` means all attributes, and a wildcard like
+`"standard::*"` means all attributes in the standard namespace.
+An example attribute query be `"standard::*,owner::user"`.
+The standard attributes are available as defines, like
+[const@FILE_ATTRIBUTE_STANDARD_NAME]. [const@FILE_ATTRIBUTE_STANDARD_NAME] should
+always be specified if you plan to call [method@FileEnumerator.get_child] or
+[method@FileEnumerator.iterate] on the returned enumerator.
+
+If @cancellable is not `NULL`, then the operation can be cancelled
+by triggering the cancellable object from another thread. If the
+operation was cancelled, the error [error@Gio.IOErrorEnum.CANCELLED] will be
+returned.
+
+If the file does not exist, the [error@Gio.IOErrorEnum.NOT_FOUND] error will
+be returned. If the file is not a directory, the [error@Gio.IOErrorEnum.NOT_DIRECTORY]
+error will be returned. Other errors are possible too.</doc>
+        <source-position filename="gio/gfile.h" line="866" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="1089">A #GFileEnumerator if successful,
+  %NULL on error. Free the returned object with [method@GObject.Object.unref].</doc>
+          <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1056">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1057">an attribute query string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1058">a set of #GFileQueryInfoFlags</doc>
+            <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1059">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1056">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1057">an attribute query string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1058">a set of #GFileQueryInfoFlags</doc>
+            <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1059">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="enumerate_children_async" c:identifier="g_file_enumerate_children_async" glib:finish-func="enumerate_children_finish" glib:sync-func="enumerate_children" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildrenAsync" gs:async="1" gs:async-finish="EnumerateChildrenFinish" gs:extension-method="1">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="1120">Asynchronously gets the requested information about the files
+in a directory. The result is a #GFileEnumerator object that will
+give out #GFileInfo objects for all the files in the directory.
+
+For more details, see g_file_enumerate_children() which is
+the synchronous version of this call.
+
+When the operation is finished, @callback will be called. You can
+then call g_file_enumerate_children_finish() to get the result of
+the operation.</doc>
+        <source-position filename="gio/gfile.h" line="872" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1122">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1123">an attribute query string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1124">a set of #GFileQueryInfoFlags</doc>
+            <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:default="GISharp.Lib.GLib.Priority.Default" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1125">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1126">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="5" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1128">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1130">the data to pass to callback function</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1122">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1123">an attribute query string</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1124">a set of #GFileQueryInfoFlags</doc>
+            <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:default="GISharp.Lib.GLib.Priority.Default" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1125">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1126">optional #GCancellable object,
+  %NULL to ignore</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="enumerate_children_finish" c:identifier="g_file_enumerate_children_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildrenFinish" gs:pinvoke-only="1" gs:finish="1" gs:extension-method="1">
+        <doc xml:space="preserve" filename="gio/gfile.c" line="1166">Finishes an async enumerate children operation.
+See g_file_enumerate_children_async().</doc>
+        <source-position filename="gio/gfile.h" line="880" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfile.c" line="1175">a #GFileEnumerator or %NULL
+  if an error occurred.
+  Free the returned object with g_object_unref().</doc>
+          <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1168">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1169">a #GAsyncResult</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1168">input #GFile</doc>
+            <type name="File" c:type="GFile*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1169">a #GAsyncResult</doc>
             <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
           </parameter>
         </gs:managed-parameters>
@@ -18975,6 +19258,1052 @@ the @matcher is automatically freed.</doc>
         <gs:managed-parameters />
       </function>
     </bitfield>
+    <class name="FileEnumerator" c:symbol-prefix="file_enumerator" c:type="GFileEnumerator" parent="GObject.Object" glib:type-name="GFileEnumerator" glib:get-type="g_file_enumerator_get_type" glib:type-struct="FileEnumeratorClass" gs:managed-name="FileEnumerator">
+      <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="41">`GFileEnumerator` allows you to operate on a set of [iface@Gio.File] objects,
+returning a [class@Gio.FileInfo] structure for each file enumerated (e.g.
+[method@Gio.File.enumerate_children] will return a `GFileEnumerator` for each
+of the children within a directory).
+
+To get the next file's information from a `GFileEnumerator`, use
+[method@Gio.FileEnumerator.next_file] or its asynchronous version,
+[method@Gio.FileEnumerator.next_files_async]. Note that the asynchronous
+version will return a list of [class@Gio.FileInfo] objects, whereas the
+synchronous will only return the next file in the enumerator.
+
+The ordering of returned files is unspecified for non-Unix
+platforms; for more information, see [method@GLib.Dir.read_name].  On Unix,
+when operating on local files, returned files will be sorted by
+inode number.  Effectively you can assume that the ordering of
+returned files will be stable between successive calls (and
+applications) assuming the directory is unchanged.
+
+If your application needs a specific ordering, such as by name or
+modification time, you will have to implement that in your
+application code.
+
+To close a `GFileEnumerator`, use [method@Gio.FileEnumerator.close], or
+its asynchronous version, [method@Gio.FileEnumerator.close_async]. Once
+a `GFileEnumerator` is closed, no further actions may be performed
+on it, and it should be freed with [method@GObject.Object.unref].</doc>
+      <source-position filename="gio/gfileenumerator.h" line="92" />
+      <virtual-method name="close_async" invoker="close_async" glib:finish-func="close_finish" gs:dll-name="gio-2.0" gs:managed-name="DoCloseAsync">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="475">Asynchronously closes the file enumerator.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned in
+g_file_enumerator_close_finish().</doc>
+        <source-position filename="gio/gfileenumerator.h" line="74" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="477">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="478">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="479">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="3" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="480">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="3" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="482">the data to pass to callback function</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="478">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="3" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="480">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="479">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="close_finish" invoker="close_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoCloseFinish">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="529">Finishes closing a file enumerator, started from g_file_enumerator_close_async().
+
+If the file enumerator was already closed when g_file_enumerator_close_async()
+was called, then this function will report %G_IO_ERROR_CLOSED in @error, and
+return %FALSE. If the file enumerator had pending operation when the close
+operation was started, then this function will report %G_IO_ERROR_PENDING, and
+return %FALSE.  If @cancellable was not %NULL, then the operation may have been
+cancelled by triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be set, and %FALSE will be
+returned.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="79" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="547">%TRUE if the close operation has finished successfully.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="531">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="532">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="532">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="close_fn" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoCloseFn">
+        <source-position filename="gio/gfileenumerator.h" line="61" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="next_file" invoker="next_file" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoNextFile">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="169">Returns information for the next file in the enumerated object.
+Will block until the information is available. The #GFileInfo
+returned from this function will contain attributes that match the
+attribute string that was passed when the #GFileEnumerator was created.
+
+See the documentation of #GFileEnumerator for information about the
+order of returned files.
+
+On error, returns %NULL and sets @error to the error. If the
+enumerator is at the end, %NULL will be returned and @error will
+be unset.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="58" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="187">A #GFileInfo or %NULL on error
+   or end of enumerator.  Free the returned object with
+   g_object_unref() when no longer needed.</doc>
+          <type name="FileInfo" c:type="GFileInfo*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="171">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="172">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="172">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="next_files_async" invoker="next_files_async" glib:finish-func="next_files_finish" gs:dll-name="gio-2.0" gs:managed-name="DoNextFilesAsync">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="302">Request information for a number of files from the enumerator asynchronously.
+When all I/O for the operation is finished the @callback will be called with
+the requested information.
+
+See the documentation of #GFileEnumerator for information about the
+order of returned files.
+
+Once the end of the enumerator is reached, or if an error occurs, the
+@callback will be called with an empty list. In this case, the previous call
+to g_file_enumerator_next_files_async() will typically have returned fewer
+than @num_files items.
+
+If a request is cancelled the callback will be called with
+%G_IO_ERROR_CANCELLED.
+
+This leads to the following pseudo-code usage:
+|[
+g_autoptr(GFile) dir = get_directory ();
+g_autoptr(GFileEnumerator) enumerator = NULL;
+g_autolist(GFileInfo) files = NULL;
+g_autoptr(GError) local_error = NULL;
+
+enumerator = yield g_file_enumerate_children_async (dir,
+                                                    G_FILE_ATTRIBUTE_STANDARD_NAME ","
+                                                    G_FILE_ATTRIBUTE_STANDARD_TYPE,
+                                                    G_FILE_QUERY_INFO_NONE,
+                                                    G_PRIORITY_DEFAULT,
+                                                    cancellable,
+                                                    …,
+                                                    &amp;local_error);
+if (enumerator == NULL)
+  g_error ("Error enumerating: %s", local_error-&gt;message);
+
+// Loop until no files are returned, either because the end of the enumerator
+// has been reached, or an error was returned.
+do
+  {
+    files = yield g_file_enumerator_next_files_async (enumerator,
+                                                      5,  // number of files to request
+                                                      G_PRIORITY_DEFAULT,
+                                                      cancellable,
+                                                      …,
+                                                      &amp;local_error);
+
+    // Process the returned files, but don’t assume that exactly 5 were returned.
+    for (GList *l = files; l != NULL; l = l-&gt;next)
+      {
+        GFileInfo *info = l-&gt;data;
+        handle_file_info (info);
+      }
+  }
+while (files != NULL);
+
+if (local_error != NULL &amp;&amp;
+    !g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  g_error ("Error while enumerating: %s", local_error-&gt;message);
+]|
+
+During an async request no other sync and async calls are allowed, and will
+result in %G_IO_ERROR_PENDING errors.
+
+Any outstanding I/O request with higher priority (lower numerical value) will
+be executed before an outstanding request with lower priority. Default
+priority is %G_PRIORITY_DEFAULT.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="65" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="304">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="num_files" transfer-ownership="none" gs:managed-name="numFiles" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="305">the number of file info objects to request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="306">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="307">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="308">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="4" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="310">the data to pass to callback function</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="num_files" transfer-ownership="none" gs:managed-name="numFiles" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="305">the number of file info objects to request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="306">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="308">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="307">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <virtual-method name="next_files_finish" invoker="next_files_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="DoNextFilesFinish">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="429">Finishes the asynchronous operation started with g_file_enumerator_next_files_async().</doc>
+        <source-position filename="gio/gfileenumerator.h" line="71" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="438">a #GList of #GFileInfos. You must free the list with
+    g_list_free() and unref the infos with g_object_unref() when you're
+    done with them.</doc>
+          <type name="GLib.List" c:type="GList*" gs:is-pointer="1">
+            <type name="FileInfo" />
+          </type>
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="431">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="432">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="432">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </virtual-method>
+      <method name="close" c:identifier="g_file_enumerator_close" throws="1" glib:async-func="close_async" gs:dll-name="gio-2.0" gs:managed-name="Close">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="238">Releases all resources used by this enumerator, making the
+enumerator return %G_IO_ERROR_CLOSED on all calls.
+
+This will be automatically called when the last reference
+is dropped, but you might want to call this function to make
+sure resources are released as early as possible.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="102" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="251">#TRUE on success or #FALSE on error.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="240">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="241">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="241">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="close_async" c:identifier="g_file_enumerator_close_async" glib:finish-func="close_finish" glib:sync-func="close" gs:dll-name="gio-2.0" gs:managed-name="CloseAsync" gs:async="1" gs:async-finish="CloseFinish">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="475">Asynchronously closes the file enumerator.
+
+If @cancellable is not %NULL, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be returned in
+g_file_enumerator_close_finish().</doc>
+        <source-position filename="gio/gfileenumerator.h" line="117" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="477">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:default="GISharp.Lib.GLib.Priority.Default" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="478">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="479">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="3" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="480">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="482">the data to pass to callback function</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="io_priority" transfer-ownership="none" gs:default="GISharp.Lib.GLib.Priority.Default" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="478">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="479">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="close_finish" c:identifier="g_file_enumerator_close_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="CloseFinish" gs:pinvoke-only="1" gs:finish="1">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="529">Finishes closing a file enumerator, started from g_file_enumerator_close_async().
+
+If the file enumerator was already closed when g_file_enumerator_close_async()
+was called, then this function will report %G_IO_ERROR_CLOSED in @error, and
+return %FALSE. If the file enumerator had pending operation when the close
+operation was started, then this function will report %G_IO_ERROR_PENDING, and
+return %FALSE.  If @cancellable was not %NULL, then the operation may have been
+cancelled by triggering the cancellable object from another thread. If the operation
+was cancelled, the error %G_IO_ERROR_CANCELLED will be set, and %FALSE will be
+returned.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="123" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="547">%TRUE if the close operation has finished successfully.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="531">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="532">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="532">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="get_child" c:identifier="g_file_enumerator_get_child" version="2.36" gs:dll-name="gio-2.0" gs:managed-name="GetChild">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="754">Return a new #GFile which refers to the file named by @info in the source
+directory of @enumerator.  This function is primarily intended to be used
+inside loops with g_file_enumerator_next_file().
+
+To use this, %G_FILE_ATTRIBUTE_STANDARD_NAME must have been listed in the
+attributes list used when creating the #GFileEnumerator.
+
+This is a convenience method that's equivalent to:
+|[&lt;!-- language="C" --&gt;
+  gchar *name = g_file_info_get_name (info);
+  GFile *child = g_file_get_child (g_file_enumerator_get_container (enumr),
+                                   name);
+]|</doc>
+        <source-position filename="gio/gfileenumerator.h" line="136" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="774">a #GFile for the #GFileInfo passed it.</doc>
+          <type name="File" c:type="GFile*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="756">a #GFileEnumerator</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="757">a #GFileInfo gotten from g_file_enumerator_next_file()
+  or the async equivalents.</doc>
+            <type name="FileInfo" c:type="GFileInfo*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="info" transfer-ownership="none" gs:managed-name="info" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="757">a #GFileInfo gotten from g_file_enumerator_next_file()
+  or the async equivalents.</doc>
+            <type name="FileInfo" c:type="GFileInfo*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_container" version="2.18" gs:dll-name="gio-2.0" gs:managed-name="Container">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="736">Get the #GFile container which is being enumerated.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="134" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="742">the #GFile which is being enumerated.</doc>
+          <type name="File" c:type="GFile*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="738">a #GFileEnumerator</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_container" c:identifier="g_file_enumerator_get_container" version="2.18" gs:dll-name="gio-2.0" gs:managed-name="GetContainer" gs:property-getter-for="Container" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="736">Get the #GFile container which is being enumerated.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="134" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="742">the #GFile which is being enumerated.</doc>
+          <type name="File" c:type="GFile*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="738">a #GFileEnumerator</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="has_pending" c:identifier="g_file_enumerator_has_pending" gs:dll-name="gio-2.0" gs:managed-name="HasPending">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="584">Checks if the file enumerator has pending operations.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="129" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="590">%TRUE if the @enumerator has pending operations.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="586">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="is_closed" gs:dll-name="gio-2.0" gs:managed-name="IsClosed">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="568">Checks if the file enumerator has been closed.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="127" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="574">%TRUE if the @enumerator is closed.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="570">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="is_closed" c:identifier="g_file_enumerator_is_closed" gs:dll-name="gio-2.0" gs:managed-name="GetIsClosed" gs:property-getter-for="IsClosed" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="568">Checks if the file enumerator has been closed.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="127" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="574">%TRUE if the @enumerator is closed.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="570">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="next_file" c:identifier="g_file_enumerator_next_file" throws="1" gs:dll-name="gio-2.0" gs:managed-name="NextFile">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="169">Returns information for the next file in the enumerated object.
+Will block until the information is available. The #GFileInfo
+returned from this function will contain attributes that match the
+attribute string that was passed when the #GFileEnumerator was created.
+
+See the documentation of #GFileEnumerator for information about the
+order of returned files.
+
+On error, returns %NULL and sets @error to the error. If the
+enumerator is at the end, %NULL will be returned and @error will
+be unset.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="98" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="187">A #GFileInfo or %NULL on error
+   or end of enumerator.  Free the returned object with
+   g_object_unref() when no longer needed.</doc>
+          <type name="FileInfo" c:type="GFileInfo*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="171">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="172">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="172">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="next_files_async" c:identifier="g_file_enumerator_next_files_async" glib:finish-func="next_files_finish" gs:dll-name="gio-2.0" gs:managed-name="NextFilesAsync" gs:async="1" gs:async-finish="NextFilesFinish">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="302">Request information for a number of files from the enumerator asynchronously.
+When all I/O for the operation is finished the @callback will be called with
+the requested information.
+
+See the documentation of #GFileEnumerator for information about the
+order of returned files.
+
+Once the end of the enumerator is reached, or if an error occurs, the
+@callback will be called with an empty list. In this case, the previous call
+to g_file_enumerator_next_files_async() will typically have returned fewer
+than @num_files items.
+
+If a request is cancelled the callback will be called with
+%G_IO_ERROR_CANCELLED.
+
+This leads to the following pseudo-code usage:
+|[
+g_autoptr(GFile) dir = get_directory ();
+g_autoptr(GFileEnumerator) enumerator = NULL;
+g_autolist(GFileInfo) files = NULL;
+g_autoptr(GError) local_error = NULL;
+
+enumerator = yield g_file_enumerate_children_async (dir,
+                                                    G_FILE_ATTRIBUTE_STANDARD_NAME ","
+                                                    G_FILE_ATTRIBUTE_STANDARD_TYPE,
+                                                    G_FILE_QUERY_INFO_NONE,
+                                                    G_PRIORITY_DEFAULT,
+                                                    cancellable,
+                                                    …,
+                                                    &amp;local_error);
+if (enumerator == NULL)
+  g_error ("Error enumerating: %s", local_error-&gt;message);
+
+// Loop until no files are returned, either because the end of the enumerator
+// has been reached, or an error was returned.
+do
+  {
+    files = yield g_file_enumerator_next_files_async (enumerator,
+                                                      5,  // number of files to request
+                                                      G_PRIORITY_DEFAULT,
+                                                      cancellable,
+                                                      …,
+                                                      &amp;local_error);
+
+    // Process the returned files, but don’t assume that exactly 5 were returned.
+    for (GList *l = files; l != NULL; l = l-&gt;next)
+      {
+        GFileInfo *info = l-&gt;data;
+        handle_file_info (info);
+      }
+  }
+while (files != NULL);
+
+if (local_error != NULL &amp;&amp;
+    !g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  g_error ("Error while enumerating: %s", local_error-&gt;message);
+]|
+
+During an async request no other sync and async calls are allowed, and will
+result in %G_IO_ERROR_PENDING errors.
+
+Any outstanding I/O request with higher priority (lower numerical value) will
+be executed before an outstanding request with lower priority. Default
+priority is %G_PRIORITY_DEFAULT.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="106" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="304">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="num_files" transfer-ownership="none" gs:managed-name="numFiles" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="305">the number of file info objects to request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:default="GISharp.Lib.GLib.Priority.Default" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="306">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="307">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="308">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+            <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+          </parameter>
+          <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="userData" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="310">the data to pass to callback function</doc>
+            <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="num_files" transfer-ownership="none" gs:managed-name="numFiles" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="305">the number of file info objects to request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="io_priority" transfer-ownership="none" gs:default="GISharp.Lib.GLib.Priority.Default" gs:managed-name="ioPriority" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="306">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="307">optional #GCancellable object, %NULL to ignore.</doc>
+            <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="next_files_finish" c:identifier="g_file_enumerator_next_files_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="NextFilesFinish" gs:pinvoke-only="1" gs:finish="1">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="429">Finishes the asynchronous operation started with g_file_enumerator_next_files_async().</doc>
+        <source-position filename="gio/gfileenumerator.h" line="113" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="438">a #GList of #GFileInfos. You must free the list with
+    g_list_free() and unref the infos with g_object_unref() when you're
+    done with them.</doc>
+          <type name="GLib.List" c:type="GList*" gs:is-pointer="1">
+            <type name="FileInfo" />
+          </type>
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="431">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="432">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+          <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+            <doc>return location for a #GError</doc>
+            <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+          </gs:error-parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="432">a #GAsyncResult.</doc>
+            <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_pending" c:identifier="g_file_enumerator_set_pending" gs:dll-name="gio-2.0" gs:managed-name="SetPending">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="600">Sets the file enumerator as having pending operations.</doc>
+        <source-position filename="gio/gfileenumerator.h" line="131" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="602">a #GFileEnumerator.</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="pending" transfer-ownership="none" gs:managed-name="pending" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="603">a boolean value.</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="pending" transfer-ownership="none" gs:managed-name="pending" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="603">a boolean value.</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="container" readable="0" writable="1" construct-only="1" transfer-ownership="none" gs:managed-name="Container_">
+        <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="149">The container that is being enumerated.</doc>
+        <type name="File" />
+      </property>
+      <field name="parent_instance" gs:managed-name="ParentInstance">
+        <type name="GObject.Object" c:type="GObject" />
+      </field>
+      <field name="priv" readable="0" private="1" gs:managed-name="Priv">
+        <type name="FileEnumeratorPrivate" c:type="GFileEnumeratorPrivate*" gs:is-pointer="1" />
+      </field>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="g_file_enumerator_get_type" gs:access-modifiers="private" gs:dll-name="gio-2.0" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="FileEnumeratorClass" c:type="GFileEnumeratorClass" glib:is-gtype-struct-for="FileEnumerator" gs:managed-name="FileEnumeratorClass">
+      <source-position filename="gio/gfileenumerator.h" line="92" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="GObject.ObjectClass" c:type="GObjectClass" />
+      </field>
+      <field name="next_file" gs:managed-name="NextFile">
+        <callback name="next_file" throws="1" gs:dll-name="gio-2.0" gs:managed-name="NextFile">
+          <source-position filename="gio/gfileenumerator.h" line="58" />
+          <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="187">A #GFileInfo or %NULL on error
+   or end of enumerator.  Free the returned object with
+   g_object_unref() when no longer needed.</doc>
+            <type name="FileInfo" c:type="GFileInfo*" gs:is-pointer="1" />
+          </return-value>
+          <parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="171">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="172">optional #GCancellable object, %NULL to ignore.</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="171">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="172">optional #GCancellable object, %NULL to ignore.</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="close_fn" gs:managed-name="CloseFn">
+        <callback name="close_fn" throws="1" gs:dll-name="gio-2.0" gs:managed-name="CloseFn">
+          <source-position filename="gio/gfileenumerator.h" line="61" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+            <type name="gboolean" c:type="gboolean" />
+          </return-value>
+          <parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="next_files_async" gs:managed-name="NextFilesAsync">
+        <callback name="next_files_async" gs:dll-name="gio-2.0" gs:managed-name="NextFilesAsync">
+          <source-position filename="gio/gfileenumerator.h" line="65" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+            <type name="none" c:type="void" />
+          </return-value>
+          <parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="304">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="num_files" transfer-ownership="none" gs:managed-name="numFiles" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="305">the number of file info objects to request</doc>
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="306">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="307">optional #GCancellable object, %NULL to ignore.</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="5" gs:managed-name="callback" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="308">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+              <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+            </parameter>
+            <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="5" gs:managed-name="userData" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="310">the data to pass to callback function</doc>
+              <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+            </parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="304">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="num_files" transfer-ownership="none" gs:managed-name="numFiles" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="305">the number of file info objects to request</doc>
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="306">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="5" gs:managed-name="callback" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="308">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+              <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="307">optional #GCancellable object, %NULL to ignore.</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="next_files_finish" gs:managed-name="NextFilesFinish">
+        <callback name="next_files_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="NextFilesFinish">
+          <source-position filename="gio/gfileenumerator.h" line="71" />
+          <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="438">a #GList of #GFileInfos. You must free the list with
+    g_list_free() and unref the infos with g_object_unref() when you're
+    done with them.</doc>
+            <type name="GLib.List" c:type="GList*" gs:is-pointer="1">
+              <type name="FileInfo" />
+            </type>
+          </return-value>
+          <parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="431">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="432">a #GAsyncResult.</doc>
+              <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="431">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="432">a #GAsyncResult.</doc>
+              <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="close_async" gs:managed-name="CloseAsync">
+        <callback name="close_async" gs:dll-name="gio-2.0" gs:managed-name="CloseAsync">
+          <source-position filename="gio/gfileenumerator.h" line="74" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+            <type name="none" c:type="void" />
+          </return-value>
+          <parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="477">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="478">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="479">optional #GCancellable object, %NULL to ignore.</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="480">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+              <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+            </parameter>
+            <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="4" gs:managed-name="userData" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="482">the data to pass to callback function</doc>
+              <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+            </parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="477">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="io_priority" transfer-ownership="none" gs:managed-name="ioPriority" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="478">the [I/O priority](iface.AsyncResult.html#io-priority) of the request</doc>
+              <type name="gint" c:type="int" />
+            </parameter>
+            <parameter name="callback" transfer-ownership="none" nullable="1" allow-none="1" scope="async" closure="4" gs:managed-name="callback" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="480">a #GAsyncReadyCallback
+  to call when the request is satisfied</doc>
+              <type name="AsyncReadyCallback" c:type="GAsyncReadyCallback" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="479">optional #GCancellable object, %NULL to ignore.</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="close_finish" gs:managed-name="CloseFinish">
+        <callback name="close_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="CloseFinish">
+          <source-position filename="gio/gfileenumerator.h" line="79" />
+          <return-value transfer-ownership="none" gs:managed-name="ret" skip="1" direction="in">
+            <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="547">%TRUE if the close operation has finished successfully.</doc>
+            <type name="gboolean" c:type="gboolean" />
+          </return-value>
+          <parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="531">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="532">a #GAsyncResult.</doc>
+              <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="enumerator" transfer-ownership="none" gs:managed-name="enumerator" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="531">a #GFileEnumerator.</doc>
+              <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="result" transfer-ownership="none" gs:managed-name="result" direction="in">
+              <doc xml:space="preserve" filename="gio/gfileenumerator.c" line="532">a #GAsyncResult.</doc>
+              <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
+      </field>
+      <field name="_g_reserved1" introspectable="1" gs:managed-name="GReserved1">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved2" introspectable="1" gs:managed-name="GReserved2">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved3" introspectable="1" gs:managed-name="GReserved3">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved4" introspectable="1" gs:managed-name="GReserved4">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved5" introspectable="1" gs:managed-name="GReserved5">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved6" introspectable="1" gs:managed-name="GReserved6">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+      <field name="_g_reserved7" introspectable="1" gs:managed-name="GReserved7">
+        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+      </field>
+    </record>
     <class name="FileIOStream" c:symbol-prefix="file_io_stream" c:type="GFileIOStream" version="2.22" parent="IOStream" glib:type-name="GFileIOStream" glib:get-type="g_file_io_stream_get_type" glib:type-struct="FileIOStreamClass" gs:managed-name="FileIOStream">
       <doc xml:space="preserve" filename="gio/gfileiostream.c" line="36">`GFileIOStream` provides I/O streams that both read and write to the same
 file handle.
@@ -20157,9 +21486,58 @@ by g_file_io_stream_query_info_async().</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="enumerate_children" introspectable="1" gs:managed-name="EnumerateChildren">
+      <field name="enumerate_children" gs:managed-name="EnumerateChildren">
         <doc xml:space="preserve" filename="gio/gfile.h" line="60">Gets a #GFileEnumerator with the children of a #GFile.</doc>
-        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        <callback name="enumerate_children" throws="1" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildren">
+          <source-position filename="gio/gfile.h" line="184" />
+          <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1089">A #GFileEnumerator if successful,
+  %NULL on error. Free the returned object with [method@GObject.Object.unref].</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </return-value>
+          <parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1056">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1057">an attribute query string</doc>
+              <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1058">a set of #GFileQueryInfoFlags</doc>
+              <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1059">optional #GCancellable object,
+  %NULL to ignore</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1056">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="attributes" transfer-ownership="none" gs:managed-name="attributes" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1057">an attribute query string</doc>
+              <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1058">a set of #GFileQueryInfoFlags</doc>
+              <type name="FileQueryInfoFlags" c:type="GFileQueryInfoFlags" />
+            </parameter>
+            <parameter name="cancellable" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="cancellable" direction="in" gs:default="null">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1059">optional #GCancellable object,
+  %NULL to ignore</doc>
+              <type name="Cancellable" c:type="GCancellable*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
       </field>
       <field name="enumerate_children_async" gs:managed-name="EnumerateChildrenAsync">
         <doc xml:space="preserve" filename="gio/gfile.h" line="61">Asynchronously gets a #GFileEnumerator with the children of a #GFile.</doc>
@@ -20230,9 +21608,41 @@ by g_file_io_stream_query_info_async().</doc>
           </gs:managed-parameters>
         </callback>
       </field>
-      <field name="enumerate_children_finish" introspectable="1" gs:managed-name="EnumerateChildrenFinish">
+      <field name="enumerate_children_finish" gs:managed-name="EnumerateChildrenFinish">
         <doc xml:space="preserve" filename="gio/gfile.h" line="62">Finishes asynchronously enumerating the children.</doc>
-        <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        <callback name="enumerate_children_finish" throws="1" gs:dll-name="gio-2.0" gs:managed-name="EnumerateChildrenFinish">
+          <source-position filename="gio/gfile.h" line="196" />
+          <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+            <doc xml:space="preserve" filename="gio/gfile.c" line="1175">a #GFileEnumerator or %NULL
+  if an error occurred.
+  Free the returned object with g_object_unref().</doc>
+            <type name="FileEnumerator" c:type="GFileEnumerator*" gs:is-pointer="1" />
+          </return-value>
+          <parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1168">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1169">a #GAsyncResult</doc>
+              <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+            </parameter>
+            <gs:error-parameter name="error" direction="inout" transfer-ownership="full" gs:managed-name="error">
+              <doc>return location for a #GError</doc>
+              <type name="GLib.Error" c:type="GError**" gs:is-pointer="1" />
+            </gs:error-parameter>
+          </parameters>
+          <gs:managed-parameters>
+            <parameter name="file" transfer-ownership="none" gs:managed-name="file" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1168">input #GFile</doc>
+              <type name="File" c:type="GFile*" gs:is-pointer="1" />
+            </parameter>
+            <parameter name="res" transfer-ownership="none" gs:managed-name="res" direction="in">
+              <doc xml:space="preserve" filename="gio/gfile.c" line="1169">a #GAsyncResult</doc>
+              <type name="AsyncResult" c:type="GAsyncResult*" gs:is-pointer="1" />
+            </parameter>
+          </gs:managed-parameters>
+        </callback>
       </field>
       <field name="query_info" gs:managed-name="QueryInfo">
         <doc xml:space="preserve" filename="gio/gfile.h" line="63">Gets the #GFileInfo for a #GFile.</doc>

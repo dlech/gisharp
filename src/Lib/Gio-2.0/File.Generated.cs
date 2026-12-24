@@ -716,9 +716,17 @@ namespace GISharp.Lib.Gio
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEjectMountableWithOperationFinish), Marshal = typeof(FileIface.EjectMountableWithOperationFinishMarshal))]
         void DoEjectMountableWithOperationFinish(GISharp.Lib.Gio.IAsyncResult result);
 
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEnumerateChildren(string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEnumerateChildren), Marshal = typeof(FileIface.EnumerateChildrenMarshal))]
+        GISharp.Lib.Gio.FileEnumerator DoEnumerateChildren(string attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
         /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEnumerateChildrenAsync(string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEnumerateChildrenAsync), Marshal = typeof(FileIface.EnumerateChildrenAsyncMarshal))]
         void DoEnumerateChildrenAsync(string attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, int ioPriority, GISharp.Lib.Gio.AsyncReadyCallback? callback, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEnumerateChildrenFinish(GISharp.Lib.Gio.IAsyncResult)']/*" />
+        [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEnumerateChildrenFinish), Marshal = typeof(FileIface.EnumerateChildrenFinishMarshal))]
+        GISharp.Lib.Gio.FileEnumerator DoEnumerateChildrenFinish(GISharp.Lib.Gio.IAsyncResult res);
 
         /// <include file="File.xmldoc" path="declaration/member[@name='IFileImplementation.DoEqual(GISharp.Lib.Gio.IFile)']/*" />
         [GISharp.Runtime.GVirtualMethodAttribute(typeof(FileIface.UnmanagedEqual), Marshal = typeof(FileIface.EqualMarshal))]
@@ -2519,6 +2527,273 @@ namespace GISharp.Lib.Gio
 
             System.GC.KeepAlive(file);
             System.GC.KeepAlive(result);
+        }
+
+        /// <summary>
+        /// Gets the requested information about the files in a directory.
+        /// The result is a [class@FileEnumerator] object that will give out
+        /// [class@FileInfo] objects for all the files in the directory.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The @attributes value is a string that specifies the file
+        /// attributes that should be gathered. It is not an error if
+        /// it's not possible to read a particular requested attribute
+        /// from a file - it just won't be set. @attributes should
+        /// be a comma-separated list of attributes or attribute wildcards.
+        /// The wildcard `*` means all attributes, and a wildcard like
+        /// `"standard::*"` means all attributes in the standard namespace.
+        /// An example attribute query be `"standard::*,owner::user"`.
+        /// The standard attributes are available as defines, like
+        /// [const@FILE_ATTRIBUTE_STANDARD_NAME]. [const@FILE_ATTRIBUTE_STANDARD_NAME] should
+        /// always be specified if you plan to call [method@FileEnumerator.get_child] or
+        /// [method@FileEnumerator.iterate] on the returned enumerator.
+        /// </para>
+        /// <para>
+        /// If @cancellable is not `NULL`, then the operation can be cancelled
+        /// by triggering the cancellable object from another thread. If the
+        /// operation was cancelled, the error [error@Gio.IOErrorEnum.CANCELLED] will be
+        /// returned.
+        /// </para>
+        /// <para>
+        /// If the file does not exist, the [error@Gio.IOErrorEnum.NOT_FOUND] error will
+        /// be returned. If the file is not a directory, the [error@Gio.IOErrorEnum.NOT_DIRECTORY]
+        /// error will be returned. Other errors are possible too.
+        /// </para>
+        /// </remarks>
+        /// <param name="file">
+        /// input #GFile
+        /// </param>
+        /// <param name="attributes">
+        /// an attribute query string
+        /// </param>
+        /// <param name="flags">
+        /// a set of #GFileQueryInfoFlags
+        /// </param>
+        /// <param name="cancellable">
+        /// optional #GCancellable object,
+        ///   %NULL to ignore
+        /// </param>
+        /// <param name="error">
+        /// return location for a #GError
+        /// </param>
+        /// <returns>
+        /// A #GFileEnumerator if successful,
+        ///   %NULL on error. Free the returned object with [method@GObject.Object.unref].
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileEnumerator" type="GFileEnumerator*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct* g_file_enumerate_children(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* attributes,
+        /* <type name="FileQueryInfoFlags" type="GFileQueryInfoFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileQueryInfoFlags flags,
+        /* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+        /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+        /* direction:inout transfer-ownership:full */
+        GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+        static partial void CheckEnumerateChildrenArgs(this GISharp.Lib.Gio.IFile file, string attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.EnumerateChildren(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable?)']/*" />
+        public static GISharp.Lib.Gio.FileEnumerator EnumerateChildren(this GISharp.Lib.Gio.IFile file, string attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        {
+            System.ArgumentNullException.ThrowIfNull(attributes, nameof(attributes));
+            CheckEnumerateChildrenArgs(file, attributes, flags, cancellable);
+            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gio.FileQueryInfoFlags)flags;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn attributesMarshaller_ = new();
+            attributesMarshaller_.FromManaged(attributes, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var attributes_ = (byte*)attributesMarshaller_.ToUnmanaged();
+            try
+            {
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_file_enumerate_children(file_,attributes_,flags_,cancellable_,&error_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    throw new GISharp.Lib.GLib.Error.Exception(error);
+                }
+
+                var ret = GISharp.Lib.Gio.FileEnumerator.GetInstance<GISharp.Lib.Gio.FileEnumerator>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                System.GC.KeepAlive(file);
+                System.GC.KeepAlive(cancellable);
+                return ret;
+            }
+            finally
+            {
+                attributesMarshaller_.Free();
+            }
+        }
+
+        /// <summary>
+        /// Asynchronously gets the requested information about the files
+        /// in a directory. The result is a #GFileEnumerator object that will
+        /// give out #GFileInfo objects for all the files in the directory.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// For more details, see g_file_enumerate_children() which is
+        /// the synchronous version of this call.
+        /// </para>
+        /// <para>
+        /// When the operation is finished, @callback will be called. You can
+        /// then call g_file_enumerate_children_finish() to get the result of
+        /// the operation.
+        /// </para>
+        /// </remarks>
+        /// <param name="file">
+        /// input #GFile
+        /// </param>
+        /// <param name="attributes">
+        /// an attribute query string
+        /// </param>
+        /// <param name="flags">
+        /// a set of #GFileQueryInfoFlags
+        /// </param>
+        /// <param name="ioPriority">
+        /// the [I/O priority](iface.AsyncResult.html#io-priority) of the request
+        /// </param>
+        /// <param name="cancellable">
+        /// optional #GCancellable object,
+        ///   %NULL to ignore
+        /// </param>
+        /// <param name="callback">
+        /// a #GAsyncReadyCallback
+        ///   to call when the request is satisfied
+        /// </param>
+        /// <param name="userData">
+        /// the data to pass to callback function
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void g_file_enumerate_children_async(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="utf8" type="const char*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        byte* attributes,
+        /* <type name="FileQueryInfoFlags" type="GFileQueryInfoFlags" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.FileQueryInfoFlags flags,
+        /* <type name="gint" type="int" /> */
+        /* transfer-ownership:none direction:in */
+        int ioPriority,
+        /* <type name="Cancellable" type="GCancellable*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        GISharp.Lib.Gio.Cancellable.UnmanagedStruct* cancellable,
+        /* <type name="AsyncReadyCallback" type="GAsyncReadyCallback" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:async closure:5 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void> callback,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData);
+        static partial void CheckEnumerateChildrenAsyncArgs(this GISharp.Lib.Gio.IFile file, string attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, int ioPriority = GISharp.Lib.GLib.Priority.Default, GISharp.Lib.Gio.Cancellable? cancellable = null);
+
+        /// <include file="File.xmldoc" path="declaration/member[@name='File.EnumerateChildrenAsync(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,int,GISharp.Lib.Gio.Cancellable?)']/*" />
+        public static System.Threading.Tasks.Task<GISharp.Lib.Gio.FileEnumerator> EnumerateChildrenAsync(this GISharp.Lib.Gio.IFile file, string attributes, GISharp.Lib.Gio.FileQueryInfoFlags flags, int ioPriority = GISharp.Lib.GLib.Priority.Default, GISharp.Lib.Gio.Cancellable? cancellable = null)
+        {
+            System.ArgumentNullException.ThrowIfNull(attributes, nameof(attributes));
+            CheckEnumerateChildrenAsyncArgs(file, attributes, flags, ioPriority, cancellable);
+            var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)file.UnsafeHandle;
+            var flags_ = (GISharp.Lib.Gio.FileQueryInfoFlags)flags;
+            var ioPriority_ = (int)ioPriority;
+            var cancellable_ = (GISharp.Lib.Gio.Cancellable.UnmanagedStruct*)(cancellable?.UnsafeHandle ?? System.IntPtr.Zero);
+            scoped System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn attributesMarshaller_ = new();
+            attributesMarshaller_.FromManaged(attributes, stackalloc byte[System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            var attributes_ = (byte*)attributesMarshaller_.ToUnmanaged();
+            try
+            {
+                var completionSource = new System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.Gio.FileEnumerator>();
+                var callback_ = (delegate* unmanaged[Cdecl] <GISharp.Lib.GObject.Object.UnmanagedStruct*, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct*, System.IntPtr, void>)&EnumerateChildrenFinish;
+                var userData_ = (System.IntPtr)System.Runtime.InteropServices.GCHandle.Alloc(completionSource);
+                g_file_enumerate_children_async(file_, attributes_, flags_, ioPriority_, cancellable_, callback_, userData_);
+                GISharp.Runtime.GMarshal.PopUnhandledException();
+                System.GC.KeepAlive(file);
+                System.GC.KeepAlive(cancellable);
+                return completionSource.Task;
+            }
+            finally
+            {
+                attributesMarshaller_.Free();
+            }
+        }
+
+        /// <summary>
+        /// Finishes an async enumerate children operation.
+        /// See g_file_enumerate_children_async().
+        /// </summary>
+        /// <param name="file">
+        /// input #GFile
+        /// </param>
+        /// <param name="res">
+        /// a #GAsyncResult
+        /// </param>
+        /// <param name="error">
+        /// return location for a #GError
+        /// </param>
+        /// <returns>
+        /// a #GFileEnumerator or %NULL
+        ///   if an error occurred.
+        ///   Free the returned object with g_object_unref().
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gio-2.0", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FileEnumerator" type="GFileEnumerator*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        private static extern GISharp.Lib.Gio.FileEnumerator.UnmanagedStruct* g_file_enumerate_children_finish(
+        /* <type name="File" type="GFile*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.File.UnmanagedStruct* file,
+        /* <type name="AsyncResult" type="GAsyncResult*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res,
+        /* <type name="GLib.Error" type="GError**" is-pointer="1" /> */
+        /* direction:inout transfer-ownership:full */
+        GISharp.Lib.GLib.Error.UnmanagedStruct** error);
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnlyAttribute(CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) })]
+        private static void EnumerateChildrenFinish(GISharp.Lib.GObject.Object.UnmanagedStruct* sourceObject_, GISharp.Lib.Gio.AsyncResult.UnmanagedStruct* res_, System.IntPtr userData_)
+        {
+            var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();
+            var userData = (System.Runtime.InteropServices.GCHandle)userData_;
+            var completionSource = (System.Threading.Tasks.TaskCompletionSource<GISharp.Lib.Gio.FileEnumerator>)userData.Target!;
+            userData.Free();
+            try
+            {
+                var file_ = (GISharp.Lib.Gio.File.UnmanagedStruct*)sourceObject_;
+                var error_ = default(GISharp.Lib.GLib.Error.UnmanagedStruct*);
+                var ret_ = g_file_enumerate_children_finish(file_,res_,&error_);
+                if (error_ is not null)
+                {
+                    var error = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.GLib.Error>((System.IntPtr)error_, GISharp.Runtime.Transfer.Full);
+                    completionSource.SetException(new GISharp.Lib.GLib.Error.Exception(error));
+                    return;
+                }
+                var ret = GISharp.Lib.Gio.FileEnumerator.GetInstance<GISharp.Lib.Gio.FileEnumerator>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+                completionSource.SetResult((ret));
+            }
+            catch (System.Exception ex)
+            {
+                if (!completionSource.TrySetException(ex))
+                {
+                    GISharp.Runtime.GMarshal.PushUnhandledException(ex);
+                }
+            }
+            finally
+            {
+                GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_);
+            }
         }
 
         /// <summary>

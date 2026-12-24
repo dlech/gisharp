@@ -1,0 +1,465 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='UnmanagedStruct.Priv'>
+</member>
+
+<member name='FileEnumerator.Container'>
+<summary>
+Get the <see cref="IFile"/> container which is being enumerated.
+</summary>
+</member>
+
+<member name='FileEnumerator.IsClosed'>
+<summary>
+Checks if the file enumerator has been closed.
+</summary>
+</member>
+
+<member name='FileEnumerator.Close(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Releases all resources used by this enumerator, making the
+enumerator return <see cref="IOErrorEnum.Closed"/> on all calls.
+</summary>
+<remarks>
+<para>
+This will be automatically called when the last reference
+is dropped, but you might want to call this function to make
+sure resources are released as early as possible.
+</para>
+</remarks>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FileEnumerator.CloseAsync(int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously closes the file enumerator.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned in
+g_file_enumerator_close_finish().
+</para>
+</remarks>
+<param name="ioPriority">
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='FileEnumerator.GetChild(GISharp.Lib.Gio.FileInfo)'>
+<summary>
+Return a new <see cref="IFile"/> which refers to the file named by <paramref name="info"/> in the source
+directory of this instance.  This function is primarily intended to be used
+inside loops with <see cref="FileEnumerator.NextFile(GISharp.Lib.Gio.Cancellable)"/>.
+</summary>
+<remarks>
+<para>
+To use this, <see cref="FileAttribute.StandardName"/> must have been listed in the
+attributes list used when creating the <see cref="FileEnumerator"/>.
+</para>
+<para>
+This is a convenience method that's equivalent to:
+|[&lt;!-- language="C" --&gt;
+  gchar *name = g_file_info_get_name (info);
+  GFile *child = g_file_get_child (g_file_enumerator_get_container (enumr),
+                                   name);
+]|
+</para>
+</remarks>
+<param name="info">
+a <see cref="FileInfo"/> gotten from <see cref="FileEnumerator.NextFile(GISharp.Lib.Gio.Cancellable)"/>
+  or the async equivalents.
+</param>
+<returns>
+a <see cref="IFile"/> for the <see cref="FileInfo"/> passed it.
+</returns>
+</member>
+
+<member name='FileEnumerator.HasPending()'>
+<summary>
+Checks if the file enumerator has pending operations.
+</summary>
+<returns>
+<c>true</c> if this instance has pending operations.
+</returns>
+</member>
+
+<member name='FileEnumerator.NextFile(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Returns information for the next file in the enumerated object.
+Will block until the information is available. The <see cref="FileInfo"/>
+returned from this function will contain attributes that match the
+attribute string that was passed when the <see cref="FileEnumerator"/> was created.
+</summary>
+<remarks>
+<para>
+See the documentation of <see cref="FileEnumerator"/> for information about the
+order of returned files.
+</para>
+<para>
+On error, returns <c>null</c> and sets <see cref="GISharp.Lib.GLib.Error.Exception"/> to the error. If the
+enumerator is at the end, <c>null</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will
+be unset.
+</para>
+</remarks>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+<returns>
+A <see cref="FileInfo"/> or <c>null</c> on error
+   or end of enumerator.  Free the returned object with
+   g_object_unref() when no longer needed.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FileEnumerator.NextFilesAsync(int,int,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Request information for a number of files from the enumerator asynchronously.
+When all I/O for the operation is finished the <c>callback</c> will be called with
+the requested information.
+</summary>
+<remarks>
+<para>
+See the documentation of <see cref="FileEnumerator"/> for information about the
+order of returned files.
+</para>
+<para>
+Once the end of the enumerator is reached, or if an error occurs, the
+<c>callback</c> will be called with an empty list. In this case, the previous call
+to <see cref="FileEnumerator.NextFilesAsync(int,int,GISharp.Lib.Gio.Cancellable)"/> will typically have returned fewer
+than <paramref name="numFiles"/> items.
+</para>
+<para>
+If a request is cancelled the callback will be called with
+<see cref="IOErrorEnum.Cancelled"/>.
+</para>
+<para>
+This leads to the following pseudo-code usage:
+|[
+g_autoptr(GFile) dir = get_directory ();
+g_autoptr(GFileEnumerator) enumerator = NULL;
+g_autolist(GFileInfo) files = NULL;
+g_autoptr(GError) local_error = NULL;
+</para>
+<para>
+enumerator = yield g_file_enumerate_children_async (dir,
+                                                    G_FILE_ATTRIBUTE_STANDARD_NAME ","
+                                                    G_FILE_ATTRIBUTE_STANDARD_TYPE,
+                                                    G_FILE_QUERY_INFO_NONE,
+                                                    G_PRIORITY_DEFAULT,
+                                                    cancellable,
+                                                    …,
+                                                    &amp;local_error);
+if (enumerator == NULL)
+  g_error ("Error enumerating: %s", local_error-&gt;message);
+</para>
+<para>
+// Loop until no files are returned, either because the end of the enumerator
+// has been reached, or an error was returned.
+do
+  {
+    files = yield g_file_enumerator_next_files_async (enumerator,
+                                                      5,  // number of files to request
+                                                      G_PRIORITY_DEFAULT,
+                                                      cancellable,
+                                                      …,
+                                                      &amp;local_error);
+</para>
+<para>
+    // Process the returned files, but don’t assume that exactly 5 were returned.
+    for (GList *l = files; l != NULL; l = l-&gt;next)
+      {
+        GFileInfo *info = l-&gt;data;
+        handle_file_info (info);
+      }
+  }
+while (files != NULL);
+</para>
+<para>
+if (local_error != NULL &amp;&amp;
+    !g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  g_error ("Error while enumerating: %s", local_error-&gt;message);
+]|
+</para>
+<para>
+During an async request no other sync and async calls are allowed, and will
+result in <see cref="IOErrorEnum.Pending"/> errors.
+</para>
+<para>
+Any outstanding I/O request with higher priority (lower numerical value) will
+be executed before an outstanding request with lower priority. Default
+priority is %G_PRIORITY_DEFAULT.
+</para>
+</remarks>
+<param name="numFiles">
+the number of file info objects to request
+</param>
+<param name="ioPriority">
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='FileEnumerator.SetPending(bool)'>
+<summary>
+Sets the file enumerator as having pending operations.
+</summary>
+<param name="pending">
+a boolean value.
+</param>
+</member>
+
+<member name='FileEnumerator.DoCloseAsync(int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Asynchronously closes the file enumerator.
+</summary>
+<remarks>
+<para>
+If <paramref name="cancellable"/> is not <c>null</c>, then the operation can be cancelled by
+triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be returned in
+g_file_enumerator_close_finish().
+</para>
+</remarks>
+<param name="ioPriority">
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
+</param>
+<param name="callback">
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='FileEnumerator.DoCloseFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<summary>
+Finishes closing a file enumerator, started from <see cref="FileEnumerator.CloseAsync(int,GISharp.Lib.Gio.Cancellable)"/>.
+</summary>
+<remarks>
+<para>
+If the file enumerator was already closed when <see cref="FileEnumerator.CloseAsync(int,GISharp.Lib.Gio.Cancellable)"/>
+was called, then this function will report <see cref="IOErrorEnum.Closed"/> in <see cref="GISharp.Lib.GLib.Error.Exception"/>, and
+return <c>false</c>. If the file enumerator had pending operation when the close
+operation was started, then this function will report <see cref="IOErrorEnum.Pending"/>, and
+return <c>false</c>.  If <c>cancellable</c> was not <c>null</c>, then the operation may have been
+cancelled by triggering the cancellable object from another thread. If the operation
+was cancelled, the error <see cref="IOErrorEnum.Cancelled"/> will be set, and <c>false</c> will be
+returned.
+</para>
+</remarks>
+<param name="result">
+a <see cref="IAsyncResult"/>.
+</param>
+<returns>
+<c>true</c> if the close operation has finished successfully.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FileEnumerator.DoCloseFn(GISharp.Lib.Gio.Cancellable?)'>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FileEnumerator.DoNextFile(GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Returns information for the next file in the enumerated object.
+Will block until the information is available. The <see cref="FileInfo"/>
+returned from this function will contain attributes that match the
+attribute string that was passed when the <see cref="FileEnumerator"/> was created.
+</summary>
+<remarks>
+<para>
+See the documentation of <see cref="FileEnumerator"/> for information about the
+order of returned files.
+</para>
+<para>
+On error, returns <c>null</c> and sets <see cref="GISharp.Lib.GLib.Error.Exception"/> to the error. If the
+enumerator is at the end, <c>null</c> will be returned and <see cref="GISharp.Lib.GLib.Error.Exception"/> will
+be unset.
+</para>
+</remarks>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+<returns>
+A <see cref="FileInfo"/> or <c>null</c> on error
+   or end of enumerator.  Free the returned object with
+   g_object_unref() when no longer needed.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FileEnumerator.DoNextFilesAsync(int,int,GISharp.Lib.Gio.AsyncReadyCallback?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+Request information for a number of files from the enumerator asynchronously.
+When all I/O for the operation is finished the <paramref name="callback"/> will be called with
+the requested information.
+</summary>
+<remarks>
+<para>
+See the documentation of <see cref="FileEnumerator"/> for information about the
+order of returned files.
+</para>
+<para>
+Once the end of the enumerator is reached, or if an error occurs, the
+<paramref name="callback"/> will be called with an empty list. In this case, the previous call
+to <see cref="FileEnumerator.NextFilesAsync(int,int,GISharp.Lib.Gio.Cancellable)"/> will typically have returned fewer
+than <paramref name="numFiles"/> items.
+</para>
+<para>
+If a request is cancelled the callback will be called with
+<see cref="IOErrorEnum.Cancelled"/>.
+</para>
+<para>
+This leads to the following pseudo-code usage:
+|[
+g_autoptr(GFile) dir = get_directory ();
+g_autoptr(GFileEnumerator) enumerator = NULL;
+g_autolist(GFileInfo) files = NULL;
+g_autoptr(GError) local_error = NULL;
+</para>
+<para>
+enumerator = yield g_file_enumerate_children_async (dir,
+                                                    G_FILE_ATTRIBUTE_STANDARD_NAME ","
+                                                    G_FILE_ATTRIBUTE_STANDARD_TYPE,
+                                                    G_FILE_QUERY_INFO_NONE,
+                                                    G_PRIORITY_DEFAULT,
+                                                    cancellable,
+                                                    …,
+                                                    &amp;local_error);
+if (enumerator == NULL)
+  g_error ("Error enumerating: %s", local_error-&gt;message);
+</para>
+<para>
+// Loop until no files are returned, either because the end of the enumerator
+// has been reached, or an error was returned.
+do
+  {
+    files = yield g_file_enumerator_next_files_async (enumerator,
+                                                      5,  // number of files to request
+                                                      G_PRIORITY_DEFAULT,
+                                                      cancellable,
+                                                      …,
+                                                      &amp;local_error);
+</para>
+<para>
+    // Process the returned files, but don’t assume that exactly 5 were returned.
+    for (GList *l = files; l != NULL; l = l-&gt;next)
+      {
+        GFileInfo *info = l-&gt;data;
+        handle_file_info (info);
+      }
+  }
+while (files != NULL);
+</para>
+<para>
+if (local_error != NULL &amp;&amp;
+    !g_error_matches (local_error, G_IO_ERROR, G_IO_ERROR_CANCELLED))
+  g_error ("Error while enumerating: %s", local_error-&gt;message);
+]|
+</para>
+<para>
+During an async request no other sync and async calls are allowed, and will
+result in <see cref="IOErrorEnum.Pending"/> errors.
+</para>
+<para>
+Any outstanding I/O request with higher priority (lower numerical value) will
+be executed before an outstanding request with lower priority. Default
+priority is %G_PRIORITY_DEFAULT.
+</para>
+</remarks>
+<param name="numFiles">
+the number of file info objects to request
+</param>
+<param name="ioPriority">
+the [I/O priority](iface.AsyncResult.html#io-priority) of the request
+</param>
+<param name="callback">
+a <see cref="AsyncReadyCallback"/>
+  to call when the request is satisfied
+</param>
+<param name="cancellable">
+optional <see cref="Cancellable"/> object, <c>null</c> to ignore.
+</param>
+</member>
+
+<member name='FileEnumerator.DoNextFilesFinish(GISharp.Lib.Gio.IAsyncResult)'>
+<summary>
+Finishes the asynchronous operation started with <see cref="FileEnumerator.NextFilesAsync(int,int,GISharp.Lib.Gio.Cancellable)"/>.
+</summary>
+<param name="result">
+a <see cref="IAsyncResult"/>.
+</param>
+<returns>
+a #GList of #GFileInfos. You must free the list with
+    g_list_free() and unref the infos with g_object_unref() when you're
+    done with them.
+</returns>
+<exception cref="GISharp.Lib.GLib.Error.Exception">
+On error
+</exception>
+</member>
+
+<member name='FileEnumerator'>
+<summary>
+`GFileEnumerator` allows you to operate on a set of <see cref="IFile"/> objects,
+returning a <see cref="FileInfo"/> structure for each file enumerated (e.g.
+<see cref="File.EnumerateChildren(GISharp.Lib.Gio.IFile,string,GISharp.Lib.Gio.FileQueryInfoFlags,GISharp.Lib.Gio.Cancellable)"/> will return a `GFileEnumerator` for each
+of the children within a directory).
+</summary>
+<remarks>
+<para>
+To get the next file's information from a `GFileEnumerator`, use
+<see cref="FileEnumerator.NextFile(GISharp.Lib.Gio.Cancellable)"/> or its asynchronous version,
+<see cref="FileEnumerator.NextFilesAsync(int,int,GISharp.Lib.Gio.Cancellable)"/>. Note that the asynchronous
+version will return a list of <see cref="FileInfo"/> objects, whereas the
+synchronous will only return the next file in the enumerator.
+</para>
+<para>
+The ordering of returned files is unspecified for non-Unix
+platforms; for more information, see <c>GLib.Dir.read_name</c>.  On Unix,
+when operating on local files, returned files will be sorted by
+inode number.  Effectively you can assume that the ordering of
+returned files will be stable between successive calls (and
+applications) assuming the directory is unchanged.
+</para>
+<para>
+If your application needs a specific ordering, such as by name or
+modification time, you will have to implement that in your
+application code.
+</para>
+<para>
+To close a `GFileEnumerator`, use <see cref="FileEnumerator.Close(GISharp.Lib.Gio.Cancellable)"/>, or
+its asynchronous version, <see cref="FileEnumerator.CloseAsync(int,GISharp.Lib.Gio.Cancellable)"/>. Once
+a `GFileEnumerator` is closed, no further actions may be performed
+on it, and it should be freed with <c>GObject.Object.unref</c>.
+</para>
+</remarks>
+</member>
+
+</declaration>
