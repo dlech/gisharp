@@ -116,6 +116,8 @@ public static class Accessible
     public static void ResetProperty(this IAccessible self, AccessibleProperty property)
     public static void ResetRelation(this IAccessible self, AccessibleRelation relation)
     public static void ResetState(this IAccessible self, AccessibleState state)
+    public static void SetAccessibleDescription(this IAccessible self, string? description)
+    public static void SetAccessibleLabel(this IAccessible self, string? label)
     public static void SetAccessibleParent(this IAccessible self, IAccessible? parent, IAccessible? nextSibling)
     public static bool TryGetBounds(this IAccessible self, out int x, out int y, out int width, out int height)
     public static void UpdateNextAccessibleSibling(this IAccessible self, IAccessible? newSibling)

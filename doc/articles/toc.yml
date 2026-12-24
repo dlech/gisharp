@@ -18,6 +18,8 @@
   href: dialogs.md
 - name: Styling with CSS
   href: styling.md
+- name: Names for screen readers
+  href: accessibility.md
 - name: Matching errors of GLib
   href: errors.md
 - name: GValues in GISharp

@@ -139,6 +139,14 @@ public class MoreGuidesTests
     }
 #pragma warning restore CS0612, CS0618
 
+    [Test, Platform(Exclude = "MacOsX", Reason = "variable arguments")]
+    public void TestAccessibleNames()
+    {
+        var row = AccessibilityGuide.TaskRow.Create("Water plants");
+        AccessibleTests.AssertLabel(row.FirstChild!, "Done: Water plants");
+        AccessibleTests.AssertLabel(row.LastChild!, "Delete Water plants");
+    }
+
     [Test]
     public void TestStyles()
     {
