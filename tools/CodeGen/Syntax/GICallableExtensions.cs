@@ -298,7 +298,7 @@ namespace GISharp.CodeGen.Syntax
                 .ToList();
         }
 
-        static List<string> TryGetSignature(this GICallable callable, bool asStrings)
+        internal static List<string> TryGetSignature(this GICallable callable, bool asStrings)
         {
             try
             {

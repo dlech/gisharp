@@ -2447,11 +2447,12 @@ namespace GISharp.Test.CodeGen
             Assert.That(attributes, Does.Contain("GISharp.Runtime.DeprecatedSinceAttribute"));
         }
 
-        [Test]
-        public void TestPropertiesOfClass()
+        // (a repository of a namespace GObject, whose Object the classes that get
+        // ConstructProperties derive from; shared, as Gen is)
+        static readonly System.Lazy<Namespace> gobject = new(CreateGObjectNamespace);
+
+        static Namespace CreateGObjectNamespace()
         {
-            // (its own repository, of a namespace GObject, whose Object the
-            // classes that get ConstructProperties derive from)
             var gir = XDocument.Parse(
                 """
                 <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
@@ -2523,7 +2524,13 @@ namespace GISharp.Test.CodeGen
             gir.ApplyBuiltinFixup();
             var repository = new Repository(gir);
             TypeResolver.AddRepository(repository);
-            var ns = repository.Namespace;
+            return repository.Namespace;
+        }
+
+        [Test]
+        public void TestPropertiesOfClass()
+        {
+            var ns = gobject.Value;
             static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
             string members(string name) =>
                 strip(Normalize(ns.Classes.Single(x => x.GirName == name).GetClassMembers()));
@@ -2954,6 +2961,95 @@ namespace GISharp.Test.CodeGen
                     )
                 )
             );
+        }
+
+        // a class of one namespace whose parent is of another
+        [Test]
+        public void TestSubclassOfOtherNamespace()
+        {
+            _ = gobject.Value;
+            static Namespace add(string xml)
+            {
+                var gir = XDocument.Parse(
+                    $"""
+                    <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                                xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                                xmlns:glib="http://www.gtk.org/introspection/glib/1.0">
+                    {xml}
+                    </repository>
+                    """
+                );
+                gir.ApplyBuiltinFixup();
+                var repository = new Repository(gir);
+                TypeResolver.AddRepository(repository);
+                return repository.Namespace;
+            }
+
+            // (of its own class struct each, as GtkListBoxRow and AdwActionRow)
+            static string activate(string prefix, string type) => $"""
+                <virtual-method name="activate">
+                  <return-value transfer-ownership="none"><type name="none" c:type="void"/></return-value>
+                  <parameters>
+                    <instance-parameter name="self" transfer-ownership="none"><type name="{type}" c:type="{prefix}{type}*"/></instance-parameter>
+                  </parameters>
+                </virtual-method>
+                """;
+            static string activateField(string prefix, string type) => $"""
+                <field name="activate">
+                  <callback name="activate">
+                    <return-value transfer-ownership="none"><type name="none" c:type="void"/></return-value>
+                    <parameters>
+                      <parameter name="self" transfer-ownership="none"><type name="{type}" c:type="{prefix}{type}*"/></parameter>
+                    </parameters>
+                  </callback>
+                </field>
+                """;
+
+            var parent = add(
+                $"""
+                <namespace name="Low" version="1.0" shared-library="liblow.so.0" c:identifier-prefixes="Low" c:symbol-prefixes="low">
+                  <class name="Row" parent="GObject.Object" c:type="LowRow" glib:type-name="LowRow" glib:get-type="low_row_get_type" glib:type-struct="RowClass">
+                    {activate("Low", "Row")}
+                  </class>
+                  <record name="RowClass" c:type="LowRowClass" glib:is-gtype-struct-for="Row">
+                    <field name="parent_class"><type name="GObject.ObjectClass" c:type="GObjectClass"/></field>
+                    {activateField("Low", "Row")}
+                  </record>
+                </namespace>
+                """
+            );
+            var ns = add(
+                $"""
+                <namespace name="High" version="1" shared-library="libhigh-1.so.0" c:identifier-prefixes="High" c:symbol-prefixes="high">
+                  <class name="ActionRow" parent="Low.Row" c:type="HighActionRow" glib:type-name="HighActionRow" glib:get-type="high_action_row_get_type" glib:type-struct="ActionRowClass">
+                    {activate("High", "ActionRow")}
+                  </class>
+                  <record name="ActionRowClass" c:type="HighActionRowClass" glib:is-gtype-struct-for="ActionRow">
+                    <field name="parent_class"><type name="Low.RowClass" c:type="LowRowClass"/></field>
+                    {activateField("High", "ActionRow")}
+                  </record>
+                </namespace>
+                """
+            );
+            static string strip(string s) => string.Concat(s.Where(x => !char.IsWhiteSpace(x)));
+            static string members(Namespace x) =>
+                strip(Normalize(x.Classes.Single().GetClassMembers()));
+            static string structMembers(Namespace x) =>
+                strip(Normalize(x.Records.Single().GetGTypeStructClassMembers()));
+
+            // the virtual method and the types of its class struct hide those
+            // of the parent
+            const string Method = "protected internal {0} virtual void DoActivate()";
+            const string Delegate = "public {0} unsafe delegate void UnmanagedActivate(";
+            const string Marshal = "public {0} static unsafe class ActivateMarshal";
+            static string format(string format, string arg) =>
+                strip(string.Format(null, format, arg)).Replace("///", "");
+            foreach (var (x, modifier, _) in new[] { (parent, "", ""), (ns, "new", "Low.") })
+            {
+                Assert.That(members(x), Does.Contain(format(Method, modifier)));
+                Assert.That(structMembers(x), Does.Contain(format(Delegate, modifier)));
+                Assert.That(structMembers(x), Does.Contain(format(Marshal, modifier)));
+            }
         }
     }
 }

@@ -61,13 +61,15 @@ namespace GISharp.CodeGen.Syntax
                 );
             }
 
+            var modifiers = TokenList(Token(ProtectedKeyword), Token(InternalKeyword));
+            if (method.HidesInheritedVirtualMethod())
+            {
+                modifiers = modifiers.Add(Token(NewKeyword));
+            }
+
             var syntax = MethodDeclaration(returnType, method.ManagedName)
                 .WithAttributeLists(method.GetAttributeLists())
-                .AddModifiers(
-                    Token(ProtectedKeyword),
-                    Token(InternalKeyword),
-                    Token(VirtualKeyword)
-                )
+                .WithModifiers(modifiers.Add(Token(VirtualKeyword)))
                 .WithParameterList(parameterList)
                 .WithBody(body)
                 .WithLeadingTrivia(
@@ -84,6 +86,56 @@ namespace GISharp.CodeGen.Syntax
                 .WithAdditionalAnnotations(new SyntaxAnnotation("extern doc"));
 
             yield return syntax;
+        }
+
+        /// <summary>
+        /// Tests if a virtual method of a class hides one of an ancestor class:
+        /// another one, of another class struct, with its name and parameters
+        /// (e.g. activate of AdwActionRow and of its ancestor GtkListBoxRow).
+        /// </summary>
+        static bool HidesInheritedVirtualMethod(this VirtualMethod method)
+        {
+            if (
+                method.ParentNode is not Class @class
+                || method.TryGetSignature(false) is not { } signature
+            )
+            {
+                return false;
+            }
+            return @class
+                .GetAncestors()
+                .SelectMany(x => x.VirtualMethods)
+                .Any(x =>
+                    x.ManagedName == method.ManagedName
+                    && !x.IsNotGenerated()
+                    && x.TryGetSignature(false) is { } s
+                    && s.SequenceEqual(signature)
+                );
+        }
+
+        /// <summary>
+        /// Tests if the nested types of a callback field of the class struct of
+        /// a class hide the ones of the class struct of an ancestor class,
+        /// which have the same name (whatever the parameters are).
+        /// </summary>
+        internal static bool HidesInheritedVirtualMethodTypes(this Field field) =>
+            field.ParentNode is Record { IsGTypeStructForType: Class @class }
+            && @class
+                .GetAncestors()
+                .Where(x => x.GTypeStructNode is not null)
+                .SelectMany(x => x.GTypeStructNode.Fields)
+                .Any(x =>
+                    x.Callback is not null
+                    && !x.IsNotGenerated()
+                    && x.Callback.ManagedName == field.Callback.ManagedName
+                );
+
+        static IEnumerable<Class> GetAncestors(this Class @class)
+        {
+            for (var parent = @class.ParentType; parent is not null; parent = parent.ParentType)
+            {
+                yield return parent;
+            }
         }
 
         /// <summary>

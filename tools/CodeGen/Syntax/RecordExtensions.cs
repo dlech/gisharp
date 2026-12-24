@@ -203,7 +203,17 @@ namespace GISharp.CodeGen.Syntax
                                     implementationType
                                 )
                             );
-                    delegates = delegates.Add(f.Callback.GetUnmanagedDeclaration());
+                    var @delegate = f.Callback.GetUnmanagedDeclaration();
+                    if (f.HidesInheritedVirtualMethodTypes())
+                    {
+                        @delegate = @delegate.WithModifiers(
+                            @delegate.Modifiers.Insert(1, Token(NewKeyword))
+                        );
+                        marshal = marshal?.WithModifiers(
+                            marshal.Modifiers.Insert(1, Token(NewKeyword))
+                        );
+                    }
+                    delegates = delegates.Add(@delegate);
                     if (marshal is not null)
                     {
                         delegates = delegates.Add(marshal);
