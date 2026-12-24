@@ -140,7 +140,7 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Gets a string that says the GType of the value, e.g.
-        /// <c>OwnedValue(GdkFileList)</c>.
+        /// <c>OwnedValue(PangoAttrList)</c>.
         /// </summary>
         public override string ToString() =>
             handle is null

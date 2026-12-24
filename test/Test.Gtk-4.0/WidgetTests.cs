@@ -136,6 +136,9 @@ namespace GISharp.Test.Gtk
                     "Can't set a System.Int16 to a value of GValue, since it has no GType"
                 )
             );
+            // (the example of doc/articles/gvalue.md)
+            using var attributes = new OwnedValue(GType.FromName("PangoAttrList"), null);
+            Assert.That(attributes.ToString(), Is.EqualTo("OwnedValue(PangoAttrList)"));
             using var number = new OwnedValue(GType.Int, (short)5);
             Assert.That(emit(number), Is.EqualTo(5));
         }

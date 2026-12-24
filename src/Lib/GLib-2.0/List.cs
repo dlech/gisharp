@@ -50,7 +50,16 @@ namespace GISharp.Lib.GLib
             this.removedNode = removedNode;
         }
 
-        /// <inheritdoc/>
+        /// <summary>
+        /// Takes the nodes of this list, and the items that they own.
+        /// </summary>
+        /// <remarks>
+        /// The list is empty after this, and can still be used. Going on with
+        /// a loop over it throws an <see cref="InvalidOperationException"/>.
+        /// </remarks>
+        /// <returns>
+        /// the first node, or <see cref="IntPtr.Zero"/> if the list was empty
+        /// </returns>
         public override IntPtr Take()
         {
             // (the new owner frees the nodes)

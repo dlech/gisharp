@@ -85,7 +85,7 @@ int count = store.GetValue<int>(iter, 1);
 
 A value that has no other managed representation (e.g. a boxed type without
 a managed type) comes back as an `OwnedValue`: a `GValue` that your code
-owns. It says its GType (`ToString()` gives e.g. `OwnedValue(GdkFileList)`),
+owns. It says its GType (`ToString()` gives e.g. `OwnedValue(PangoAttrList)`),
 can be got again (`Get()`), and can be passed back where a value of its type
 is expected (`Value.Set(owned)`). Disposing it is optional; the finalizer
 frees it.
