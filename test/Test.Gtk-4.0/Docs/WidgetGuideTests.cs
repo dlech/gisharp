@@ -171,6 +171,43 @@ public class WidgetGuideTests
         return new(window);
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static (WeakReference, WeakReference) ShowRow(bool remove, bool show)
+    {
+        var window = new ListWindow();
+        window.AddButton("a");
+        var row = new CounterRow();
+        var list = new ListBox();
+        ((Box)window.Child!).Append(list);
+        // (more than once)
+        list.Append(row);
+        list.Remove(row);
+        list.Append(row);
+        if (show)
+        {
+            window.Present();
+        }
+        Signal.Emit(row.Child!, Signal.Lookup<Button>("clicked"));
+        Assert.That(row.Clicks, Is.EqualTo(1));
+        if (remove)
+        {
+            list.Remove(row);
+        }
+        window.Destroy();
+        return (new(window), new(row));
+    }
+
+    [Test]
+    public void TestWidgetsWithChildren([Values] bool remove, [Values] bool show)
+    {
+        var (window, row) = ShowRow(remove, show);
+        for (var i = 0; i < 10 && (window.IsAlive || row.IsAlive); i++)
+        {
+            Collect();
+        }
+        Assert.That((window.IsAlive, row.IsAlive), Is.EqualTo((false, false)));
+    }
+
     [Test]
     public void TestDestroyedWindow([Values] bool closeButton)
     {

@@ -102,23 +102,60 @@ public sealed partial class CounterWindow : Window
     {
         base.DoConstructed();
         Child = button;
-    }
-
-    void OnClicked(Button sender) => Clicks++;
-
-    // (when the window is shown for the first time)
-    protected override void DoRealize()
-    {
-        base.DoRealize();
         button.ClickedSignal += OnClicked;
     }
 
-    // (when it is destroyed)
-    protected override void DoUnrealize()
+    void OnClicked(Button sender) => Clicks++;
+}
+
+[GType("MyAppListWindow")]
+public sealed partial class ListWindow : Window
+{
+    Box? box = new(Orientation.Vertical, 6);
+
+    public int Clicks { get; private set; }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        Child = box;
+        DestroySignal += _ => box = null;
+    }
+
+    public void AddButton(string label)
+    {
+        var button = new Button(label);
+        button.ClickedSignal += _ => Clicks++;
+        box?.Append(button);
+    }
+}
+
+[GType("MyAppCounterRow")]
+public sealed partial class CounterRow : ListBoxRow
+{
+    readonly Button button = new("Count");
+
+    public int Clicks { get; private set; }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        Child = button;
+    }
+
+    protected override void DoRoot()
+    {
+        base.DoRoot();
+        button.ClickedSignal += OnClicked;
+    }
+
+    protected override void DoUnroot()
     {
         button.ClickedSignal -= OnClicked;
-        base.DoUnrealize();
+        base.DoUnroot();
     }
+
+    void OnClicked(Button sender) => Clicks++;
 }
 
 [GType("MyAppMeasuredRow")]

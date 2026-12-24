@@ -145,13 +145,14 @@ There are two ways, and the class above uses both:
 
 Use `BindProperty()` where another property only follows this one: GLib
 does the work, and there is no code to get wrong. Use `DoNotify()` for
-anything else, rather than a handler of the object's own `NotifySignal`,
-which would keep the object alive (see below).
+anything else, rather than a handler of the object's own `NotifySignal`:
+it is called first, and a subclass can override it.
 
 ## Handler lifetime
 
-A signal handler keeps its delegate alive, and so the delegate's target
-and whatever it references, until it is removed. For an object with a
+An object holds its signal handlers, as any .NET object holds those of its
+events: a handler, its target and what it references live at least as long as
+the object, or until the handler is removed. For an object with a
 property:
 
 ```csharp
@@ -185,19 +186,21 @@ public sealed class ReadingWatcher
 }
 ```
 
-While it is connected, neither the watcher nor the `Reading` (which the
-watcher references) is collected, even with no other references to them.
-After `Stop()`, both can be. Remove a handler (`-=`) when it is no longer
-needed; a handler that a widget connects to its own signal keeps the
-widget alive the same way.
+The watcher lives as long as the `Reading`, also if nothing else references it.
+Remove the handler (`-=`) if it should end earlier. The other way around, a
+handler **doesn't keep the object alive** that it is connected to: when nothing
+else references the `Reading`, both are collected, and the handler isn't called
+any more (nor is one of a widget's `DestroySignal`; that of a window is, when it
+is destroyed). So keep an object that you only watch, e.g. a `FileMonitor`, in a
+field.
 
-### Windows and rows
+"Else" includes GTK and other unmanaged code: a widget in a window, a model of a
+view or an action of an application stays, with its handlers, without a field.
 
-So does a handler of a **child** that is a method of the widget (or a lambda
-that uses the widget), which is how most windows are written. The window is
-then never collected, with all that it references, after it is destroyed: GTK
-releases a window's children only when the window itself is freed. Remove
-the handlers when the window is destroyed:
+### Windows
+
+A window needs no code to release its handlers, also those of the widgets in it
+that are its own methods, as in most windows:
 
 ```csharp
 [GType("MyAppCounterWindow")]
@@ -211,41 +214,102 @@ public sealed partial class CounterWindow : Window
     {
         base.DoConstructed();
         Child = button;
-    }
-
-    void OnClicked(Button sender) => Clicks++;
-
-    // (when the window is shown for the first time)
-    protected override void DoRealize()
-    {
-        base.DoRealize();
         button.ClickedSignal += OnClicked;
     }
 
-    // (when it is destroyed)
-    protected override void DoUnrealize()
+    void OnClicked(Button sender) => Clicks++;
+}
+```
+
+When a window is destroyed, by `Destroy()`, `Close()` or its close button, it
+releases its child, its title bar and its event controllers the next time that
+the main loop is idle. After that, `Child` is null, and so is what GTK itself
+adds to a window, e.g. the `ContentArea` of a `Dialog`. The handlers of the window
+aren't called any more, `LookupAction()` of an `ApplicationWindow` gets actions
+without handlers (or null, if its class overrides `DoDispose()`), its `ShowMenubar`
+is false, and the properties of a `MessageDialog` or an `AboutDialog` can't be set. A widget that you still reference can be used,
+but its `Root` is null: for example, you can read the text of an entry of a closed
+dialog. The window is collected when nothing references it any more.
+
+GTK keeps every window until it is destroyed, also one that was never shown.
+`Close()` does nothing for such a window: call `Destroy()`.
+
+**Don't keep containers in fields**: a box, a list, a view or another widget that
+has other widgets or objects with handlers. GTK keeps what is in a container, so a
+window with a box in a field, and in the box a button whose handler is a method
+of the window, is never collected. The same is true for a view with a model or a
+factory whose handlers use the window, a text view with such a handler of its
+buffer, and a widget with an event controller or a function (`SetDrawFunc()`)
+that uses the window; and if a handler uses a container that is a local variable.
+
+If you need one in a field, let go of it when the window is destroyed:
+
+```csharp
+[GType("MyAppListWindow")]
+public sealed partial class ListWindow : Window
+{
+    Box? box = new(Orientation.Vertical, 6);
+
+    public int Clicks { get; private set; }
+
+    protected override void DoConstructed()
     {
-        button.ClickedSignal -= OnClicked;
-        base.DoUnrealize();
+        base.DoConstructed();
+        Child = box;
+        DestroySignal += _ => box = null;
+    }
+
+    public void AddButton(string label)
+    {
+        var button = new Button(label);
+        button.ClickedSignal += _ => Clicks++;
+        box?.Append(button);
     }
 }
 ```
 
-GTK realizes a window before it shows it, and unrealizes it when it destroys
-it, by `Destroy()` as well as by the window's close button. (For the close
-button GTK doesn't call the `Destroy()` of C#, and for `Destroy()` it doesn't
-call `DoCloseRequest()`, so neither is the place for it.)
+### Widgets with children of their own
 
-Connect the handler in `DoRealize()`, not in `DoConstructed()`: GTK can realize
-a window again after it unrealized it, and never unrealizes one that was
-destroyed without being shown. Removing a handler that isn't connected throws.
+A widget keeps its children when it is removed from its parent, or when its window
+is destroyed, since you could add it again. If a handler of a child is its method
+(or a lambda that uses it), this is a cycle through unmanaged code, which the
+garbage collector can't see, so neither is ever collected. This is the case for
+most rows of a `ListBox` and other widgets that consist of several ones. Connect
+such handlers in `DoRoot()`, which GTK calls when the widget gets into a window, and
+remove them in `DoUnroot()`, when it is taken out of it or the window is destroyed:
 
-A `ListBoxRow`, or any other widget that you remove from its parent, leaks the
-same way if a handler of its child is its method. Remove the handler when
-you remove the row, for example in a method of the row that you call then.
+```csharp
+[GType("MyAppCounterRow")]
+public sealed partial class CounterRow : ListBoxRow
+{
+    readonly Button button = new("Count");
 
-A handler of a signal that doesn't use the widget, as a static method, keeps
-nothing alive.
+    public int Clicks { get; private set; }
+
+    protected override void DoConstructed()
+    {
+        base.DoConstructed();
+        Child = button;
+    }
+
+    protected override void DoRoot()
+    {
+        base.DoRoot();
+        button.ClickedSignal += OnClicked;
+    }
+
+    protected override void DoUnroot()
+    {
+        button.ClickedSignal -= OnClicked;
+        base.DoUnroot();
+    }
+
+    void OnClicked(Button sender) => Clicks++;
+}
+```
+
+Rows of a `ListView`, `GridView` or `ColumnView` are created once and used again
+for other items, so there this matters little.
 
 ## DoMeasure() of a ListBoxRow
 
