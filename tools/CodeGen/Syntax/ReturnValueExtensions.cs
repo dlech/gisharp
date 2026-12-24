@@ -152,6 +152,7 @@ namespace GISharp.CodeGen.Syntax
                 : arg is ReturnValue r && r.IsGValuePointer() ? "object?"
                 // (with its element type, as the method that isn't async)
                 : arg.Type is Gir.Array { GirName: null } && arg.TransferOwnership != "none"
+                || arg.Type.GirName is "GLib.List" or "GLib.SList"
                     ? arg.GetSpecializedManagedType()
                 : arg.Type.GetManagedType();
         }

@@ -1417,6 +1417,45 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestListOfAsyncMethod()
+        {
+            // (with the type of its elements, as the method that isn't async)
+            var gir = XDocument.Parse(
+                """
+                <repository version="1.2" xmlns="http://www.gtk.org/introspection/core/1.0"
+                            xmlns:c="http://www.gtk.org/introspection/c/1.0"
+                            xmlns:glib="http://www.gtk.org/introspection/glib/1.0"
+                            xmlns:gs="http://gisharp.org/introspection/gisharp/1.0">
+                  <namespace name="Lists" version="1.0" shared-library="liblists.so.0" c:identifier-prefixes="Lists" c:symbol-prefixes="lists">
+                    <function name="load_async" c:identifier="lists_load_async" glib:finish-func="load_finish">
+                      <return-value transfer-ownership="none"><type name="none"/></return-value>
+                      <parameters>
+                        <parameter name="callback" transfer-ownership="none" nullable="1" scope="async" closure="1"><type name="Gio.AsyncReadyCallback" c:type="GAsyncReadyCallback"/></parameter>
+                        <parameter name="user_data" transfer-ownership="none"><type name="gpointer" c:type="gpointer"/></parameter>
+                      </parameters>
+                    </function>
+                    <function name="load_finish" c:identifier="lists_load_finish">
+                      <return-value transfer-ownership="full"><type name="GLib.List" c:type="GList*"><type name="utf8"/></type></return-value>
+                      <parameters>
+                        <parameter name="result" transfer-ownership="none"><type name="Gio.AsyncResult" c:type="GAsyncResult*"/></parameter>
+                      </parameters>
+                    </function>
+                  </namespace>
+                </repository>
+                """
+            );
+            gir.ApplyBuiltinFixup();
+            var ns = new Repository(gir).Namespace;
+            var load = (GICallable)ns.FindNodeByCIdentifier("lists_load_async");
+            Assert.That(
+                load.ReturnValue.GetManagedTypeName().ToString(),
+                Is.EqualTo(
+                    "System.Threading.Tasks.Task<GISharp.Lib.GLib.List<GISharp.Runtime.Utf8>>"
+                )
+            );
+        }
+
+        [Test]
         public void TestUtf8LengthOfVirtualMethodAndFieldThatDiffer()
         {
             var gir = XDocument.Parse(
