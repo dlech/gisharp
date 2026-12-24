@@ -2303,6 +2303,33 @@ namespace GISharp.Lib.GObject
             }
         }
 
+        static IntPtr CopyElement(IntPtr @object)
+        {
+            // (a list can have null)
+            if (@object != IntPtr.Zero)
+            {
+                g_object_ref((UnmanagedStruct*)@object);
+            }
+            return @object;
+        }
+
+        // called by GLib (e.g. g_list_free_full()) to free container elements
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void FreeElement(IntPtr @object)
+        {
+            if (@object != IntPtr.Zero)
+            {
+                g_object_unref((UnmanagedStruct*)@object);
+            }
+        }
+
+        // (the functions of an element of a container, also for the subclasses)
+#pragma warning disable CA2255 // before a container of the type is used
+        [ModuleInitializer]
+#pragma warning restore CA2255
+        internal static void RegisterObjectElementFunctions() =>
+            GMarshal.AddElementFunctions(typeof(Object), &CopyElement, &FreeElement);
+
         [ModuleInitializer]
         internal static void RegisterTypeResolver()
         {

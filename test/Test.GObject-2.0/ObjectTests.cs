@@ -31,6 +31,42 @@ namespace GISharp.Test.GObject
         }
 
         [Test]
+        public void TestListWithNull()
+        {
+            // (without a critical of GLib, which the tests throw)
+            var list = new List<Object?>();
+            list.Append(null);
+            Assert.That(list.Single(), Is.Null);
+            Assert.That(list.Dispose, Throws.Nothing);
+        }
+
+        // (a container that owns its elements)
+        [Test]
+        public unsafe void TestListOfObjects([Values] bool isDerived)
+        {
+            // (a derived class uses the functions of Object)
+            using var o = isDerived ? TestObjectSignal.New() : new Object();
+            // (after the g_type_instance)
+            uint GetRefCount() => ((uint*)(o.UnsafeHandle + IntPtr.Size))[0];
+            var count = GetRefCount();
+            if (isDerived)
+            {
+                using var list = new List<TestObjectSignal>();
+                list.Append((TestObjectSignal)o);
+                Assert.That(GetRefCount(), Is.EqualTo(count + 1));
+                Assert.That(list.Single(), Is.SameAs(o));
+            }
+            else
+            {
+                using var array = new PtrArray<Object>();
+                array.Add(o);
+                Assert.That(GetRefCount(), Is.EqualTo(count + 1));
+                Assert.That(array[0], Is.SameAs(o));
+            }
+            Assert.That(GetRefCount(), Is.EqualTo(count));
+        }
+
+        [Test]
         public void TestReferences()
         {
             using var o1 = new Object();
