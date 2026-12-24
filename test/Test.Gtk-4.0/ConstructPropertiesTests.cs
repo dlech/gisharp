@@ -60,6 +60,8 @@ namespace GISharp.Test.Gtk
             Assert.That(RefCount(window), Is.EqualTo(RefCount(expected)));
             window.Destroy();
             expected.Destroy();
+            // (it releases its contents when idle, and has a reference until then)
+            while (GISharp.Lib.GLib.MainContext.Default.Iteration(false)) { }
             Assert.That(RefCount(window), Is.EqualTo(1));
             Assert.That(window.Title, Is.EqualTo("x"));
         }

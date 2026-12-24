@@ -662,7 +662,18 @@ namespace GISharp.Lib.GObject
             System.Collections.Generic.List<(CClosureData Data, CULong Id)>
         > eventSignalHandlers = new();
 
+        /// <summary>
+        /// For internal runtime use only: the C# object that the unmanaged object
+        /// has, or null.
+        /// </summary>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public static Object? GetExistingInstance(IntPtr handle) =>
+            handle != IntPtr.Zero && TryGetLiveProxy(handle, out var proxy, out _) ? proxy : null;
+
         ConnectedHandlers? connectedHandlers;
+
+        // unmanaged code removed handlers, e.g. all of a closed window
+        volatile bool hasLostHandlers;
 
         /// <summary>
         /// The handlers that C# connected to this object.
@@ -708,7 +719,10 @@ namespace GISharp.Lib.GObject
                 {
                     lock (list)
                     {
-                        list.RemoveAll(x => ReferenceEquals(x.Data, d));
+                        if (list.RemoveAll(x => ReferenceEquals(x.Data, d)) != 0)
+                        {
+                            hasLostHandlers = true;
+                        }
                     }
                 });
 
@@ -767,6 +781,11 @@ namespace GISharp.Lib.GObject
 
             if (id is null)
             {
+                if (hasLostHandlers)
+                {
+                    // (code that cleans up doesn't know that)
+                    return;
+                }
                 throw new ArgumentException("handler not found", nameof(handler));
             }
 
