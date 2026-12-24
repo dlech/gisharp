@@ -186,6 +186,8 @@
     - FlowBox
     - FlowBoxChild
     - FlowBoxChildClass
+    - FlowBoxFilterFunc
+    - FlowBoxSortFunc
     - FontButton
     - FontChooser
     - FontChooserIface
@@ -251,8 +253,11 @@
     - ListBase
     - ListBaseClass
     - ListBox
+    - ListBoxFilterFunc
     - ListBoxRow
     - ListBoxRowClass
+    - ListBoxSortFunc
+    - ListBoxUpdateHeaderFunc
     - ListItem
     - ListItemClass
     - ListItemFactory
@@ -451,6 +456,7 @@
     - TextViewClass
     - TextViewLayer
     - TextWindowType
+    - TickCallback
     - ToggleButton
     - ToggleButtonClass
     - Tooltip

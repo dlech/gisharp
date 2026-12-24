@@ -1,0 +1,7 @@
+# Surface
+
+# NULL after the surface was destroyed, e.g. with its window
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='Surface']/gi:method[@name='get_frame_clock']/gi:return-value
