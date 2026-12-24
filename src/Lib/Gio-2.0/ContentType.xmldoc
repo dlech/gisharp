@@ -1,0 +1,200 @@
+<declaration>
+
+<member name='ContentType.Registered'>
+<summary>
+Gets a list of strings containing all the registered content types
+known to the system. The list and its data should be freed using
+`g_list_free_full (list, g_free)`.
+</summary>
+</member>
+
+<member name='ContentType.CanBeExecutable(string)'>
+<summary>
+Checks if a content type can be executable. Note that for instance
+things like text files can be executables (i.e. scripts and batch files).
+</summary>
+<param name="type">
+a content type string
+</param>
+<returns>
+<c>true</c> if the file type corresponds to a type that
+    can be executable, <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='ContentType.Equals(string,string)'>
+<summary>
+Compares two content types for equality.
+</summary>
+<param name="type1">
+a content type string
+</param>
+<param name="type2">
+a content type string
+</param>
+<returns>
+<c>true</c> if the two strings are identical or equivalent,
+    <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='ContentType.FromMimeType(string)'>
+<summary>
+Tries to find a content type based on the mime type name.
+</summary>
+<param name="mimeType">
+a mime type string
+</param>
+<returns>
+Newly allocated string with content type or
+    <c>null</c>. Free with g_free()
+</returns>
+</member>
+
+<member name='ContentType.GetDescription(string)'>
+<summary>
+Gets the human readable description of the content type.
+</summary>
+<param name="type">
+a content type string
+</param>
+<returns>
+a short description of the content type <paramref name="type"/>. Free the
+    returned string with g_free()
+</returns>
+</member>
+
+<member name='ContentType.GetGenericIconName(string)'>
+<summary>
+Gets the generic icon name for a content type.
+</summary>
+<remarks>
+<para>
+See the
+[shared-mime-info](http://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec)
+specification for more on the generic icon name.
+</para>
+</remarks>
+<param name="type">
+a content type string
+</param>
+<returns>
+the registered generic icon name for the given <paramref name="type"/>,
+    or <c>null</c> if unknown. Free with g_free()
+</returns>
+</member>
+
+<member name='ContentType.GetIcon(string)'>
+<summary>
+Gets the icon for a content type.
+</summary>
+<param name="type">
+a content type string
+</param>
+<returns>
+<see cref="IIcon"/> corresponding to the content type. Free the returned
+    object with g_object_unref()
+</returns>
+</member>
+
+<member name='ContentType.GetMimeType(string)'>
+<summary>
+Gets the mime type for the content type, if one is registered.
+</summary>
+<param name="type">
+a content type string
+</param>
+<returns>
+the registered mime type for the
+    given <paramref name="type"/>, or <c>null</c> if unknown; free with g_free().
+</returns>
+</member>
+
+<member name='ContentType.GetSymbolicIcon(string)'>
+<summary>
+Gets the symbolic icon for a content type.
+</summary>
+<param name="type">
+a content type string
+</param>
+<returns>
+symbolic <see cref="IIcon"/> corresponding to the content type.
+    Free the returned object with g_object_unref()
+</returns>
+</member>
+
+<member name='ContentType.Guess(GISharp.Runtime.Filename?,System.ReadOnlySpan&lt;byte&gt;,bool)'>
+<summary>
+Guesses the content type based on example data. If the function is
+uncertain, <paramref name="resultUncertain"/> will be set to <c>true</c>. Either <paramref name="filename"/>
+or <paramref name="data"/> may be <c>null</c>, in which case the guess will be based solely
+on the other argument.
+</summary>
+<param name="filename">
+a path, or <c>null</c>
+</param>
+<param name="data">
+a stream of data, or <c>null</c>
+</param>
+<param name="resultUncertain">
+return location for the certainty
+    of the result, or <c>null</c>
+</param>
+<returns>
+a string indicating a guessed content type for the
+    given data. Free with g_free()
+</returns>
+</member>
+
+<member name='ContentType.IsA(string,string)'>
+<summary>
+Determines if <paramref name="type"/> is a subset of <paramref name="supertype"/>.
+</summary>
+<param name="type">
+a content type string
+</param>
+<param name="supertype">
+a content type string
+</param>
+<returns>
+<c>true</c> if <paramref name="type"/> is a kind of <paramref name="supertype"/>,
+    <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='ContentType.IsMimeType(string,string)'>
+<summary>
+Determines if <paramref name="type"/> is a subset of <paramref name="mimeType"/>.
+Convenience wrapper around <see cref="ContentType.IsA(string,string)"/>.
+</summary>
+<param name="type">
+a content type string
+</param>
+<param name="mimeType">
+a mime type string
+</param>
+<returns>
+<c>true</c> if <paramref name="type"/> is a kind of <paramref name="mimeType"/>,
+    <c>false</c> otherwise.
+</returns>
+</member>
+
+<member name='ContentType.IsUnknown(string)'>
+<summary>
+Checks if the content type is the generic "unknown" type.
+On UNIX this is the "application/octet-stream" mimetype,
+while on win32 it is "*" and on OSX it is a dynamic type
+or octet-stream.
+</summary>
+<param name="type">
+a content type string
+</param>
+<returns>
+<c>true</c> if the type is the unknown type.
+</returns>
+</member>
+
+<member name='ContentType'>
+</member>
+
+</declaration>

@@ -44463,6 +44463,351 @@ The new #GSource will hold a reference to the #GCancellable.</doc>
         </gs:managed-parameters>
       </function>
     </gs:static-class>
+    <gs:static-class name="ContentType" gs:managed-name="ContentType">
+      <function name="can_be_executable" c:identifier="g_content_type_can_be_executable" gs:dll-name="gio-2.0" gs:managed-name="CanBeExecutable">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="261">Checks if a content type can be executable. Note that for instance
+things like text files can be executables (i.e. scripts and batch files).</doc>
+        <source-position filename="gio/gcontenttype.h" line="57" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="268">%TRUE if the file type corresponds to a type that
+    can be executable, %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="263">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="263">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="equals" c:identifier="g_content_type_equals" gs:dll-name="gio-2.0" gs:managed-name="Equals">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="86">Compares two content types for equality.</doc>
+        <source-position filename="gio/gcontenttype.h" line="35" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="93">%TRUE if the two strings are identical or equivalent,
+    %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="type1" transfer-ownership="none" gs:managed-name="type1" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="88">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="type2" transfer-ownership="none" gs:managed-name="type2" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="89">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type1" transfer-ownership="none" gs:managed-name="type1" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="88">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="type2" transfer-ownership="none" gs:managed-name="type2" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="89">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="from_mime_type" c:identifier="g_content_type_from_mime_type" version="2.18" gs:dll-name="gio-2.0" gs:managed-name="FromMimeType">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="279">Tries to find a content type based on the mime type name.</doc>
+        <source-position filename="gio/gcontenttype.h" line="60" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="285">Newly allocated string with content type or
+    %NULL. Free with g_free()</doc>
+          <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="mime_type" transfer-ownership="none" gs:managed-name="mimeType" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="281">a mime type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="mime_type" transfer-ownership="none" gs:managed-name="mimeType" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="281">a mime type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_description" c:identifier="g_content_type_get_description" gs:dll-name="gio-2.0" gs:managed-name="GetDescription">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="168">Gets the human readable description of the content type.</doc>
+        <source-position filename="gio/gcontenttype.h" line="46" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="174">a short description of the content type @type. Free the
+    returned string with g_free()</doc>
+          <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="170">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="170">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_generic_icon_name" c:identifier="g_content_type_get_generic_icon_name" version="2.34" gs:dll-name="gio-2.0" gs:managed-name="GetGenericIconName">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="238">Gets the generic icon name for a content type.
+
+See the
+[shared-mime-info](http://www.freedesktop.org/wiki/Specifications/shared-mime-info-spec)
+specification for more on the generic icon name.</doc>
+        <source-position filename="gio/gcontenttype.h" line="54" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="248">the registered generic icon name for the given @type,
+    or %NULL if unknown. Free with g_free()</doc>
+          <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="240">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="240">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_icon" c:identifier="g_content_type_get_icon" gs:dll-name="gio-2.0" gs:managed-name="GetIcon">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="202">Gets the icon for a content type.</doc>
+        <source-position filename="gio/gcontenttype.h" line="50" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="208">#GIcon corresponding to the content type. Free the returned
+    object with g_object_unref()</doc>
+          <type name="Icon" c:type="GIcon*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="204">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="204">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_mime_type" c:identifier="g_content_type_get_mime_type" gs:dll-name="gio-2.0" gs:managed-name="GetMimeType">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="185">Gets the mime type for the content type, if one is registered.</doc>
+        <source-position filename="gio/gcontenttype.h" line="48" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="191">the registered mime type for the
+    given @type, or %NULL if unknown; free with g_free().</doc>
+          <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="187">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="187">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="get_symbolic_icon" c:identifier="g_content_type_get_symbolic_icon" version="2.34" gs:dll-name="gio-2.0" gs:managed-name="GetSymbolicIcon">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="219">Gets the symbolic icon for a content type.</doc>
+        <source-position filename="gio/gcontenttype.h" line="52" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="225">symbolic #GIcon corresponding to the content type.
+    Free the returned object with g_object_unref()</doc>
+          <type name="Icon" c:type="GIcon*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="221">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="221">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="guess" c:identifier="g_content_type_guess" gs:dll-name="gio-2.0" gs:managed-name="Guess">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="298">Guesses the content type based on example data. If the function is
+uncertain, @result_uncertain will be set to %TRUE. Either @filename
+or @data may be %NULL, in which case the guess will be based solely
+on the other argument.</doc>
+        <source-position filename="gio/gcontenttype.h" line="63" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="311">a string indicating a guessed content type for the
+    given data. Free with g_free()</doc>
+          <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="filename" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="filename" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="300">a path, or %NULL</doc>
+            <type name="filename" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="data" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="301">a stream of data, or %NULL</doc>
+            <array length="2" zero-terminated="0" c:type="const guchar*" gs:is-pointer="1">
+              <type name="guint8" c:type="guchar" />
+            </array>
+          </parameter>
+          <parameter name="data_size" transfer-ownership="none" gs:managed-name="dataSize" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="302">the size of @data</doc>
+            <type name="gsize" c:type="gsize" />
+          </parameter>
+          <parameter name="result_uncertain" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="resultUncertain">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="303">return location for the certainty
+    of the result, or %NULL</doc>
+            <type name="gboolean" c:type="gboolean*" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="filename" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="filename" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="300">a path, or %NULL</doc>
+            <type name="filename" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="data" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="data" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="301">a stream of data, or %NULL</doc>
+            <array length="2" zero-terminated="0" c:type="const guchar*" gs:is-pointer="1">
+              <type name="guint8" c:type="guchar" />
+            </array>
+          </parameter>
+          <parameter name="result_uncertain" direction="out" caller-allocates="0" transfer-ownership="full" optional="1" allow-none="1" gs:managed-name="resultUncertain">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="303">return location for the certainty
+    of the result, or %NULL</doc>
+            <type name="gboolean" c:type="gboolean*" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="is_a" c:identifier="g_content_type_is_a" gs:dll-name="gio-2.0" gs:managed-name="IsA">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="106">Determines if @type is a subset of @supertype.</doc>
+        <source-position filename="gio/gcontenttype.h" line="38" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="113">%TRUE if @type is a kind of @supertype,
+    %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="108">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="supertype" transfer-ownership="none" gs:managed-name="supertype" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="109">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="108">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="supertype" transfer-ownership="none" gs:managed-name="supertype" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="109">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="is_mime_type" c:identifier="g_content_type_is_mime_type" version="2.52" gs:dll-name="gio-2.0" gs:managed-name="IsMimeType">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="126">Determines if @type is a subset of @mime_type.
+Convenience wrapper around g_content_type_is_a().</doc>
+        <source-position filename="gio/gcontenttype.h" line="41" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="134">%TRUE if @type is a kind of @mime_type,
+    %FALSE otherwise.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="128">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="mime_type" transfer-ownership="none" gs:managed-name="mimeType" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="129">a mime type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="128">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="mime_type" transfer-ownership="none" gs:managed-name="mimeType" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="129">a mime type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <function name="is_unknown" c:identifier="g_content_type_is_unknown" gs:dll-name="gio-2.0" gs:managed-name="IsUnknown">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="149">Checks if the content type is the generic "unknown" type.
+On UNIX this is the "application/octet-stream" mimetype,
+while on win32 it is "*" and on OSX it is a dynamic type
+or octet-stream.</doc>
+        <source-position filename="gio/gcontenttype.h" line="44" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="158">%TRUE if the type is the unknown type.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="151">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="type" transfer-ownership="none" gs:managed-name="type" direction="in">
+            <doc xml:space="preserve" filename="gio/gcontenttype.c" line="151">a content type string</doc>
+            <type name="utf8" c:type="const gchar*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <gs:managed-property name="get_registered" gs:dll-name="gio-2.0" gs:managed-name="Registered">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="323">Gets a list of strings containing all the registered content types
+known to the system. The list and its data should be freed using
+`g_list_free_full (list, g_free)`.</doc>
+        <source-position filename="gio/gcontenttype.h" line="72" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="330">list of the registered
+    content types</doc>
+          <type name="GLib.List" c:type="GList*" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </type>
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <function name="get_registered" c:identifier="g_content_types_get_registered" gs:dll-name="gio-2.0" gs:managed-name="GetRegistered" gs:property-getter-for="Registered" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gio/gcontenttype.c" line="323">Gets a list of strings containing all the registered content types
+known to the system. The list and its data should be freed using
+`g_list_free_full (list, g_free)`.</doc>
+        <source-position filename="gio/gcontenttype.h" line="72" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gio/gcontenttype.c" line="330">list of the registered
+    content types</doc>
+          <type name="GLib.List" c:type="GList*" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </type>
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </gs:static-class>
     <gs:static-class name="FileAttribute" gs:managed-name="FileAttribute">
       <constant name="ACCESS_CAN_DELETE" value="access::can-delete" c:type="G_FILE_ATTRIBUTE_ACCESS_CAN_DELETE" gs:managed-name="AccessCanDelete">
         <doc xml:space="preserve" filename="gio/gfileinfo.h" line="377">A key in the "access" namespace for checking deletion privileges.

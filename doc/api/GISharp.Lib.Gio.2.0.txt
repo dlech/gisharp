@@ -220,6 +220,21 @@ public static class CancellableSource
 
 public delegate bool CancellableSourceFunc(Cancellable? cancellable = null)
 
+public static class ContentType
+    public static GLib.List<Utf8> Registered { get; }
+    public static bool CanBeExecutable(string type)
+    public static bool Equals(string type1, string type2)
+    public static string? FromMimeType(string mimeType)
+    public static string GetDescription(string type)
+    public static string? GetGenericIconName(string type)
+    public static IIcon GetIcon(string type)
+    public static string? GetMimeType(string type)
+    public static IIcon GetSymbolicIcon(string type)
+    public static string Guess(Filename? filename, ReadOnlySpan<byte> data, out bool resultUncertain)
+    public static bool IsA(string type, string supertype)
+    public static bool IsMimeType(string type, string mimeType)
+    public static bool IsUnknown(string type)
+
 public static class Converter
     public static ConverterResult Convert(this IConverter converter, ReadOnlySpan<byte> inbuf, Span<byte> outbuf, ConverterFlags flags, out int bytesRead, out int bytesWritten)
     public static GLib.Bytes ConvertBytes(this IConverter converter, GLib.Bytes bytes)
