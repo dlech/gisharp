@@ -29,7 +29,7 @@ Starts loading the texture in the background
 
 <member name='IconLookupFlags'>
 <summary>
-Used to specify options for gtk_icon_theme_lookup_icon().
+Used to specify options for <see cref="IconTheme.LookupIcon(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray{GISharp.Runtime.Utf8},int,int,GISharp.Lib.Gtk.TextDirection,GISharp.Lib.Gtk.IconLookupFlags)"/>.
 </summary>
 </member>
 

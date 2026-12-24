@@ -1,0 +1,166 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Window.Child'>
+</member>
+
+<member name='Window.Titlebar'>
+</member>
+
+<member name='Window.AdaptivePreview'>
+<summary>
+Gets whether adaptive preview for this instance is currently open.
+</summary>
+</member>
+
+<member name='Window.Content'>
+<summary>
+Gets the content widget of this instance.
+</summary>
+<remarks>
+<para>
+This method should always be used instead of <see cref="Gtk.Window.Child"/>.
+</para>
+</remarks>
+</member>
+
+<member name='Window.CurrentBreakpoint'>
+<summary>
+Gets the current breakpoint.
+</summary>
+</member>
+
+<member name='Window.Dialogs'>
+<summary>
+Returns a <see cref="Gio.IListModel"/> that contains the open dialogs of this instance.
+</summary>
+<remarks>
+<para>
+This can be used to keep an up-to-date view.
+</para>
+</remarks>
+</member>
+
+<member name='Window.VisibleDialog'>
+<summary>
+Returns the currently visible dialog in this instance, if there's one.
+</summary>
+</member>
+
+<member name='Window.Window()'>
+<summary>
+Creates a new `AdwWindow`.
+</summary>
+</member>
+
+<member name='Window.AddBreakpoint(GISharp.Lib.Adw.Breakpoint)'>
+<summary>
+Adds <paramref name="breakpoint"/> to this instance.
+</summary>
+<param name="breakpoint">
+the breakpoint to add
+</param>
+</member>
+
+<member name='Window'>
+<summary>
+A freeform window.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="window-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="window.png" alt="window"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `AdwWindow` widget is a subclass of <see cref="Gtk.Window"/> which has no
+titlebar area. Instead, <see cref="ToolbarView"/> can be used together with
+<see cref="HeaderBar"/> or <see cref="Gtk.HeaderBar"/> as follows:
+</para>
+<para>
+```xml
+&lt;object class="AdwWindow"&gt;
+  &lt;property name="content"&gt;
+    &lt;object class="AdwToolbarView"&gt;
+      &lt;child type="top"&gt;
+        &lt;object class="AdwHeaderBar"/&gt;
+      &lt;/child&gt;
+      &lt;property name="content"&gt;
+        &lt;!-- ... --&gt;
+      &lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+Using <see cref="Gtk.Window.Titlebar"/> or <see cref="Gtk.Window.Child"/>
+is not supported and will result in a crash. Use <see cref="Window.Content"/>
+instead.
+</para>
+<para>
+## Dialogs
+</para>
+<para>
+`AdwWindow` can contain <see cref="Dialog"/>. Use <see cref="Dialog.Present(GISharp.Lib.Gtk.Widget)"/> with the
+window or a widget within a window to show a dialog.
+</para>
+<para>
+## Breakpoints
+</para>
+<para>
+`AdwWindow` can be used with <see cref="Breakpoint"/> the same way as
+<c>BreakpointBin</c>. Refer to that widget's documentation for details.
+</para>
+<para>
+Example:
+</para>
+<para>
+```xml
+&lt;object class="AdwWindow"&gt;
+  &lt;property name="content"&gt;
+    &lt;object class="AdwToolbarView"&gt;
+      &lt;child type="top"&gt;
+        &lt;object class="AdwHeaderBar"/&gt;
+      &lt;/child&gt;
+      &lt;property name="content"&gt;
+        &lt;!-- ... --&gt;
+      &lt;/property&gt;
+      &lt;child type="bottom"&gt;
+        &lt;object class="GtkActionBar" id="bottom_bar"&gt;
+          &lt;property name="revealed"&gt;True&lt;/property&gt;
+          &lt;property name="visible"&gt;False&lt;/property&gt;
+        &lt;/object&gt;
+      &lt;/child&gt;
+    &lt;/object&gt;
+  &lt;/property&gt;
+  &lt;child&gt;
+    &lt;object class="AdwBreakpoint"&gt;
+      &lt;condition&gt;max-width: 500px&lt;/condition&gt;
+      &lt;setter object="bottom_bar" property="visible"&gt;True&lt;/setter&gt;
+    &lt;/object&gt;
+  &lt;/child&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+When breakpoints are used, the minimum size must be larger than the smallest
+UI state. `AdwWindow` defaults to the minimum size of 360×200 px. If that's
+too small, set the <see cref="Gtk.Widget.WidthRequest"/> and
+<see cref="Gtk.Widget.HeightRequest"/> properties manually.
+</para>
+<para>
+## Adaptive Preview
+</para>
+<para>
+`AdwWindow` has a debug tool called adaptive preview. It can be opened from
+GTK Inspector or by pressing &lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;Shift&lt;/kbd&gt;+&lt;kbd&gt;M&lt;/kbd&gt;,
+and controlled via the <see cref="Window.AdaptivePreview"/> property.
+</para>
+</remarks>
+</member>
+
+</declaration>

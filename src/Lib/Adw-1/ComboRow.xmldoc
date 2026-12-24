@@ -1,0 +1,156 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='ComboRow.EnableSearch'>
+<summary>
+Gets whether search is enabled.
+</summary>
+<remarks>
+<para>
+If set to `TRUE`, a search entry will be shown in the popup that
+allows to search for items in the list.
+</para>
+<para>
+Search requires <see cref="ComboRow.Expression"/> to be set.
+</para>
+</remarks>
+</member>
+
+<member name='ComboRow.Expression'>
+<summary>
+Gets the expression used to obtain strings from items.
+</summary>
+</member>
+
+<member name='ComboRow.Factory'>
+<summary>
+Gets the factory for populating list items.
+</summary>
+</member>
+
+<member name='ComboRow.HeaderFactory'>
+<summary>
+Gets the factory that's currently used to create header widgets for the popup.
+</summary>
+</member>
+
+<member name='ComboRow.ListFactory'>
+<summary>
+Gets the factory for populating list items in the popup.
+</summary>
+</member>
+
+<member name='ComboRow.Model'>
+<summary>
+Gets the model that provides the displayed items.
+</summary>
+</member>
+
+<member name='ComboRow.SearchMatchMode'>
+<summary>
+Returns the match mode that the search filter is using.
+</summary>
+<remarks>
+<para>
+The default value is %GTK_STRING_FILTER_MATCH_MODE_PREFIX.
+</para>
+</remarks>
+</member>
+
+<member name='ComboRow.Selected'>
+<summary>
+Gets the position of the selected item.
+</summary>
+<remarks>
+<para>
+The default value is <see cref="uint.MaxValue"/>.
+</para>
+</remarks>
+</member>
+
+<member name='ComboRow.SelectedItem'>
+<summary>
+Gets the selected item.
+</summary>
+</member>
+
+<member name='ComboRow.UseSubtitle'>
+<summary>
+Gets whether to use the current value as the subtitle.
+</summary>
+</member>
+
+<member name='ComboRow.ComboRow()'>
+<summary>
+Creates a new `AdwComboRow`.
+</summary>
+</member>
+
+<member name='ComboRow'>
+<summary>
+A <see cref="Gtk.ListBoxRow"/> used to choose from a list of items.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="combo-row-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="combo-row.png" alt="combo-row"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `AdwComboRow` widget allows the user to choose from a list of valid
+choices. The row displays the selected choice. When activated, the row
+displays a popover which allows the user to make a new choice.
+</para>
+<para>
+Example of an `AdwComboRow` UI definition:
+```xml
+&lt;object class="AdwComboRow"&gt;
+  &lt;property name="title" translatable="yes"&gt;Combo Row&lt;/property&gt;
+  &lt;property name="model"&gt;
+    &lt;object class="GtkStringList"&gt;
+      &lt;items&gt;
+        &lt;item translatable="yes"&gt;Foo&lt;/item&gt;
+        &lt;item translatable="yes"&gt;Bar&lt;/item&gt;
+        &lt;item translatable="yes"&gt;Baz&lt;/item&gt;
+      &lt;/items&gt;
+    &lt;/object&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+The <see cref="ComboRow.Selected"/> and <see cref="ComboRow.SelectedItem"/>
+properties can be used to keep track of the selected item and react to their
+changes.
+</para>
+<para>
+`AdwComboRow` mirrors <see cref="Gtk.DropDown"/>, see that widget for details.
+</para>
+<para>
+`AdwComboRow` is <see cref="Gtk.ListBoxRow.Activatable"/> if a model is set.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwComboRow` has a main CSS node with name `row` and the `.combo` style
+class.
+</para>
+<para>
+Its popover has the node named `popover` with the `.menu` style class, it
+contains a <see cref="Gtk.ScrolledWindow"/>, which in turn contains a
+<see cref="Gtk.ListView"/>, both are accessible via their regular nodes.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwComboRow` uses the <c>Gtk.AccessibleRole.combo-box</c> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

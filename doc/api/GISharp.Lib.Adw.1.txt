@@ -93,6 +93,83 @@ public class ActionRow : PreferencesRow
 
 public class ActionRowClass : PreferencesRowClass
 
+public class AlertDialog : Dialog
+    public AlertDialog(AlertDialog.ConstructProperties properties)
+    public AlertDialog(string? heading, string? body)
+    public string Body { get; set; }
+    public bool BodyUseMarkup { get; set; }
+    public string CloseResponse { get; set; }
+    public string? DefaultResponse { get; set; }
+    public Gtk.Widget? ExtraChild { get; set; }
+    public string? Heading { get; set; }
+    public bool HeadingUseMarkup { get; set; }
+    public bool PreferWideLayout { get; set; }
+    public event AlertDialog.ResponseSignalHandler ResponseSignal
+    public void AddResponse(string id, string label)
+    public System.Threading.Tasks.Task<string> ChooseAsync(Gtk.Widget? parent, Gio.Cancellable? cancellable = null)
+    protected internal virtual void DoResponse(string response)
+    public ResponseAppearance GetResponseAppearance(string response)
+    public bool GetResponseEnabled(string response)
+    public string GetResponseLabel(string response)
+    public bool HasResponse(string response)
+    public void RemoveResponse(string id)
+    public void SetResponseAppearance(string response, ResponseAppearance appearance)
+    public void SetResponseEnabled(string response, bool enabled)
+    public void SetResponseLabel(string response, string label)
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public string? Body { init; }
+        public bool BodyUseMarkup { init; }
+        public bool CanClose { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Child { init; }
+        public string? CloseResponse { init; }
+        public int ContentHeight { init; }
+        public int ContentWidth { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public string? DefaultResponse { init; }
+        public Gtk.Widget? DefaultWidget { init; }
+        public Gtk.Widget? ExtraChild { init; }
+        public Gtk.Widget? Focus { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public bool FollowsContentSize { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public string? Heading { init; }
+        public bool HeadingUseMarkup { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool PreferWideLayout { init; }
+        public DialogPresentationMode PresentationMode { init; }
+        public bool ReceivesDefault { init; }
+        public bool Sensitive { init; }
+        public string? Title { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
+
+    public delegate void AlertDialog.ResponseSignalHandler(AlertDialog alertDialog, string response)
+
+public class AlertDialogClass : DialogClass
+
 public class Application : Gtk.Application
     public Application(Application.ConstructProperties properties)
     public Application(string? applicationId, Gio.ApplicationFlags flags)
@@ -115,7 +192,10 @@ public class ApplicationWindow : Gtk.ApplicationWindow
     public ApplicationWindow(Gtk.Application app)
     public bool AdaptivePreview { get; set; }
     public Gtk.Widget? Content { get; set; }
+    public Breakpoint? CurrentBreakpoint { get; }
     public Gio.IListModel Dialogs { get; }
+    public Dialog? VisibleDialog { get; }
+    public void AddBreakpoint(Breakpoint breakpoint)
 
     public struct ConstructProperties
         public Gtk.AccessibleRole AccessibleRole { init; }
@@ -123,7 +203,6 @@ public class ApplicationWindow : Gtk.ApplicationWindow
         public Gtk.Application? Application { init; }
         public bool CanFocus { init; }
         public bool CanTarget { init; }
-        public Gtk.Widget? Child { init; }
         public Gtk.Widget? Content { init; }
         public string[]? CssClasses { init; }
         public string? CssName { init; }
@@ -164,7 +243,6 @@ public class ApplicationWindow : Gtk.ApplicationWindow
         public bool ShowMenubar { init; }
         public string? StartupId { init; }
         public string? Title { init; }
-        public Gtk.Widget? Titlebar { init; }
         public string? TooltipMarkup { init; }
         public string? TooltipText { init; }
         public Gtk.Window? TransientFor { init; }
@@ -173,6 +251,63 @@ public class ApplicationWindow : Gtk.ApplicationWindow
         public bool VexpandSet { init; }
         public bool Visible { init; }
         public int WidthRequest { init; }
+
+public class Banner : Gtk.Widget, Gtk.IActionable
+    public Banner(Banner.ConstructProperties properties)
+    public Banner(string title)
+    public string? ActionName { get; set; }
+    public GLib.Variant? ActionTarget { get; set; }
+    public string? ButtonLabel { get; set; }
+    public BannerButtonStyle ButtonStyle { get; set; }
+    public bool Revealed { get; set; }
+    public string Title { get; set; }
+    public bool UseMarkup { get; set; }
+    public event Banner.ButtonClickedSignalHandler ButtonClickedSignal
+
+    public delegate void Banner.ButtonClickedSignalHandler(Banner banner)
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public string? ActionName { init; }
+        public GLib.Variant? ActionTarget { init; }
+        public string? ButtonLabel { init; }
+        public BannerButtonStyle ButtonStyle { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public bool Revealed { init; }
+        public bool Sensitive { init; }
+        public string? Title { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public bool UseMarkup { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
+
+public enum BannerButtonStyle
+    Default = 0
+    Suggested = 1
 
 public class Bin : Gtk.Widget
     public Bin()
@@ -211,6 +346,39 @@ public class Bin : Gtk.Widget
         public bool VexpandSet { init; }
         public bool Visible { init; }
         public int WidthRequest { init; }
+
+public class Breakpoint : GObject.Object, Gtk.IBuildable
+    public Breakpoint(Breakpoint.ConstructProperties properties)
+    public Breakpoint(BreakpointCondition condition)
+    public BreakpointCondition? Condition { get; set; }
+    public event Breakpoint.ApplySignalHandler ApplySignal
+    public event Breakpoint.UnapplySignalHandler UnapplySignal
+    public void AddSetter(GObject.Object @object, string property, in GObject.Value value)
+    public void AddSetter(GObject.Object @object, string property, object? value)
+
+    public delegate void Breakpoint.ApplySignalHandler(Breakpoint breakpoint)
+
+    public struct ConstructProperties
+        public BreakpointCondition? Condition { init; }
+
+    public delegate void Breakpoint.UnapplySignalHandler(Breakpoint breakpoint)
+
+public sealed class BreakpointCondition : Boxed
+    public BreakpointCondition(BreakpointConditionLengthType type, double value, LengthUnit unit)
+    public BreakpointCondition(BreakpointConditionRatioType type, int width, int height)
+    public static BreakpointCondition And(BreakpointCondition condition1, BreakpointCondition condition2)
+    public static BreakpointCondition Or(BreakpointCondition condition1, BreakpointCondition condition2)
+    public static BreakpointCondition? Parse(string str)
+
+public enum BreakpointConditionLengthType
+    MinWidth = 0
+    MaxWidth = 1
+    MinHeight = 2
+    MaxHeight = 3
+
+public enum BreakpointConditionRatioType
+    MinAspectRatio = 0
+    MaxAspectRatio = 1
 
 public enum CenteringPolicy
     Loose = 0
@@ -268,6 +436,151 @@ public enum ColorScheme
     PreferLight = 2
     PreferDark = 3
     ForceDark = 4
+
+public class ComboRow : ActionRow
+    public ComboRow()
+    public ComboRow(ComboRow.ConstructProperties properties)
+    public bool EnableSearch { get; set; }
+    public Gtk.Expression? Expression { get; set; }
+    public Gtk.ListItemFactory? Factory { get; set; }
+    public Gtk.ListItemFactory? HeaderFactory { get; set; }
+    public Gtk.ListItemFactory? ListFactory { get; set; }
+    public Gio.IListModel? Model { get; set; }
+    public Gtk.StringFilterMatchMode SearchMatchMode { get; set; }
+    public uint Selected { get; set; }
+    public GObject.Object? SelectedItem { get; }
+    public bool UseSubtitle { get; set; }
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public string? ActionName { init; }
+        public GLib.Variant? ActionTarget { init; }
+        public bool Activatable { init; }
+        public Gtk.Widget? ActivatableWidget { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Child { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public bool EnableSearch { init; }
+        public Gtk.Expression? Expression { init; }
+        public Gtk.ListItemFactory? Factory { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public Gtk.ListItemFactory? HeaderFactory { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        [Obsolete("Use [method@ActionRow.add_prefix] to add an icon.")]
+        public string? IconName { init; }
+        public bool LimitEvents { init; }
+        public Gtk.ListItemFactory? ListFactory { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public Gio.IListModel? Model { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public Gtk.StringFilterMatchMode SearchMatchMode { init; }
+        public bool Selectable { init; }
+        public uint Selected { init; }
+        public bool Sensitive { init; }
+        public string? Subtitle { init; }
+        public int SubtitleLines { init; }
+        public bool SubtitleSelectable { init; }
+        public string? Title { init; }
+        public int TitleLines { init; }
+        public bool TitleSelectable { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public bool UseMarkup { init; }
+        public bool UseSubtitle { init; }
+        public bool UseUnderline { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
+
+public class Dialog : Gtk.Widget, Gtk.IShortcutManager
+    public Dialog()
+    public Dialog(Dialog.ConstructProperties properties)
+    public bool CanClose { get; set; }
+    public Gtk.Widget? Child { get; set; }
+    public int ContentHeight { get; set; }
+    public int ContentWidth { get; set; }
+    public Breakpoint? CurrentBreakpoint { get; }
+    public Gtk.Widget? DefaultWidget { get; set; }
+    public Gtk.Widget? Focus { get; set; }
+    public bool FollowsContentSize { get; set; }
+    public DialogPresentationMode PresentationMode { get; set; }
+    public string Title { get; set; }
+    public event Dialog.CloseAttemptSignalHandler CloseAttemptSignal
+    public event Dialog.ClosedSignalHandler ClosedSignal
+    public void AddBreakpoint(Breakpoint breakpoint)
+    public bool Close()
+    protected internal virtual void DoCloseAttempt()
+    protected internal virtual void DoClosed()
+    public void ForceClose()
+    public void Present(Gtk.Widget? parent)
+
+    public delegate void Dialog.CloseAttemptSignalHandler(Dialog dialog)
+
+    public delegate void Dialog.ClosedSignalHandler(Dialog dialog)
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public bool CanClose { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Child { init; }
+        public int ContentHeight { init; }
+        public int ContentWidth { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public Gtk.Widget? DefaultWidget { init; }
+        public Gtk.Widget? Focus { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public bool FollowsContentSize { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public DialogPresentationMode PresentationMode { init; }
+        public bool ReceivesDefault { init; }
+        public bool Sensitive { init; }
+        public string? Title { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
+
+public class DialogClass : Gtk.WidgetClass
+
+public enum DialogPresentationMode
+    Auto = 0
+    Floating = 1
+    BottomSheet = 2
 
 public class EntryRow : PreferencesRow, Gtk.IEditable
     public EntryRow()
@@ -351,6 +664,73 @@ public class EntryRow : PreferencesRow, Gtk.IEditable
         public int WidthRequest { init; }
 
     public delegate void EntryRow.EntryActivatedSignalHandler(EntryRow entryRow)
+
+public class ExpanderRow : PreferencesRow
+    public ExpanderRow()
+    public ExpanderRow(ExpanderRow.ConstructProperties properties)
+    public bool EnableExpansion { get; set; }
+    public bool Expanded { get; set; }
+    [Obsolete("Use [method@ExpanderRow.add_prefix] to add an icon.")]
+    public string? IconName { get; set; }
+    public bool ShowEnableSwitch { get; set; }
+    public string Subtitle { get; set; }
+    public int SubtitleLines { get; set; }
+    public int TitleLines { get; set; }
+    [Obsolete("Use [method@ExpanderRow.add_suffix] to add a suffix.")]
+    public void AddAction(Gtk.Widget widget)
+    public void AddPrefix(Gtk.Widget widget)
+    public void AddRow(Gtk.Widget child)
+    public void AddSuffix(Gtk.Widget widget)
+    public void Remove(Gtk.Widget child)
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public string? ActionName { init; }
+        public GLib.Variant? ActionTarget { init; }
+        public bool Activatable { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Child { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public bool EnableExpansion { init; }
+        public bool Expanded { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        [Obsolete("Use [method@ExpanderRow.add_prefix] to add an icon.")]
+        public string? IconName { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public bool Selectable { init; }
+        public bool Sensitive { init; }
+        public bool ShowEnableSwitch { init; }
+        public string? Subtitle { init; }
+        public int SubtitleLines { init; }
+        public string? Title { init; }
+        public int TitleLines { init; }
+        public bool TitleSelectable { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public bool UseMarkup { init; }
+        public bool UseUnderline { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
 
 public class HeaderBar : Gtk.Widget
     public HeaderBar()
@@ -514,6 +894,143 @@ public class PreferencesRow : Gtk.ListBoxRow
         public bool Visible { init; }
         public int WidthRequest { init; }
 
+public enum ResponseAppearance
+    Default = 0
+    Suggested = 1
+    Destructive = 2
+
+public class SpinRow : ActionRow, Gtk.IEditable
+    public SpinRow(SpinRow.ConstructProperties properties)
+    public SpinRow(Gtk.Adjustment? adjustment, double climbRate, uint digits)
+    public SpinRow(double min, double max, double step)
+    [AllowNull] public Gtk.Adjustment Adjustment { get; set; }
+    public double ClimbRate { get; set; }
+    public uint Digits { get; set; }
+    public bool Editable { get; set; }
+    public bool EnableUndo { get; set; }
+    public int MaxWidthChars { get; set; }
+    public bool Numeric { get; set; }
+    public int SelectionBound { get; }
+    public bool SnapToTicks { get; set; }
+    public string Text { get; set; }
+    public Gtk.SpinButtonUpdatePolicy UpdatePolicy { get; set; }
+    public double Value { get; set; }
+    public int WidthChars { get; set; }
+    public bool Wrap { get; set; }
+    public event Gtk.IEditable.ChangedSignalHandler ChangedSignal
+    public event Gtk.IEditable.DeleteTextSignalHandler DeleteTextSignal
+    public event SpinRow.InputSignalHandler InputSignal
+    public event Gtk.IEditable.InsertTextSignalHandler InsertTextSignal
+    public event SpinRow.OutputSignalHandler OutputSignal
+    public event SpinRow.WrappedSignalHandler WrappedSignal
+    public void Configure(Gtk.Adjustment? adjustment, double climbRate, uint digits)
+    public void SetRange(double min, double max)
+    public void Update()
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public string? ActionName { init; }
+        public GLib.Variant? ActionTarget { init; }
+        public bool Activatable { init; }
+        public Gtk.Widget? ActivatableWidget { init; }
+        public Gtk.Adjustment? Adjustment { init; }
+        public float Alignment { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Child { init; }
+        public double ClimbRate { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public uint Digits { init; }
+        public bool Editable { init; }
+        public bool EnableUndo { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        [Obsolete("Use [method@ActionRow.add_prefix] to add an icon.")]
+        public string? IconName { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public int MaxWidthChars { init; }
+        public string? Name { init; }
+        public bool Numeric { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public bool Selectable { init; }
+        public bool Sensitive { init; }
+        public bool SnapToTicks { init; }
+        public string? Subtitle { init; }
+        public int SubtitleLines { init; }
+        public bool SubtitleSelectable { init; }
+        public string Text { init; }
+        public string? Title { init; }
+        public int TitleLines { init; }
+        public bool TitleSelectable { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public Gtk.SpinButtonUpdatePolicy UpdatePolicy { init; }
+        public bool UseMarkup { init; }
+        public bool UseUnderline { init; }
+        public Gtk.Align Valign { init; }
+        public double Value { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthChars { init; }
+        public int WidthRequest { init; }
+        public bool Wrap { init; }
+
+    public delegate int SpinRow.InputSignalHandler(SpinRow spinRow, out double newValue)
+
+    public delegate bool SpinRow.OutputSignalHandler(SpinRow spinRow)
+
+    public delegate void SpinRow.WrappedSignalHandler(SpinRow spinRow)
+
+public class Spinner : Gtk.Widget
+    public Spinner()
+    public Spinner(Spinner.ConstructProperties properties)
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public bool Sensitive { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
+
 public class StatusPage : Gtk.Widget
     public StatusPage()
     public StatusPage(StatusPage.ConstructProperties properties)
@@ -578,6 +1095,60 @@ public class StyleManager : GObject.Object
     public struct ConstructProperties
         public ColorScheme ColorScheme { init; }
         public Gdk.Display? Display { init; }
+
+public class SwitchRow : ActionRow
+    public SwitchRow()
+    public SwitchRow(SwitchRow.ConstructProperties properties)
+    public bool Active { get; set; }
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public string? ActionName { init; }
+        public GLib.Variant? ActionTarget { init; }
+        public bool Activatable { init; }
+        public Gtk.Widget? ActivatableWidget { init; }
+        public bool Active { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Child { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public bool FocusOnClick { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        [Obsolete("Use [method@ActionRow.add_prefix] to add an icon.")]
+        public string? IconName { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public bool Selectable { init; }
+        public bool Sensitive { init; }
+        public string? Subtitle { init; }
+        public int SubtitleLines { init; }
+        public bool SubtitleSelectable { init; }
+        public string? Title { init; }
+        public int TitleLines { init; }
+        public bool TitleSelectable { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public bool UseMarkup { init; }
+        public bool UseUnderline { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
 
 public class Toast : GObject.Object
     public Toast(Toast.ConstructProperties properties)
@@ -783,6 +1354,70 @@ public class ToolbarView : Gtk.Widget
         public string? TooltipMarkup { init; }
         public string? TooltipText { init; }
         public ToolbarStyle TopBarStyle { init; }
+        public Gtk.Align Valign { init; }
+        public bool Vexpand { init; }
+        public bool VexpandSet { init; }
+        public bool Visible { init; }
+        public int WidthRequest { init; }
+
+public class Window : Gtk.Window
+    public Window()
+    public Window(Window.ConstructProperties properties)
+    public bool AdaptivePreview { get; set; }
+    public Gtk.Widget? Content { get; set; }
+    public Breakpoint? CurrentBreakpoint { get; }
+    public Gio.IListModel Dialogs { get; }
+    public Dialog? VisibleDialog { get; }
+    public void AddBreakpoint(Breakpoint breakpoint)
+
+    public struct ConstructProperties
+        public Gtk.AccessibleRole AccessibleRole { init; }
+        public bool AdaptivePreview { init; }
+        public Gtk.Application? Application { init; }
+        public bool CanFocus { init; }
+        public bool CanTarget { init; }
+        public Gtk.Widget? Content { init; }
+        public string[]? CssClasses { init; }
+        public string? CssName { init; }
+        public Gdk.Cursor? Cursor { init; }
+        public bool Decorated { init; }
+        public int DefaultHeight { init; }
+        public Gtk.Widget? DefaultWidget { init; }
+        public int DefaultWidth { init; }
+        public bool Deletable { init; }
+        public bool DestroyWithParent { init; }
+        public Gtk.Widget? Focus { init; }
+        public bool FocusOnClick { init; }
+        public bool FocusVisible { init; }
+        public bool Focusable { init; }
+        public Gtk.Align Halign { init; }
+        public bool HandleMenubarAccel { init; }
+        public bool HasTooltip { init; }
+        public int HeightRequest { init; }
+        public bool Hexpand { init; }
+        public bool HexpandSet { init; }
+        public bool HideOnClose { init; }
+        public string? IconName { init; }
+        public bool IsFullscreen { init; }
+        public bool IsMaximized { init; }
+        public bool LimitEvents { init; }
+        public int MarginBottom { init; }
+        public int MarginEnd { init; }
+        public int MarginStart { init; }
+        public int MarginTop { init; }
+        public bool MnemonicsVisible { init; }
+        public bool Modal { init; }
+        public string? Name { init; }
+        public double Opacity { init; }
+        public Gtk.Overflow Overflow { init; }
+        public bool ReceivesDefault { init; }
+        public bool Resizable { init; }
+        public bool Sensitive { init; }
+        public string? StartupId { init; }
+        public string? Title { init; }
+        public string? TooltipMarkup { init; }
+        public string? TooltipText { init; }
+        public Gtk.Window? TransientFor { init; }
         public Gtk.Align Valign { init; }
         public bool Vexpand { init; }
         public bool VexpandSet { init; }

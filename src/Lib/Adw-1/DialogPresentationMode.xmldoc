@@ -1,0 +1,37 @@
+<declaration>
+
+<member name='DialogPresentationMode.Auto'>
+<summary>
+Switch between <see cref="DialogPresentationMode.Floating"/>
+  and <c>Adw.DialogPresentationMode.bottom-sheet</c> depending on available
+  size.
+</summary>
+</member>
+
+<member name='DialogPresentationMode.Floating'>
+<summary>
+Present dialog as a centered floating window.
+</summary>
+</member>
+
+<member name='DialogPresentationMode.BottomSheet'>
+<summary>
+Present dialog as a bottom sheet.
+</summary>
+</member>
+
+<member name='DialogPresentationMode'>
+<summary>
+Describes the available presentation modes for <see cref="Dialog"/>.
+</summary>
+<remarks>
+<para>
+New values may be added to this enumeration over time.
+</para>
+<para>
+See <see cref="Dialog.PresentationMode"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

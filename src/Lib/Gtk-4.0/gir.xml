@@ -53606,6 +53606,597 @@ determine the actual size to be used with the
         <gs:managed-parameters />
       </function>
     </enumeration>
+    <class name="IconTheme" c:symbol-prefix="icon_theme" c:type="GtkIconTheme" parent="GObject.Object" glib:type-name="GtkIconTheme" glib:get-type="gtk_icon_theme_get_type" gs:managed-name="IconTheme">
+      <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="67">Loads themed icons.
+
+The main reason for using a name rather than simply providing a filename
+is to allow different icons to be used depending on what “icon theme” is
+selected by the user. The operation of icon themes on Linux and Unix
+follows the [Icon Theme Specification](http://www.freedesktop.org/Standards/icon-theme-spec)
+There is a fallback icon theme, named `hicolor`, where applications
+should install their icons, but additional icon themes can be installed
+as operating system vendors and users choose.
+
+In many cases, named themes are used indirectly, via [class@Gtk.Image]
+rather than directly, but looking up icons directly is also simple. The
+`GtkIconTheme` object acts as a database of all the icons in the current
+theme. You can create new `GtkIconTheme` objects, but it’s much more
+efficient to use the standard icon theme of the `GtkWidget` so that the
+icon information is shared with other people looking up icons.
+
+```c
+GtkIconTheme *icon_theme;
+GtkIconPaintable *icon;
+GdkPaintable *paintable;
+
+icon_theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (my_widget));
+icon = gtk_icon_theme_lookup_icon (icon_theme,
+                                   "my-icon-name", // icon name
+                                   48, // icon size
+                                   1,  // scale
+                                   0,  // flags);
+paintable = GDK_PAINTABLE (icon);
+// Use the paintable
+g_object_unref (icon);
+```</doc>
+      <constructor name="new" c:identifier="gtk_icon_theme_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="763">Creates a new icon theme object.
+
+Icon theme objects are used to lookup up an icon by name
+in a particular icon theme. Usually, you’ll want to use
+[func@Gtk.IconTheme.get_for_display] rather than creating
+a new icon theme object for scratch.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="88" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="773">the newly created `GtkIconTheme` object.</doc>
+          <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <function name="get_for_display" c:identifier="gtk_icon_theme_get_for_display" gs:dll-name="gtk-4" gs:managed-name="GetForDisplay">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="806">Gets the icon theme object associated with @display.
+
+If this function has not previously been called for the given
+display, a new icon theme object will be created and associated
+with the display. Icon theme objects are fairly expensive to create,
+so using this function is usually a better choice than calling
+[ctor@Gtk.IconTheme.new] and setting the display yourself; by using
+this function a single icon theme object will be shared between users.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="90" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="819">A unique `GtkIconTheme` associated with
+  the given display. This icon theme is associated with the display
+  and can be used as long as the display is open. Do not ref or unref it.</doc>
+          <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <parameter name="display" transfer-ownership="none" gs:managed-name="display" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="808">a `GdkDisplay`</doc>
+            <type name="Gdk.Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="display" transfer-ownership="none" gs:managed-name="display" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="808">a `GdkDisplay`</doc>
+            <type name="Gdk.Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </function>
+      <method name="add_resource_path" c:identifier="gtk_icon_theme_add_resource_path" gs:dll-name="gtk-4" gs:managed-name="AddResourcePath">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1525">Adds a resource path that will be looked at when looking
+for icons, similar to search paths.
+
+See [method@Gtk.IconTheme.set_resource_path].
+
+This function should be used to make application-specific icons
+available as part of the icon theme.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="110" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1527">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1528">a resource path</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1528">a resource path</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="add_search_path" c:identifier="gtk_icon_theme_add_search_path" gs:dll-name="gtk-4" gs:managed-name="AddSearchPath">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1428">Appends a directory to the search path.
+
+See [method@Gtk.IconTheme.set_search_path].</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="101" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1430">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1431">directory name to append to the icon path</doc>
+            <type name="filename" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="path" transfer-ownership="none" gs:managed-name="path" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1431">directory name to append to the icon path</doc>
+            <type name="filename" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_display" glib:get-property="display" gs:dll-name="gtk-4" gs:managed-name="Display" gs:gobject-property="display">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3342">Returns the display that the `GtkIconTheme` object was
+created for.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="93" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3349">the display of @icon_theme</doc>
+          <type name="Gdk.Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3344">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_display" c:identifier="gtk_icon_theme_get_display" glib:get-property="display" gs:dll-name="gtk-4" gs:managed-name="GetDisplay" gs:property-getter-for="Display" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3342">Returns the display that the `GtkIconTheme` object was
+created for.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="93" />
+        <return-value transfer-ownership="none" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3349">the display of @icon_theme</doc>
+          <type name="Gdk.Display" c:type="GdkDisplay*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3344">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_icon_names" glib:get-property="icon-names" gs:dll-name="gtk-4" gs:managed-name="IconNames" gs:gobject-property="icon-names">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2580">Lists the names of icons in the current icon theme.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="144" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2586">a string array
+  holding the names of all the icons in the theme. You must
+  free the array using g_strfreev().</doc>
+          <array c:type="char**" zero-terminated="1" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2582">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_icon_names" c:identifier="gtk_icon_theme_get_icon_names" glib:get-property="icon-names" gs:dll-name="gtk-4" gs:managed-name="GetIconNames" gs:property-getter-for="IconNames" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2580">Lists the names of icons in the current icon theme.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="144" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2586">a string array
+  holding the names of all the icons in the theme. You must
+  free the array using g_strfreev().</doc>
+          <array c:type="char**" zero-terminated="1" gs:is-pointer="1">
+            <type name="utf8" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2582">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="get_icon_sizes" c:identifier="gtk_icon_theme_get_icon_sizes" gs:dll-name="gtk-4" gs:managed-name="GetIconSizes">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2503">Returns an array of integers describing the sizes at which
+the icon is available without scaling.
+
+A size of -1 means that the icon is available in a scalable
+format. The array is zero-terminated.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="126" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2514">A newly
+  allocated array describing the sizes at which the icon is
+  available. The array should be freed with g_free() when it is no
+  longer needed.</doc>
+          <array c:type="int*" zero-terminated="1" gs:is-pointer="1">
+            <type name="gint" c:type="int" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2505">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="icon_name" transfer-ownership="none" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2506">the name of an icon</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="icon_name" transfer-ownership="none" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2506">the name of an icon</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <gs:managed-property name="get_search_path" glib:get-property="search-path" gs:dll-name="gtk-4" gs:managed-name="SearchPath" gs:gobject-property="search-path">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1401">Gets the current search path.
+
+See [method@Gtk.IconTheme.set_search_path].</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="99" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1409">
+  a list of icon theme path directories</doc>
+          <array c:type="char**" zero-terminated="1" gs:is-pointer="1">
+            <type name="filename" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1403">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_search_path" c:identifier="gtk_icon_theme_get_search_path" glib:get-property="search-path" gs:dll-name="gtk-4" gs:managed-name="GetSearchPath" gs:property-getter-for="SearchPath" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1401">Gets the current search path.
+
+See [method@Gtk.IconTheme.set_search_path].</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="99" />
+        <return-value transfer-ownership="full" nullable="1" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1409">
+  a list of icon theme path directories</doc>
+          <array c:type="char**" zero-terminated="1" gs:is-pointer="1">
+            <type name="filename" gs:is-pointer="1" />
+          </array>
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1403">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <gs:managed-property name="get_theme_name" glib:get-property="theme-name" gs:dll-name="gtk-4" gs:managed-name="ThemeName" gs:gobject-property="theme-name">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1605">Gets the current icon theme name.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="117" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1611">the current icon theme name,</doc>
+          <type name="utf8" c:type="char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1607">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </gs:managed-property>
+      <method name="get_theme_name" c:identifier="gtk_icon_theme_get_theme_name" glib:get-property="theme-name" gs:dll-name="gtk-4" gs:managed-name="GetThemeName" gs:property-getter-for="ThemeName" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1605">Gets the current icon theme name.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="117" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1611">the current icon theme name,</doc>
+          <type name="utf8" c:type="char*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1607">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+        </parameters>
+        <gs:managed-parameters />
+      </method>
+      <method name="has_gicon" c:identifier="gtk_icon_theme_has_gicon" version="4.2" gs:dll-name="gtk-4" gs:managed-name="HasGicon">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2447">Checks whether an icon theme includes an icon
+for a particular `GIcon`.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="123" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2455">%TRUE if @self includes an icon for @gicon</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2449">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="gicon" transfer-ownership="none" gs:managed-name="gicon" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2450">a `GIcon`</doc>
+            <type name="Gio.Icon" c:type="GIcon*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="gicon" transfer-ownership="none" gs:managed-name="gicon" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2450">a `GIcon`</doc>
+            <type name="Gio.Icon" c:type="GIcon*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="has_icon" c:identifier="gtk_icon_theme_has_icon" gs:dll-name="gtk-4" gs:managed-name="HasIcon">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2410">Checks whether an icon theme includes an icon
+for a particular name.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="120" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2418">%TRUE if @self includes an
+ icon for @icon_name.</doc>
+          <type name="gboolean" c:type="gboolean" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2412">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="icon_name" transfer-ownership="none" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2413">the name of an icon</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="icon_name" transfer-ownership="none" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2413">the name of an icon</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="lookup_by_gicon" c:identifier="gtk_icon_theme_lookup_by_gicon" gs:dll-name="gtk-4" gs:managed-name="LookupByGicon">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3266">Looks up a icon for a desired size and window scale.
+
+The icon can then be rendered by using it as a `GdkPaintable`,
+or you can get information such as the filename and size.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="137" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3280">a `GtkIconPaintable` containing
+  information about the icon. Unref with g_object_unref()</doc>
+          <type name="IconPaintable" c:type="GtkIconPaintable*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3268">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="icon" transfer-ownership="none" gs:managed-name="icon" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3269">the `GIcon` to look up</doc>
+            <type name="Gio.Icon" c:type="GIcon*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3270">desired icon size, in application pixels</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="scale" transfer-ownership="none" gs:managed-name="scale" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3271">the desired scale</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="direction" transfer-ownership="none" gs:managed-name="direction" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3272">text direction the icon will be displayed in</doc>
+            <type name="TextDirection" c:type="GtkTextDirection" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3273">flags modifying the behavior of the icon lookup</doc>
+            <type name="IconLookupFlags" c:type="GtkIconLookupFlags" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="icon" transfer-ownership="none" gs:managed-name="icon" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3269">the `GIcon` to look up</doc>
+            <type name="Gio.Icon" c:type="GIcon*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3270">desired icon size, in application pixels</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="scale" transfer-ownership="none" gs:managed-name="scale" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3271">the desired scale</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="direction" transfer-ownership="none" gs:managed-name="direction" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3272">text direction the icon will be displayed in</doc>
+            <type name="TextDirection" c:type="GtkTextDirection" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="3273">flags modifying the behavior of the icon lookup</doc>
+            <type name="IconLookupFlags" c:type="GtkIconLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="lookup_icon" c:identifier="gtk_icon_theme_lookup_icon" gs:dll-name="gtk-4" gs:managed-name="LookupIcon">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2300">Looks up a named icon for a desired size and window scale,
+returning a `GtkIconPaintable`.
+
+The icon can then be rendered by using it as a `GdkPaintable`,
+or you can get information such as the filename and size.
+
+If the available @icon_name is not available and @fallbacks are
+provided, they will be tried in order.
+
+If no matching icon is found, then a paintable that renders the
+"missing icon" icon is returned. If you need to do something else
+for missing icons you need to use [method@Gtk.IconTheme.has_icon].
+
+Note that you probably want to listen for icon theme changes and
+update the icon. This is usually done by overriding the
+GtkWidgetClass.css-changed() function.</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="129" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2327">a `GtkIconPaintable` object
+  containing the icon.</doc>
+          <type name="IconPaintable" c:type="GtkIconPaintable*" gs:is-pointer="1" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2302">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="icon_name" transfer-ownership="none" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2303">the name of the icon to lookup</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="fallbacks" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="fallbacks" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2304">fallback names</doc>
+            <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
+              <type name="utf8" c:type="char*" gs:is-pointer="1" />
+            </array>
+          </parameter>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2305">desired icon size, in application pixels</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="scale" transfer-ownership="none" gs:managed-name="scale" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2306">the window scale this will be displayed on</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="direction" transfer-ownership="none" gs:managed-name="direction" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2307">text direction the icon will be displayed in</doc>
+            <type name="TextDirection" c:type="GtkTextDirection" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2308">flags modifying the behavior of the icon lookup</doc>
+            <type name="IconLookupFlags" c:type="GtkIconLookupFlags" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="icon_name" transfer-ownership="none" gs:managed-name="iconName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2303">the name of the icon to lookup</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+          <parameter name="fallbacks" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="fallbacks" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2304">fallback names</doc>
+            <array c:type="const char**" zero-terminated="1" gs:is-pointer="1">
+              <type name="utf8" c:type="char*" gs:is-pointer="1" />
+            </array>
+          </parameter>
+          <parameter name="size" transfer-ownership="none" gs:managed-name="size" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2305">desired icon size, in application pixels</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="scale" transfer-ownership="none" gs:managed-name="scale" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2306">the window scale this will be displayed on</doc>
+            <type name="gint" c:type="int" />
+          </parameter>
+          <parameter name="direction" transfer-ownership="none" gs:managed-name="direction" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2307">text direction the icon will be displayed in</doc>
+            <type name="TextDirection" c:type="GtkTextDirection" />
+          </parameter>
+          <parameter name="flags" transfer-ownership="none" gs:managed-name="flags" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="2308">flags modifying the behavior of the icon lookup</doc>
+            <type name="IconLookupFlags" c:type="GtkIconLookupFlags" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="set_theme_name" c:identifier="gtk_icon_theme_set_theme_name" glib:set-property="theme-name" gs:dll-name="gtk-4" gs:managed-name="SetThemeName" gs:property-setter-for="ThemeName" gs:access-modifiers="private">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1559">Sets the name of the icon theme that the `GtkIconTheme` object uses
+overriding system configuration.
+
+This function cannot be called on the icon theme objects returned
+from [func@Gtk.IconTheme.get_for_display].</doc>
+        <source-position filename="gtk/gtkicontheme.h" line="114" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1561">a `GtkIconTheme`</doc>
+            <type name="IconTheme" c:type="GtkIconTheme*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="theme_name" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="themeName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1562">name of icon theme to use instead of
+  configured theme, or %NULL to unset a previously set custom theme</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="theme_name" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="themeName" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1562">name of icon theme to use instead of
+  configured theme, or %NULL to unset a previously set custom theme</doc>
+            <type name="utf8" c:type="const char*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="display" writable="1" transfer-ownership="none" getter="get_display" gs:managed-name="Display" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="954">The display that this icon theme object is attached to.</doc>
+        <type name="Gdk.Display" />
+      </property>
+      <property name="icon-names" transfer-ownership="none" getter="get_icon_names" gs:managed-name="IconNames" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="964">The icon names that are supported by the icon theme.</doc>
+        <array zero-terminated="1" gs:is-pointer="1">
+          <type name="utf8" gs:is-pointer="1" />
+        </array>
+      </property>
+      <property name="search-path" writable="0" transfer-ownership="none" setter="set_search_path" getter="get_search_path" gs:managed-name="SearchPath" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="974">The search path for this icon theme.
+
+When looking for icons, GTK will search for a subdirectory of
+one or more of the directories in the search path with the same
+name as the icon theme containing an index.theme file. (Themes
+from multiple of the path elements are combined to allow themes
+to be extended by adding icons in the user’s home directory.)</doc>
+        <array zero-terminated="1" gs:is-pointer="1">
+          <type name="utf8" gs:is-pointer="1" />
+        </array>
+      </property>
+      <property name="theme-name" writable="1" transfer-ownership="none" setter="set_theme_name" getter="get_theme_name" default-value="NULL" gs:managed-name="ThemeName" gs:merged="1">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="1007">The name of the icon theme that is being used.
+
+Unless set to a different value, this will be the value of
+the `GtkSettings:gtk-icon-theme-name` property of the `GtkSettings`
+object associated to the display of the icontheme object.</doc>
+        <type name="utf8" c:type="gchar*" gs:is-pointer="1" />
+      </property>
+      <glib:signal name="changed" when="last" gs:dll-name="gtk-4" gs:managed-name="ChangedSignal">
+        <doc xml:space="preserve" filename="gtk/gtkicontheme.c" line="936">Emitted when the icon theme changes.
+
+This can happen because current icon theme is switched or
+because GTK detects that a change has occurred in the
+contents of the current icon theme.</doc>
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="icon_theme" transfer-ownership="none" gs:managed-name="iconTheme" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="IconTheme" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="user_data" transfer-ownership="none" closure="0" gs:managed-name="userData" direction="in">
+            <type name="gpointer" c:name="gpointer" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <instance-parameter name="icon_theme" transfer-ownership="none" gs:managed-name="iconTheme" direction="in">
+            <doc>the instance on which the signal was invoked</doc>
+            <type name="IconTheme" c:name="gpointer" gs:is-pointer="1" />
+          </instance-parameter>
+        </gs:managed-parameters>
+      </glib:signal>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_icon_theme_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
     <enumeration name="IconThemeError" glib:type-name="GtkIconThemeError" glib:get-type="gtk_icon_theme_error_get_type" c:type="GtkIconThemeError" glib:error-domain="gtk-icon-theme-error-quark" gs:managed-name="IconThemeError">
       <doc xml:space="preserve" filename="gtk/gtkicontheme.h" line="69">Error codes for `GtkIconTheme` operations.</doc>
       <member name="not_found" value="0" c:identifier="GTK_ICON_THEME_NOT_FOUND" glib:nick="not-found" glib:name="GTK_ICON_THEME_NOT_FOUND" gs:managed-name="NotFound">

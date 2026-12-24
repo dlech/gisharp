@@ -1,0 +1,493 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='AlertDialog.Body'>
+<summary>
+Gets the body text of this instance.
+</summary>
+</member>
+
+<member name='AlertDialog.BodyUseMarkup'>
+<summary>
+Gets whether the body text of this instance includes Pango markup.
+</summary>
+</member>
+
+<member name='AlertDialog.CloseResponse'>
+<summary>
+Gets the ID of the close response of this instance.
+</summary>
+<remarks>
+<para>
+The default value is <c>"close"</c>.
+</para>
+</remarks>
+</member>
+
+<member name='AlertDialog.DefaultResponse'>
+<summary>
+Gets the ID of the default response of this instance.
+</summary>
+</member>
+
+<member name='AlertDialog.ExtraChild'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='AlertDialog.Heading'>
+<summary>
+Gets the heading of this instance.
+</summary>
+</member>
+
+<member name='AlertDialog.HeadingUseMarkup'>
+<summary>
+Gets whether the heading of this instance includes Pango markup.
+</summary>
+</member>
+
+<member name='AlertDialog.PreferWideLayout'>
+<summary>
+Gets whether this instance prefers horizontal button layout.
+</summary>
+</member>
+
+<member name='AlertDialog.AlertDialog(string?,string?)'>
+<summary>
+Creates a new `AdwAlertDialog`.
+</summary>
+<remarks>
+<para>
+<paramref name="heading"/> and <paramref name="body"/> can be set to `NULL`. This can be useful if they need to
+be formatted or use markup. In that case, set them to `NULL` and call
+<c>AlertDialog.format_body</c> or similar methods afterwards:
+</para>
+<para>
+```c
+AdwDialog *dialog;
+</para>
+<para>
+dialog = adw_alert_dialog_new (_("Replace File?"), NULL);
+adw_alert_dialog_format_body (ADW_ALERT_DIALOG (dialog),
+                              _("A file named “%s” already exists.  Do you want to replace it?"),
+                              filename);
+```
+</para>
+</remarks>
+<param name="heading">
+the heading
+</param>
+<param name="body">
+the body text
+</param>
+</member>
+
+<member name='ResponseSignalHandler'>
+<summary>
+This signal is emitted when the dialog is closed.
+</summary>
+<remarks>
+<para>
+<paramref name="response"/> will be set to the response ID of the button that had been
+activated.
+</para>
+<para>
+if the dialog was closed by pressing &lt;kbd&gt;Escape&lt;/kbd&gt; or with a system
+action, <paramref name="response"/> will be set to the value of
+<see cref="AlertDialog.CloseResponse"/>.
+</para>
+</remarks>
+<param name="alertDialog">
+the instance on which the signal was invoked
+</param>
+<param name="response">
+the response ID
+</param>
+</member>
+
+<member name='AlertDialog.ResponseSignal'>
+<seealso cref="ResponseSignalHandler"/>
+</member>
+
+<member name='AlertDialog.AddResponse(string,string)'>
+<summary>
+Adds a response with <paramref name="id"/> and <paramref name="label"/> to this instance.
+</summary>
+<remarks>
+<para>
+Responses are represented as buttons in the dialog.
+</para>
+<para>
+Response ID must be unique. It will be used in <see cref="AlertDialog.ResponseSignal"/>
+to tell which response had been activated, as well as to inspect and modify
+the response later.
+</para>
+<para>
+An embedded underline in <paramref name="label"/> indicates a mnemonic.
+</para>
+<para>
+<see cref="AlertDialog.SetResponseLabel(string,string)"/> can be used to change the response
+label after it had been added.
+</para>
+<para>
+<see cref="AlertDialog.SetResponseEnabled(string,bool)"/> and
+<see cref="AlertDialog.SetResponseAppearance(string,GISharp.Lib.Adw.ResponseAppearance)"/> can be used to customize the
+responses further.
+</para>
+</remarks>
+<param name="id">
+the response ID
+</param>
+<param name="label">
+the response label
+</param>
+</member>
+
+<member name='AlertDialog.ChooseAsync(GISharp.Lib.Gtk.Widget?,GISharp.Lib.Gio.Cancellable?)'>
+<summary>
+This function shows this instance to the user.
+</summary>
+<remarks>
+<para>
+If the window is an <see cref="Window"/> or <see cref="ApplicationWindow"/>, the dialog
+will be shown within it. Otherwise, it will be a separate window.
+</para>
+</remarks>
+<param name="parent">
+the parent widget
+</param>
+<param name="cancellable">
+a `GCancellable` to cancel the operation
+</param>
+</member>
+
+<member name='AlertDialog.GetResponseAppearance(string)'>
+<summary>
+Gets the appearance of <paramref name="response"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="AlertDialog.SetResponseAppearance(string,GISharp.Lib.Adw.ResponseAppearance)"/>.
+</para>
+</remarks>
+<param name="response">
+a response ID
+</param>
+<returns>
+the appearance of <paramref name="response"/>
+</returns>
+</member>
+
+<member name='AlertDialog.GetResponseEnabled(string)'>
+<summary>
+Gets whether <paramref name="response"/> is enabled.
+</summary>
+<remarks>
+<para>
+See <see cref="AlertDialog.SetResponseEnabled(string,bool)"/>.
+</para>
+</remarks>
+<param name="response">
+a response ID
+</param>
+<returns>
+whether <paramref name="response"/> is enabled
+</returns>
+</member>
+
+<member name='AlertDialog.GetResponseLabel(string)'>
+<summary>
+Gets the label of <paramref name="response"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="AlertDialog.SetResponseLabel(string,string)"/>.
+</para>
+</remarks>
+<param name="response">
+a response ID
+</param>
+<returns>
+the label of <paramref name="response"/>
+</returns>
+</member>
+
+<member name='AlertDialog.HasResponse(string)'>
+<summary>
+Gets whether this instance has a response with the ID <paramref name="response"/>.
+</summary>
+<param name="response">
+response ID
+</param>
+<returns>
+whether this instance has a response with the ID <paramref name="response"/>.
+</returns>
+</member>
+
+<member name='AlertDialog.RemoveResponse(string)'>
+<summary>
+Removes a response from this instance.
+</summary>
+<param name="id">
+the response ID
+</param>
+</member>
+
+<member name='AlertDialog.SetResponseAppearance(string,GISharp.Lib.Adw.ResponseAppearance)'>
+<summary>
+Sets the appearance for <paramref name="response"/>.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="alert-dialog-appearance-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="alert-dialog-appearance.png" alt="alert-dialog-appearance"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Use <see cref="ResponseAppearance.Suggested"/> to mark important responses such
+as the affirmative action, like the Save button in the example.
+</para>
+<para>
+Use <see cref="ResponseAppearance.Destructive"/> to draw attention to the
+potentially damaging consequences of using <paramref name="response"/>. This appearance acts as
+a warning to the user. The Discard button in the example is using this
+appearance.
+</para>
+<para>
+The default appearance is <see cref="ResponseAppearance.Default"/>.
+</para>
+<para>
+Negative responses like Cancel or Close should use the default appearance.
+</para>
+</remarks>
+<param name="response">
+a response ID
+</param>
+<param name="appearance">
+appearance for <paramref name="response"/>
+</param>
+</member>
+
+<member name='AlertDialog.SetResponseEnabled(string,bool)'>
+<summary>
+Sets whether <paramref name="response"/> is enabled.
+</summary>
+<remarks>
+<para>
+If <paramref name="response"/> is not enabled, the corresponding button will have
+<see cref="Gtk.Widget.Sensitive"/> set to `FALSE` and it can't be activated as
+a default response.
+</para>
+<para>
+<paramref name="response"/> can still be used as <see cref="AlertDialog.CloseResponse"/> while
+it's not enabled.
+</para>
+<para>
+Responses are enabled by default.
+</para>
+</remarks>
+<param name="response">
+a response ID
+</param>
+<param name="enabled">
+whether to enable <paramref name="response"/>
+</param>
+</member>
+
+<member name='AlertDialog.SetResponseLabel(string,string)'>
+<summary>
+Sets the label of <paramref name="response"/> to <paramref name="label"/>.
+</summary>
+<remarks>
+<para>
+Labels are displayed on the dialog buttons. An embedded underline in <paramref name="label"/>
+indicates a mnemonic.
+</para>
+</remarks>
+<param name="response">
+a response ID
+</param>
+<param name="label">
+the label of <paramref name="response"/>
+</param>
+</member>
+
+<member name='AlertDialog.DoResponse(string)'>
+</member>
+
+<member name='AlertDialog'>
+<summary>
+A dialog presenting a message or a question.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="alert-dialog-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="alert-dialog.png" alt="alert-dialog"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Alert dialogs have a heading, a body, an optional child widget, and one or
+multiple responses, each presented as a button.
+</para>
+<para>
+Each response has a unique string ID, and a button label. Additionally, each
+response can be enabled or disabled, and can have a suggested or destructive
+appearance.
+</para>
+<para>
+When one of the responses is activated, or the dialog is closed, the
+<see cref="AlertDialog.ResponseSignal"/> signal will be emitted. This signal is
+detailed, and the detail, as well as the `response` parameter will be set to
+the ID of the activated response, or to the value of the
+<see cref="AlertDialog.CloseResponse"/> property if the dialog had been closed
+without activating any of the responses.
+</para>
+<para>
+Response buttons can be presented horizontally or vertically depending on
+available space.
+</para>
+<para>
+When a response is activated, `AdwAlertDialog` is closed automatically.
+</para>
+<para>
+An example of using an alert dialog:
+</para>
+<para>
+```c
+AdwDialog *dialog;
+</para>
+<para>
+dialog = adw_alert_dialog_new (_("Replace File?"), NULL);
+</para>
+<para>
+adw_alert_dialog_format_body (ADW_ALERT_DIALOG (dialog),
+                              _("A file named “%s” already exists. Do you want to replace it?"),
+                              filename);
+</para>
+<para>
+adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+                                "cancel",  _("_Cancel"),
+                                "replace", _("_Replace"),
+                                NULL);
+</para>
+<para>
+adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+                                          "replace",
+                                          ADW_RESPONSE_DESTRUCTIVE);
+</para>
+<para>
+adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
+adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+</para>
+<para>
+g_signal_connect (dialog, "response", G_CALLBACK (response_cb), self);
+</para>
+<para>
+adw_dialog_present (dialog, parent);
+```
+</para>
+<para>
+## Async API
+</para>
+<para>
+`AdwAlertDialog` can also be used via the <see cref="AlertDialog.ChooseAsync(GISharp.Lib.Gtk.Widget,GISharp.Lib.Gio.Cancellable)"/> method.
+This API follows the GIO async pattern, for example:
+</para>
+<para>
+```c
+static void
+dialog_cb (AdwAlertDialog *dialog,
+           GAsyncResult   *result,
+           MyWindow       *self)
+{
+  const char *response = adw_alert_dialog_choose_finish (dialog, result);
+</para>
+<para>
+  // ...
+}
+</para>
+<para>
+static void
+show_dialog (MyWindow *self)
+{
+  AdwDialog *dialog;
+</para>
+<para>
+  dialog = adw_alert_dialog_new (_("Replace File?"), NULL);
+</para>
+<para>
+  adw_alert_dialog_format_body (ADW_ALERT_DIALOG (dialog),
+                                _("A file named “%s” already exists. Do you want to replace it?"),
+                                filename);
+</para>
+<para>
+  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (dialog),
+                                  "cancel",  _("_Cancel"),
+                                  "replace", _("_Replace"),
+                                  NULL);
+</para>
+<para>
+  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (dialog),
+                                            "replace",
+                                            ADW_RESPONSE_DESTRUCTIVE);
+</para>
+<para>
+  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (dialog), "cancel");
+  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (dialog), "cancel");
+</para>
+<para>
+  adw_alert_dialog_choose (ADW_ALERT_DIALOG (dialog), GTK_WIDGET (self),
+                           NULL, (GAsyncReadyCallback) dialog_cb, self);
+}
+```
+</para>
+<para>
+## AdwAlertDialog as GtkBuildable
+</para>
+<para>
+`AdwAlertDialog` supports adding responses in UI definitions by via the
+`&lt;responses&gt;` element that may contain multiple `&lt;response&gt;` elements, each
+representing a response.
+</para>
+<para>
+Each of the `&lt;response&gt;` elements must have the `id` attribute specifying the
+response ID. The contents of the element are used as the response label.
+</para>
+<para>
+Response labels can be translated with the usual `translatable`, `context`
+and `comments` attributes.
+</para>
+<para>
+The `&lt;response&gt;` elements can also have `enabled` and/or `appearance`
+attributes. See <see cref="AlertDialog.SetResponseEnabled(string,bool)"/> and
+<see cref="AlertDialog.SetResponseAppearance(string,GISharp.Lib.Adw.ResponseAppearance)"/> for details.
+</para>
+<para>
+Example of an `AdwAlertDialog` UI definition:
+</para>
+<para>
+```xml
+&lt;object class="AdwAlertDialog" id="dialog"&gt;
+  &lt;property name="heading" translatable="yes"&gt;Save Changes?&lt;/property&gt;
+  &lt;property name="body" translatable="yes"&gt;Open documents contain unsaved changes. Changes which are not saved will be permanently lost.&lt;/property&gt;
+  &lt;property name="default-response"&gt;save&lt;/property&gt;
+  &lt;property name="close-response"&gt;cancel&lt;/property&gt;
+  &lt;signal name="response" handler="response_cb"/&gt;
+  &lt;responses&gt;
+    &lt;response id="cancel" translatable="yes"&gt;_Cancel&lt;/response&gt;
+    &lt;response id="discard" translatable="yes" appearance="destructive"&gt;_Discard&lt;/response&gt;
+    &lt;response id="save" translatable="yes" appearance="suggested" enabled="false"&gt;_Save&lt;/response&gt;
+  &lt;/responses&gt;
+&lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -298,7 +298,7 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             /// <remarks>
             /// <para>
-            /// See <c>Gtk.IconTheme</c> for more details.
+            /// See <see cref="IconTheme"/> for more details.
             /// </para>
             /// </remarks>
             [GISharp.Runtime.GProperty("icon-name")]

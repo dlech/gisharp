@@ -1,0 +1,178 @@
+<declaration>
+
+<member name='Breakpoint.Condition'>
+<summary>
+Gets the condition for this instance.
+</summary>
+</member>
+
+<member name='Breakpoint.Breakpoint(GISharp.Lib.Adw.BreakpointCondition)'>
+<summary>
+Creates a new `AdwBreakpoint` with <paramref name="condition"/>.
+</summary>
+<param name="condition">
+the condition
+</param>
+</member>
+
+<member name='ApplySignalHandler'>
+<summary>
+Emitted when the breakpoint is applied.
+</summary>
+<remarks>
+<para>
+This signal is emitted after the setters have been applied.
+</para>
+</remarks>
+<param name="breakpoint">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Breakpoint.ApplySignal'>
+<seealso cref="ApplySignalHandler"/>
+</member>
+
+<member name='UnapplySignalHandler'>
+<summary>
+Emitted when the breakpoint is unapplied.
+</summary>
+<remarks>
+<para>
+This signal is emitted before resetting the setter values.
+</para>
+</remarks>
+<param name="breakpoint">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Breakpoint.UnapplySignal'>
+<seealso cref="UnapplySignalHandler"/>
+</member>
+
+<member name='Breakpoint.AddSetter(GISharp.Lib.GObject.Object,string,GISharp.Lib.GObject.Value)'>
+<summary>
+Adds a setter to this instance.
+</summary>
+<remarks>
+<para>
+The setter will automatically set <paramref name="property"/> on <paramref name="object"/> to <paramref name="value"/> when
+applying the breakpoint, and set it back to its original value upon
+unapplying it.
+</para>
+<para>
+::: note
+    Setting properties to their original values does not work for properties
+    that have irreversible side effects. For example, changing
+    <see cref="Gtk.Button.Label"/> while <see cref="Gtk.Button.IconName"/> is set
+    will reset the icon. However, resetting the label will not set
+    `icon-name` to its original value.
+</para>
+<para>
+Use the <see cref="Breakpoint.ApplySignal"/> and <see cref="Breakpoint.UnapplySignal"/> signals
+for those properties instead, as follows:
+</para>
+<para>
+```c
+static void
+breakpoint_apply_cb (MyWidget *self)
+{
+  gtk_button_set_icon_name (self-&gt;button, "go-previous-symbolic");
+}
+</para>
+<para>
+static void
+breakpoint_apply_cb (MyWidget *self)
+{
+  gtk_button_set_label (self-&gt;button, _("_Back"));
+}
+</para>
+<para>
+// ...
+</para>
+<para>
+g_signal_connect_swapped (breakpoint, "apply",
+                          G_CALLBACK (breakpoint_apply_cb), self);
+g_signal_connect_swapped (breakpoint, "unapply",
+                          G_CALLBACK (breakpoint_unapply_cb), self);
+```
+</para>
+</remarks>
+<param name="object">
+the target object
+</param>
+<param name="property">
+the target property
+</param>
+<param name="value">
+the value to set
+</param>
+</member>
+
+<member name='Breakpoint'>
+<summary>
+Describes a breakpoint for <see cref="Window"/> or <see cref="Dialog"/>.
+</summary>
+<remarks>
+<para>
+Breakpoints are used to create adaptive UI, allowing to change the layout
+depending on available size.
+</para>
+<para>
+Breakpoint is a size threshold, specified by its condition, as well as one or
+more setters.
+</para>
+<para>
+Each setter has a target object, a property and a value. When a breakpoint
+is applied, each setter sets the target property on their target object to
+the specified value, and reset it back to the original value when it's
+unapplied.
+</para>
+<para>
+For more complicated scenarios, <see cref="Breakpoint.ApplySignal"/> and
+<see cref="Breakpoint.UnapplySignal"/> can be used instead.
+</para>
+<para>
+Breakpoints can be used within <see cref="Window"/>, <see cref="ApplicationWindow"/>,
+<see cref="Dialog"/> or <c>BreakpointBin</c>.
+</para>
+<para>
+## `AdwBreakpoint` as `GtkBuildable`:
+</para>
+<para>
+`AdwBreakpoint` supports specifying its condition via the `&lt;condition&gt;`
+element. The contents of the element must be a string in a format accepted by
+<see cref="BreakpointCondition.Parse(string)"/>.
+</para>
+<para>
+It also supports adding setters via the `&lt;setter&gt;` element. Each `&lt;setter&gt;`
+element must have the `object` attribute specifying the target object, and
+the `property` attribute specifying the property name. The contents of the
+element are used as the setter value.
+</para>
+<para>
+For `G_TYPE_OBJECT` and `G_TYPE_BOXED` derived properties, empty contents are
+treated as `NULL`.
+</para>
+<para>
+Setter values can be translated with the usual `translatable`, `context` and
+`comments` attributes.
+</para>
+<para>
+Example of an `AdwBreakpoint` UI definition:
+</para>
+<para>
+```xml
+&lt;object class="AdwBreakpoint"&gt;
+  &lt;condition&gt;max-width: 400px&lt;/condition&gt;
+  &lt;setter object="button" property="visible"&gt;True&lt;/setter&gt;
+  &lt;setter object="box" property="orientation"&gt;vertical&lt;/setter&gt;
+  &lt;setter object="page" property="title" translatable="yes"&gt;Example&lt;/setter&gt;
+&lt;/object&gt;
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

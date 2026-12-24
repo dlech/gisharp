@@ -3,6 +3,12 @@
 <member name='UnmanagedStruct.ParentInstance'>
 </member>
 
+<member name='ApplicationWindow.Child'>
+</member>
+
+<member name='ApplicationWindow.Titlebar'>
+</member>
+
 <member name='ApplicationWindow.AdaptivePreview'>
 <summary>
 Gets whether adaptive preview for this instance is currently open.
@@ -20,6 +26,12 @@ This method should always be used instead of <see cref="Gtk.Window.Child"/>.
 </remarks>
 </member>
 
+<member name='ApplicationWindow.CurrentBreakpoint'>
+<summary>
+Gets the current breakpoint.
+</summary>
+</member>
+
 <member name='ApplicationWindow.Dialogs'>
 <summary>
 Returns a <see cref="Gio.IListModel"/> that contains the open dialogs of this instance.
@@ -31,12 +43,27 @@ This can be used to keep an up-to-date view.
 </remarks>
 </member>
 
+<member name='ApplicationWindow.VisibleDialog'>
+<summary>
+Returns the currently visible dialog in this instance, if there's one.
+</summary>
+</member>
+
 <member name='ApplicationWindow.ApplicationWindow(GISharp.Lib.Gtk.Application)'>
 <summary>
 Creates a new `AdwApplicationWindow` for <paramref name="app"/>.
 </summary>
 <param name="app">
 an application instance
+</param>
+</member>
+
+<member name='ApplicationWindow.AddBreakpoint(GISharp.Lib.Adw.Breakpoint)'>
+<summary>
+Adds <paramref name="breakpoint"/> to this instance.
+</summary>
+<param name="breakpoint">
+the breakpoint to add
 </param>
 </member>
 
@@ -53,10 +80,10 @@ A freeform application window.
 </para>
 <para>
 `AdwApplicationWindow` is a <see cref="Gtk.ApplicationWindow"/> subclass providing
-the same features as <c>Window</c>.
+the same features as <see cref="Window"/>.
 </para>
 <para>
-See <c>Window</c> for details.
+See <see cref="Window"/> for details.
 </para>
 <para>
 Example of an `AdwApplicationWindow` UI definition:

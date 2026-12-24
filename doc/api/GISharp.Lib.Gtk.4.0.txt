@@ -4213,6 +4213,30 @@ public enum IconSize
     Normal = 1
     Large = 2
 
+public sealed class IconTheme : GObject.Object
+    public IconTheme()
+    public IconTheme(IconTheme.ConstructProperties properties)
+    public Gdk.Display? Display { get; set; }
+    public GLib.Strv<Utf8> IconNames { get; }
+    public GLib.Strv<Filename>? SearchPath { get; }
+    [AllowNull] public string ThemeName { get; set; }
+    public event IconTheme.ChangedSignalHandler ChangedSignal
+    public void AddResourcePath(string path)
+    public void AddSearchPath(Filename path)
+    public static IconTheme GetForDisplay(Gdk.Display display)
+    public ZeroTerminatedCArray<int> GetIconSizes(string iconName)
+    public bool HasGicon(Gio.IIcon gicon)
+    public bool HasIcon(string iconName)
+    public IconPaintable LookupByGicon(Gio.IIcon icon, int size, int scale, TextDirection direction, IconLookupFlags flags)
+    public IconPaintable LookupIcon(string iconName, UnownedZeroTerminatedCPtrArray<Utf8> fallbacks, int size, int scale, TextDirection direction, IconLookupFlags flags)
+    public IconPaintable LookupIcon(string iconName, string[]? fallbacks, int size, int scale, TextDirection direction, IconLookupFlags flags)
+
+    public delegate void IconTheme.ChangedSignalHandler(IconTheme iconTheme)
+
+    public struct ConstructProperties
+        public Gdk.Display? Display { init; }
+        public string? ThemeName { init; }
+
 public enum IconThemeError
     NotFound = 0
     Failed = 1

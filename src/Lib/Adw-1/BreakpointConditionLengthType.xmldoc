@@ -1,0 +1,45 @@
+<declaration>
+
+<member name='BreakpointConditionLengthType.MinWidth'>
+<summary>
+true if the width is greater than or
+  equal to the condition value
+</summary>
+</member>
+
+<member name='BreakpointConditionLengthType.MaxWidth'>
+<summary>
+true if the width is less than or
+  equal to the condition value
+</summary>
+</member>
+
+<member name='BreakpointConditionLengthType.MinHeight'>
+<summary>
+true if the height is greater than or
+  equal to the condition value
+</summary>
+</member>
+
+<member name='BreakpointConditionLengthType.MaxHeight'>
+<summary>
+true if the height is less than or
+  equal to the condition value
+</summary>
+</member>
+
+<member name='BreakpointConditionLengthType'>
+<summary>
+Describes length types for <see cref="BreakpointCondition"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="BreakpointCondition.BreakpointCondition(GISharp.Lib.Adw.BreakpointConditionLengthType,double,GISharp.Lib.Adw.LengthUnit)"/>.
+</para>
+<para>
+New values may be added to this enumeration over time.
+</para>
+</remarks>
+</member>
+
+</declaration>

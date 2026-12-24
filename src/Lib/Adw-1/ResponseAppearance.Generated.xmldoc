@@ -1,0 +1,35 @@
+<declaration>
+
+<member name='ResponseAppearance.Default'>
+<summary>
+the default appearance.
+</summary>
+</member>
+
+<member name='ResponseAppearance.Suggested'>
+<summary>
+used to denote important responses such as the
+    affirmative action.
+</summary>
+</member>
+
+<member name='ResponseAppearance.Destructive'>
+<summary>
+used to draw attention to the potentially damaging
+    consequences of using the response. This appearance acts as a warning to
+    the user.
+</summary>
+</member>
+
+<member name='ResponseAppearance'>
+<summary>
+Describes the possible styles of <see cref="AlertDialog"/> response buttons.
+</summary>
+<remarks>
+<para>
+See <see cref="AlertDialog.SetResponseAppearance(string,GISharp.Lib.Adw.ResponseAppearance)"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

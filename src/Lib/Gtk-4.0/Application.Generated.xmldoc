@@ -534,7 +534,7 @@ It is also possible to provide the menubar manually using
 `GtkApplication` will also automatically setup an icon search path for
 the default icon theme by appending "icons" to the resource base
 path. This allows your application to easily store its icons as
-resources. See <c>Gtk.IconTheme.add_resource_path</c> for more
+resources. See <see cref="IconTheme.AddResourcePath(string)"/> for more
 information.
 </para>
 <para>

@@ -1,0 +1,31 @@
+<declaration>
+
+<member name='BreakpointConditionRatioType.MinAspectRatio'>
+<summary>
+true if the aspect ratio is
+  greater than or equal to the condition value
+</summary>
+</member>
+
+<member name='BreakpointConditionRatioType.MaxAspectRatio'>
+<summary>
+true if the aspect ratio is
+  less than or equal to the condition value
+</summary>
+</member>
+
+<member name='BreakpointConditionRatioType'>
+<summary>
+Describes ratio types for <see cref="BreakpointCondition"/>.
+</summary>
+<remarks>
+<para>
+See <see cref="BreakpointCondition.BreakpointCondition(GISharp.Lib.Adw.BreakpointConditionRatioType,int,int)"/>.
+</para>
+<para>
+New values may be added to this enumeration over time.
+</para>
+</remarks>
+</member>
+
+</declaration>

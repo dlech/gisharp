@@ -1,0 +1,108 @@
+<declaration>
+
+<member name='Banner.ButtonLabel'>
+<summary>
+Gets the button label for this instance.
+</summary>
+</member>
+
+<member name='Banner.ButtonStyle'>
+<summary>
+Gets the style class in use for the banner button.
+</summary>
+</member>
+
+<member name='Banner.Revealed'>
+<summary>
+Gets if a banner is revealed
+</summary>
+</member>
+
+<member name='Banner.Title'>
+<summary>
+Gets the title for this instance.
+</summary>
+</member>
+
+<member name='Banner.UseMarkup'>
+<summary>
+Gets whether to use Pango markup for the banner title.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Banner.Banner(string)'>
+<summary>
+Creates a new `AdwBanner`.
+</summary>
+<param name="title">
+the banner title
+</param>
+</member>
+
+<member name='ButtonClickedSignalHandler'>
+<summary>
+This signal is emitted after the action button has been clicked.
+</summary>
+<remarks>
+<para>
+It can be used as an alternative to setting an action.
+</para>
+</remarks>
+<param name="banner">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Banner.ButtonClickedSignal'>
+<seealso cref="ButtonClickedSignalHandler"/>
+</member>
+
+<member name='Banner'>
+<summary>
+A bar with contextual information.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="banner-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="banner.png" alt="banner"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Banners are hidden by default, use <see cref="Banner.Revealed"/> to show them.
+</para>
+<para>
+Banners have a title, set with <see cref="Banner.Title"/>. Titles can be marked
+up with Pango markup, use <see cref="Banner.UseMarkup"/> to enable it.
+</para>
+<para>
+The title will be shown centered or left-aligned depending on available
+space.
+</para>
+<para>
+Banners can optionally have a button with text on it, set through
+<see cref="Banner.ButtonLabel"/>. The button can be used with a `GAction`,
+or with the <see cref="Banner.ButtonClickedSignal"/> signal. The button can have
+different styles, a gray style and a suggested style.
+</para>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="banner-suggested-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="banner-suggested.png" alt="banner with suggested button style"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwBanner` has a main CSS node with the name `banner`.
+</para>
+</remarks>
+</member>
+
+</declaration>

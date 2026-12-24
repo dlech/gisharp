@@ -1,0 +1,166 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='ExpanderRow.EnableExpansion'>
+<summary>
+Gets whether the expansion of this instance is enabled.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='ExpanderRow.Expanded'>
+<summary>
+Gets whether this instance is expanded.
+</summary>
+</member>
+
+<member name='ExpanderRow.IconName'>
+<summary>
+Gets the icon name for this instance.
+</summary>
+</member>
+
+<member name='ExpanderRow.ShowEnableSwitch'>
+<summary>
+Gets whether the switch enabling the expansion of this instance is visible.
+</summary>
+</member>
+
+<member name='ExpanderRow.Subtitle'>
+<summary>
+Gets the subtitle for this instance.
+</summary>
+</member>
+
+<member name='ExpanderRow.SubtitleLines'>
+<summary>
+Gets the number of lines at the end of which the subtitle label will be
+ellipsized.
+</summary>
+</member>
+
+<member name='ExpanderRow.TitleLines'>
+<summary>
+Gets the number of lines at the end of which the title label will be
+ellipsized.
+</summary>
+</member>
+
+<member name='ExpanderRow.ExpanderRow()'>
+<summary>
+Creates a new `AdwExpanderRow`.
+</summary>
+</member>
+
+<member name='ExpanderRow.AddAction(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds an action widget to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='ExpanderRow.AddPrefix(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a prefix widget to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='ExpanderRow.AddRow(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds a widget to this instance.
+</summary>
+<remarks>
+<para>
+The widget will appear in the expanding list below this instance.
+</para>
+</remarks>
+<param name="child">
+a widget
+</param>
+</member>
+
+<member name='ExpanderRow.AddSuffix(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Adds an suffix widget to this instance.
+</summary>
+<param name="widget">
+a widget
+</param>
+</member>
+
+<member name='ExpanderRow.Remove(GISharp.Lib.Gtk.Widget)'>
+<summary>
+Removes a child from this instance.
+</summary>
+<param name="child">
+the child to be removed
+</param>
+</member>
+
+<member name='ExpanderRow'>
+<summary>
+A <see cref="Gtk.ListBoxRow"/> used to reveal widgets.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="expander-row-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="expander-row.png" alt="expander-row"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `AdwExpanderRow` widget allows the user to reveal or hide widgets below
+it. It also allows the user to enable the expansion of the row, allowing to
+disable all that the row contains.
+</para>
+<para>
+## AdwExpanderRow as GtkBuildable
+</para>
+<para>
+The `AdwExpanderRow` implementation of the <see cref="Gtk.IBuildable"/> interface
+supports adding a child as an suffix widget by specifying “suffix” as the
+“type” attribute of a &lt;child&gt; element.
+</para>
+<para>
+It also supports adding it as a prefix widget by specifying “prefix” as the
+“type” attribute of a &lt;child&gt; element.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwExpanderRow` has a main CSS node with name `row` and the `.expander`
+style class. It has the `.empty` style class when it contains no children.
+</para>
+<para>
+It contains the subnodes `row.header` for its main embedded row,
+`list.nested` for the list it can expand, and `image.expander-row-arrow` for
+its arrow.
+</para>
+<para>
+## Style classes
+</para>
+<para>
+`AdwExpanderRow` can use the [`.`](style-classes.html#property-rows)
+style class to emphasize the row subtitle instead of the row title, which is
+useful for displaying read-only properties.
+</para>
+<para>
+When used together with the `.monospace` style class, only the subtitle
+becomes monospace, not the title or any extra widgets.
+</para>
+</remarks>
+</member>
+
+</declaration>

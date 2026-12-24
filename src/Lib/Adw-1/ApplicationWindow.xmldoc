@@ -84,4 +84,31 @@ visual glitches.
 </remarks>
 </member>
 
+<member name='ApplicationWindow.Child'>
+</member>
+
+<member name='ApplicationWindow.Titlebar'>
+</member>
+
+<member name='ApplicationWindow.CurrentBreakpoint'>
+<summary>
+Gets the current breakpoint.
+</summary>
+</member>
+
+<member name='ApplicationWindow.VisibleDialog'>
+<summary>
+Returns the currently visible dialog in this instance, if there's one.
+</summary>
+</member>
+
+<member name='ApplicationWindow.AddBreakpoint(GISharp.Lib.Adw.Breakpoint)'>
+<summary>
+Adds <paramref name="breakpoint"/> to this instance.
+</summary>
+<param name="breakpoint">
+the breakpoint to add
+</param>
+</member>
+
 </declaration>

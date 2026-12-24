@@ -121,7 +121,7 @@ used as a top bar within <see cref="ToolbarView"/>.
 ## Dialog Integration
 </para>
 <para>
-When placed inside an <c>Dialog</c>, `AdwHeaderBar` will display the dialog
+When placed inside an <see cref="Dialog"/>, `AdwHeaderBar` will display the dialog
 title instead of window title. It will also adjust the decoration layout to
 ensure it always has a close button and nothing else. Set
 <see cref="HeaderBar.ShowStartTitleButtons"/> and

@@ -1,0 +1,266 @@
+<declaration>
+
+<member name='SpinRow.Adjustment'>
+<summary>
+Gets the adjustment that holds the value for the spin row.
+</summary>
+</member>
+
+<member name='SpinRow.ClimbRate'>
+<summary>
+Gets the acceleration rate when you hold down a button or key.
+</summary>
+</member>
+
+<member name='SpinRow.Digits'>
+<summary>
+Gets the number of decimal places to display.
+</summary>
+</member>
+
+<member name='SpinRow.Numeric'>
+<summary>
+Gets whether non-numeric characters should be ignored.
+</summary>
+</member>
+
+<member name='SpinRow.SnapToTicks'>
+<summary>
+Gets whether invalid values are snapped to nearest step increment.
+</summary>
+</member>
+
+<member name='SpinRow.UpdatePolicy'>
+<summary>
+Gets the policy for updating the spin row.
+</summary>
+<remarks>
+<para>
+The default value is %GTK_UPDATE_ALWAYS.
+</para>
+</remarks>
+</member>
+
+<member name='SpinRow.Value'>
+<summary>
+Gets the current value.
+</summary>
+</member>
+
+<member name='SpinRow.Wrap'>
+<summary>
+Gets whether the spin row should wrap upon reaching its limits.
+</summary>
+</member>
+
+<member name='SpinRow.SpinRow(GISharp.Lib.Gtk.Adjustment?,double,uint)'>
+<summary>
+Creates a new `AdwSpinRow`.
+</summary>
+<param name="adjustment">
+the adjustment that this spin row should use
+</param>
+<param name="climbRate">
+the rate the value changes when holding a button or key
+</param>
+<param name="digits">
+the number of decimal places to display
+</param>
+</member>
+
+<member name='SpinRow.SpinRow(double,double,double)'>
+<summary>
+Creates a new `AdwSpinRow` with the given properties.
+</summary>
+<remarks>
+<para>
+This is a convenience constructor that allows creation of a numeric
+`AdwSpinRow` without manually creating an adjustment. The value is initially
+set to the minimum value and a page increment of 10 * <paramref name="step"/> is the default.
+The precision of the spin row is equivalent to the precisions of <paramref name="step"/>.
+</para>
+<para>
+::: note
+    The way in which the precision is derived works best if <paramref name="step"/> is a power
+    of ten. If the resulting precision is not suitable for your needs, use
+    <see cref="SpinRow.Digits"/> to correct it.
+</para>
+</remarks>
+<param name="min">
+minimum allowable value
+</param>
+<param name="max">
+maximum allowable value
+</param>
+<param name="step">
+increment added or subtracted by spinning the widget
+</param>
+</member>
+
+<member name='InputSignalHandler'>
+<summary>
+Emitted to convert the user's input into a double value.
+</summary>
+<remarks>
+<para>
+The signal handler is expected to use <see cref="Gtk.Editable.GetText(GISharp.Lib.Gtk.IEditable)"/> to
+retrieve the text of the spinbutton and set new_value to the new value.
+</para>
+<para>
+The default conversion uses <c>GLib.strtod</c>.
+</para>
+<para>
+See <see cref="Gtk.SpinButton.InputSignal"/>.
+</para>
+</remarks>
+<param name="spinRow">
+the instance on which the signal was invoked
+</param>
+<param name="newValue">
+return location for the new value
+</param>
+<returns>
+`TRUE` for a successful conversion, `FALSE` if the input was not
+  handled, and <c>Gtk.INPUT_ERROR</c> if the conversion failed.
+</returns>
+</member>
+
+<member name='SpinRow.InputSignal'>
+<seealso cref="InputSignalHandler"/>
+</member>
+
+<member name='OutputSignalHandler'>
+<summary>
+Emitted to tweak the formatting of the value for display.
+</summary>
+<remarks>
+<para>
+See <see cref="Gtk.SpinButton.OutputSignal"/>.
+</para>
+</remarks>
+<param name="spinRow">
+the instance on which the signal was invoked
+</param>
+<returns>
+`TRUE` if the value has been displayed
+</returns>
+</member>
+
+<member name='SpinRow.OutputSignal'>
+<seealso cref="OutputSignalHandler"/>
+</member>
+
+<member name='WrappedSignalHandler'>
+<summary>
+Emitted right after the spinbutton wraps.
+</summary>
+<remarks>
+<para>
+See <see cref="Gtk.SpinButton.WrappedSignal"/>.
+</para>
+</remarks>
+<param name="spinRow">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='SpinRow.WrappedSignal'>
+<seealso cref="WrappedSignalHandler"/>
+</member>
+
+<member name='SpinRow.Configure(GISharp.Lib.Gtk.Adjustment?,double,uint)'>
+<summary>
+Changes the properties of an existing spin row.
+</summary>
+<remarks>
+<para>
+The adjustment, climb rate, and number of decimal places are updated
+accordingly.
+</para>
+</remarks>
+<param name="adjustment">
+the adjustment that this spin row should use
+</param>
+<param name="climbRate">
+the new climb rate
+</param>
+<param name="digits">
+the number of decimal places to display
+</param>
+</member>
+
+<member name='SpinRow.SetRange(double,double)'>
+<summary>
+Sets the minimum and maximum allowable values for this instance.
+</summary>
+<remarks>
+<para>
+If the current value is outside this range, it will be adjusted
+to fit within the range, otherwise it will remain unchanged.
+</para>
+</remarks>
+<param name="min">
+minimum allowable value
+</param>
+<param name="max">
+maximum allowable value
+</param>
+</member>
+
+<member name='SpinRow.Update()'>
+<summary>
+Manually force an update of the spin row.
+</summary>
+</member>
+
+<member name='SpinRow'>
+<summary>
+An <see cref="ActionRow"/> with an embedded spin button.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="spin-row-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="spin-row.png" alt="spin-row"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+Example of an `AdwSpinRow` UI definition:
+</para>
+<para>
+```xml
+&lt;object class="AdwSpinRow"&gt;
+  &lt;property name="title" translatable="yes"&gt;Spin Row&lt;/property&gt;
+  &lt;property name="adjustment"&gt;
+    &lt;object class="GtkAdjustment"&gt;
+      &lt;property name="lower"&gt;0&lt;/property&gt;
+      &lt;property name="upper"&gt;100&lt;/property&gt;
+      &lt;property name="value"&gt;50&lt;/property&gt;
+      &lt;property name="page-increment"&gt;10&lt;/property&gt;
+      &lt;property name="step-increment"&gt;1&lt;/property&gt;
+    &lt;/object&gt;
+  &lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+See <see cref="Gtk.SpinButton"/> for details.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwSpinRow` has the same structure as <see cref="ActionRow"/>, as well as the
+`.spin` style class on the main node.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwSpinRow` uses an internal `GtkSpinButton` with the
+<c>Gtk.AccessibleRole.spin-button</c> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

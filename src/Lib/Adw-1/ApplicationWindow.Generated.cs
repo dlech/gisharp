@@ -22,6 +22,16 @@ namespace GISharp.Lib.Adw
 #pragma warning restore CS0169, CS0414, CS0649
         }
 
+        /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.Child']/*" />
+        [System.ObsoleteAttribute("Use Content.", true), System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.GPropertyAttribute("child")]
+        public new GISharp.Lib.Gtk.Widget? Child { get => (GISharp.Lib.Gtk.Widget?)GetProperty("child")!; set => SetProperty("child", value); }
+
+        /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.Titlebar']/*" />
+        [System.ObsoleteAttribute("Use Content with a ToolbarView, and AddTopBar() with a HeaderBar.", true), System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+        [GISharp.Runtime.GPropertyAttribute("titlebar")]
+        public new GISharp.Lib.Gtk.Widget? Titlebar { get => (GISharp.Lib.Gtk.Widget?)GetProperty("titlebar")!; set => SetProperty("titlebar", value); }
+
         /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.AdaptivePreview']/*" />
         [GISharp.Runtime.SinceAttribute("1.7")]
         [GISharp.Runtime.GPropertyAttribute("adaptive-preview")]
@@ -31,10 +41,20 @@ namespace GISharp.Lib.Adw
         [GISharp.Runtime.GPropertyAttribute("content")]
         public GISharp.Lib.Gtk.Widget? Content { get => GetContent(); set => SetContent(value); }
 
+        /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.CurrentBreakpoint']/*" />
+        [GISharp.Runtime.SinceAttribute("1.4")]
+        [GISharp.Runtime.GPropertyAttribute("current-breakpoint")]
+        public GISharp.Lib.Adw.Breakpoint? CurrentBreakpoint { get => GetCurrentBreakpoint(); }
+
         /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.Dialogs']/*" />
         [GISharp.Runtime.SinceAttribute("1.5")]
         [GISharp.Runtime.GPropertyAttribute("dialogs")]
         public GISharp.Lib.Gio.IListModel Dialogs { get => GetDialogs(); }
+
+        /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.VisibleDialog']/*" />
+        [GISharp.Runtime.SinceAttribute("1.5")]
+        [GISharp.Runtime.GPropertyAttribute("visible-dialog")]
+        public GISharp.Lib.Adw.Dialog? VisibleDialog { get => GetVisibleDialog(); }
 
         /// <summary>
         /// For internal runtime use only.
@@ -85,6 +105,20 @@ namespace GISharp.Lib.Adw
             public GISharp.Lib.Gtk.Widget? Content { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "content", value); }
 
             /// <summary>
+            /// The <c>child</c> property.
+            /// </summary>
+            [System.ObsoleteAttribute("Use Content.", true), System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            [GISharp.Runtime.GProperty("child")]
+            public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
+
+            /// <summary>
+            /// The <c>titlebar</c> property.
+            /// </summary>
+            [System.ObsoleteAttribute("Use Content with a ToolbarView, and AddTopBar() with a HeaderBar.", true), System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Never)]
+            [GISharp.Runtime.GProperty("titlebar")]
+            public GISharp.Lib.Gtk.Widget? Titlebar { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "titlebar", value); }
+
+            /// <summary>
             /// The accessible role of the given `GtkAccessible` implementation.
             /// </summary>
             /// <remarks>
@@ -131,12 +165,6 @@ namespace GISharp.Lib.Adw
             /// </remarks>
             [GISharp.Runtime.GProperty("application")]
             public GISharp.Lib.Gtk.Application? Application { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "application", value); }
-
-            /// <summary>
-            /// The child widget.
-            /// </summary>
-            [GISharp.Runtime.GProperty("child")]
-            public GISharp.Lib.Gtk.Widget? Child { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "child", value); }
 
             /// <summary>
             /// Whether the window should have a frame (also known as *decorations*).
@@ -245,7 +273,7 @@ namespace GISharp.Lib.Adw
             /// </summary>
             /// <remarks>
             /// <para>
-            /// See <c>Gtk.IconTheme</c> for more details.
+            /// See <see cref="Gtk.IconTheme"/> for more details.
             /// </para>
             /// </remarks>
             [GISharp.Runtime.GProperty("icon-name")]
@@ -306,13 +334,6 @@ namespace GISharp.Lib.Adw
             /// </summary>
             [GISharp.Runtime.GProperty("title")]
             public string? Title { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "title", value); }
-
-            /// <summary>
-            /// The titlebar widget.
-            /// </summary>
-            [GISharp.Runtime.SinceAttribute("4.6")]
-            [GISharp.Runtime.GProperty("titlebar")]
-            public GISharp.Lib.Gtk.Widget? Titlebar { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "titlebar", value); }
 
             /// <summary>
             /// The transient parent of the window.
@@ -718,6 +739,41 @@ namespace GISharp.Lib.Adw
         private static extern GISharp.Runtime.GType adw_application_window_get_type();
 
         /// <summary>
+        /// Adds @breakpoint to @self.
+        /// </summary>
+        /// <param name="self">
+        /// an application window
+        /// </param>
+        /// <param name="breakpoint">
+        /// the breakpoint to add
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("1.4")]
+        [System.Runtime.InteropServices.DllImportAttribute("adwaita-1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void adw_application_window_add_breakpoint(
+        /* <type name="ApplicationWindow" type="AdwApplicationWindow*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Adw.ApplicationWindow.UnmanagedStruct* self,
+        /* <type name="Breakpoint" type="AdwBreakpoint*" is-pointer="1" /> */
+        /* transfer-ownership:full direction:in */
+        GISharp.Lib.Adw.Breakpoint.UnmanagedStruct* breakpoint);
+        partial void CheckAddBreakpointArgs(GISharp.Lib.Adw.Breakpoint breakpoint);
+
+        /// <include file="ApplicationWindow.xmldoc" path="declaration/member[@name='ApplicationWindow.AddBreakpoint(GISharp.Lib.Adw.Breakpoint)']/*" />
+        [GISharp.Runtime.SinceAttribute("1.4")]
+        public void AddBreakpoint(GISharp.Lib.Adw.Breakpoint breakpoint)
+        {
+            CheckAddBreakpointArgs(breakpoint);
+            var self_ = (GISharp.Lib.Adw.ApplicationWindow.UnmanagedStruct*)UnsafeHandle;
+            var breakpoint_ = (GISharp.Lib.Adw.Breakpoint.UnmanagedStruct*)breakpoint.Take();
+            adw_application_window_add_breakpoint(self_, breakpoint_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(breakpoint);
+        }
+
+        /// <summary>
         /// Gets whether adaptive preview for @self is currently open.
         /// </summary>
         /// <param name="self">
@@ -783,6 +839,37 @@ namespace GISharp.Lib.Adw
         }
 
         /// <summary>
+        /// Gets the current breakpoint.
+        /// </summary>
+        /// <param name="self">
+        /// an application window
+        /// </param>
+        /// <returns>
+        /// the current breakpoint
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("1.4")]
+        [System.Runtime.InteropServices.DllImportAttribute("adwaita-1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Breakpoint" type="AdwBreakpoint*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Adw.Breakpoint.UnmanagedStruct* adw_application_window_get_current_breakpoint(
+        /* <type name="ApplicationWindow" type="AdwApplicationWindow*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Adw.ApplicationWindow.UnmanagedStruct* self);
+        partial void CheckGetCurrentBreakpointArgs();
+
+        [GISharp.Runtime.SinceAttribute("1.4")]
+        private GISharp.Lib.Adw.Breakpoint? GetCurrentBreakpoint()
+        {
+            CheckGetCurrentBreakpointArgs();
+            var self_ = (GISharp.Lib.Adw.ApplicationWindow.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = adw_application_window_get_current_breakpoint(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Adw.Breakpoint.GetInstance<GISharp.Lib.Adw.Breakpoint>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Returns a [iface@Gio.ListModel] that contains the open dialogs of @self.
         /// </summary>
         /// <remarks>
@@ -814,6 +901,37 @@ namespace GISharp.Lib.Adw
             var ret_ = adw_application_window_get_dialogs(self_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.Opaque.GetInstance<GISharp.Lib.Gio.IListModel>((System.IntPtr)ret_, GISharp.Runtime.Transfer.Full)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Returns the currently visible dialog in @self, if there's one.
+        /// </summary>
+        /// <param name="self">
+        /// an application window
+        /// </param>
+        /// <returns>
+        /// the visible dialog
+        /// </returns>
+        [GISharp.Runtime.SinceAttribute("1.5")]
+        [System.Runtime.InteropServices.DllImportAttribute("adwaita-1", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Dialog" type="AdwDialog*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Adw.Dialog.UnmanagedStruct* adw_application_window_get_visible_dialog(
+        /* <type name="ApplicationWindow" type="AdwApplicationWindow*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Adw.ApplicationWindow.UnmanagedStruct* self);
+        partial void CheckGetVisibleDialogArgs();
+
+        [GISharp.Runtime.SinceAttribute("1.5")]
+        private GISharp.Lib.Adw.Dialog? GetVisibleDialog()
+        {
+            CheckGetVisibleDialogArgs();
+            var self_ = (GISharp.Lib.Adw.ApplicationWindow.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = adw_application_window_get_visible_dialog(self_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Adw.Dialog.GetInstance<GISharp.Lib.Adw.Dialog>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }

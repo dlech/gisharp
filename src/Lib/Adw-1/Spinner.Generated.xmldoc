@@ -1,0 +1,62 @@
+<declaration>
+
+<member name='Spinner.Spinner()'>
+<summary>
+Creates a new `AdwSpinner`.
+</summary>
+</member>
+
+<member name='Spinner'>
+<summary>
+A widget showing a loading spinner.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="spinner-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="spinner.png" alt="spinner"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The size of the spinner depends on the available size, never smaller than
+16×16 pixels and never larger than 64×64 pixels.
+</para>
+<para>
+Use the <see cref="Gtk.Widget.Halign"/> and <see cref="Gtk.Widget.Valign"/>
+properties in combination with <see cref="Gtk.Widget.WidthRequest"/> and
+<see cref="Gtk.Widget.HeightRequest"/> for fine sizing control.
+</para>
+<para>
+For example, the following snippet shows the spinner at 48×48 pixels:
+</para>
+<para>
+```xml
+&lt;object class="AdwSpinner"&gt;
+  &lt;property name="halign"&gt;center&lt;/property&gt;
+  &lt;property name="valign"&gt;center&lt;/property&gt;
+  &lt;property name="width-request"&gt;48&lt;/property&gt;
+  &lt;property name="height-request"&gt;48&lt;/property&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+See <c>SpinnerPaintable</c> for cases where using a widget is impractical or
+impossible, such as <see cref="StatusPage.Paintable"/>.
+</para>
+<para>
+## CSS nodes
+</para>
+<para>
+`AdwSpinner` has a single node with the name `image` and the style class
+`.spinner`.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwSpinner` uses the <c>Gtk.AccessibleRole.progress-bar</c> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

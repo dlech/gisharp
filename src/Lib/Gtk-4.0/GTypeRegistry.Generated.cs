@@ -77,6 +77,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.IOrientable), new string[] { "orientation" }, new string[] { "Orientation" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.IScrollable), new string[] { "hadjustment", "hscroll-policy", "vadjustment", "vscroll-policy" }, new string[] { "Hadjustment", "HscrollPolicy", "Vadjustment", "VscrollPolicy" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.IconPaintable), new string[] { "scale", "size", "file", "icon-name", "is-symbolic" }, new string[] { "Scale", "Size", "File", "IconName", "IsSymbolic" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.IconTheme), new string[] { "display", "icon-names", "search-path", "theme-name" }, new string[] { "Display", "IconNames", "SearchPath", "ThemeName" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.IconView), new string[] { "cell-area", "activate-on-single-click", "column-spacing", "columns", "item-orientation", "item-padding", "item-width", "margin", "markup-column", "model", "pixbuf-column", "reorderable", "row-spacing", "selection-mode", "spacing", "text-column", "tooltip-column", "hadjustment", "hscroll-policy", "vadjustment", "vscroll-policy" }, new string[] { "CellArea", "ActivateOnSingleClick", "ColumnSpacing", "Columns", "ItemOrientation", "ItemPadding", "ItemWidth", "Margin", "MarkupColumn", "Model", "PixbufColumn", "Reorderable", "RowSpacing", "SelectionMode", "Spacing", "TextColumn", "TooltipColumn", "Hadjustment", "HscrollPolicy", "Vadjustment", "VscrollPolicy" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Image), new string[] { "file", "resource", "use-fallback", "gicon", "icon-name", "icon-size", "paintable", "pixel-size", "storage-type" }, new string[] { "File", "Resource", "UseFallback", "Gicon", "IconName", "IconSize", "Paintable", "PixelSize", "StorageType" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.InfoBar), new string[] { "message-type", "revealed", "show-close-button" }, new string[] { "MessageType", "Revealed", "ShowCloseButton" });
@@ -204,6 +205,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.Gtk.IStyleProvider.__RegisterIStyleProviderSignalCallbacks();
             GISharp.Lib.Gtk.ITreeModel.__RegisterITreeModelSignalCallbacks();
             GISharp.Lib.Gtk.ITreeSortable.__RegisterITreeSortableSignalCallbacks();
+            GISharp.Lib.Gtk.IconTheme.__RegisterIconThemeSignalCallbacks();
             GISharp.Lib.Gtk.IconView.__RegisterIconViewSignalCallbacks();
             GISharp.Lib.Gtk.InfoBar.__RegisterInfoBarSignalCallbacks();
             GISharp.Lib.Gtk.Label.__RegisterLabelSignalCallbacks();
@@ -370,6 +372,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkIconLookupFlags", typeof(GISharp.Lib.Gtk.IconLookupFlags), static () => GISharp.Lib.Gtk.IconLookupFlagsExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkIconPaintable", typeof(GISharp.Lib.Gtk.IconPaintable), static () => GISharp.Lib.Gtk.IconPaintable._GType, static (handle, ownership) => new GISharp.Lib.Gtk.IconPaintable(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkIconSize", typeof(GISharp.Lib.Gtk.IconSize), static () => GISharp.Lib.Gtk.IconSizeExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GtkIconTheme", typeof(GISharp.Lib.Gtk.IconTheme), static () => GISharp.Lib.Gtk.IconTheme._GType, static (handle, ownership) => new GISharp.Lib.Gtk.IconTheme(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkIconThemeError", typeof(GISharp.Lib.Gtk.IconThemeError), static () => GISharp.Lib.Gtk.IconThemeErrorDomain._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkIconView", typeof(GISharp.Lib.Gtk.IconView), static () => GISharp.Lib.Gtk.IconView._GType, static (handle, ownership) => new GISharp.Lib.Gtk.IconView(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkIconViewDropPosition", typeof(GISharp.Lib.Gtk.IconViewDropPosition), static () => GISharp.Lib.Gtk.IconViewDropPositionExtensions._GType, null);
@@ -556,6 +559,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkWrapMode", typeof(GISharp.Lib.Gtk.WrapMode), static () => GISharp.Lib.Gtk.WrapModeExtensions._GType, null);
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.List<GISharp.Lib.Gtk.RecentInfo>), static (handle, ownership) => new GISharp.Lib.GLib.List<GISharp.Lib.Gtk.RecentInfo>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>), static (handle, ownership) => new GISharp.Lib.GLib.List<GISharp.Lib.Gtk.TreePath>(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Filename>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gdk.EventSequence>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>), static (handle, ownership) => new GISharp.Lib.GLib.WeakList<GISharp.Lib.Gtk.CellRenderer>(handle, ownership));

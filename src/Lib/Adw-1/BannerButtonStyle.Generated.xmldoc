@@ -1,0 +1,29 @@
+<declaration>
+
+<member name='BannerButtonStyle.Default'>
+<summary>
+The default button style.
+</summary>
+</member>
+
+<member name='BannerButtonStyle.Suggested'>
+<summary>
+A button in the suggested action style.
+</summary>
+</member>
+
+<member name='BannerButtonStyle'>
+<summary>
+Describes the available button styles for <see cref="Banner"/>.
+</summary>
+<remarks>
+<para>
+New values may be added to this enumeration over time.
+</para>
+<para>
+See <see cref="Banner.ButtonStyle"/>.
+</para>
+</remarks>
+</member>
+
+</declaration>

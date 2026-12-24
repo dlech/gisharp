@@ -1,0 +1,345 @@
+<declaration>
+
+<member name='IconTheme.Display'>
+<summary>
+Returns the display that the `GtkIconTheme` object was
+created for.
+</summary>
+</member>
+
+<member name='IconTheme.IconNames'>
+<summary>
+Lists the names of icons in the current icon theme.
+</summary>
+</member>
+
+<member name='IconTheme.SearchPath'>
+<summary>
+Gets the current search path.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.IconTheme.set_search_path</c>.
+</para>
+</remarks>
+</member>
+
+<member name='IconTheme.ThemeName'>
+<summary>
+Gets the current icon theme name.
+</summary>
+</member>
+
+<member name='IconTheme.IconTheme()'>
+<summary>
+Creates a new icon theme object.
+</summary>
+<remarks>
+<para>
+Icon theme objects are used to lookup up an icon by name
+in a particular icon theme. Usually, you’ll want to use
+<see cref="IconTheme.GetForDisplay(GISharp.Lib.Gdk.Display)"/> rather than creating
+a new icon theme object for scratch.
+</para>
+</remarks>
+</member>
+
+<member name='ChangedSignalHandler'>
+<summary>
+Emitted when the icon theme changes.
+</summary>
+<remarks>
+<para>
+This can happen because current icon theme is switched or
+because GTK detects that a change has occurred in the
+contents of the current icon theme.
+</para>
+</remarks>
+<param name="iconTheme">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='IconTheme.ChangedSignal'>
+<seealso cref="ChangedSignalHandler"/>
+</member>
+
+<member name='IconTheme.GetForDisplay(GISharp.Lib.Gdk.Display)'>
+<summary>
+Gets the icon theme object associated with <paramref name="display"/>.
+</summary>
+<remarks>
+<para>
+If this function has not previously been called for the given
+display, a new icon theme object will be created and associated
+with the display. Icon theme objects are fairly expensive to create,
+so using this function is usually a better choice than calling
+<see cref="IconTheme.IconTheme()"/> and setting the display yourself; by using
+this function a single icon theme object will be shared between users.
+</para>
+</remarks>
+<param name="display">
+a `GdkDisplay`
+</param>
+<returns>
+A unique `GtkIconTheme` associated with
+  the given display. This icon theme is associated with the display
+  and can be used as long as the display is open. Do not ref or unref it.
+</returns>
+</member>
+
+<member name='IconTheme.AddResourcePath(string)'>
+<summary>
+Adds a resource path that will be looked at when looking
+for icons, similar to search paths.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.IconTheme.set_resource_path</c>.
+</para>
+<para>
+This function should be used to make application-specific icons
+available as part of the icon theme.
+</para>
+</remarks>
+<param name="path">
+a resource path
+</param>
+</member>
+
+<member name='IconTheme.AddSearchPath(GISharp.Runtime.Filename)'>
+<summary>
+Appends a directory to the search path.
+</summary>
+<remarks>
+<para>
+See <c>Gtk.IconTheme.set_search_path</c>.
+</para>
+</remarks>
+<param name="path">
+directory name to append to the icon path
+</param>
+</member>
+
+<member name='IconTheme.GetIconSizes(string)'>
+<summary>
+Returns an array of integers describing the sizes at which
+the icon is available without scaling.
+</summary>
+<remarks>
+<para>
+A size of -1 means that the icon is available in a scalable
+format. The array is zero-terminated.
+</para>
+</remarks>
+<param name="iconName">
+the name of an icon
+</param>
+<returns>
+A newly
+  allocated array describing the sizes at which the icon is
+  available. The array should be freed with g_free() when it is no
+  longer needed.
+</returns>
+</member>
+
+<member name='IconTheme.HasGicon(GISharp.Lib.Gio.IIcon)'>
+<summary>
+Checks whether an icon theme includes an icon
+for a particular `GIcon`.
+</summary>
+<param name="gicon">
+a `GIcon`
+</param>
+<returns>
+<c>true</c> if this instance includes an icon for <paramref name="gicon"/>
+</returns>
+</member>
+
+<member name='IconTheme.HasIcon(string)'>
+<summary>
+Checks whether an icon theme includes an icon
+for a particular name.
+</summary>
+<param name="iconName">
+the name of an icon
+</param>
+<returns>
+<c>true</c> if this instance includes an
+ icon for <paramref name="iconName"/>.
+</returns>
+</member>
+
+<member name='IconTheme.LookupByGicon(GISharp.Lib.Gio.IIcon,int,int,GISharp.Lib.Gtk.TextDirection,GISharp.Lib.Gtk.IconLookupFlags)'>
+<summary>
+Looks up a icon for a desired size and window scale.
+</summary>
+<remarks>
+<para>
+The icon can then be rendered by using it as a `GdkPaintable`,
+or you can get information such as the filename and size.
+</para>
+</remarks>
+<param name="icon">
+the `GIcon` to look up
+</param>
+<param name="size">
+desired icon size, in application pixels
+</param>
+<param name="scale">
+the desired scale
+</param>
+<param name="direction">
+text direction the icon will be displayed in
+</param>
+<param name="flags">
+flags modifying the behavior of the icon lookup
+</param>
+<returns>
+a `GtkIconPaintable` containing
+  information about the icon. Unref with g_object_unref()
+</returns>
+</member>
+
+<member name='IconTheme.LookupIcon(string,GISharp.Runtime.UnownedZeroTerminatedCPtrArray&lt;GISharp.Runtime.Utf8&gt;,int,int,GISharp.Lib.Gtk.TextDirection,GISharp.Lib.Gtk.IconLookupFlags)'>
+<summary>
+Looks up a named icon for a desired size and window scale,
+returning a `GtkIconPaintable`.
+</summary>
+<remarks>
+<para>
+The icon can then be rendered by using it as a `GdkPaintable`,
+or you can get information such as the filename and size.
+</para>
+<para>
+If the available <paramref name="iconName"/> is not available and <paramref name="fallbacks"/> are
+provided, they will be tried in order.
+</para>
+<para>
+If no matching icon is found, then a paintable that renders the
+"missing icon" icon is returned. If you need to do something else
+for missing icons you need to use <see cref="IconTheme.HasIcon(string)"/>.
+</para>
+<para>
+Note that you probably want to listen for icon theme changes and
+update the icon. This is usually done by overriding the
+GtkWidgetClass.css-changed() function.
+</para>
+</remarks>
+<param name="iconName">
+the name of the icon to lookup
+</param>
+<param name="fallbacks">
+fallback names
+</param>
+<param name="size">
+desired icon size, in application pixels
+</param>
+<param name="scale">
+the window scale this will be displayed on
+</param>
+<param name="direction">
+text direction the icon will be displayed in
+</param>
+<param name="flags">
+flags modifying the behavior of the icon lookup
+</param>
+<returns>
+a `GtkIconPaintable` object
+  containing the icon.
+</returns>
+</member>
+
+<member name='IconTheme.LookupIcon(string,string[]?,int,int,GISharp.Lib.Gtk.TextDirection,GISharp.Lib.Gtk.IconLookupFlags)'>
+<summary>
+Looks up a named icon for a desired size and window scale,
+returning a `GtkIconPaintable`.
+</summary>
+<remarks>
+<para>
+The icon can then be rendered by using it as a `GdkPaintable`,
+or you can get information such as the filename and size.
+</para>
+<para>
+If the available <paramref name="iconName"/> is not available and <paramref name="fallbacks"/> are
+provided, they will be tried in order.
+</para>
+<para>
+If no matching icon is found, then a paintable that renders the
+"missing icon" icon is returned. If you need to do something else
+for missing icons you need to use <see cref="IconTheme.HasIcon(string)"/>.
+</para>
+<para>
+Note that you probably want to listen for icon theme changes and
+update the icon. This is usually done by overriding the
+GtkWidgetClass.css-changed() function.
+</para>
+</remarks>
+<param name="iconName">
+the name of the icon to lookup
+</param>
+<param name="fallbacks">
+fallback names
+</param>
+<param name="size">
+desired icon size, in application pixels
+</param>
+<param name="scale">
+the window scale this will be displayed on
+</param>
+<param name="direction">
+text direction the icon will be displayed in
+</param>
+<param name="flags">
+flags modifying the behavior of the icon lookup
+</param>
+<returns>
+a `GtkIconPaintable` object
+  containing the icon.
+</returns>
+</member>
+
+<member name='IconTheme'>
+<summary>
+Loads themed icons.
+</summary>
+<remarks>
+<para>
+The main reason for using a name rather than simply providing a filename
+is to allow different icons to be used depending on what “icon theme” is
+selected by the user. The operation of icon themes on Linux and Unix
+follows the [Icon Theme Specification](http://www.freedesktop.org/Standards/icon-theme-spec)
+There is a fallback icon theme, named `hicolor`, where applications
+should install their icons, but additional icon themes can be installed
+as operating system vendors and users choose.
+</para>
+<para>
+In many cases, named themes are used indirectly, via <see cref="Image"/>
+rather than directly, but looking up icons directly is also simple. The
+`GtkIconTheme` object acts as a database of all the icons in the current
+theme. You can create new `GtkIconTheme` objects, but it’s much more
+efficient to use the standard icon theme of the `GtkWidget` so that the
+icon information is shared with other people looking up icons.
+</para>
+<para>
+```c
+GtkIconTheme *icon_theme;
+GtkIconPaintable *icon;
+GdkPaintable *paintable;
+</para>
+<para>
+icon_theme = gtk_icon_theme_get_for_display (gtk_widget_get_display (my_widget));
+icon = gtk_icon_theme_lookup_icon (icon_theme,
+                                   "my-icon-name", // icon name
+                                   48, // icon size
+                                   1,  // scale
+                                   0,  // flags);
+paintable = GDK_PAINTABLE (icon);
+// Use the paintable
+g_object_unref (icon);
+```
+</para>
+</remarks>
+</member>
+
+</declaration>

@@ -621,7 +621,7 @@ namespace GISharp.Lib.Gtk
             /// </summary>
             /// <remarks>
             /// <para>
-            /// See <c>Gtk.IconTheme</c> for details about how
+            /// See <see cref="IconTheme"/> for details about how
             /// GTK handles icon themes.
             /// </para>
             /// <para>

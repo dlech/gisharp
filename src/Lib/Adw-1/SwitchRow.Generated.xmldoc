@@ -1,0 +1,60 @@
+<declaration>
+
+<member name='SwitchRow.Active'>
+<summary>
+Gets whether this instance is in its "on" or "off" position.
+</summary>
+</member>
+
+<member name='SwitchRow.SwitchRow()'>
+<summary>
+Creates a new `AdwSwitchRow`.
+</summary>
+</member>
+
+<member name='SwitchRow'>
+<summary>
+A <see cref="Gtk.ListBoxRow"/> used to represent two states.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="switch-row-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="switch-row.png" alt="switch-row"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+The `AdwSwitchRow` widget contains a <see cref="Gtk.Switch"/> that allows the user
+to select between two states: "on" or "off". When activated, the row will
+invert its active state.
+</para>
+<para>
+The user can control the switch by activating the row or by dragging on the
+switch handle.
+</para>
+<para>
+See <see cref="Gtk.Switch"/> for details.
+</para>
+<para>
+Example of an `AdwSwitchRow` UI definition:
+```xml
+&lt;object class="AdwSwitchRow"&gt;
+  &lt;property name="title" translatable="yes"&gt;Switch Row&lt;/property&gt;
+  &lt;signal name="notify::active" handler="switch_row_notify_active_cb"/&gt;
+&lt;/object&gt;
+```
+</para>
+<para>
+The <see cref="SwitchRow.Active"/> property should be connected to in order to
+monitor changes to the active state.
+</para>
+<para>
+## Accessibility
+</para>
+<para>
+`AdwSwitchRow` uses the <see cref="Gtk.AccessibleRole.Switch"/> role.
+</para>
+</remarks>
+</member>
+
+</declaration>

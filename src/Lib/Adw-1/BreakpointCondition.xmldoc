@@ -1,0 +1,146 @@
+<declaration>
+
+<member name='BreakpointCondition.BreakpointCondition(GISharp.Lib.Adw.BreakpointConditionLengthType,double,GISharp.Lib.Adw.LengthUnit)'>
+<summary>
+Creates a condition that triggers on length changes.
+</summary>
+<param name="type">
+the length type
+</param>
+<param name="value">
+the length value
+</param>
+<param name="unit">
+the length unit
+</param>
+</member>
+
+<member name='BreakpointCondition.BreakpointCondition(GISharp.Lib.Adw.BreakpointConditionRatioType,int,int)'>
+<summary>
+Creates a condition that triggers on ratio changes.
+</summary>
+<remarks>
+<para>
+The ratio is represented as <paramref name="width"/> divided by <paramref name="height"/>.
+</para>
+</remarks>
+<param name="type">
+the ratio type
+</param>
+<param name="width">
+ratio width
+</param>
+<param name="height">
+ratio height
+</param>
+</member>
+
+<member name='BreakpointCondition.Parse(string)'>
+<summary>
+Parses a condition from a string.
+</summary>
+<remarks>
+<para>
+Length conditions are specified as `&lt;type&gt;: &lt;value&gt;[&lt;unit&gt;]`, where:
+</para>
+<para>
+- `&lt;type&gt;` can be `min-width`, `max-width`, `min-height` or `max-height`
+- `&lt;value&gt;` is a fractional number
+- `&lt;unit&gt;` can be `px`, `pt` or `sp`
+</para>
+<para>
+If the unit is omitted, `px` is assumed.
+</para>
+<para>
+See <see cref="BreakpointCondition.BreakpointCondition(GISharp.Lib.Adw.BreakpointConditionLengthType,double,GISharp.Lib.Adw.LengthUnit)"/>.
+</para>
+<para>
+Examples:
+</para>
+<para>
+- `min-width: 500px`
+- `min-height: 400pt`
+- `max-width: 100sp`
+- `max-height: 500`
+</para>
+<para>
+Ratio conditions are specified as `&lt;type&gt;: &lt;width&gt;[/&lt;height&gt;]`, where:
+</para>
+<para>
+- `&lt;type&gt;` can be `min-aspect-ratio` or `max-aspect-ratio`
+- `&lt;width&gt;` and `&lt;height&gt;` are integer numbers
+</para>
+<para>
+See <see cref="BreakpointCondition.BreakpointCondition(GISharp.Lib.Adw.BreakpointConditionRatioType,int,int)"/>.
+</para>
+<para>
+The ratio is represented as `&lt;width&gt;` divided by `&lt;height&gt;`.
+</para>
+<para>
+If `&lt;height&gt;` is omitted, it's assumed to be 1.
+</para>
+<para>
+Examples:
+</para>
+<para>
+- `min-aspect-ratio: 4/3`
+- `max-aspect-ratio: 1`
+</para>
+<para>
+The logical operators `and`, `or` can be used to compose a complex condition
+as follows:
+</para>
+<para>
+- `&lt;condition&gt; and &lt;condition&gt;`: the condition is true when both
+  `&lt;condition&gt;`s are true, same as when using
+  <see cref="BreakpointCondition.And(GISharp.Lib.Adw.BreakpointCondition,GISharp.Lib.Adw.BreakpointCondition)"/>
+- `&lt;condition&gt; or &lt;condition&gt;`: the condition is true when either of the
+  `&lt;condition&gt;`s is true, same as when using
+  <see cref="BreakpointCondition.Or(GISharp.Lib.Adw.BreakpointCondition,GISharp.Lib.Adw.BreakpointCondition)"/>
+</para>
+<para>
+Examples:
+</para>
+<para>
+- `min-width: 400px and max-aspect-ratio: 4/3`
+- `max-width: 360sp or max-width: 360px`
+</para>
+<para>
+Conditions can be further nested using parentheses, for example:
+</para>
+<para>
+- `min-width: 400px and (max-aspect-ratio: 4/3 or max-height: 400px)`
+</para>
+<para>
+If parentheses are omitted, the first operator takes priority.
+</para>
+</remarks>
+<param name="str">
+the string specifying the condition
+</param>
+<returns>
+the parsed condition, or <c>null</c> (and a message) if <paramref name="str"/> isn't one
+</returns>
+</member>
+
+<member name='BreakpointCondition.ToString()'>
+<summary>
+Returns a textual representation of this instance.
+</summary>
+<remarks>
+<para>
+The returned string can be parsed by <see cref="BreakpointCondition.Parse(string)"/>.
+</para>
+</remarks>
+<returns>
+A newly allocated text string
+</returns>
+</member>
+
+<member name='BreakpointCondition'>
+<summary>
+Describes condition for an <see cref="Breakpoint"/>.
+</summary>
+</member>
+
+</declaration>

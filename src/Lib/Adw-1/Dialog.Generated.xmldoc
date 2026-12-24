@@ -1,0 +1,256 @@
+<declaration>
+
+<member name='UnmanagedStruct.ParentInstance'>
+</member>
+
+<member name='Dialog.CanClose'>
+<summary>
+Gets whether this instance can be closed.
+</summary>
+<remarks>
+<para>
+The default value is <c>true</c>.
+</para>
+</remarks>
+</member>
+
+<member name='Dialog.Child'>
+<summary>
+Gets the child widget of this instance.
+</summary>
+</member>
+
+<member name='Dialog.ContentHeight'>
+<summary>
+Gets the height of the dialog's contents.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Dialog.ContentWidth'>
+<summary>
+Gets the width of the dialog's contents.
+</summary>
+<remarks>
+<para>
+The default value is -1.
+</para>
+</remarks>
+</member>
+
+<member name='Dialog.CurrentBreakpoint'>
+<summary>
+Gets the current breakpoint.
+</summary>
+</member>
+
+<member name='Dialog.DefaultWidget'>
+<summary>
+Gets the default widget for this instance.
+</summary>
+</member>
+
+<member name='Dialog.Focus'>
+<summary>
+Gets the focus widget for this instance.
+</summary>
+</member>
+
+<member name='Dialog.FollowsContentSize'>
+<summary>
+Gets whether to size content of this instance automatically.
+</summary>
+</member>
+
+<member name='Dialog.PresentationMode'>
+<summary>
+Gets presentation mode for this instance.
+</summary>
+</member>
+
+<member name='Dialog.Title'>
+<summary>
+Gets the title of this instance.
+</summary>
+</member>
+
+<member name='Dialog.Dialog()'>
+<summary>
+Creates a new `AdwDialog`.
+</summary>
+</member>
+
+<member name='CloseAttemptSignalHandler'>
+<summary>
+Emitted when the close button or shortcut is used, or
+<see cref="Dialog.Close()"/> is called while <see cref="Dialog.CanClose"/> is set to
+`FALSE`.
+</summary>
+<param name="dialog">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Dialog.CloseAttemptSignal'>
+<seealso cref="CloseAttemptSignalHandler"/>
+</member>
+
+<member name='ClosedSignalHandler'>
+<summary>
+Emitted when the dialog is successfully closed.
+</summary>
+<param name="dialog">
+the instance on which the signal was invoked
+</param>
+</member>
+
+<member name='Dialog.ClosedSignal'>
+<seealso cref="ClosedSignalHandler"/>
+</member>
+
+<member name='Dialog.AddBreakpoint(GISharp.Lib.Adw.Breakpoint)'>
+<summary>
+Adds <paramref name="breakpoint"/> to this instance.
+</summary>
+<param name="breakpoint">
+the breakpoint to add
+</param>
+</member>
+
+<member name='Dialog.Close()'>
+<summary>
+Attempts to close this instance.
+</summary>
+<remarks>
+<para>
+If the <see cref="Dialog.CanClose"/> property is set to `FALSE`, the
+<see cref="Dialog.CloseAttemptSignal"/> signal is emitted.
+</para>
+<para>
+See also: <see cref="Dialog.ForceClose()"/>.
+</para>
+</remarks>
+<returns>
+whether this instance was successfully closed
+</returns>
+</member>
+
+<member name='Dialog.ForceClose()'>
+<summary>
+Closes this instance.
+</summary>
+<remarks>
+<para>
+Unlike <see cref="Dialog.Close()"/>, it succeeds even if <see cref="Dialog.CanClose"/>
+is set to `FALSE`.
+</para>
+</remarks>
+</member>
+
+<member name='Dialog.Present(GISharp.Lib.Gtk.Widget?)'>
+<summary>
+Presents this instance within <paramref name="parent"/>'s window.
+</summary>
+<remarks>
+<para>
+If this instance is already shown, raises it to the top instead.
+</para>
+<para>
+If the window is an <see cref="Window"/> or <see cref="ApplicationWindow"/>, the dialog
+will be shown within it. Otherwise, it will be a separate window.
+</para>
+</remarks>
+<param name="parent">
+a widget within the toplevel
+</param>
+</member>
+
+<member name='Dialog.DoCloseAttempt()'>
+</member>
+
+<member name='Dialog.DoClosed()'>
+</member>
+
+<member name='Dialog'>
+<summary>
+An adaptive dialog container.
+</summary>
+<remarks>
+<para>
+&lt;picture&gt;
+  &lt;source srcset="dialog-floating-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="dialog-floating.png" alt="dialog-floating"&gt;
+&lt;/picture&gt;
+&lt;picture&gt;
+  &lt;source srcset="dialog-bottom-dark.png" media="(prefers-color-scheme: dark)"&gt;
+  &lt;img src="dialog-bottom.png" alt="dialog-bottom"&gt;
+&lt;/picture&gt;
+</para>
+<para>
+`AdwDialog` is similar to a window, but is shown within another window. It
+can be used with <see cref="Window"/> and <see cref="ApplicationWindow"/>, use
+<see cref="Dialog.Present(GISharp.Lib.Gtk.Widget)"/> to show it.
+</para>
+<para>
+`AdwDialog` is not resizable. Use the <see cref="Dialog.ContentWidth"/> and
+<see cref="Dialog.ContentHeight"/> properties to set its size, or set
+<see cref="Dialog.FollowsContentSize"/> to `TRUE` to make the dialog track the
+content's size as it changes. `AdwDialog` can never be larger than its parent
+window.
+</para>
+<para>
+`AdwDialog` can be presented as a centered floating window or a bottom sheet.
+By default it's automatic depending on the available size.
+<see cref="Dialog.PresentationMode"/> can be used to change that.
+</para>
+<para>
+`AdwDialog` can be closed via <see cref="Dialog.Close()"/>.
+</para>
+<para>
+When presented as a bottom sheet, `AdwDialog` can also be closed via swiping
+it down.
+</para>
+<para>
+The <see cref="Dialog.CanClose"/> can be used to prevent closing. In that case,
+<see cref="Dialog.CloseAttemptSignal"/> gets emitted instead.
+</para>
+<para>
+Use <see cref="Dialog.ForceClose()"/> to close the dialog even when `can-close` is set to
+`FALSE`.
+</para>
+<para>
+`AdwDialog` is transient and doesn't integrate with the window below it, for
+example it's not possible to collapse it into a bottom bar. See
+<c>BottomSheet</c> for persistent and more tightly integrated bottom sheets.
+</para>
+<para>
+## Header Bar Integration
+</para>
+<para>
+When placed inside an `AdwDialog`, <see cref="HeaderBar"/> will display the dialog
+title instead of window title. It will also adjust the decoration layout to
+ensure it always has a close button and nothing else. Set
+<see cref="HeaderBar.ShowStartTitleButtons"/> and
+<see cref="HeaderBar.ShowEndTitleButtons"/> to `FALSE` to remove it if it's
+unwanted.
+</para>
+<para>
+## Breakpoints
+</para>
+<para>
+`AdwDialog` can be used with <see cref="Breakpoint"/> the same way as
+<c>BreakpointBin</c>. Refer to that widget's documentation for details.
+</para>
+<para>
+Like `AdwBreakpointBin`, if breakpoints are used, `AdwDialog` doesn't have a
+minimum size, and <see cref="Gtk.Widget.WidthRequest"/> and
+<see cref="Gtk.Widget.HeightRequest"/> properties must be set manually.
+</para>
+</remarks>
+</member>
+
+</declaration>
