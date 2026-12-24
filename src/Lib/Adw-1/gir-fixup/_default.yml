@@ -2,27 +2,43 @@
 # introspectable="0", so new upstream API is not generated until it is
 # added here.
 #
-# This is only what a first small application needs. Members with other types
-# are left out (the generator warns of them): Breakpoint and Dialog of
-# ApplicationWindow, PangoAttrList of EntryRow, and GtkListBoxCreateWidgetFunc
-# of PreferencesGroup.
+# This is only what a small application needs. Members with other types are left
+# out (the generator warns of them): PangoAttrList of EntryRow, and
+# GtkListBoxCreateWidgetFunc of PreferencesGroup.
 - !generate
   names:
     - AccentColor
     - ActionRow
     - ActionRowClass
+    - AlertDialog
+    - AlertDialogClass
     - Application
     - ApplicationClass
     - ApplicationWindow
     - ApplicationWindowClass
+    - Banner
+    - BannerButtonStyle
+    - BannerClass
     - Bin
     - BinClass
+    - Breakpoint
+    - BreakpointClass
+    - BreakpointCondition
+    - BreakpointConditionLengthType
+    - BreakpointConditionRatioType
     - CenteringPolicy
     - Clamp
     - ClampClass
     - ColorScheme
+    - ComboRow
+    - ComboRowClass
+    - Dialog
+    - DialogClass
+    - DialogPresentationMode
     - EntryRow
     - EntryRowClass
+    - ExpanderRow
+    - ExpanderRowClass
     - HeaderBar
     - HeaderBarClass
     - init
@@ -32,10 +48,17 @@
     - PreferencesGroupClass
     - PreferencesRow
     - PreferencesRowClass
+    - ResponseAppearance
+    - Spinner
+    - SpinnerClass
+    - SpinRow
+    - SpinRowClass
     - StatusPage
     - StatusPageClass
     - StyleManager
     - StyleManagerClass
+    - SwitchRow
+    - SwitchRowClass
     - Toast
     - ToastClass
     - ToastOverlay
@@ -48,5 +71,7 @@
     - ToolbarStyle
     - ToolbarView
     - ToolbarViewClass
+    - Window
+    - WindowClass
     - WindowTitle
     - WindowTitleClass

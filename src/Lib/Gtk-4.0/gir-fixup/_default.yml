@@ -226,6 +226,7 @@
     - IconPaintable
     - IconPaintableClass
     - IconSize
+    - IconTheme
     - IconThemeError
     - IconView
     - IconViewDropPosition

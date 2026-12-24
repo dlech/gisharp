@@ -1,0 +1,28 @@
+# Window and ApplicationWindow
+
+# They inherit these from GtkWindow, but setting one of them ends the program
+# (g_error(): "gtk_window_set_child() is not supported for AdwWindow").
+- !add-element
+  xml: |
+    <gi:property name="child" writable="1" transfer-ownership="none" gs:unusable="Use Content.">
+      <gi:type name="Gtk.Widget"/>
+    </gi:property>
+  xpath: gi:repository/gi:namespace/gi:class[@name='ApplicationWindow']
+- !add-element
+  xml: |
+    <gi:property name="titlebar" writable="1" transfer-ownership="none" gs:unusable="Use Content with a ToolbarView, and AddTopBar() with a HeaderBar.">
+      <gi:type name="Gtk.Widget"/>
+    </gi:property>
+  xpath: gi:repository/gi:namespace/gi:class[@name='ApplicationWindow']
+- !add-element
+  xml: |
+    <gi:property name="child" writable="1" transfer-ownership="none" gs:unusable="Use Content.">
+      <gi:type name="Gtk.Widget"/>
+    </gi:property>
+  xpath: gi:repository/gi:namespace/gi:class[@name='Window']
+- !add-element
+  xml: |
+    <gi:property name="titlebar" writable="1" transfer-ownership="none" gs:unusable="Use Content with a ToolbarView, and AddTopBar() with a HeaderBar.">
+      <gi:type name="Gtk.Widget"/>
+    </gi:property>
+  xpath: gi:repository/gi:namespace/gi:class[@name='Window']
