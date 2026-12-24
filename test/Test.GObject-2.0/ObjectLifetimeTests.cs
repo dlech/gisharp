@@ -92,6 +92,188 @@ namespace GISharp.Test.GObject
             obj.Dispose();
         }
 
+        // (each has an own way to reference the object from its handler)
+        public enum HandlerKind
+        {
+            None,
+            Unrelated,
+            UsesObject,
+            Watcher,
+            Connect,
+            PropertyChanged,
+        }
+
+        sealed class Watcher
+        {
+            readonly Object source;
+            public int Count;
+
+            public Watcher(Object source)
+            {
+                this.source = source;
+                source.NotifySignal += OnNotify;
+            }
+
+            void OnNotify(Object sender, ParamSpec pspec) =>
+                Count += ReferenceEquals(sender, source) ? 1 : 0;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static WeakReference CreateWithHandler(HandlerKind kind, int[] count)
+        {
+            var obj = new Object();
+            void OnNotify(Object sender, ParamSpec pspec) =>
+                count[0] += ReferenceEquals(sender, obj) ? 1 : 0;
+            switch (kind)
+            {
+                case HandlerKind.Unrelated:
+                    obj.NotifySignal += (_, _) => count[0]++;
+                    break;
+                case HandlerKind.UsesObject:
+                    obj.NotifySignal += OnNotify;
+                    break;
+                case HandlerKind.Watcher:
+                    _ = new Watcher(obj);
+                    break;
+                case HandlerKind.Connect:
+                    obj.Connect<Object.NotifySignalHandler>("notify", OnNotify);
+                    break;
+                case HandlerKind.PropertyChanged:
+                    ((System.ComponentModel.INotifyPropertyChanged)obj).PropertyChanged += (_, _) =>
+                        count[0] += obj.UnsafeHandle != IntPtr.Zero ? 1 : 0;
+                    break;
+            }
+            return new(obj);
+        }
+
+        static void Collect()
+        {
+            for (var i = 0; i < 3; i++)
+            {
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+        }
+
+        [Test]
+        public void TestObjectWithHandlerIsCollected([Values] HandlerKind kind)
+        {
+            var obj = CreateWithHandler(kind, [0]);
+            Collect();
+            Assert.That(obj.IsAlive, Is.False);
+        }
+
+        // (GObject emits "notify" only for a property)
+        static void EmitNotify(IntPtr handle)
+        {
+            var name = Marshal.StringToCoTaskMemUTF8("test-lifetime");
+            var pspec = g_param_spec_int(name, IntPtr.Zero, IntPtr.Zero, 0, 1, 0, 1);
+            g_param_spec_ref_sink(pspec);
+            var signal = Marshal.StringToCoTaskMemUTF8("notify");
+            g_signal_emit_by_name(handle, signal, pspec);
+            g_param_spec_unref(pspec);
+            Marshal.FreeCoTaskMem(signal);
+            Marshal.FreeCoTaskMem(name);
+        }
+
+        [DllImport("gobject-2.0")]
+        static extern IntPtr g_param_spec_int(
+            IntPtr name,
+            IntPtr nick,
+            IntPtr blurb,
+            int minimum,
+            int maximum,
+            int defaultValue,
+            uint flags
+        );
+
+        [DllImport("gobject-2.0")]
+        static extern IntPtr g_param_spec_ref_sink(IntPtr pspec);
+
+        [DllImport("gobject-2.0")]
+        static extern void g_param_spec_unref(IntPtr pspec);
+
+        [DllImport("gobject-2.0")]
+        static extern void g_signal_emit_by_name(IntPtr instance, IntPtr signal, IntPtr argument);
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static (IntPtr, WeakReference) CreateReferenced(int[] count, bool dispose)
+        {
+            // (unmanaged code has a reference)
+            var obj = new Object();
+            // (a delegate with a target that only the handler references)
+            var target = new object();
+            obj.NotifySignal += (_, _) => count[0] += target is null ? 0 : 1;
+            var handle = obj.UnsafeHandle;
+            g_object_ref(handle);
+            if (dispose)
+            {
+                obj.Dispose();
+            }
+            return (handle, new(target));
+        }
+
+        [Test]
+        public void TestHandlerStaysWhileReferenced([Values] bool dispose)
+        {
+            // (also after Dispose(), e.g. `using var button = ...`)
+            var count = new int[1];
+            var (handle, target) = CreateReferenced(count, dispose);
+            Collect();
+            EmitNotify(handle);
+            Assert.That(count[0], Is.EqualTo(1));
+            // (and is released with the object)
+            g_object_unref(handle);
+            Collect();
+            Assert.That(target.IsAlive, Is.False);
+        }
+
+        [Test]
+        public void TestHandlerOfReplacedProxy()
+        {
+            var count = new int[1];
+            IntPtr handle;
+            Object obj;
+            using (FinalizerBlocker.Block())
+            {
+                var proxy = CreateWithHandler(HandlerKind.Unrelated, count);
+                handle = GetHandle(proxy);
+                GC.Collect();
+                Assert.That(proxy.IsAlive, Is.False);
+                // (collected, but not finalized: the handler works)
+                EmitNotify(handle);
+                Assert.That(count[0], Is.EqualTo(1));
+                obj = Object.GetInstance(handle, Transfer.None)!;
+            }
+            // (finalized: also, as the object is in use)
+            Collect();
+            EmitNotify(handle);
+            Assert.That(count[0], Is.EqualTo(2));
+            obj.Dispose();
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static IntPtr GetHandle(WeakReference proxy) => ((Object)proxy.Target!).UnsafeHandle;
+
+        [Test]
+        public void TestDisposeInHandler()
+        {
+            var obj = new Object();
+            var handle = obj.UnsafeHandle;
+            g_object_ref(handle);
+            var calls = "";
+            obj.NotifySignal += (_, _) =>
+            {
+                calls += "a";
+                obj.Dispose();
+                Collect();
+            };
+            obj.NotifySignal += (_, _) => calls += "b";
+            EmitNotify(handle);
+            Assert.That(calls, Is.EqualTo("ab"));
+            g_object_unref(handle);
+        }
+
         [MethodImpl(MethodImplOptions.NoInlining)]
         static (IntPtr handle, WeakReference proxy) CreateUnrootedObjectWithStaleProxy()
         {

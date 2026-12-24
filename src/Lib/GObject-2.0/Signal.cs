@@ -62,7 +62,7 @@ namespace GISharp.Lib.GObject
             return AddEmissionHook(signalId, default, hookFunc);
         }
 
-        internal static (CULong id, CClosureData data, IntPtr data_) ConnectData<T>(
+        internal static (CULong id, CClosureData data) ConnectData<T>(
             this Object instance,
             string detailedSignal,
             T handler,
@@ -81,15 +81,15 @@ namespace GISharp.Lib.GObject
             var detailedSignal_ = detailedSignalCopy.Pointer;
             var handler_ = (delegate* unmanaged[Cdecl]<void>)
                 handler.GetCClosureUnmanagedFunctionPointer();
-            var data = new CClosureData(handler);
+            var handlers = instance.ConnectedHandlers;
+            var data = new HandlerData(handler, handlers);
             // must be set before connecting since the handler could be
             // disconnected (and the destroy notify called) at any time after
             if (free is not null)
             {
                 data.Free = () => free(data);
             }
-            var dataHandle = GCHandle.Alloc(data);
-            var data_ = (IntPtr)dataHandle;
+            var data_ = handlers.Add(data);
             var notify_ = (delegate* unmanaged[Cdecl]<IntPtr, Closure.UnmanagedStruct*, void>)
                 &ConnectDataDestroyNotify;
             var ret = g_signal_connect_data(
@@ -106,12 +106,15 @@ namespace GISharp.Lib.GObject
 
             if (ret.Value == 0)
             {
-                dataHandle.Free();
-                data_ = IntPtr.Zero;
+                handlers.Remove(data_);
             }
 
-            return (ret, data, data_);
+            return (ret, data);
         }
+
+        // (with the collection that it is in, for the destroy notify)
+        sealed record HandlerData(Delegate Callback, ConnectedHandlers Handlers)
+            : CClosureData(Callback);
 
         // (GLib connects a handler of "notify" for any detail, and never
         // calls it if that isn't exactly the name of a property)
@@ -165,7 +168,7 @@ namespace GISharp.Lib.GObject
 
         /// <summary>
         /// Destroy notify for <see cref="ConnectData"/>: runs the
-        /// <see cref="CClosureData.Free"/> hook, then frees the GC handle.
+        /// <see cref="CClosureData.Free"/> hook, then frees the data.
         /// </summary>
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ConnectDataDestroyNotify(IntPtr data_, Closure.UnmanagedStruct* closure_)
@@ -173,15 +176,9 @@ namespace GISharp.Lib.GObject
             var pending = GMarshal.BeginCallback();
             try
             {
-                var dataHandle = GCHandle.FromIntPtr(data_);
-                try
-                {
-                    ((CClosureData)dataHandle.Target!).Free?.Invoke();
-                }
-                finally
-                {
-                    dataHandle.Free();
-                }
+                var data = (HandlerData)GCHandle.FromIntPtr(data_).Target!;
+                data.Handlers.Remove(data_);
+                data.Free?.Invoke();
             }
             catch (Exception ex)
             {
@@ -228,7 +225,7 @@ namespace GISharp.Lib.GObject
         )
             where T : Delegate
         {
-            var (ret, _, _) = ConnectData(instance, detailedSignal, handler, connectFlags);
+            var (ret, _) = ConnectData(instance, detailedSignal, handler, connectFlags);
             // TODO: raise exception on failure?
             return ret;
         }

@@ -129,18 +129,26 @@ public class WidgetGuideTests
         return (new(reading), new(watcher));
     }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    static WeakReference WatchOnly(Reading reading) => new(new ReadingWatcher(reading));
+
     [Test]
     public void TestHandlerLifetime()
     {
-        // (connected: the handler keeps its object, which keeps the reading:
-        // neither is collected)
-        var (reading, watcher) = Watch(stop: false);
+        // (both are collected, connected or not)
+        foreach (var stop in new[] { false, true })
+        {
+            var (reading, watcher) = Watch(stop);
+            Collect();
+            Assert.That((reading.IsAlive, watcher.IsAlive), Is.EqualTo((false, false)));
+        }
+        // (the reading keeps the watcher)
+        var kept = new Reading();
+        var other = WatchOnly(kept);
         Collect();
-        Assert.That((reading.IsAlive, watcher.IsAlive), Is.EqualTo((true, true)));
-        // (disconnected: both are)
-        (reading, watcher) = Watch(stop: true);
-        Collect();
-        Assert.That((reading.IsAlive, watcher.IsAlive), Is.EqualTo((false, false)));
+        Assert.That(other.IsAlive, Is.True);
+        kept.Value = 1;
+        Assert.That(((ReadingWatcher)other.Target!).Changes, Is.EqualTo(1));
     }
 
     [MethodImpl(MethodImplOptions.NoInlining)]

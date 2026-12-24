@@ -387,6 +387,9 @@ namespace GISharp.Lib.GObject
                 if (handle != IntPtr.Zero && weakHandle.IsAllocated)
                 {
                     object_ = (UnmanagedStruct*)handle;
+                    // unmanaged code can go on using the object, whose
+                    // handlers this doesn't keep any longer
+                    connectedHandlers?.Root();
                     // keep the object alive while we remove the toggle reference
                     g_object_ref(object_);
                     TearDown(object_);
@@ -421,11 +424,14 @@ namespace GISharp.Lib.GObject
                     // thread acquires the context and does the unref now.
                     // (Once GTK is initialized, the finalizer already runs
                     // this on the default main context, see Opaque.)
+                    var hasHandlers = connectedHandlers is { IsEmpty: false };
                     g_main_context_invoke_full(
                         IntPtr.Zero,
                         Priority.Default,
-                        &UnrefOnMainContext,
-                        (IntPtr)object_,
+                        hasHandlers ? &UnrefWithHandlersOnMainContext : &UnrefOnMainContext,
+                        hasHandlers
+                            ? (IntPtr)GCHandle.Alloc(((IntPtr)object_, connectedHandlers!))
+                            : (IntPtr)object_,
                         null
                     );
                 }
@@ -453,6 +459,26 @@ namespace GISharp.Lib.GObject
             // source. Popping them here would also take exceptions of other
             // callbacks run by the same iteration.
             g_object_unref((UnmanagedStruct*)object_);
+            return Runtime.Boolean.False; // G_SOURCE_REMOVE
+        }
+
+        // (as UnrefOnMainContext(), of an object that C# connected handlers to)
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static Runtime.Boolean UnrefWithHandlersOnMainContext(IntPtr data_)
+        {
+            var dataHandle = GCHandle.FromIntPtr(data_);
+            var (handle, handlers) = ((IntPtr, ConnectedHandlers))dataHandle.Target!;
+            dataHandle.Free();
+            var object_ = (UnmanagedStruct*)handle;
+            // Finalizing the object can emit signals (e.g. "destroy" of a
+            // widget). As nothing referenced it, what its handlers use may be
+            // finalized too, so they aren't called. (If unmanaged code has
+            // taken a reference meanwhile, they stay.)
+            if (System.Threading.Volatile.Read(in object_->RefCount) == 1)
+            {
+                handlers.Disconnect(object_);
+            }
+            g_object_unref(object_);
             return Runtime.Boolean.False; // G_SOURCE_REMOVE
         }
 
@@ -636,6 +662,23 @@ namespace GISharp.Lib.GObject
             System.Collections.Generic.List<(CClosureData Data, CULong Id)>
         > eventSignalHandlers = new();
 
+        ConnectedHandlers? connectedHandlers;
+
+        /// <summary>
+        /// The handlers that C# connected to this object.
+        /// </summary>
+        internal ConnectedHandlers ConnectedHandlers
+        {
+            get
+            {
+                var owner = StateOwner;
+                lock (owner.toggleLock)
+                {
+                    return owner.connectedHandlers ??= new();
+                }
+            }
+        }
+
         /// <summary>
         /// Connects event handler as signal.
         /// </summary>
@@ -661,7 +704,7 @@ namespace GISharp.Lib.GObject
             // thread can't run the destroy notify before the entry is added.
             lock (list)
             {
-                var (ret, data, _) = this.ConnectData(signal, handler, free: d =>
+                var (ret, data) = this.ConnectData(signal, handler, free: d =>
                 {
                     lock (list)
                     {
@@ -831,7 +874,7 @@ namespace GISharp.Lib.GObject
                 {
                     if (propertyChangedHandler is null)
                     {
-                        var (id, _, _) = this.ConnectData(
+                        var (id, _) = this.ConnectData(
                             "notify",
                             new NotifySignalHandler(
                                 (obj, pspec) =>
