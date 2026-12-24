@@ -16,6 +16,7 @@ namespace GISharp.Test.Gtk
         [Test]
         public void TestTextIsNeverNull()
         {
+            GtkDisplay.InitOrIgnore();
             // (a string, not a string?, also of an empty buffer)
             string text = new TextBuffer(null).Text;
             Assert.That(text, Is.Empty);
