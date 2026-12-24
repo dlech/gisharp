@@ -31,6 +31,42 @@ namespace GISharp.Lib.GLib
         // freed, which can run callbacks)
         internal bool IsDisposed { get; private protected set; }
 
+        // Counts the changes that an enumerator can't go on after: a node was
+        // removed (its pointers to nodes can be of a freed one), or the nodes
+        // were reordered. Adding nodes is none: it frees nothing, and
+        // InsertBefore() takes an enumerator.
+        internal int Version { get; private set; }
+
+        // the removed node, if this was the last change
+        IntPtr removedNode;
+
+        // whether the only change since the version is that the node was removed
+        internal bool IsOnlyRemoved(int version, IntPtr node) =>
+            Version == version + 1 && node != IntPtr.Zero && node == removedNode;
+
+        void SetChanged(IntPtr removedNode = default)
+        {
+            Version++;
+            this.removedNode = removedNode;
+        }
+
+        /// <inheritdoc/>
+        public override IntPtr Take()
+        {
+            // (the new owner frees the nodes)
+            SetChanged();
+            return base.Take();
+        }
+
+        static UnmanagedStruct* FindNode(UnmanagedStruct* node, IntPtr data)
+        {
+            while (node is not null && node->Data != data)
+            {
+                node = node->Next;
+            }
+            return node;
+        }
+
         private protected List(IntPtr handle, Transfer ownership)
             : base(handle, ownership)
         {
@@ -55,8 +91,10 @@ namespace GISharp.Lib.GLib
             var list1_ = (UnmanagedStruct*)handle;
             var list2_ = (UnmanagedStruct*)list2.handle;
             handle = (IntPtr)g_list_concat(list1_, list2_);
-            GMarshal.PopUnhandledException();
             list2.handle = IntPtr.Zero;
+            // (this list frees its nodes now)
+            list2.SetChanged();
+            GMarshal.PopUnhandledException();
         }
 
         /// <summary>
@@ -297,7 +335,13 @@ namespace GISharp.Lib.GLib
         private protected void Remove(IntPtr data)
         {
             var list_ = (UnmanagedStruct*)handle;
-            handle = (IntPtr)g_list_remove(list_, data);
+            var node = FindNode(list_, data);
+            if (node is null)
+            {
+                return;
+            }
+            handle = (IntPtr)g_list_delete_link(list_, node);
+            SetChanged((IntPtr)node);
             GMarshal.PopUnhandledException();
         }
 
@@ -313,7 +357,14 @@ namespace GISharp.Lib.GLib
         private protected void RemoveAll(IntPtr data)
         {
             var list_ = (UnmanagedStruct*)handle;
+            var node = FindNode(list_, data);
+            if (node is null)
+            {
+                return;
+            }
+            var isOnly = FindNode(node->Next, data) is null;
             handle = (IntPtr)g_list_remove_all(list_, data);
+            SetChanged(isOnly ? (IntPtr)node : default);
             GMarshal.PopUnhandledException();
         }
 
@@ -325,6 +376,7 @@ namespace GISharp.Lib.GLib
         {
             var list_ = (UnmanagedStruct*)handle;
             handle = (IntPtr)g_list_reverse(list_);
+            SetChanged();
             GMarshal.PopUnhandledException();
         }
 
@@ -345,6 +397,7 @@ namespace GISharp.Lib.GLib
             var compareFunc_ = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr, int>)
                 Marshal.GetFunctionPointerForDelegate(compareFunc);
             handle = (IntPtr)g_list_sort(list_, compareFunc_);
+            SetChanged();
             GMarshal.PopUnhandledException();
             GC.KeepAlive(compareFunc);
         }
@@ -353,6 +406,13 @@ namespace GISharp.Lib.GLib
     /// <summary>
     /// Enumerates a <see cref="List{T}"/>.
     /// </summary>
+    /// <remarks>
+    /// During a loop, items can be added to the list, and the current item can
+    /// be removed (<c>Remove()</c> removes the first equal item, which can be
+    /// another one). Then, <see cref="Current"/> can't be used until the next
+    /// <see cref="MoveNext"/>. After any other change, going on with the loop
+    /// throws an <see cref="InvalidOperationException"/>.
+    /// </remarks>
     public sealed unsafe class ListEnumerator<T> : Opaque, IEnumerator<T>
         where T : IOpaque?
     {
@@ -369,12 +429,13 @@ namespace GISharp.Lib.GLib
         readonly List? list;
         readonly IntPtr start;
         IntPtr next;
+        int version;
 
         internal ListEnumerator(List list)
-            : this(list.UnsafeHandle)
+            : base(IntPtr.Zero)
         {
             this.list = list;
-            GC.KeepAlive(list);
+            Reset();
         }
 
         internal ListEnumerator(IntPtr start)
@@ -393,8 +454,46 @@ namespace GISharp.Lib.GLib
             }
         }
 
+        // (the current or the next node can be a freed one then)
+        void ThrowIfChanged()
+        {
+            if (list is not null && list.Version != version)
+            {
+                var isCurrentRemoved = list.IsOnlyRemoved(version, handle);
+                GC.KeepAlive(this);
+                throw new InvalidOperationException(
+                    isCurrentRemoved
+                        ? "The current item was removed from the list"
+                        : "The list was changed during the loop, other than by adding items or by removing only the current one"
+                );
+            }
+        }
+
+        // the current node, for InsertBefore()
+        internal IntPtr GetNode(List list, string paramName)
+        {
+            if (this.list is not null && this.list != list)
+            {
+                throw new ArgumentException("It is an enumerator of another list", paramName);
+            }
+            ThrowIfDisposed();
+            ThrowIfChanged();
+            return UnsafeHandle;
+        }
+
         /// <inheritdoc/>
-        public void Reset() => next = start;
+        public void Reset()
+        {
+            handle = IntPtr.Zero;
+            if (list is null)
+            {
+                next = start;
+                return;
+            }
+            next = list.UnsafeHandle;
+            version = list.Version;
+            GC.KeepAlive(list);
+        }
 
         /// <inheritdoc/>
         public T Current
@@ -402,6 +501,7 @@ namespace GISharp.Lib.GLib
             get
             {
                 ThrowIfDisposed();
+                ThrowIfChanged();
                 var ret = GetInstance<T>(
                     ((List.UnmanagedStruct*)UnsafeHandle)->Data,
                     Transfer.None
@@ -417,6 +517,13 @@ namespace GISharp.Lib.GLib
         public bool MoveNext()
         {
             ThrowIfDisposed();
+            if (list is not null && list.IsOnlyRemoved(version, handle))
+            {
+                // (the next node is still valid)
+                version = list.Version;
+                handle = IntPtr.Zero;
+            }
+            ThrowIfChanged();
             if (next == IntPtr.Zero)
             {
                 return false;
@@ -594,7 +701,10 @@ namespace GISharp.Lib.GLib
         /// </param>
         public void InsertBefore(ListEnumerator<T>? sibling, T data)
         {
-            InsertBefore(sibling?.UnsafeHandle ?? IntPtr.Zero, data?.UnsafeHandle ?? IntPtr.Zero);
+            InsertBefore(
+                sibling?.GetNode(this, nameof(sibling)) ?? IntPtr.Zero,
+                data?.UnsafeHandle ?? IntPtr.Zero
+            );
             GC.KeepAlive(sibling);
             GC.KeepAlive(data);
         }
@@ -921,7 +1031,7 @@ namespace GISharp.Lib.GLib
         /// </param>
         public void InsertBefore(ListEnumerator<T>? sibling, T data)
         {
-            InsertBefore(sibling?.UnsafeHandle ?? IntPtr.Zero, CopyData(data));
+            InsertBefore(sibling?.GetNode(this, nameof(sibling)) ?? IntPtr.Zero, CopyData(data));
             GC.KeepAlive(sibling);
         }
 

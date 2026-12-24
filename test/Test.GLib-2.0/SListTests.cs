@@ -411,5 +411,160 @@ namespace GISharp.Test.GLib
             }
             Assert.That(thrown, Is.EqualTo(2));
         }
+
+        static readonly Variant[] items = [new(1), new(2), new(3), new(4)];
+
+        static WeakSList<Variant> NewWeakList(params int[] indexes)
+        {
+            var list = new WeakSList<Variant>();
+            foreach (var i in indexes)
+            {
+                list.Append(items[i]);
+            }
+            return list;
+        }
+
+        static System.Collections.Generic.IEnumerator<Variant> GetEnumerator(
+            System.Collections.Generic.IEnumerable<Variant> list
+        ) => list.GetEnumerator();
+
+        static readonly System.Action<WeakSList<Variant>>[] changes =
+        [
+            // (the next one, another one, the current one and another one)
+            x => x.Remove(items[1]),
+            x => x.Remove(items[2]),
+            x =>
+            {
+                x.Remove(items[0]);
+                x.Remove(items[1]);
+            },
+            x => x.RemoveAll(items[1]),
+            x => x.Reverse(),
+            x => x.Sort((a, b) => 0),
+            x =>
+            {
+                using var other = new WeakSList<Variant>();
+                other.Concat(x);
+            },
+            x => new WeakSList<Variant>(x.Take(), Transfer.Container).Dispose(),
+        ];
+
+        [Test]
+        public void TestChangeWhileEnumerating([Range(0, 7)] int change)
+        {
+            using var list = NewWeakList(0, 1, 2);
+            using var enumerator = GetEnumerator(list);
+            Assert.That(enumerator.MoveNext(), Is.True);
+            changes[change](list);
+            Assert.That(
+                () => enumerator.Current,
+                Throws.TypeOf<System.InvalidOperationException>()
+            );
+            Assert.That(enumerator.MoveNext, Throws.TypeOf<System.InvalidOperationException>());
+            // (starts again with what is left)
+            enumerator.Reset();
+            var count = 0;
+            while (enumerator.MoveNext())
+            {
+                count++;
+            }
+            Assert.That(count, Is.EqualTo(list.Length));
+        }
+
+        [Test]
+        public void TestRemoveBeforeEnumerating()
+        {
+            using var list = NewWeakList(0, 1);
+            using var enumerator = GetEnumerator(list);
+            list.Remove(items[0]);
+            Assert.That(enumerator.MoveNext, Throws.TypeOf<System.InvalidOperationException>());
+        }
+
+        [Test]
+        public void TestRemoveCurrentWhileEnumerating([Values] bool isAll)
+        {
+            using var list = NewWeakList(0, 1, 2, 3);
+            var seen = new System.Collections.Generic.List<Variant>();
+            foreach (var item in list)
+            {
+                seen.Add(item!);
+                if (item == items[1] || item == items[3])
+                {
+                    if (isAll)
+                    {
+                        list.RemoveAll(item);
+                    }
+                    else
+                    {
+                        list.Remove(item);
+                    }
+                }
+            }
+            Assert.That(seen, Is.EqualTo(items));
+            Assert.That(list, Is.EqualTo(new[] { items[0], items[2] }));
+        }
+
+        [Test]
+        public void TestRemoveDuplicatesWhileEnumerating()
+        {
+            // (it removes the next one too)
+            using var list = NewWeakList(0, 0, 1);
+            using var enumerator = GetEnumerator(list);
+            Assert.That(enumerator.MoveNext(), Is.True);
+            list.RemoveAll(items[0]);
+            Assert.That(enumerator.MoveNext, Throws.TypeOf<System.InvalidOperationException>());
+            // (the first of them is not the current one)
+            using var list2 = NewWeakList(0, 0, 1);
+            using var enumerator2 = GetEnumerator(list2);
+            enumerator2.MoveNext();
+            enumerator2.MoveNext();
+            list2.Remove(items[0]);
+            Assert.That(enumerator2.MoveNext, Throws.TypeOf<System.InvalidOperationException>());
+        }
+
+        [Test]
+        public void TestAddWhileEnumerating()
+        {
+            using var list = NewWeakList(0, 1);
+            using var enumerator = (SListEnumerator<Variant>)GetEnumerator(list);
+            enumerator.MoveNext();
+            enumerator.MoveNext();
+            list.InsertBefore(enumerator, items[2]);
+            list.Append(items[3]);
+            list.Prepend(items[3]);
+            Assert.That(enumerator.Current, Is.EqualTo(items[1]));
+            Assert.That(enumerator.MoveNext, Throws.Nothing);
+            Assert.That(
+                list,
+                Is.EqualTo(new[] { items[3], items[0], items[2], items[1], items[3] })
+            );
+        }
+
+        [Test]
+        public void TestInsertBeforeRemovedItem()
+        {
+            using var list = NewWeakList(0, 1);
+            using var enumerator = (SListEnumerator<Variant>)GetEnumerator(list);
+            enumerator.MoveNext();
+            list.Remove(items[0]);
+            Assert.That(
+                () => list.InsertBefore(enumerator, items[2]),
+                Throws.TypeOf<System.InvalidOperationException>()
+            );
+        }
+
+        [Test]
+        public void TestInsertBeforeItemOfAnotherList()
+        {
+            using var list = NewWeakList(0, 1);
+            using var other = NewWeakList(2);
+            using var enumerator = (SListEnumerator<Variant>)GetEnumerator(list);
+            enumerator.MoveNext();
+            Assert.That(
+                () => other.InsertBefore(enumerator, items[3]),
+                Throws.ArgumentException.With.Property("ParamName").EqualTo("sibling")
+            );
+            Assert.That(other, Is.EqualTo(new[] { items[2] }));
+        }
     }
 }
