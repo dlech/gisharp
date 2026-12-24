@@ -150,6 +150,8 @@
     - FileAttributeType
     - FileCopyFlags
     - FileCreateFlags
+    - FileEnumerator
+    - FileEnumeratorClass
     - FileIface
     - FileInfo
     - FileInfoClass
