@@ -41,7 +41,7 @@ types with the runtime](registration.md).
 `IPrintOperationPreview`, `IRoot`, `IScrollable`, `ISectionModel`,
 `ISelectionModel`, `IShortcutManager`, `IStyleProvider`, `ISymbolicPaintable`,
 `IconPaintable`, `KeyvalTrigger`, `ListItem`, `ListItemFactory`, `MediaFile`,
-`MediaStream`, `MultiSelection`, `NamedAction`, `NoSelection`, `NotebookPage`,
+`MediaStream`, `MultiSelection`, `MultiSorter`, `NamedAction`, `NoSelection`, `NotebookPage`,
 `PrintContext`, `PrintOperation`, `PropertyExpression`, `RecentInfo`,
 `RecentManager`, `ScrollInfo`, `Settings`, `Shortcut`, `ShortcutAction`,
 `ShortcutController`, `ShortcutTrigger`, `SignalListItemFactory`,

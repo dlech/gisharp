@@ -1,0 +1,71 @@
+<declaration>
+
+<member name='MultiSorter.ItemType'>
+<summary>
+The type of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).ItemType"/>.
+</summary>
+</member>
+
+<member name='MultiSorter.NItems'>
+<summary>
+The number of items. See <see cref="Gio.ListModel.extension(GISharp.Lib.Gio.IListModel).NItems"/>.
+</summary>
+</member>
+
+<member name='MultiSorter.MultiSorter()'>
+<summary>
+Creates a new multi sorter.
+</summary>
+<remarks>
+<para>
+This sorter compares items by trying each of the sorters
+in turn, until one returns non-zero. In particular, if
+no sorter has been added to it, it will always compare
+items as equal.
+</para>
+</remarks>
+</member>
+
+<member name='MultiSorter.Append(GISharp.Lib.Gtk.Sorter)'>
+<summary>
+Add <paramref name="sorter"/> to this instance to use for sorting at the end.
+</summary>
+<remarks>
+<para>
+this instance will consult all existing sorters before it will
+sort with the given <paramref name="sorter"/>.
+</para>
+</remarks>
+<param name="sorter">
+a sorter to add
+</param>
+</member>
+
+<member name='MultiSorter.Remove(uint)'>
+<summary>
+Removes the sorter at the given <paramref name="position"/> from the list of sorter
+used by this instance.
+</summary>
+<remarks>
+<para>
+If <paramref name="position"/> is larger than the number of sorters, nothing happens.
+</para>
+</remarks>
+<param name="position">
+position of sorter to remove
+</param>
+</member>
+
+<member name='MultiSorter'>
+<summary>
+Combines multiple sorters by trying them in turn.
+</summary>
+<remarks>
+<para>
+If the first sorter compares two items as equal,
+the second is tried next, and so on.
+</para>
+</remarks>
+</member>
+
+</declaration>

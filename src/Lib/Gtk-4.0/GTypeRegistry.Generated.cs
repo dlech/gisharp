@@ -95,6 +95,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.MenuButton), new string[] { "active", "always-show-arrow", "can-shrink", "child", "direction", "has-frame", "icon-name", "label", "menu-model", "popover", "primary", "use-underline" }, new string[] { "Active", "AlwaysShowArrow", "CanShrink", "Child", "ArrowDirection", "HasFrame", "IconName", "Label", "MenuModel", "Popover", "Primary", "UseUnderline" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.MessageDialog), new string[] { "message-type", "secondary-text", "secondary-use-markup", "text", "use-markup", "message-area" }, new string[] { "MessageType", "SecondaryText", "SecondaryUseMarkup", "Text", "UseMarkup", "MessageArea" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.MultiSelection), new string[] { "item-type", "n-items", "model" }, new string[] { "ItemType", "NItems", "Model" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.MultiSorter), new string[] { "item-type", "n-items" }, new string[] { "ItemType", "NItems" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.NamedAction), new string[] { "action-name" }, new string[] { "ActionName" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.NoSelection), new string[] { "item-type", "n-items", "model" }, new string[] { "ItemType", "NItems", "Model" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gtk.Notebook), new string[] { "enable-popup", "page", "group-name", "pages", "scrollable", "show-border", "show-tabs", "tab-pos" }, new string[] { "EnablePopup", "CurrentPage", "GroupName", "Pages", "Scrollable", "ShowBorder", "ShowTabs", "TabPos" });
@@ -404,6 +405,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.GTypeRegistry.Register("GtkMessageType", typeof(GISharp.Lib.Gtk.MessageType), static () => GISharp.Lib.Gtk.MessageTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkMovementStep", typeof(GISharp.Lib.Gtk.MovementStep), static () => GISharp.Lib.Gtk.MovementStepExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GtkMultiSelection", typeof(GISharp.Lib.Gtk.MultiSelection), static () => GISharp.Lib.Gtk.MultiSelection._GType, static (handle, ownership) => new GISharp.Lib.Gtk.MultiSelection(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GtkMultiSorter", typeof(GISharp.Lib.Gtk.MultiSorter), static () => GISharp.Lib.Gtk.MultiSorter._GType, static (handle, ownership) => new GISharp.Lib.Gtk.MultiSorter(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkNamedAction", typeof(GISharp.Lib.Gtk.NamedAction), static () => GISharp.Lib.Gtk.NamedAction._GType, static (handle, ownership) => new GISharp.Lib.Gtk.NamedAction(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GtkNative", typeof(GISharp.Lib.Gtk.INative), static () => GISharp.Lib.Gtk.INative._GType, static (handle, ownership) => new GISharp.Lib.Gtk.INative.Proxy(handle, ownership), typeof(GISharp.Lib.Gtk.Widget));
             GISharp.Runtime.GTypeRegistry.Register("GtkNoSelection", typeof(GISharp.Lib.Gtk.NoSelection), static () => GISharp.Lib.Gtk.NoSelection._GType, static (handle, ownership) => new GISharp.Lib.Gtk.NoSelection(handle, ownership));
@@ -641,6 +643,7 @@ namespace GISharp.Lib.Gtk
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.MediaStreamClass), static (handle, ownership) => new GISharp.Lib.Gtk.MediaStreamClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.MessageDialogClass), static (handle, ownership) => new GISharp.Lib.Gtk.MessageDialogClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.MultiSelectionClass), static (handle, ownership) => new GISharp.Lib.Gtk.MultiSelectionClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.MultiSorterClass), static (handle, ownership) => new GISharp.Lib.Gtk.MultiSorterClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.NamedActionClass), static (handle, ownership) => new GISharp.Lib.Gtk.NamedActionClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.NativeInterface), static (handle, ownership) => new GISharp.Lib.Gtk.NativeInterface(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gtk.NoSelectionClass), static (handle, ownership) => new GISharp.Lib.Gtk.NoSelectionClass(handle, ownership));

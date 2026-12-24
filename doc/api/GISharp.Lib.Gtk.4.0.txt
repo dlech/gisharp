@@ -5473,6 +5473,17 @@ public class MultiSelection : GObject.Object, ISectionModel, ISelectionModel
     public struct ConstructProperties
         public Gio.IListModel? Model { init; }
 
+public class MultiSorter : Sorter, Gio.IListModel, IBuildable
+    public MultiSorter()
+    public MultiSorter(MultiSorter.ConstructProperties properties)
+    public GType ItemType { get; }
+    public uint NItems { get; }
+    public event Gio.IListModel.ItemsChangedSignalHandler ItemsChangedSignal
+    public void Append(Sorter sorter)
+    public void Remove(uint position)
+
+    public struct ConstructProperties
+
 public class NamedAction : ShortcutAction
     public NamedAction(NamedAction.ConstructProperties properties)
     public NamedAction(string name)

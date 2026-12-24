@@ -67953,6 +67953,103 @@ If @model is %NULL, @self will be empty.</doc>
         <type name="GObject.ObjectClass" c:type="GObjectClass" />
       </field>
     </record>
+    <class name="MultiSorter" c:symbol-prefix="multi_sorter" c:type="GtkMultiSorter" parent="Sorter" glib:type-name="GtkMultiSorter" glib:get-type="gtk_multi_sorter_get_type" glib:type-struct="MultiSorterClass" gs:managed-name="MultiSorter">
+      <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="35">Combines multiple sorters by trying them in turn.
+
+If the first sorter compares two items as equal,
+the second is tried next, and so on.</doc>
+      <source-position filename="gtk/gtkmultisorter.h" line="33" />
+      <implements name="Gio.ListModel" gs:managed-name="Gio.ListModel" />
+      <implements name="Buildable" gs:managed-name="Buildable" />
+      <constructor name="new" c:identifier="gtk_multi_sorter_new" gs:dll-name="gtk-4" gs:managed-name="New">
+        <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="428">Creates a new multi sorter.
+
+This sorter compares items by trying each of the sorters
+in turn, until one returns non-zero. In particular, if
+no sorter has been added to it, it will always compare
+items as equal.</doc>
+        <source-position filename="gtk/gtkmultisorter.h" line="36" />
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="438">a new `GtkMultiSorter`</doc>
+          <type name="MultiSorter" c:type="GtkMultiSorter*" gs:is-pointer="1" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </constructor>
+      <method name="append" c:identifier="gtk_multi_sorter_append" gs:dll-name="gtk-4" gs:managed-name="Append">
+        <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="446">Add @sorter to @self to use for sorting at the end.
+
+@self will consult all existing sorters before it will
+sort with the given @sorter.</doc>
+        <source-position filename="gtk/gtkmultisorter.h" line="39" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="448">a `GtkMultiSorter`</doc>
+            <type name="MultiSorter" c:type="GtkMultiSorter*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="sorter" transfer-ownership="full" gs:managed-name="sorter" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="449">a sorter to add</doc>
+            <type name="Sorter" c:type="GtkSorter*" gs:is-pointer="1" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="sorter" transfer-ownership="full" gs:managed-name="sorter" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="449">a sorter to add</doc>
+            <type name="Sorter" c:type="GtkSorter*" gs:is-pointer="1" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <method name="remove" c:identifier="gtk_multi_sorter_remove" gs:dll-name="gtk-4" gs:managed-name="Remove">
+        <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="473">Removes the sorter at the given @position from the list of sorter
+used by @self.
+
+If @position is larger than the number of sorters, nothing happens.</doc>
+        <source-position filename="gtk/gtkmultisorter.h" line="43" />
+        <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+          <type name="none" c:type="void" />
+        </return-value>
+        <parameters>
+          <instance-parameter name="self" transfer-ownership="none" gs:managed-name="self" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="475">a `GtkMultiSorter`</doc>
+            <type name="MultiSorter" c:type="GtkMultiSorter*" gs:is-pointer="1" />
+          </instance-parameter>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="476">position of sorter to remove</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+        </parameters>
+        <gs:managed-parameters>
+          <parameter name="position" transfer-ownership="none" gs:managed-name="position" direction="in">
+            <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="476">position of sorter to remove</doc>
+            <type name="guint" c:type="guint" />
+          </parameter>
+        </gs:managed-parameters>
+      </method>
+      <property name="item-type" version="4.8" transfer-ownership="none" gs:managed-name="ItemType">
+        <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="391">The type of items. See [method@Gio.ListModel.get_item_type].</doc>
+        <type name="GType" c:type="GType" />
+      </property>
+      <property name="n-items" version="4.8" transfer-ownership="none" default-value="0" gs:managed-name="NItems">
+        <doc xml:space="preserve" filename="gtk/gtkmultisorter.c" line="403">The number of items. See [method@Gio.ListModel.get_n_items].</doc>
+        <type name="guint" c:type="guint" />
+      </property>
+      <function name="get_g_type" gs:pinvoke-only="1" c:identifier="gtk_multi_sorter_get_type" gs:access-modifiers="private" gs:dll-name="gtk-4" gs:managed-name="GetGType">
+        <return-value transfer-ownership="full" gs:managed-name="ret" direction="in">
+          <type name="GType" c:type="GType" />
+        </return-value>
+        <parameters />
+        <gs:managed-parameters />
+      </function>
+    </class>
+    <record name="MultiSorterClass" c:type="GtkMultiSorterClass" glib:is-gtype-struct-for="MultiSorter" gs:managed-name="MultiSorterClass">
+      <source-position filename="gtk/gtkmultisorter.h" line="33" />
+      <field name="parent_class" gs:managed-name="ParentClass">
+        <type name="SorterClass" c:type="GtkSorterClass" />
+      </field>
+    </record>
     <class name="NamedAction" c:symbol-prefix="named_action" c:type="GtkNamedAction" parent="ShortcutAction" glib:type-name="GtkNamedAction" glib:get-type="gtk_named_action_get_type" glib:type-struct="NamedActionClass" gs:managed-name="NamedAction">
       <doc xml:space="preserve" filename="gtk/gtkshortcutaction.h" line="155">Activates a named action.
 
