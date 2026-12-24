@@ -318,6 +318,41 @@ public sealed class FileList : Boxed
     public FileList(params Gio.IFile[] files)
     public Gio.IFile[] Files { get; }
 
+public abstract class FrameClock : GObject.Object
+    public FrameTimings? CurrentTimings { get; }
+    public double Fps { get; }
+    public long FrameCounter { get; }
+    public long FrameTime { get; }
+    public long HistoryStart { get; }
+    public event FrameClock.AfterPaintSignalHandler AfterPaintSignal
+    public event FrameClock.BeforePaintSignalHandler BeforePaintSignal
+    public event FrameClock.FlushEventsSignalHandler FlushEventsSignal
+    public event FrameClock.LayoutSignalHandler LayoutSignal
+    public event FrameClock.PaintSignalHandler PaintSignal
+    public event FrameClock.ResumeEventsSignalHandler ResumeEventsSignal
+    public event FrameClock.UpdateSignalHandler UpdateSignal
+    public void BeginUpdating()
+    public void EndUpdating()
+    public void GetRefreshInfo(long baseTime, out long refreshIntervalReturn, out long presentationTimeReturn)
+    public FrameTimings? GetTimings(long frameCounter)
+    public void RequestPhase(FrameClockPhase phase)
+
+    public delegate void FrameClock.AfterPaintSignalHandler(FrameClock frameClock)
+
+    public delegate void FrameClock.BeforePaintSignalHandler(FrameClock frameClock)
+
+    public struct ConstructProperties
+
+    public delegate void FrameClock.FlushEventsSignalHandler(FrameClock frameClock)
+
+    public delegate void FrameClock.LayoutSignalHandler(FrameClock frameClock)
+
+    public delegate void FrameClock.PaintSignalHandler(FrameClock frameClock)
+
+    public delegate void FrameClock.ResumeEventsSignalHandler(FrameClock frameClock)
+
+    public delegate void FrameClock.UpdateSignalHandler(FrameClock frameClock)
+
 [Flags]
 public enum FrameClockPhase : uint
     None = 0
@@ -328,6 +363,14 @@ public enum FrameClockPhase : uint
     Paint = 16
     ResumeEvents = 32
     AfterPaint = 64
+
+public sealed class FrameTimings : Boxed
+    public bool Complete { get; }
+    public long FrameCounter { get; }
+    public long FrameTime { get; }
+    public long PredictedPresentationTime { get; }
+    public long PresentationTime { get; }
+    public long RefreshInterval { get; }
 
 public enum FullscreenMode
     CurrentMonitor = 0
@@ -3031,6 +3074,7 @@ public enum SubpixelLayout
 public abstract class Surface : GObject.Object
     public Cursor? Cursor { get; set; }
     public Display Display { get; }
+    public FrameClock? FrameClock { get; }
     public int Height { get; }
     public bool IsDestroyed { get; }
     public bool Mapped { get; }
@@ -3050,6 +3094,7 @@ public abstract class Surface : GObject.Object
     public struct ConstructProperties
         public Cursor? Cursor { init; }
         public Display? Display { init; }
+        public FrameClock? FrameClock { init; }
 
     public delegate void Surface.LayoutSignalHandler(Surface surface, int width, int height)
 

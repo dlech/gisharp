@@ -1,0 +1,15 @@
+<declaration>
+
+<member name='FlowBoxFilterFunc'>
+<summary>
+A function that will be called whenever a child changes
+or is added.
+</summary>
+<remarks>
+<para>
+It lets you control if the child should be visible or not.
+</para>
+</remarks>
+</member>
+
+</declaration>

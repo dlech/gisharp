@@ -27,7 +27,7 @@ Returns the current header of this instance.
 <remarks>
 <para>
 This can be used
-in a <c>Gtk.ListBoxUpdateHeaderFunc</c> to see if
+in a <see cref="ListBoxUpdateHeaderFunc"/> to see if
 there is a header set already, and if so to update
 the state of it.
 </para>

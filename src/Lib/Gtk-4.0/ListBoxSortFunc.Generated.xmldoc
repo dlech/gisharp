@@ -1,0 +1,9 @@
+<declaration>
+
+<member name='ListBoxSortFunc'>
+<summary>
+Compare two rows to determine which should be first.
+</summary>
+</member>
+
+</declaration>

@@ -2085,10 +2085,10 @@ a widget that is a mnemonic label for this instance
 <member name='Widget.RemoveTickCallback(uint)'>
 <summary>
 Removes a tick callback previously registered with
-<c>Gtk.Widget.add_tick_callback</c>.
+<see cref="Widget.AddTickCallback(GISharp.Lib.Gtk.TickCallback)"/>.
 </summary>
 <param name="id">
-an ID returned by <c>Gtk.Widget.add_tick_callback</c>
+an ID returned by <see cref="Widget.AddTickCallback(GISharp.Lib.Gtk.TickCallback)"/>
 </param>
 </member>
 
@@ -3155,6 +3155,84 @@ foo_widget_class_init (FooWidgetClass *klass)
 ```
 </para>
 </remarks>
+</member>
+
+<member name='Widget.FrameClock'>
+<summary>
+Obtains the frame clock for a widget.
+</summary>
+<remarks>
+<para>
+The frame clock is a global “ticker” that can be used to drive
+animations and repaints. The most common reason to get the frame
+clock is to call <see cref="Gdk.FrameClock.FrameTime"/>, in order
+to get a time to use for animating. For example you might record
+the start of the animation with an initial value from
+<see cref="Gdk.FrameClock.FrameTime"/>, and then update the animation
+by calling <see cref="Gdk.FrameClock.FrameTime"/> again during each repaint.
+</para>
+<para>
+<see cref="Gdk.FrameClock.RequestPhase(GISharp.Lib.Gdk.FrameClockPhase)"/> will result in a new frame on the
+clock, but won’t necessarily repaint any widgets. To repaint a widget,
+you have to use <see cref="Widget.QueueDraw()"/> which invalidates the
+widget (thus scheduling it to receive a draw on the next frame).
+<see cref="Widget.QueueDraw()"/> will also end up requesting a frame
+on the appropriate frame clock.
+</para>
+<para>
+A widget’s frame clock will not change while the widget is mapped.
+Reparenting a widget (which implies a temporary unmap) can change
+the widget’s frame clock.
+</para>
+<para>
+Unrealized widgets do not have a frame clock.
+</para>
+</remarks>
+</member>
+
+<member name='Widget.AddTickCallback(GISharp.Lib.Gtk.TickCallback)'>
+<summary>
+Queues an animation frame update and adds a callback to be called
+before each frame.
+</summary>
+<remarks>
+<para>
+Until the tick callback is removed, it will be called frequently
+(usually at the frame rate of the output device or as quickly as
+the application can be repainted, whichever is slower). For this
+reason, is most suitable for handling graphics that change every
+frame or every few frames.
+</para>
+<para>
+The tick callback does not automatically imply a relayout or repaint.
+If you want a repaint or relayout, and aren’t changing widget properties
+that would trigger that (for example, changing the text of a label),
+then you will have to call <see cref="Widget.QueueResize()"/> or
+<see cref="Widget.QueueDraw()"/> yourself.
+</para>
+<para>
+<see cref="Gdk.FrameClock.FrameTime"/> should generally be used
+for timing continuous animations and
+<see cref="Gdk.FrameTimings.PredictedPresentationTime"/> should be
+used if you are trying to display isolated frames at particular times.
+</para>
+<para>
+This is a more convenient alternative to connecting directly to the
+<see cref="Gdk.FrameClock.UpdateSignal"/> signal of the frame clock, since you
+don't have to worry about when a frame clock is assigned to a widget.
+</para>
+<para>
+To remove a tick callback, pass the ID that is returned by this function
+to <see cref="Widget.RemoveTickCallback(uint)"/>.
+</para>
+</remarks>
+<param name="callback">
+function
+  to call for updating animations
+</param>
+<returns>
+an ID for this callback
+</returns>
 </member>
 
 </declaration>

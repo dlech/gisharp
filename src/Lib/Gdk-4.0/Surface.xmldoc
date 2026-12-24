@@ -233,7 +233,7 @@ Request a layout phase from the surface's frame clock.
 </summary>
 <remarks>
 <para>
-See <c>Gdk.FrameClock.request_phase</c>.
+See <see cref="FrameClock.RequestPhase(GISharp.Lib.Gdk.FrameClockPhase)"/>.
 </para>
 </remarks>
 </member>
@@ -276,6 +276,18 @@ The surfaces you see in practice are either <c>Gdk.Toplevel</c> or
 <c>Gdk.Popup</c>, and those interfaces provide much of the required
 API to interact with these surfaces. Other, more specialized surface
 types exist, but you will rarely interact with them directly.
+</para>
+</remarks>
+</member>
+
+<member name='Surface.FrameClock'>
+<summary>
+Gets the frame clock for the surface.
+</summary>
+<remarks>
+<para>
+The frame clock for a surface never changes unless the surface is
+reparented to a new toplevel surface.
 </para>
 </remarks>
 </member>

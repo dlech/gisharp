@@ -1548,6 +1548,150 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// By setting a filter function on the @box one can decide dynamically which
+        /// of the rows to show.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// For instance, to implement a search function on a list that
+        /// filters the original list to only show the matching rows.
+        /// </para>
+        /// <para>
+        /// The @filter_func will be called for each row after the call, and
+        /// it will continue to be called each time a row changes (via
+        /// [method@Gtk.ListBoxRow.changed]) or when [method@Gtk.ListBox.invalidate_filter]
+        /// is called.
+        /// </para>
+        /// <para>
+        /// Note that using a filter function is incompatible with using a model
+        /// (see [method@Gtk.ListBox.bind_model]).
+        /// </para>
+        /// </remarks>
+        /// <param name="box">
+        /// a `GtkListBox`
+        /// </param>
+        /// <param name="filterFunc">
+        /// callback
+        ///   that lets you filter which rows to show
+        /// </param>
+        /// <param name="userData">
+        /// user data passed to @filter_func
+        /// </param>
+        /// <param name="destroy">
+        /// destroy notifier for @user_data
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_list_box_set_filter_func(
+        /* <type name="ListBox" type="GtkListBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListBox.UnmanagedStruct* box,
+        /* <type name="ListBoxFilterFunc" type="GtkListBoxFilterFunc" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> filterFunc,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
+        partial void CheckSetFilterFuncArgs(GISharp.Lib.Gtk.ListBoxFilterFunc? filterFunc);
+
+        /// <include file="ListBox.xmldoc" path="declaration/member[@name='ListBox.SetFilterFunc(GISharp.Lib.Gtk.ListBoxFilterFunc?)']/*" />
+        public void SetFilterFunc(GISharp.Lib.Gtk.ListBoxFilterFunc? filterFunc)
+        {
+            CheckSetFilterFuncArgs(filterFunc);
+            var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
+            var filterFunc_ = filterFunc is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.ListBoxFilterFuncMarshal.Callback;
+            var filterFuncHandle = filterFunc is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((filterFunc, GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)filterFuncHandle;
+            var destroy_ = filterFunc is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            gtk_list_box_set_filter_func(box_, filterFunc_, userData_, destroy_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets a header function.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// By setting a header function on the @box one can dynamically add headers
+        /// in front of rows, depending on the contents of the row and its position
+        /// in the list.
+        /// </para>
+        /// <para>
+        /// For instance, one could use it to add headers in front of the first item
+        /// of a new kind, in a list sorted by the kind.
+        /// </para>
+        /// <para>
+        /// The @update_header can look at the current header widget using
+        /// [method@Gtk.ListBoxRow.get_header] and either update the state of the widget
+        /// as needed, or set a new one using [method@Gtk.ListBoxRow.set_header]. If no
+        /// header is needed, set the header to %NULL.
+        /// </para>
+        /// <para>
+        /// Note that you may get many calls @update_header to this for a particular
+        /// row when e.g. changing things that don’t affect the header. In this case
+        /// it is important for performance to not blindly replace an existing header
+        /// with an identical one.
+        /// </para>
+        /// <para>
+        /// The @update_header function will be called for each row after the call,
+        /// and it will continue to be called each time a row changes (via
+        /// [method@Gtk.ListBoxRow.changed]) and when the row before changes (either
+        /// by [method@Gtk.ListBoxRow.changed] on the previous row, or when the previous
+        /// row becomes a different row). It is also called for all rows when
+        /// [method@Gtk.ListBox.invalidate_headers] is called.
+        /// </para>
+        /// </remarks>
+        /// <param name="box">
+        /// a `GtkListBox`
+        /// </param>
+        /// <param name="updateHeader">
+        /// callback
+        ///   that lets you add row headers
+        /// </param>
+        /// <param name="userData">
+        /// user data passed to @update_header
+        /// </param>
+        /// <param name="destroy">
+        /// destroy notifier for @user_data
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_list_box_set_header_func(
+        /* <type name="ListBox" type="GtkListBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListBox.UnmanagedStruct* box,
+        /* <type name="ListBoxUpdateHeaderFunc" type="GtkListBoxUpdateHeaderFunc" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, void> updateHeader,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
+        partial void CheckSetHeaderFuncArgs(GISharp.Lib.Gtk.ListBoxUpdateHeaderFunc? updateHeader);
+
+        /// <include file="ListBox.xmldoc" path="declaration/member[@name='ListBox.SetHeaderFunc(GISharp.Lib.Gtk.ListBoxUpdateHeaderFunc?)']/*" />
+        public void SetHeaderFunc(GISharp.Lib.Gtk.ListBoxUpdateHeaderFunc? updateHeader)
+        {
+            CheckSetHeaderFuncArgs(updateHeader);
+            var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
+            var updateHeader_ = updateHeader is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, void>)&GISharp.Lib.Gtk.ListBoxUpdateHeaderFuncMarshal.Callback;
+            var updateHeaderHandle = updateHeader is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((updateHeader, GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)updateHeaderHandle;
+            var destroy_ = updateHeader is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            gtk_list_box_set_header_func(box_, updateHeader_, userData_, destroy_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
         /// Sets the placeholder widget that is shown in the list when
         /// it doesn't display any visible children.
         /// </summary>
@@ -1640,6 +1784,69 @@ namespace GISharp.Lib.Gtk
             var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
             var showSeparators_ = GISharp.Runtime.BooleanExtensions.ToBoolean(showSeparators);
             gtk_list_box_set_show_separators(box_, showSeparators_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// Sets a sort function.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// By setting a sort function on the @box one can dynamically reorder
+        /// the rows of the list, based on the contents of the rows.
+        /// </para>
+        /// <para>
+        /// The @sort_func will be called for each row after the call, and will
+        /// continue to be called each time a row changes (via
+        /// [method@Gtk.ListBoxRow.changed]) and when [method@Gtk.ListBox.invalidate_sort]
+        /// is called.
+        /// </para>
+        /// <para>
+        /// Note that using a sort function is incompatible with using a model
+        /// (see [method@Gtk.ListBox.bind_model]).
+        /// </para>
+        /// </remarks>
+        /// <param name="box">
+        /// a `GtkListBox`
+        /// </param>
+        /// <param name="sortFunc">
+        /// the sort function
+        /// </param>
+        /// <param name="userData">
+        /// user data passed to @sort_func
+        /// </param>
+        /// <param name="destroy">
+        /// destroy notifier for @user_data
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_list_box_set_sort_func(
+        /* <type name="ListBox" type="GtkListBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.ListBox.UnmanagedStruct* box,
+        /* <type name="ListBoxSortFunc" type="GtkListBoxSortFunc" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, int> sortFunc,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
+        partial void CheckSetSortFuncArgs(GISharp.Lib.Gtk.ListBoxSortFunc? sortFunc);
+
+        /// <include file="ListBox.xmldoc" path="declaration/member[@name='ListBox.SetSortFunc(GISharp.Lib.Gtk.ListBoxSortFunc?)']/*" />
+        public void SetSortFunc(GISharp.Lib.Gtk.ListBoxSortFunc? sortFunc)
+        {
+            CheckSetSortFuncArgs(sortFunc);
+            var box_ = (GISharp.Lib.Gtk.ListBox.UnmanagedStruct*)UnsafeHandle;
+            var sortFunc_ = sortFunc is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, GISharp.Lib.Gtk.ListBoxRow.UnmanagedStruct*, System.IntPtr, int>)&GISharp.Lib.Gtk.ListBoxSortFuncMarshal.Callback;
+            var sortFuncHandle = sortFunc is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((sortFunc, GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)sortFuncHandle;
+            var destroy_ = sortFunc is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            gtk_list_box_set_sort_func(box_, sortFunc_, userData_, destroy_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }

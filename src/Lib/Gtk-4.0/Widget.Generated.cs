@@ -101,6 +101,9 @@ namespace GISharp.Lib.Gtk
         [GISharp.Runtime.GPropertyAttribute("focusable")]
         public bool Focusable { get => GetFocusable(); set => SetFocusable(value); }
 
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.FrameClock']/*" />
+        public GISharp.Lib.Gdk.FrameClock? FrameClock { get => GetFrameClock(); }
+
         /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.Halign']/*" />
         [GISharp.Runtime.GPropertyAttribute("halign")]
         public GISharp.Lib.Gtk.Align Halign { get => GetHalign(); set => SetHalign(value); }
@@ -1442,6 +1445,91 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Queues an animation frame update and adds a callback to be called
+        /// before each frame.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Until the tick callback is removed, it will be called frequently
+        /// (usually at the frame rate of the output device or as quickly as
+        /// the application can be repainted, whichever is slower). For this
+        /// reason, is most suitable for handling graphics that change every
+        /// frame or every few frames.
+        /// </para>
+        /// <para>
+        /// The tick callback does not automatically imply a relayout or repaint.
+        /// If you want a repaint or relayout, and aren’t changing widget properties
+        /// that would trigger that (for example, changing the text of a label),
+        /// then you will have to call [method@Gtk.Widget.queue_resize] or
+        /// [method@Gtk.Widget.queue_draw] yourself.
+        /// </para>
+        /// <para>
+        /// [method@Gdk.FrameClock.get_frame_time] should generally be used
+        /// for timing continuous animations and
+        /// [method@Gdk.FrameTimings.get_predicted_presentation_time] should be
+        /// used if you are trying to display isolated frames at particular times.
+        /// </para>
+        /// <para>
+        /// This is a more convenient alternative to connecting directly to the
+        /// [signal@Gdk.FrameClock::update] signal of the frame clock, since you
+        /// don't have to worry about when a frame clock is assigned to a widget.
+        /// </para>
+        /// <para>
+        /// To remove a tick callback, pass the ID that is returned by this function
+        /// to [method@Gtk.Widget.remove_tick_callback].
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <param name="callback">
+        /// function
+        ///   to call for updating animations
+        /// </param>
+        /// <param name="userData">
+        /// data to pass to @callback
+        /// </param>
+        /// <param name="notify">
+        /// function to call to free @user_data
+        /// </param>
+        /// <returns>
+        /// an ID for this callback
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="guint" type="guint" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern uint gtk_widget_add_tick_callback(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget,
+        /* <type name="TickCallback" type="GtkTickCallback" /> */
+        /* transfer-ownership:none scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.FrameClock.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> callback,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> notify);
+        partial void CheckAddTickCallbackArgs(GISharp.Lib.Gtk.TickCallback callback);
+
+        /// <include file="Widget.xmldoc" path="declaration/member[@name='Widget.AddTickCallback(GISharp.Lib.Gtk.TickCallback)']/*" />
+        public uint AddTickCallback(GISharp.Lib.Gtk.TickCallback callback)
+        {
+            CheckAddTickCallbackArgs(callback);
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var callback_ = (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.Widget.UnmanagedStruct*, GISharp.Lib.Gdk.FrameClock.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.TickCallbackMarshal.Callback;
+            var callbackHandle = System.Runtime.InteropServices.GCHandle.Alloc((callback ?? throw new System.ArgumentNullException(nameof(callback)), GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)callbackHandle;
+            var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            var ret_ = gtk_widget_add_tick_callback(widget_,callback_,userData_,notify_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = (uint)ret_;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
         /// Called by widgets as the user moves around the window using
         /// keyboard shortcuts.
         /// </summary>
@@ -2456,6 +2544,62 @@ namespace GISharp.Lib.Gtk
             var ret_ = gtk_widget_get_focusable(widget_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Runtime.BooleanExtensions.IsTrue(ret_);
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Obtains the frame clock for a widget.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The frame clock is a global “ticker” that can be used to drive
+        /// animations and repaints. The most common reason to get the frame
+        /// clock is to call [method@Gdk.FrameClock.get_frame_time], in order
+        /// to get a time to use for animating. For example you might record
+        /// the start of the animation with an initial value from
+        /// [method@Gdk.FrameClock.get_frame_time], and then update the animation
+        /// by calling [method@Gdk.FrameClock.get_frame_time] again during each repaint.
+        /// </para>
+        /// <para>
+        /// [method@Gdk.FrameClock.request_phase] will result in a new frame on the
+        /// clock, but won’t necessarily repaint any widgets. To repaint a widget,
+        /// you have to use [method@Gtk.Widget.queue_draw] which invalidates the
+        /// widget (thus scheduling it to receive a draw on the next frame).
+        /// [method@Gtk.Widget.queue_draw] will also end up requesting a frame
+        /// on the appropriate frame clock.
+        /// </para>
+        /// <para>
+        /// A widget’s frame clock will not change while the widget is mapped.
+        /// Reparenting a widget (which implies a temporary unmap) can change
+        /// the widget’s frame clock.
+        /// </para>
+        /// <para>
+        /// Unrealized widgets do not have a frame clock.
+        /// </para>
+        /// </remarks>
+        /// <param name="widget">
+        /// a widget
+        /// </param>
+        /// <returns>
+        /// the frame clock
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="Gdk.FrameClock" type="GdkFrameClock*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.FrameClock.UnmanagedStruct* gtk_widget_get_frame_clock(
+        /* <type name="Widget" type="GtkWidget*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Widget.UnmanagedStruct* widget);
+        partial void CheckGetFrameClockArgs();
+
+        private GISharp.Lib.Gdk.FrameClock? GetFrameClock()
+        {
+            CheckGetFrameClockArgs();
+            var widget_ = (GISharp.Lib.Gtk.Widget.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gtk_widget_get_frame_clock(widget_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.FrameClock.GetInstance<GISharp.Lib.Gdk.FrameClock>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }

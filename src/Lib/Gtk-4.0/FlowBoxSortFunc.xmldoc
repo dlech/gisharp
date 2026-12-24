@@ -1,0 +1,10 @@
+<declaration>
+
+<member name='FlowBoxSortFunc'>
+<summary>
+A function to compare two children to determine which
+should come first.
+</summary>
+</member>
+
+</declaration>

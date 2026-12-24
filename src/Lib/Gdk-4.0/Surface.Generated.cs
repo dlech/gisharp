@@ -26,6 +26,10 @@ namespace GISharp.Lib.Gdk
         [GISharp.Runtime.GPropertyAttribute("display", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
         public GISharp.Lib.Gdk.Display Display { get => GetDisplay(); }
 
+        /// <include file="Surface.xmldoc" path="declaration/member[@name='Surface.FrameClock']/*" />
+        [GISharp.Runtime.GPropertyAttribute("frame-clock", Construct = GISharp.Runtime.GPropertyConstruct.Only)]
+        public GISharp.Lib.Gdk.FrameClock? FrameClock { get => GetFrameClock(); }
+
         /// <include file="Surface.xmldoc" path="declaration/member[@name='Surface.Height']/*" />
         [GISharp.Runtime.GPropertyAttribute("height")]
         public int Height { get => GetHeight(); }
@@ -78,6 +82,12 @@ namespace GISharp.Lib.Gdk
             /// </summary>
             [GISharp.Runtime.GProperty("display")]
             public GISharp.Lib.Gdk.Display? Display { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "display", value); }
+
+            /// <summary>
+            /// The `GdkFrameClock` of the surface.
+            /// </summary>
+            [GISharp.Runtime.GProperty("frame-clock")]
+            public GISharp.Lib.Gdk.FrameClock? FrameClock { init => values = GISharp.Lib.GObject.Object.PropertyValues.With(values, "frame-clock", value); }
 
             /// <summary>
             /// Gets the values of the members that were set, for the
@@ -370,6 +380,41 @@ namespace GISharp.Lib.Gdk
             var ret_ = gdk_surface_get_display(surface_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             var ret = GISharp.Lib.Gdk.Display.GetInstance<GISharp.Lib.Gdk.Display>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None)!;
+            System.GC.KeepAlive(this);
+            return ret;
+        }
+
+        /// <summary>
+        /// Gets the frame clock for the surface.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The frame clock for a surface never changes unless the surface is
+        /// reparented to a new toplevel surface.
+        /// </para>
+        /// </remarks>
+        /// <param name="surface">
+        /// surface to get frame clock for
+        /// </param>
+        /// <returns>
+        /// the frame clock
+        /// </returns>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="FrameClock" type="GdkFrameClock*" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 direction:in */
+        private static extern GISharp.Lib.Gdk.FrameClock.UnmanagedStruct* gdk_surface_get_frame_clock(
+        /* <type name="Surface" type="GdkSurface*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.Surface.UnmanagedStruct* surface);
+        partial void CheckGetFrameClockArgs();
+
+        private GISharp.Lib.Gdk.FrameClock? GetFrameClock()
+        {
+            CheckGetFrameClockArgs();
+            var surface_ = (GISharp.Lib.Gdk.Surface.UnmanagedStruct*)UnsafeHandle;
+            var ret_ = gdk_surface_get_frame_clock(surface_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            var ret = GISharp.Lib.Gdk.FrameClock.GetInstance<GISharp.Lib.Gdk.FrameClock>((System.IntPtr)ret_, GISharp.Runtime.Transfer.None);
             System.GC.KeepAlive(this);
             return ret;
         }

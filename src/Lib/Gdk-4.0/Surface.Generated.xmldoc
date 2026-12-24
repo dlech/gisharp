@@ -22,6 +22,18 @@ Gets the `GdkDisplay` associated with a `GdkSurface`.
 </summary>
 </member>
 
+<member name='Surface.FrameClock'>
+<summary>
+Gets the frame clock for the surface.
+</summary>
+<remarks>
+<para>
+The frame clock for a surface never changes unless the surface is
+reparented to a new toplevel surface.
+</para>
+</remarks>
+</member>
+
 <member name='Surface.Height'>
 <summary>
 Returns the height of the given this instance.
@@ -233,7 +245,7 @@ Request a layout phase from the surface's frame clock.
 </summary>
 <remarks>
 <para>
-See <c>Gdk.FrameClock.request_phase</c>.
+See <see cref="FrameClock.RequestPhase(GISharp.Lib.Gdk.FrameClockPhase)"/>.
 </para>
 </remarks>
 </member>

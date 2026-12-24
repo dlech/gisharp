@@ -53,8 +53,8 @@ types with the runtime](registration.md).
 ## GDK
 
 `Clipboard`, `ContentFormats`, `ContentProvider`, `Cursor`, `Display`, `Drag`,
-`Drop`, `EventSequence`, `FileList`, `IPaintable`, `MemoryTexture`, `Rgba`,
-`Snapshot`, `Surface`, `Texture`
+`Drop`, `EventSequence`, `FileList`, `FrameClock`, `FrameTimings`,
+`IPaintable`, `MemoryTexture`, `Rgba`, `Snapshot`, `Surface`, `Texture`
 
 ## Gio
 

@@ -207,6 +207,20 @@ the serialized contents
 </returns>
 </member>
 
+<member name='Svg.SetFrameClock(GISharp.Lib.Gdk.FrameClock)'>
+<summary>
+Sets a frame clock.
+</summary>
+<remarks>
+<para>
+Without a frame clock, GtkSvg will not advance animations.
+</para>
+</remarks>
+<param name="clock">
+the frame clock
+</param>
+</member>
+
 <member name='Svg.WriteToFile(string)'>
 <summary>
 Serializes the paintable, and saves the result to a file.
@@ -239,7 +253,7 @@ To show a static SVG image, it is enough to load the
 the SVG and use it like any other paintable.
 </para>
 <para>
-To play an SVG animation, use <c>Gtk.Svg.set_frame_clock</c>
+To play an SVG animation, use <see cref="Svg.SetFrameClock(GISharp.Lib.Gdk.FrameClock)"/>
 to connect the paintable to a frame clock, and call
 <see cref="Svg.Play()"/> after loading the SVG. The animation can
 be paused using <see cref="Svg.Pause()"/>.

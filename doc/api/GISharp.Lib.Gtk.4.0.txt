@@ -3195,7 +3195,9 @@ public sealed class FlowBox : Widget, IOrientable
     public void RemoveAll()
     public void SelectAll()
     public void SelectChild(FlowBoxChild child)
+    public void SetFilterFunc(FlowBoxFilterFunc? filterFunc)
     public void SetHadjustment(Adjustment adjustment)
+    public void SetSortFunc(FlowBoxSortFunc? sortFunc)
     public void SetVadjustment(Adjustment adjustment)
     public void UnselectAll()
     public void UnselectChild(FlowBoxChild child)
@@ -3301,6 +3303,10 @@ public class FlowBoxChild : Widget
         public int WidthRequest { init; }
 
 public class FlowBoxChildClass : WidgetClass
+
+public delegate bool FlowBoxFilterFunc(FlowBoxChild child)
+
+public delegate int FlowBoxSortFunc(FlowBoxChild child1, FlowBoxChild child2)
 
 [Obsolete("Use [class@Gtk.FontDialogButton] instead")]
 public sealed class FontButton : Widget, IFontChooser
@@ -4908,7 +4914,10 @@ public sealed class ListBox : Widget
     public void RemoveAll()
     public void SelectAll()
     public void SelectRow(ListBoxRow? row)
+    public void SetFilterFunc(ListBoxFilterFunc? filterFunc)
+    public void SetHeaderFunc(ListBoxUpdateHeaderFunc? updateHeader)
     public void SetPlaceholder(Widget? placeholder)
+    public void SetSortFunc(ListBoxSortFunc? sortFunc)
     public void UnselectAll()
     public void UnselectRow(ListBoxRow row)
 
@@ -4965,6 +4974,8 @@ public sealed class ListBox : Widget
 
     public delegate void ListBox.UnselectAllSignalHandler(ListBox listBox)
 
+public delegate bool ListBoxFilterFunc(ListBoxRow row)
+
 public class ListBoxRow : Widget, IActionable
     public ListBoxRow()
     public ListBoxRow(ListBoxRow.ConstructProperties properties)
@@ -5020,6 +5031,10 @@ public class ListBoxRow : Widget, IActionable
         public int WidthRequest { init; }
 
 public class ListBoxRowClass : WidgetClass
+
+public delegate int ListBoxSortFunc(ListBoxRow row1, ListBoxRow row2)
+
+public delegate void ListBoxUpdateHeaderFunc(ListBoxRow row, ListBoxRow? before)
 
 public class ListItem : GObject.Object
     public ListItem(ListItem.ConstructProperties properties)
@@ -7941,6 +7956,7 @@ public class Svg : GObject.Object, ISymbolicPaintable
     public void Pause()
     public void Play()
     public GLib.Bytes Serialize()
+    public void SetFrameClock(Gdk.FrameClock clock)
     public void WriteToFile(string filename)
 
     public struct ConstructProperties
@@ -8774,6 +8790,8 @@ public enum TextWindowType
     Right = 4
     Top = 5
     Bottom = 6
+
+public delegate bool TickCallback(Widget widget, Gdk.FrameClock frameClock)
 
 public class ToggleButton : Button
     public ToggleButton()
@@ -9688,6 +9706,7 @@ public abstract class Widget : GObject.InitiallyUnowned, IAccessible, IBuildable
     public Widget? FocusChild { get; set; }
     public bool FocusOnClick { get; set; }
     public bool Focusable { get; set; }
+    public Gdk.FrameClock? FrameClock { get; }
     public Align Halign { get; set; }
     public bool HasDefault { get; }
     public bool HasFocus { get; }
@@ -9753,6 +9772,7 @@ public abstract class Widget : GObject.InitiallyUnowned, IAccessible, IBuildable
     public void AddController(EventController controller)
     public void AddCssClass(string cssClass)
     public void AddMnemonicLabel(Widget label)
+    public uint AddTickCallback(TickCallback callback)
     public bool ChildFocus(DirectionType direction)
     public bool ComputeExpand(Orientation orientation)
     public bool Contains(double x, double y)

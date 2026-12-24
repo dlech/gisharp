@@ -1,0 +1,16 @@
+<declaration>
+
+<member name='ListBoxUpdateHeaderFunc'>
+<summary>
+Whenever <paramref name="row"/> changes or which row is before <paramref name="row"/> changes this
+is called, which lets you update the header on <paramref name="row"/>.
+</summary>
+<remarks>
+<para>
+You may remove or set a new one via <see cref="ListBoxRow.Header"/>
+or just change the state of the current header widget.
+</para>
+</remarks>
+</member>
+
+</declaration>

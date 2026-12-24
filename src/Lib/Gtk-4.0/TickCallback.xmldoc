@@ -1,0 +1,18 @@
+<declaration>
+
+<member name='TickCallback'>
+<summary>
+Callback type for adding a function to update animations.
+</summary>
+<remarks>
+<para>
+See <see cref="Widget.AddTickCallback(GISharp.Lib.Gtk.TickCallback)"/>.
+</para>
+</remarks>
+<returns>
+<c>true</c> to be called again before the next frame, <c>false</c> to remove
+the callback
+</returns>
+</member>
+
+</declaration>

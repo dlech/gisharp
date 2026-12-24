@@ -16,12 +16,13 @@ namespace GISharp.Lib.Gdk
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Display), new string[] { "input-shapes", "shadow-width", "composited", "rgba" }, new string[] { "InputShapes", "ShadowWidth", "IsComposited", "IsRgba" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Drag), new string[] { "actions", "content", "display", "formats", "selected-action", "surface" }, new string[] { "Actions", "Content", "Display", "Formats", "SelectedAction", "Surface" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Drop), new string[] { "actions", "display", "drag", "formats", "surface" }, new string[] { "Actions", "Display", "Drag", "Formats", "Surface" });
-            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Surface), new string[] { "cursor", "display", "height", "mapped", "scale", "scale-factor", "width" }, new string[] { "Cursor", "Display", "Height", "Mapped", "Scale", "ScaleFactor", "Width" });
+            GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Surface), new string[] { "cursor", "display", "frame-clock", "height", "mapped", "scale", "scale-factor", "width" }, new string[] { "Cursor", "Display", "FrameClock", "Height", "Mapped", "Scale", "ScaleFactor", "Width" });
             GISharp.Lib.GObject.ObjectClass.AddPropertyNames(typeof(GISharp.Lib.Gdk.Texture), new string[] { "height", "width" }, new string[] { "Height", "Width" });
             GISharp.Lib.Gdk.Clipboard.__RegisterClipboardSignalCallbacks();
             GISharp.Lib.Gdk.ContentProvider.__RegisterContentProviderSignalCallbacks();
             GISharp.Lib.Gdk.Display.__RegisterDisplaySignalCallbacks();
             GISharp.Lib.Gdk.Drag.__RegisterDragSignalCallbacks();
+            GISharp.Lib.Gdk.FrameClock.__RegisterFrameClockSignalCallbacks();
             GISharp.Lib.Gdk.IPaintable.__RegisterIPaintableSignalCallbacks();
             GISharp.Lib.Gdk.Surface.__RegisterSurfaceSignalCallbacks();
             GISharp.Runtime.GTypeRegistry.AddStructFactory(typeof(GISharp.Lib.Gdk.Rectangle), static () => default(GISharp.Lib.Gdk.Rectangle));
@@ -46,7 +47,9 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkEventSequence", typeof(GISharp.Lib.Gdk.EventSequence), static () => GISharp.Lib.Gdk.EventSequence._GType, static (handle, ownership) => new GISharp.Lib.Gdk.EventSequence(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkEventType", typeof(GISharp.Lib.Gdk.EventType), static () => GISharp.Lib.Gdk.EventTypeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkFileList", typeof(GISharp.Lib.Gdk.FileList), static () => GISharp.Lib.Gdk.FileList._GType, static (handle, ownership) => new GISharp.Lib.Gdk.FileList(handle, ownership));
+            GISharp.Runtime.GTypeRegistry.Register("GdkFrameClock", typeof(GISharp.Lib.Gdk.FrameClock), static () => GISharp.Lib.Gdk.FrameClock._GType, static (handle, ownership) => new GISharp.Lib.Gdk.FrameClock.Proxy(handle, ownership), typeof(GISharp.Lib.Gdk.FrameClock));
             GISharp.Runtime.GTypeRegistry.Register("GdkFrameClockPhase", typeof(GISharp.Lib.Gdk.FrameClockPhase), static () => GISharp.Lib.Gdk.FrameClockPhaseExtensions._GType, null);
+            GISharp.Runtime.GTypeRegistry.Register("GdkFrameTimings", typeof(GISharp.Lib.Gdk.FrameTimings), static () => GISharp.Lib.Gdk.FrameTimings._GType, static (handle, ownership) => new GISharp.Lib.Gdk.FrameTimings(handle, ownership));
             GISharp.Runtime.GTypeRegistry.Register("GdkFullscreenMode", typeof(GISharp.Lib.Gdk.FullscreenMode), static () => GISharp.Lib.Gdk.FullscreenModeExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkGLAPI", typeof(GISharp.Lib.Gdk.Glapi), static () => GISharp.Lib.Gdk.GlapiExtensions._GType, null);
             GISharp.Runtime.GTypeRegistry.Register("GdkGLError", typeof(GISharp.Lib.Gdk.GLError), static () => GISharp.Lib.Gdk.GLErrorDomain._GType, null);
@@ -78,6 +81,7 @@ namespace GISharp.Lib.Gdk
             GISharp.Runtime.GTypeRegistry.Register("GdkVulkanError", typeof(GISharp.Lib.Gdk.VulkanError), static () => GISharp.Lib.Gdk.VulkanErrorDomain._GType, null);
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>), static (handle, ownership) => new GISharp.Lib.GLib.Strv<GISharp.Runtime.Utf8>(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.ContentProviderClass), static (handle, ownership) => new GISharp.Lib.Gdk.ContentProviderClass(handle, ownership));
+            GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.FrameClockClass), static (handle, ownership) => new GISharp.Lib.Gdk.FrameClockClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.MemoryTextureClass), static (handle, ownership) => new GISharp.Lib.Gdk.MemoryTextureClass(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.PaintableInterface), static (handle, ownership) => new GISharp.Lib.Gdk.PaintableInterface(handle, ownership));
             GISharp.Runtime.Opaque.AddFactory(typeof(GISharp.Lib.Gdk.SnapshotClass), static (handle, ownership) => new GISharp.Lib.Gdk.SnapshotClass(handle, ownership));

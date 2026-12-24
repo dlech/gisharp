@@ -1,0 +1,104 @@
+<declaration>
+
+<member name='FrameTimings.Complete'>
+<summary>
+Returns whether this instance are complete.
+</summary>
+<remarks>
+<para>
+The timing information in a `GdkFrameTimings` is filled in
+incrementally as the frame as drawn and passed off to the
+window system for processing and display to the user. The
+accessor functions for `GdkFrameTimings` can return 0 to
+indicate an unavailable value for two reasons: either because
+the information is not yet available, or because it isn't
+available at all.
+</para>
+<para>
+Once this function returns <c>true</c> for a frame, you can be
+certain that no further values will become available and be
+stored in the `GdkFrameTimings`.
+</para>
+</remarks>
+</member>
+
+<member name='FrameTimings.FrameCounter'>
+<summary>
+Gets the frame counter value of the `GdkFrameClock` when
+this frame was drawn.
+</summary>
+</member>
+
+<member name='FrameTimings.FrameTime'>
+<summary>
+Returns the frame time for the frame.
+</summary>
+<remarks>
+<para>
+This is the time value that is typically used to time
+animations for the frame. See <see cref="FrameClock.FrameTime"/>.
+</para>
+</remarks>
+</member>
+
+<member name='FrameTimings.PredictedPresentationTime'>
+<summary>
+Gets the predicted time at which this frame will be displayed.
+</summary>
+<remarks>
+<para>
+Although no predicted time may be available, if one is available,
+it will be available while the frame is being generated, in contrast
+to <see cref="FrameTimings.PresentationTime"/>, which is only
+available after the frame has been presented.
+</para>
+<para>
+In general, if you are simply animating, you should use
+<see cref="FrameClock.FrameTime"/> rather than this function,
+but this function is useful for applications that want exact control
+over latency. For example, a movie player may want this information
+for Audio/Video synchronization.
+</para>
+</remarks>
+</member>
+
+<member name='FrameTimings.PresentationTime'>
+<summary>
+Reurns the presentation time.
+</summary>
+<remarks>
+<para>
+This is the time at which the frame became visible to the user.
+</para>
+</remarks>
+</member>
+
+<member name='FrameTimings.RefreshInterval'>
+<summary>
+Gets the natural interval between presentation times for
+the display that this frame was displayed on.
+</summary>
+<remarks>
+<para>
+Frame presentation usually happens during the “vertical
+blanking interval”.
+</para>
+</remarks>
+</member>
+
+<member name='FrameTimings'>
+<summary>
+Holds timing information for a single frame of the application’s displays.
+</summary>
+<remarks>
+<para>
+To retrieve `GdkFrameTimings` objects, use <see cref="FrameClock.GetTimings(long)"/>
+or <see cref="FrameClock.CurrentTimings"/>. The information in
+`GdkFrameTimings` is useful for precise synchronization of video with
+the event or audio streams, and for measuring quality metrics for the
+application’s display, such as latency and jitter.
+</para>
+</remarks>
+</member>
+
+</declaration>

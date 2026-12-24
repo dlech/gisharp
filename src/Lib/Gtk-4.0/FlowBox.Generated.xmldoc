@@ -401,6 +401,33 @@ a child of this instance
 </param>
 </member>
 
+<member name='FlowBox.SetFilterFunc(GISharp.Lib.Gtk.FlowBoxFilterFunc?)'>
+<summary>
+By setting a filter function on this instance one can decide dynamically
+which of the children to show.
+</summary>
+<remarks>
+<para>
+For instance, to implement a search function that only shows the
+children matching the search terms.
+</para>
+<para>
+The <paramref name="filterFunc"/> will be called for each child after the call, and
+it will continue to be called each time a child changes (via
+<see cref="FlowBoxChild.Changed()"/>) or when
+<see cref="FlowBox.InvalidateFilter()"/> is called.
+</para>
+<para>
+Note that using a filter function is incompatible with using a model
+(see <c>Gtk.FlowBox.bind_model</c>).
+</para>
+</remarks>
+<param name="filterFunc">
+callback
+  that lets you filter which children to show
+</param>
+</member>
+
 <member name='FlowBox.SetHadjustment(GISharp.Lib.Gtk.Adjustment)'>
 <summary>
 Hooks up an adjustment to focus handling in this instance.
@@ -422,6 +449,29 @@ of the box.
 <param name="adjustment">
 an adjustment which should be adjusted
    when the focus is moved among the descendents of <c>container</c>
+</param>
+</member>
+
+<member name='FlowBox.SetSortFunc(GISharp.Lib.Gtk.FlowBoxSortFunc?)'>
+<summary>
+By setting a sort function on this instance, one can dynamically
+reorder the children of the box, based on the contents of
+the children.
+</summary>
+<remarks>
+<para>
+The <paramref name="sortFunc"/> will be called for each child after the call,
+and will continue to be called each time a child changes (via
+<see cref="FlowBoxChild.Changed()"/>) and when
+<see cref="FlowBox.InvalidateSort()"/> is called.
+</para>
+<para>
+Note that using a sort function is incompatible with using a model
+(see <c>Gtk.FlowBox.bind_model</c>).
+</para>
+</remarks>
+<param name="sortFunc">
+the sort function
 </param>
 </member>
 

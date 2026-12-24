@@ -543,4 +543,97 @@ the <see cref="AccessibleRole.ListItem"/> role.
 </remarks>
 </member>
 
+<member name='ListBox.SetFilterFunc(GISharp.Lib.Gtk.ListBoxFilterFunc?)'>
+<summary>
+By setting a filter function on this instance one can decide dynamically which
+of the rows to show.
+</summary>
+<remarks>
+<para>
+For instance, to implement a search function on a list that
+filters the original list to only show the matching rows.
+</para>
+<para>
+The <paramref name="filterFunc"/> will be called for each row after the call, and
+it will continue to be called each time a row changes (via
+<see cref="ListBoxRow.Changed()"/>) or when <see cref="ListBox.InvalidateFilter()"/>
+is called.
+</para>
+<para>
+Note that using a filter function is incompatible with using a model
+(see <c>Gtk.ListBox.bind_model</c>).
+</para>
+</remarks>
+<param name="filterFunc">
+callback
+  that lets you filter which rows to show
+</param>
+</member>
+
+<member name='ListBox.SetHeaderFunc(GISharp.Lib.Gtk.ListBoxUpdateHeaderFunc?)'>
+<summary>
+Sets a header function.
+</summary>
+<remarks>
+<para>
+By setting a header function on this instance one can dynamically add headers
+in front of rows, depending on the contents of the row and its position
+in the list.
+</para>
+<para>
+For instance, one could use it to add headers in front of the first item
+of a new kind, in a list sorted by the kind.
+</para>
+<para>
+The <paramref name="updateHeader"/> can look at the current header widget using
+<see cref="ListBoxRow.Header"/> and either update the state of the widget
+as needed, or set a new one using <see cref="ListBoxRow.Header"/>. If no
+header is needed, set the header to <c>null</c>.
+</para>
+<para>
+Note that you may get many calls <paramref name="updateHeader"/> to this for a particular
+row when e.g. changing things that don’t affect the header. In this case
+it is important for performance to not blindly replace an existing header
+with an identical one.
+</para>
+<para>
+The <paramref name="updateHeader"/> function will be called for each row after the call,
+and it will continue to be called each time a row changes (via
+<see cref="ListBoxRow.Changed()"/>) and when the row before changes (either
+by <see cref="ListBoxRow.Changed()"/> on the previous row, or when the previous
+row becomes a different row). It is also called for all rows when
+<see cref="ListBox.InvalidateHeaders()"/> is called.
+</para>
+</remarks>
+<param name="updateHeader">
+callback
+  that lets you add row headers
+</param>
+</member>
+
+<member name='ListBox.SetSortFunc(GISharp.Lib.Gtk.ListBoxSortFunc?)'>
+<summary>
+Sets a sort function.
+</summary>
+<remarks>
+<para>
+By setting a sort function on this instance one can dynamically reorder
+the rows of the list, based on the contents of the rows.
+</para>
+<para>
+The <paramref name="sortFunc"/> will be called for each row after the call, and will
+continue to be called each time a row changes (via
+<see cref="ListBoxRow.Changed()"/>) and when <see cref="ListBox.InvalidateSort()"/>
+is called.
+</para>
+<para>
+Note that using a sort function is incompatible with using a model
+(see <c>Gtk.ListBox.bind_model</c>).
+</para>
+</remarks>
+<param name="sortFunc">
+the sort function
+</param>
+</member>
+
 </declaration>

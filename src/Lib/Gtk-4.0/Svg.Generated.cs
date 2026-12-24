@@ -615,6 +615,46 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// Sets a frame clock.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Without a frame clock, GtkSvg will not advance animations.
+        /// </para>
+        /// </remarks>
+        /// <param name="self">
+        /// an SVG paintable
+        /// </param>
+        /// <param name="clock">
+        /// the frame clock
+        /// </param>
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_svg_set_frame_clock(
+        /* <type name="Svg" type="GtkSvg*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.Svg.UnmanagedStruct* self,
+        /* <type name="Gdk.FrameClock" type="GdkFrameClock*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gdk.FrameClock.UnmanagedStruct* clock);
+        partial void CheckSetFrameClockArgs(GISharp.Lib.Gdk.FrameClock clock);
+
+        /// <include file="Svg.xmldoc" path="declaration/member[@name='Svg.SetFrameClock(GISharp.Lib.Gdk.FrameClock)']/*" />
+        [GISharp.Runtime.SinceAttribute("4.22")]
+        public void SetFrameClock(GISharp.Lib.Gdk.FrameClock clock)
+        {
+            CheckSetFrameClockArgs(clock);
+            var self_ = (GISharp.Lib.Gtk.Svg.UnmanagedStruct*)UnsafeHandle;
+            var clock_ = (GISharp.Lib.Gdk.FrameClock.UnmanagedStruct*)clock.UnsafeHandle;
+            gtk_svg_set_frame_clock(self_, clock_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+            System.GC.KeepAlive(clock);
+        }
+
+        /// <summary>
         /// Sets the state of the paintable.
         /// </summary>
         /// <remarks>

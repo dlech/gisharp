@@ -45516,7 +45516,7 @@ on them, otherwise you need to double-click.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_filter_func" c:identifier="gtk_flow_box_set_filter_func" gs:dll-name="gtk-4" gs:managed-name="SetFilterFunc" gs:failed-to-generate="1">
+      <method name="set_filter_func" c:identifier="gtk_flow_box_set_filter_func" gs:dll-name="gtk-4" gs:managed-name="SetFilterFunc">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4931">By setting a filter function on the @box one can decide dynamically
 which of the children to show.
 
@@ -45720,7 +45720,7 @@ in @box’s orientation before flowing.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_sort_func" c:identifier="gtk_flow_box_set_sort_func" gs:dll-name="gtk-4" gs:managed-name="SetSortFunc" gs:failed-to-generate="1">
+      <method name="set_sort_func" c:identifier="gtk_flow_box_set_sort_func" gs:dll-name="gtk-4" gs:managed-name="SetSortFunc">
         <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5013">By setting a sort function on the @box, one can dynamically
 reorder the children of the box, based on the contents of
 the children.
@@ -46381,6 +46381,67 @@ The default bindings are &lt;kbd&gt;Space&lt;/kbd&gt; and &lt;kbd&gt;Enter&lt;/k
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
     </record>
+    <callback name="FlowBoxFilterFunc" c:type="GtkFlowBoxFilterFunc" gs:dll-name="gtk-4" gs:managed-name="FlowBoxFilterFunc">
+      <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4918">A function that will be called whenever a child changes
+or is added.
+
+It lets you control if the child should be visible or not.</doc>
+      <source-position filename="gtk/gtkflowbox.h" line="206" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4928">%TRUE if the row should be visible, %FALSE otherwise</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </return-value>
+      <parameters>
+        <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4920">a `GtkFlowBoxChild` that may be filtered</doc>
+          <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="1" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4921">user data</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="child" transfer-ownership="none" gs:managed-name="child" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="4920">a `GtkFlowBoxChild` that may be filtered</doc>
+          <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
+    <callback name="FlowBoxSortFunc" c:type="GtkFlowBoxSortFunc" gs:dll-name="gtk-4" gs:managed-name="FlowBoxSortFunc">
+      <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5000">A function to compare two children to determine which
+should come first.</doc>
+      <source-position filename="gtk/gtkflowbox.h" line="217" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5009">&lt; 0 if @child1 should be before @child2, 0 if
+  they are equal, and &gt; 0 otherwise</doc>
+        <type name="gint" c:type="int" />
+      </return-value>
+      <parameters>
+        <parameter name="child1" transfer-ownership="none" gs:managed-name="child1" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5002">the first child</doc>
+          <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="child2" transfer-ownership="none" gs:managed-name="child2" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5003">the second child</doc>
+          <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="2" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5004">user data</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="child1" transfer-ownership="none" gs:managed-name="child1" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5002">the first child</doc>
+          <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="child2" transfer-ownership="none" gs:managed-name="child2" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkflowbox.c" line="5003">the second child</doc>
+          <type name="FlowBoxChild" c:type="GtkFlowBoxChild*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
     <class name="FontButton" c:symbol-prefix="font_button" c:type="GtkFontButton" deprecated="1" deprecated-version="4.10" parent="Widget" glib:type-name="GtkFontButton" glib:get-type="gtk_font_button_get_type" gs:managed-name="FontButton">
       <doc xml:space="preserve" filename="gtk/deprecated/gtkfontbutton.c" line="50">The `GtkFontButton` allows to open a font chooser dialog to change
 the font.
@@ -61676,7 +61737,7 @@ to manually do that.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_filter_func" c:identifier="gtk_list_box_set_filter_func" gs:dll-name="gtk-4" gs:managed-name="SetFilterFunc" gs:failed-to-generate="1">
+      <method name="set_filter_func" c:identifier="gtk_list_box_set_filter_func" gs:dll-name="gtk-4" gs:managed-name="SetFilterFunc">
         <doc xml:space="preserve" filename="gtk/gtklistbox.c" line="1269">By setting a filter function on the @box one can decide dynamically which
 of the rows to show.
 
@@ -61721,7 +61782,7 @@ Note that using a filter function is incompatible with using a model
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_header_func" c:identifier="gtk_list_box_set_header_func" gs:dll-name="gtk-4" gs:managed-name="SetHeaderFunc" gs:failed-to-generate="1">
+      <method name="set_header_func" c:identifier="gtk_list_box_set_header_func" gs:dll-name="gtk-4" gs:managed-name="SetHeaderFunc">
         <doc xml:space="preserve" filename="gtk/gtklistbox.c" line="1311">Sets a header function.
 
 By setting a header function on the @box one can dynamically add headers
@@ -61849,7 +61910,7 @@ between rows.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_sort_func" c:identifier="gtk_list_box_set_sort_func" gs:dll-name="gtk-4" gs:managed-name="SetSortFunc" gs:failed-to-generate="1">
+      <method name="set_sort_func" c:identifier="gtk_list_box_set_sort_func" gs:dll-name="gtk-4" gs:managed-name="SetSortFunc">
         <doc xml:space="preserve" filename="gtk/gtklistbox.c" line="1467">Sets a sort function.
 
 By setting a sort function on the @box one can dynamically reorder
@@ -62224,6 +62285,31 @@ The default binding for this signal is
         <gs:managed-parameters />
       </function>
     </class>
+    <callback name="ListBoxFilterFunc" c:type="GtkListBoxFilterFunc" gs:dll-name="gtk-4" gs:managed-name="ListBoxFilterFunc">
+      <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="71">Will be called whenever the row changes or is added and lets you control
+if the row should be visible or not.</doc>
+      <source-position filename="gtk/gtklistbox.h" line="81" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="79">%TRUE if the row should be visible, %FALSE otherwise</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </return-value>
+      <parameters>
+        <parameter name="row" transfer-ownership="none" gs:managed-name="row" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="73">the row that may be filtered</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="1" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="74">user data</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="row" transfer-ownership="none" gs:managed-name="row" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="73">the row that may be filtered</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
     <class name="ListBoxRow" c:symbol-prefix="list_box_row" c:type="GtkListBoxRow" parent="Widget" glib:type-name="GtkListBoxRow" glib:get-type="gtk_list_box_row_get_type" glib:type-struct="ListBoxRowClass" gs:managed-name="ListBoxRow">
       <doc xml:space="preserve" filename="gtk/gtklistbox.c" line="112">The kind of widget that can be added to a `GtkListBox`.
 
@@ -62674,6 +62760,74 @@ use the [signal@Gtk.ListBox::row-activated] signal on the row’s parent
         <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
       </field>
     </record>
+    <callback name="ListBoxSortFunc" c:type="GtkListBoxSortFunc" gs:dll-name="gtk-4" gs:managed-name="ListBoxSortFunc">
+      <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="84">Compare two rows to determine which should be first.</doc>
+      <source-position filename="gtk/gtklistbox.h" line="95" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="92">&lt; 0 if @row1 should be before @row2, 0 if they are
+  equal and &gt; 0 otherwise</doc>
+        <type name="gint" c:type="int" />
+      </return-value>
+      <parameters>
+        <parameter name="row1" transfer-ownership="none" gs:managed-name="row1" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="86">the first row</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="row2" transfer-ownership="none" gs:managed-name="row2" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="87">the second row</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="2" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="88">user data</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="row1" transfer-ownership="none" gs:managed-name="row1" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="86">the first row</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="row2" transfer-ownership="none" gs:managed-name="row2" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="87">the second row</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
+    <callback name="ListBoxUpdateHeaderFunc" c:type="GtkListBoxUpdateHeaderFunc" gs:dll-name="gtk-4" gs:managed-name="ListBoxUpdateHeaderFunc">
+      <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="99">Whenever @row changes or which row is before @row changes this
+is called, which lets you update the header on @row.
+
+You may remove or set a new one via [method@Gtk.ListBoxRow.set_header]
+or just change the state of the current header widget.</doc>
+      <source-position filename="gtk/gtklistbox.h" line="111" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <type name="none" c:type="void" />
+      </return-value>
+      <parameters>
+        <parameter name="row" transfer-ownership="none" gs:managed-name="row" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="101">the row to update</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="before" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="before" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="102">the row before @row, or %NULL if it is first</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="2" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="103">user data</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="row" transfer-ownership="none" gs:managed-name="row" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="101">the row to update</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="before" transfer-ownership="none" nullable="1" allow-none="1" gs:managed-name="before" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtklistbox.h" line="102">the row before @row, or %NULL if it is first</doc>
+          <type name="ListBoxRow" c:type="GtkListBoxRow*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
     <class name="ListItem" c:symbol-prefix="list_item" c:type="GtkListItem" parent="GObject.Object" glib:type-name="GtkListItem" glib:get-type="gtk_list_item_get_type" glib:type-struct="ListItemClass" gs:managed-name="ListItem">
       <doc xml:space="preserve" filename="gtk/gtklistitem.c" line="27">Used by list widgets to represent items in a [iface@Gio.ListModel].
 
@@ -97890,7 +98044,7 @@ SVG is loaded.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_frame_clock" c:identifier="gtk_svg_set_frame_clock" version="4.22" gs:dll-name="gtk-4" gs:managed-name="SetFrameClock" gs:failed-to-generate="1">
+      <method name="set_frame_clock" c:identifier="gtk_svg_set_frame_clock" version="4.22" gs:dll-name="gtk-4" gs:managed-name="SetFrameClock">
         <doc xml:space="preserve" filename="gtk/gtksvg.c" line="26485">Sets a frame clock.
 
 Without a frame clock, GtkSvg will not advance animations.</doc>
@@ -112322,6 +112476,41 @@ drawing with the ::snapshot_layer vfunc.</doc>
         <gs:managed-parameters />
       </function>
     </enumeration>
+    <callback name="TickCallback" c:type="GtkTickCallback" gs:dll-name="gtk-4" gs:managed-name="TickCallback">
+      <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="67">Callback type for adding a function to update animations.
+
+See [method@Gtk.Widget.add_tick_callback].</doc>
+      <source-position filename="gtk/gtkwidget.h" line="80" />
+      <return-value transfer-ownership="none" gs:managed-name="ret" direction="in">
+        <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="77">`G_SOURCE_CONTINUE` if the tick callback should continue
+  to be called, `G_SOURCE_REMOVE` if it should be removed</doc>
+        <type name="gboolean" c:type="gboolean" />
+      </return-value>
+      <parameters>
+        <parameter name="widget" transfer-ownership="none" gs:managed-name="widget" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="69">the widget</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="frame_clock" transfer-ownership="none" gs:managed-name="frameClock" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="70">the frame clock for the widget</doc>
+          <type name="Gdk.FrameClock" c:type="GdkFrameClock*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="user_data" transfer-ownership="none" nullable="1" allow-none="1" closure="2" gs:managed-name="userData" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="71">user data passed to [method@Gtk.Widget.add_tick_callback].</doc>
+          <type name="gpointer" c:type="gpointer" gs:is-pointer="1" />
+        </parameter>
+      </parameters>
+      <gs:managed-parameters>
+        <parameter name="widget" transfer-ownership="none" gs:managed-name="widget" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="69">the widget</doc>
+          <type name="Widget" c:type="GtkWidget*" gs:is-pointer="1" />
+        </parameter>
+        <parameter name="frame_clock" transfer-ownership="none" gs:managed-name="frameClock" direction="in">
+          <doc xml:space="preserve" filename="gtk/gtkwidget.h" line="70">the frame clock for the widget</doc>
+          <type name="Gdk.FrameClock" c:type="GdkFrameClock*" gs:is-pointer="1" />
+        </parameter>
+      </gs:managed-parameters>
+    </callback>
     <class name="ToggleButton" c:symbol-prefix="toggle_button" c:type="GtkToggleButton" parent="Button" glib:type-name="GtkToggleButton" glib:get-type="gtk_toggle_button_get_type" glib:type-struct="ToggleButtonClass" gs:managed-name="ToggleButton">
       <doc xml:space="preserve" filename="gtk/gtktogglebutton.c" line="37">Shows a button which remains “pressed-in” when clicked.
 
@@ -127568,7 +127757,7 @@ to update its internal state at this point as well.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="add_tick_callback" c:identifier="gtk_widget_add_tick_callback" gs:dll-name="gtk-4" gs:managed-name="AddTickCallback" gs:failed-to-generate="1">
+      <method name="add_tick_callback" c:identifier="gtk_widget_add_tick_callback" gs:dll-name="gtk-4" gs:managed-name="AddTickCallback">
         <doc xml:space="preserve" filename="gtk/gtkwidget.c" line="3130">Queues an animation frame update and adds a callback to be called
 before each frame.
 
@@ -128887,7 +129076,7 @@ Seee [method@Gtk.Widget.set_font_options].</doc>
         </parameters>
         <gs:managed-parameters />
       </method>
-      <gs:managed-property name="get_frame_clock" gs:dll-name="gtk-4" gs:managed-name="FrameClock" gs:failed-to-generate="1">
+      <gs:managed-property name="get_frame_clock" gs:dll-name="gtk-4" gs:managed-name="FrameClock">
         <doc xml:space="preserve" filename="gtk/gtkwidget.c" line="3762">Obtains the frame clock for a widget.
 
 The frame clock is a global “ticker” that can be used to drive
@@ -128923,7 +129112,7 @@ Unrealized widgets do not have a frame clock.</doc>
         </parameters>
         <gs:managed-parameters />
       </gs:managed-property>
-      <method name="get_frame_clock" c:identifier="gtk_widget_get_frame_clock" gs:dll-name="gtk-4" gs:managed-name="GetFrameClock" gs:property-getter-for="FrameClock" gs:access-modifiers="private" gs:failed-to-generate="1">
+      <method name="get_frame_clock" c:identifier="gtk_widget_get_frame_clock" gs:dll-name="gtk-4" gs:managed-name="GetFrameClock" gs:property-getter-for="FrameClock" gs:access-modifiers="private">
         <doc xml:space="preserve" filename="gtk/gtkwidget.c" line="3762">Obtains the frame clock for a widget.
 
 The frame clock is a global “ticker” that can be used to drive

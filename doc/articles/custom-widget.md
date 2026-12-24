@@ -234,13 +234,14 @@ dialog. The window is collected when nothing references it any more.
 GTK keeps every window until it is destroyed, also one that was never shown.
 `Close()` does nothing for such a window: call `Destroy()`.
 
-**Don't keep containers in fields**: a box, a list, a view or another widget that
-has other widgets or objects with handlers. GTK keeps what is in a container, so a
-window with a box in a field, and in the box a button whose handler is a method
-of the window, is never collected. The same is true for a view with a model or a
-factory whose handlers use the window, a text view with such a handler of its
-buffer, and a widget with an event controller or a function (`SetDrawFunc()`)
-that uses the window; and if a handler uses a container that is a local variable.
+**Don't keep containers in fields**: a box, a list, a view or another widget
+that has other widgets or objects with handlers. GTK keeps what is in a
+container, so a window with a box in a field, and in the box a button whose
+handler is a method of the window, is never collected. The same is true for a
+view with a model or a factory whose handlers use the window, a text view with
+such a handler of its buffer, and a widget with an event controller or a
+function (`SetDrawFunc()`, `AddTickCallback()`, `SetSortFunc()` …) that uses
+the window; and if a handler uses a container that is a local variable.
 
 If you need one in a field, let go of it when the window is destroyed:
 

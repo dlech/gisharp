@@ -301,6 +301,50 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestAddTickCallback()
+        {
+            using var child = new Label("text");
+            using var window = new Window { Child = child };
+            Assert.That(child.FrameClock, Is.Null);
+            window.Present();
+            var times = new System.Collections.Generic.List<long>();
+            child.AddTickCallback(
+                (widget, clock) =>
+                {
+                    Assert.That(widget, Is.SameAs(child));
+                    Assert.That(clock, Is.SameAs(child.FrameClock));
+                    times.Add(clock.FrameTime);
+                    return times.Count < 3;
+                }
+            );
+            while (times.Count < 3)
+            {
+                MainContext.Default.Iteration(true);
+            }
+            Assert.That(times, Is.Ordered.Ascending);
+
+            var hasRun = false;
+            var id = child.AddTickCallback(
+                (_, _) =>
+                {
+                    hasRun = true;
+                    return true;
+                }
+            );
+            child.RemoveTickCallback(id);
+            var count = 0;
+            child.AddTickCallback((_, _) => ++count < 2);
+            while (count < 2)
+            {
+                MainContext.Default.Iteration(true);
+            }
+            Assert.That(hasRun, Is.False);
+            // (not again after they returned false)
+            Assert.That(times, Has.Count.EqualTo(3));
+            window.Destroy();
+        }
+
+        [Test]
         public void TestTryComputePoint()
         {
             using var child = new Label("text")

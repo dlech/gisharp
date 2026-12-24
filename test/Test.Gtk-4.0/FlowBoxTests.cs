@@ -28,6 +28,24 @@ namespace GISharp.Test.Gtk
         }
 
         [Test]
+        public void TestSortAndFilter()
+        {
+            var box = new FlowBox();
+            foreach (var text in new[] { "b", "c", "a" })
+            {
+                box.Append(new Label(text));
+            }
+            static string Text(FlowBoxChild child) => ((Label)child.Child!).Text;
+            box.SetSortFunc((x, y) => string.CompareOrdinal(Text(x), Text(y)));
+            Assert.That(Text(box.GetChildAtIndex(0)!), Is.EqualTo("a"));
+            box.SetFilterFunc(x => Text(x) != "a");
+            Assert.That(box.GetChildAtIndex(0)!.ChildVisible, Is.False);
+            Assert.That(box.GetChildAtIndex(1)!.ChildVisible, Is.True);
+            box.SetFilterFunc(null);
+            Assert.That(box.GetChildAtIndex(0)!.ChildVisible, Is.True);
+        }
+
+        [Test]
         public void TestNoSelectedChildren()
         {
             // (NULL in C)

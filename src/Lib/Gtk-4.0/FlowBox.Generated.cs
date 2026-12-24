@@ -1492,6 +1492,71 @@ namespace GISharp.Lib.Gtk
         }
 
         /// <summary>
+        /// By setting a filter function on the @box one can decide dynamically
+        /// which of the children to show.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// For instance, to implement a search function that only shows the
+        /// children matching the search terms.
+        /// </para>
+        /// <para>
+        /// The @filter_func will be called for each child after the call, and
+        /// it will continue to be called each time a child changes (via
+        /// [method@Gtk.FlowBoxChild.changed]) or when
+        /// [method@Gtk.FlowBox.invalidate_filter] is called.
+        /// </para>
+        /// <para>
+        /// Note that using a filter function is incompatible with using a model
+        /// (see [method@Gtk.FlowBox.bind_model]).
+        /// </para>
+        /// </remarks>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <param name="filterFunc">
+        /// callback
+        ///   that lets you filter which children to show
+        /// </param>
+        /// <param name="userData">
+        /// user data passed to @filter_func
+        /// </param>
+        /// <param name="destroy">
+        /// destroy notifier for @user_data
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_flow_box_set_filter_func(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box,
+        /* <type name="FlowBoxFilterFunc" type="GtkFlowBoxFilterFunc" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean> filterFunc,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
+        partial void CheckSetFilterFuncArgs(GISharp.Lib.Gtk.FlowBoxFilterFunc? filterFunc);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.SetFilterFunc(GISharp.Lib.Gtk.FlowBoxFilterFunc?)']/*" />
+        public void SetFilterFunc(GISharp.Lib.Gtk.FlowBoxFilterFunc? filterFunc)
+        {
+            CheckSetFilterFuncArgs(filterFunc);
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var filterFunc_ = filterFunc is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.Gtk.FlowBoxFilterFuncMarshal.Callback;
+            var filterFuncHandle = filterFunc is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((filterFunc, GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)filterFuncHandle;
+            var destroy_ = filterFunc is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            gtk_flow_box_set_filter_func(box_, filterFunc_, userData_, destroy_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
         /// Hooks up an adjustment to focus handling in @box.
         /// </summary>
         /// <remarks>
@@ -1701,6 +1766,67 @@ namespace GISharp.Lib.Gtk
             var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
             var mode_ = (GISharp.Lib.Gtk.SelectionMode)mode;
             gtk_flow_box_set_selection_mode(box_, mode_);
+            GISharp.Runtime.GMarshal.PopUnhandledException();
+            System.GC.KeepAlive(this);
+        }
+
+        /// <summary>
+        /// By setting a sort function on the @box, one can dynamically
+        /// reorder the children of the box, based on the contents of
+        /// the children.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// The @sort_func will be called for each child after the call,
+        /// and will continue to be called each time a child changes (via
+        /// [method@Gtk.FlowBoxChild.changed]) and when
+        /// [method@Gtk.FlowBox.invalidate_sort] is called.
+        /// </para>
+        /// <para>
+        /// Note that using a sort function is incompatible with using a model
+        /// (see [method@Gtk.FlowBox.bind_model]).
+        /// </para>
+        /// </remarks>
+        /// <param name="box">
+        /// a `GtkFlowBox`
+        /// </param>
+        /// <param name="sortFunc">
+        /// the sort function
+        /// </param>
+        /// <param name="userData">
+        /// user data passed to @sort_func
+        /// </param>
+        /// <param name="destroy">
+        /// destroy notifier for @user_data
+        /// </param>
+        [System.Runtime.InteropServices.DllImportAttribute("gtk-4", CallingConvention = System.Runtime.InteropServices.CallingConvention.Cdecl)]
+        /* <type name="none" type="void" /> */
+        /* transfer-ownership:none direction:in */
+        private static extern void gtk_flow_box_set_sort_func(
+        /* <type name="FlowBox" type="GtkFlowBox*" is-pointer="1" /> */
+        /* transfer-ownership:none direction:in */
+        GISharp.Lib.Gtk.FlowBox.UnmanagedStruct* box,
+        /* <type name="FlowBoxSortFunc" type="GtkFlowBoxSortFunc" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 scope:notified closure:1 destroy:2 direction:in */
+        delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, System.IntPtr, int> sortFunc,
+        /* <type name="gpointer" type="gpointer" is-pointer="1" /> */
+        /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
+        System.IntPtr userData,
+        /* <type name="GLib.DestroyNotify" type="GDestroyNotify" /> */
+        /* transfer-ownership:none scope:async direction:in */
+        delegate* unmanaged[Cdecl]<System.IntPtr, void> destroy);
+        partial void CheckSetSortFuncArgs(GISharp.Lib.Gtk.FlowBoxSortFunc? sortFunc);
+
+        /// <include file="FlowBox.xmldoc" path="declaration/member[@name='FlowBox.SetSortFunc(GISharp.Lib.Gtk.FlowBoxSortFunc?)']/*" />
+        public void SetSortFunc(GISharp.Lib.Gtk.FlowBoxSortFunc? sortFunc)
+        {
+            CheckSetSortFuncArgs(sortFunc);
+            var box_ = (GISharp.Lib.Gtk.FlowBox.UnmanagedStruct*)UnsafeHandle;
+            var sortFunc_ = sortFunc is null ? default : (delegate* unmanaged[Cdecl]<GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, GISharp.Lib.Gtk.FlowBoxChild.UnmanagedStruct*, System.IntPtr, int>)&GISharp.Lib.Gtk.FlowBoxSortFuncMarshal.Callback;
+            var sortFuncHandle = sortFunc is null ? default : System.Runtime.InteropServices.GCHandle.Alloc((sortFunc, GISharp.Runtime.CallbackScope.Notified));
+            var userData_ = (System.IntPtr)sortFuncHandle;
+            var destroy_ = sortFunc is null ? default : (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
+            gtk_flow_box_set_sort_func(box_, sortFunc_, userData_, destroy_);
             GISharp.Runtime.GMarshal.PopUnhandledException();
             System.GC.KeepAlive(this);
         }
