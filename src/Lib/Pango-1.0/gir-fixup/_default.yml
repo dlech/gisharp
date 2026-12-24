@@ -3,6 +3,7 @@
 # added here.
 - !generate
   names:
+    - EllipsizeMode
     - FontDescription
     - FontMask
     - Gravity
@@ -10,3 +11,4 @@
     - Style
     - Variant
     - Weight
+    - WrapMode
