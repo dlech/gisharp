@@ -183,6 +183,14 @@ namespace GISharp.Runtime
             this.length = length;
         }
 
+        /// <inheritdoc/>
+        protected override void Dispose(bool disposing)
+        {
+            // (the elements are plain values, so own nothing)
+            GMarshal.Free(handle);
+            base.Dispose(disposing);
+        }
+
         /// <summary>
         /// Gets a pinnable reference for passing to unmanged code.
         /// </summary>
@@ -210,7 +218,15 @@ namespace GISharp.Runtime
             /// Implements the <c>Current</c> property for the <c>foreach</c>
             /// enumerator pattern.
             /// </summary>
-            public ref T Current => ref *current;
+            public ref T Current
+            {
+                get
+                {
+                    // (throws if the array was disposed)
+                    _ = array.UnsafeHandle;
+                    return ref *current;
+                }
+            }
 
             /// <summary>
             /// Implements the <c>MoveNext</c> method for the <c>foreach</c>
@@ -218,9 +234,11 @@ namespace GISharp.Runtime
             /// </summary>
             public bool MoveNext()
             {
+                // (throws if the array was disposed)
+                var array_ = (T*)array.UnsafeHandle;
                 if (current == null)
                 {
-                    current = (T*)array.UnsafeHandle;
+                    current = array_;
                 }
                 else
                 {
