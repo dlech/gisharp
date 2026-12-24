@@ -7933,6 +7933,10 @@ public enum StyleContextPrintFlags : uint
     ShowStyle = 2
     ShowChange = 4
 
+public static class StyleProvider
+    public static void AddForDisplay(this IStyleProvider provider, Gdk.Display display, uint priority = 600)
+    public static void RemoveForDisplay(this IStyleProvider provider, Gdk.Display display)
+
 public static class StyleProviderPriority
     public const uint Application = 600
     public const uint Fallback = 1

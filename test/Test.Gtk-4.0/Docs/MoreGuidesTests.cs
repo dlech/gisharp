@@ -161,7 +161,7 @@ public class MoreGuidesTests
         }
         finally
         {
-            StyleContext.RemoveProviderForDisplay(display, provider);
+            provider.RemoveForDisplay(display);
         }
     }
 

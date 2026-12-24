@@ -73,11 +73,7 @@ namespace GISharp.Samples.WidgetFactory
 
             var provider = new CssProvider();
             provider.LoadFromResource($"{ResourcePrefix}/widget-factory.css");
-            StyleContext.AddProviderForDisplay(
-                GISharp.Lib.Gdk.Display.Default!,
-                provider,
-                600 // GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
-            );
+            provider.AddForDisplay(GISharp.Lib.Gdk.Display.Default!);
 
             using var builder = new Builder();
             builder.Scope = NewScope();

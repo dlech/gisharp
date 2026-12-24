@@ -24,7 +24,7 @@ public static class Styles
         provider.ParsingErrorSignal += (_, section, error) =>
             Console.Error.WriteLine($"{section}: {error.Message}");
         provider.LoadFromString(css);
-        StyleContext.AddProviderForDisplay(display, provider, StyleProviderPriority.Application);
+        provider.AddForDisplay(display, StyleProviderPriority.Application);
         return provider;
     }
 
