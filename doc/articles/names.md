@@ -40,7 +40,8 @@ classes. `GISharp.Lib.GIRepository`, `GISharp.Lib.GdkPixbuf` and
 | `WrapModeExtensions` | `GISharp.Lib.Gtk`, `GISharp.Lib.Pango` |
 
 A program that uses `GISharp.Lib.Adw` (libadwaita) too gets these names twice:
-`Application`, `ApplicationWindow`, `HeaderBar`, `Initialize`.
+`AlertDialog`, `Application`, `ApplicationWindow`, `Dialog`, `HeaderBar`,
+`Initialize`, `Spinner`, `Window`.
 Give the one of libadwaita the alias, e.g.
 `using HeaderBar = GISharp.Lib.Adw.HeaderBar;`.
 

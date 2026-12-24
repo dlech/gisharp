@@ -40,24 +40,26 @@ types with the runtime](registration.md).
 `IBuilderScope`, `IConstraintTarget`, `IEditable`, `INative`, `IOrientable`,
 `IPrintOperationPreview`, `IRoot`, `IScrollable`, `ISectionModel`,
 `ISelectionModel`, `IShortcutManager`, `IStyleProvider`, `ISymbolicPaintable`,
-`IconPaintable`, `KeyvalTrigger`, `ListItem`, `ListItemFactory`, `MediaFile`,
-`MediaStream`, `MultiSelection`, `MultiSorter`, `NamedAction`, `NoSelection`, `NotebookPage`,
-`PrintContext`, `PrintOperation`, `PropertyExpression`, `RecentInfo`,
-`RecentManager`, `ScrollInfo`, `Settings`, `Shortcut`, `ShortcutAction`,
-`ShortcutController`, `ShortcutTrigger`, `SignalListItemFactory`,
-`SingleSelection`, `SizeGroup`, `Snapshot`, `SortListModel`, `Sorter`,
-`StackPage`, `StringFilter`, `StringList`, `StringObject`, `Svg`,
-`TextBuffer`, `TextChildAnchor`, `TextMark`, `TextTag`, `TextTagTable`,
-`Tooltip`, `UriLauncher`, `WidgetPaintable`
+`IconPaintable`, `IconTheme`, `KeyvalTrigger`, `ListItem`, `ListItemFactory`,
+`MediaFile`, `MediaStream`, `MultiSelection`, `MultiSorter`, `NamedAction`,
+`NoSelection`, `NotebookPage`, `PrintContext`, `PrintOperation`,
+`PropertyExpression`, `RecentInfo`, `RecentManager`, `ScrollInfo`, `Settings`,
+`Shortcut`, `ShortcutAction`, `ShortcutController`, `ShortcutTrigger`,
+`SignalListItemFactory`, `SingleSelection`, `SizeGroup`, `Snapshot`,
+`SortListModel`, `Sorter`, `StackPage`, `StringFilter`, `StringList`,
+`StringObject`, `Svg`, `TextBuffer`, `TextChildAnchor`, `TextMark`, `TextTag`,
+`TextTagTable`, `Tooltip`, `UriLauncher`, `WidgetPaintable`
 
 ## libadwaita
 
 An experiment, in a package of its own (`GISharp.Lib.Adw.1`):
 
-`ActionRow`, `Application`, `ApplicationWindow`, `Bin`, `Clamp`, `EntryRow`,
-`HeaderBar`, `PreferencesGroup`, `PreferencesRow`, `StatusPage`,
-`StyleManager`, `Toast`, `ToastOverlay`, `Toggle`, `ToggleGroup`,
-`ToolbarView`, `WindowTitle`
+`ActionRow`, `AlertDialog`, `Application`, `ApplicationWindow`, `Banner`,
+`Bin`, `Breakpoint`, `BreakpointCondition`, `Clamp`, `ComboRow`, `Dialog`,
+`EntryRow`, `ExpanderRow`, `HeaderBar`, `PreferencesGroup`, `PreferencesRow`,
+`SpinRow`, `Spinner`, `StatusPage`, `StyleManager`, `SwitchRow`, `Toast`,
+`ToastOverlay`, `Toggle`, `ToggleGroup`, `ToolbarView`, `Window`,
+`WindowTitle`
 
 ## GDK
 
