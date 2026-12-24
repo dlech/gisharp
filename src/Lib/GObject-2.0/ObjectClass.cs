@@ -347,9 +347,21 @@ namespace GISharp.Lib.GObject
             var pending = GMarshal.BeginCallback();
             try
             {
-                SetManagedVirtualMethods((UnmanagedStruct*)class_);
+                var gClass = (UnmanagedStruct*)class_;
+                SetManagedVirtualMethods(gClass);
+                var dispose = (IntPtr)gClass->Dispose;
                 var init = (Action<IntPtr>)GCHandle.FromIntPtr(data).Target!;
                 init((IntPtr)class_);
+                if ((IntPtr)gClass->Dispose != dispose)
+                {
+                    // (this class overrides DoDispose())
+                    Unsafe.Write(
+                        &gClass->Dispose,
+                        (IntPtr)
+                            (delegate* unmanaged[Cdecl]<Object.UnmanagedStruct*, void>)
+                                &ManagedClassDispose
+                    );
+                }
             }
             catch (Exception ex)
             {
@@ -638,6 +650,39 @@ namespace GISharp.Lib.GObject
             new(
                 $"GLib can't {access} the property '{name}' of '{obj.GetType()}': the code that GISharp.Analyzers generates for its class doesn't {access} it (its accessor can't be used, as of a type that is obsolete as an error or experimental; or the class has its own TrySetGProperty() or TryGetGProperty() that doesn't)"
             );
+
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void ManagedClassDispose(Object.UnmanagedStruct* obj_)
+        {
+            var pending = GMarshal.BeginCallback();
+            try
+            {
+                // If the C# object was collected (which dropped the last
+                // reference), this makes a new one. Its reference would keep
+                // the object, until it is collected and all this starts again.
+                var isNew = Object.GetExistingInstance((IntPtr)obj_) is null;
+                var obj = Object.GetInstance<Object>((IntPtr)obj_, Transfer.None)!;
+                try
+                {
+                    obj.DoDispose();
+                }
+                finally
+                {
+                    if (isNew)
+                    {
+                        obj.DisposeNew();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
+        }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ManagedClassSetProperty(

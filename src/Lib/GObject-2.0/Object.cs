@@ -369,13 +369,34 @@ namespace GISharp.Lib.GObject
                 return;
             }
 
+            ReleaseObject(disposing);
+            // zero the handle first so that it is not freed again (by the
+            // finalizer) if this throws
+            base.Dispose(disposing);
+            GMarshal.PopUnhandledException(disposing);
+        }
+
+        /// <summary>
+        /// Disposes this without a call of an override of Dispose(bool): for a C#
+        /// object that was only made for a call of DoDispose().
+        /// </summary>
+        internal void DisposeNew()
+        {
+            ReleaseObject(true);
+            base.Dispose(true);
+            GC.SuppressFinalize(this);
+            GMarshal.PopUnhandledException();
+        }
+
+        // releases what this has of the unmanaged object
+        void ReleaseObject(bool disposing)
+        {
             if (handle == IntPtr.Zero)
             {
                 // Already disposed, or a constructor threw before this one ran
                 // (e.g. while evaluating the arguments of this(...)), so the
                 // finalizer runs without the field initializers having run:
                 // toggleLock is null and there is nothing to free.
-                base.Dispose(disposing);
                 return;
             }
 
@@ -436,10 +457,7 @@ namespace GISharp.Lib.GObject
                     );
                 }
             }
-            // zero the handle first so that it is not freed again (by the
-            // finalizer) if this throws
-            base.Dispose(disposing);
-            GMarshal.PopUnhandledException(disposing);
+            GC.KeepAlive(this);
         }
 
         [DllImport("glib-2.0")]

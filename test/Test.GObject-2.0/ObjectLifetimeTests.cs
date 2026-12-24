@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using GISharp.Lib.GObject;
+using GISharp.Runtime;
 using NUnit.Framework;
 using Closure = GISharp.Lib.GObject.Closure;
 using Object = GISharp.Lib.GObject.Object;
@@ -16,7 +17,7 @@ namespace GISharp.Test.GObject
     /// Regression tests for managed proxy lifetime bugs.
     /// </summary>
     [NonParallelizable]
-    public unsafe class ObjectLifetimeTests
+    public unsafe partial class ObjectLifetimeTests
     {
         /// <summary>
         /// Blocks the finalizer thread so that objects that have been
@@ -500,6 +501,78 @@ namespace GISharp.Test.GObject
 
         static bool ClosureIsFloating(IntPtr closure) =>
             (((uint)Marshal.ReadInt32(closure) >> 28) & 1) != 0;
+
+        [GType]
+        partial class DisposeOverride : Object
+        {
+            public static int Disposed;
+            public static int DisposedWithoutField;
+
+            object? field;
+
+            public void SetField() => field = new();
+
+            protected override void DoDispose()
+            {
+                Disposed++;
+                base.DoDispose();
+            }
+
+            protected override void Dispose(bool disposing)
+            {
+                if (field is null)
+                {
+                    DisposedWithoutField++;
+                }
+                base.Dispose(disposing);
+            }
+        }
+
+        [GType]
+        sealed partial class DisposeOverrideOfParent : DisposeOverride { }
+
+        [DllImport("gobject-2.0")]
+        static extern void g_object_weak_ref(
+            IntPtr obj,
+            delegate* unmanaged[Cdecl]<IntPtr, IntPtr, void> notify,
+            IntPtr data
+        );
+
+        static int freed;
+
+        // (called after dispose, if that left no other reference)
+        [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
+        static void OnFreed(IntPtr data, IntPtr obj) => freed++;
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void CreateDisposeOverride(bool ofParent, bool dispose)
+        {
+            var obj = ofParent ? new DisposeOverrideOfParent() : new DisposeOverride();
+            obj.SetField();
+            g_object_weak_ref(obj.UnsafeHandle, &OnFreed, IntPtr.Zero);
+            if (dispose)
+            {
+                obj.Dispose();
+            }
+            GC.KeepAlive(obj);
+        }
+
+        [Test]
+        public void TestDisposeOverrideIsFreed([Values] bool ofParent, [Values] bool dispose)
+        {
+            DisposeOverride.Disposed = 0;
+            DisposeOverride.DisposedWithoutField = 0;
+            freed = 0;
+            CreateDisposeOverride(ofParent, dispose);
+            for (var i = 0; i < 5; i++)
+            {
+                Collect();
+            }
+            Assert.That(DisposeOverride.Disposed, Is.EqualTo(1));
+            // (not for the C# object that DoDispose() was called for)
+            Assert.That(DisposeOverride.DisposedWithoutField, Is.Zero);
+            Assert.That(freed, Is.EqualTo(1));
+        }
 
         [Test]
         public void TestFloatingClosureTransferFull()

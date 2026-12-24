@@ -181,6 +181,12 @@ widget's `DoMeasure()` …) as in C#; GLib calls the override. Where the C
 documentation says that an implementation must chain up, call the base method
 (GI1107 reports one that doesn't).
 
+GLib calls `DoDispose()` when the last reference is dropped, usually after the C#
+object was collected. It is then called for a new C# object, whose fields don't
+have the values of the old one. It can be called more than once: for a window,
+also when it was destroyed. To release what is in C# fields, override
+`Dispose(bool)`.
+
 ## Diagnostics
 
 The analyzer's diagnostics (GI1xxx) say what is wrong and how to fix it. An error
