@@ -81,6 +81,44 @@ namespace GISharp.Test.Runtime
             );
         }
 
+        // what a callback leaves that doesn't catch the exception of a call
+        static UnhandledException NewNested(Exception ex)
+        {
+            GMarshal.PushUnhandledException(ex);
+            return Assert.Throws<UnhandledException>(ThrowNested)!;
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        static void ThrowNested() => GMarshal.PopUnhandledException();
+
+        [Test]
+        public void TestExceptionOfNestedCall()
+        {
+            // not wrapped again, with the stack trace of the nested call
+            var original = new InvalidOperationException("test");
+            var nested = NewNested(original);
+            GMarshal.PushUnhandledException(nested);
+            var ex = Assert.Throws<UnhandledException>(() => GMarshal.PopUnhandledException())!;
+            Assert.That(ex.InnerException, Is.SameAs(original));
+            Assert.That(ex.StackTrace, Does.Contain(nameof(ThrowNested)));
+        }
+
+        [Test]
+        public void TestMultipleExceptionsOfNestedCalls()
+        {
+            // the original ones, whether a callback or a call in it threw
+            var first = new InvalidOperationException("first");
+            var second = new InvalidOperationException("second");
+            var nested = NewNested(first);
+            GMarshal.PushUnhandledException(nested);
+            GMarshal.PushUnhandledException(second);
+            var ex = Assert.Throws<UnhandledException>(() => GMarshal.PopUnhandledException())!;
+            Assert.That(
+                ((AggregateException)ex.InnerException!).InnerExceptions,
+                Is.EqualTo(new[] { first, second })
+            );
+        }
+
         [Test]
         public void TestUnhandledExceptionInFinalizer()
         {

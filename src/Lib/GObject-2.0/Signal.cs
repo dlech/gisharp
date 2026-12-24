@@ -170,6 +170,7 @@ namespace GISharp.Lib.GObject
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ConnectDataDestroyNotify(IntPtr data_, Closure.UnmanagedStruct* closure_)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var dataHandle = GCHandle.FromIntPtr(data_);
@@ -185,6 +186,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 

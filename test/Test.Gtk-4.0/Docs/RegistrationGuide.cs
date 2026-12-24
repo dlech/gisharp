@@ -81,6 +81,7 @@ public static unsafe class NotifyHandlerCallback
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     static void ManagedNotifyHandler(IntPtr sender_, IntPtr pspec_, IntPtr userData_)
     {
+        var pending = GMarshal.BeginCallback();
         try
         {
             var sender = Opaque.GetInstance<Object>(sender_, Transfer.None);
@@ -91,6 +92,10 @@ public static unsafe class NotifyHandlerCallback
         catch (Exception ex)
         {
             GMarshal.PushUnhandledException(ex);
+        }
+        finally
+        {
+            GMarshal.EndCallback(pending);
         }
     }
 

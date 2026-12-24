@@ -715,6 +715,7 @@ namespace GISharp.Lib.GLib
         {
             int func_(IntPtr a_, IntPtr b_)
             {
+                var pending = GMarshal.BeginCallback();
                 try
                 {
                     var a = GetInstance<T>(a_, Transfer.None);
@@ -726,6 +727,10 @@ namespace GISharp.Lib.GLib
                 {
                     GMarshal.PushUnhandledException(ex);
                     return default;
+                }
+                finally
+                {
+                    GMarshal.EndCallback(pending);
                 }
             }
             InsertSorted(data?.UnsafeHandle ?? IntPtr.Zero, func_);
@@ -812,6 +817,7 @@ namespace GISharp.Lib.GLib
         {
             int compareFunc_(IntPtr a_, IntPtr b_)
             {
+                var pending = GMarshal.BeginCallback();
                 try
                 {
                     var a = GetInstance<T>(a_, Transfer.None);
@@ -823,6 +829,10 @@ namespace GISharp.Lib.GLib
                 {
                     GMarshal.PushUnhandledException(ex);
                     return default;
+                }
+                finally
+                {
+                    GMarshal.EndCallback(pending);
                 }
             }
             Sort(compareFunc_);
@@ -1038,6 +1048,7 @@ namespace GISharp.Lib.GLib
         {
             int func_(IntPtr a_, IntPtr b_)
             {
+                var pending = GMarshal.BeginCallback();
                 try
                 {
                     var a = GetInstance<T>(a_, Transfer.None);
@@ -1049,6 +1060,10 @@ namespace GISharp.Lib.GLib
                 {
                     GMarshal.PushUnhandledException(ex);
                     return default;
+                }
+                finally
+                {
+                    GMarshal.EndCallback(pending);
                 }
             }
             InsertSorted(CopyData(data), func_);
@@ -1157,6 +1172,7 @@ namespace GISharp.Lib.GLib
         {
             int compareFunc_(IntPtr a_, IntPtr b_)
             {
+                var pending = GMarshal.BeginCallback();
                 try
                 {
                     var a = GetInstance<T>(a_, Transfer.None);
@@ -1168,6 +1184,10 @@ namespace GISharp.Lib.GLib
                 {
                     GMarshal.PushUnhandledException(ex);
                     return default;
+                }
+                finally
+                {
+                    GMarshal.EndCallback(pending);
                 }
             }
             Sort(compareFunc_);

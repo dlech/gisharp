@@ -200,21 +200,4 @@ public class ApplicationGuideTests
         Assert.That(app.Run(), Is.Zero);
         Assert.That(fromQuit, Has.Message.EqualTo("from DoActivate"));
     }
-
-    [Test]
-    public void TestExceptionWrappedAgain()
-    {
-        // (as the guide says: thrown by a call in a callback, uncaught, it
-        // goes on, wrapped in another UnhandledException, here out of Run())
-        using var app = new FailingApplication { Flags = ApplicationFlags.NonUnique };
-        app.Hold();
-        Idle.Add(() =>
-        {
-            app.Quit();
-            return false;
-        });
-        var ex = Assert.Throws<UnhandledException>(() => app.Run());
-        Assert.That(ex!.InnerException, Is.TypeOf<UnhandledException>());
-        Assert.That(ex.InnerException!.InnerException, Has.Message.EqualTo("from DoActivate"));
-    }
 }

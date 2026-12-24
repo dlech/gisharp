@@ -260,7 +260,8 @@ namespace GISharp.CodeGen.Syntax
                     .WithBlock(Block(exceptionStatements))
             );
 
-            yield return tryStatement;
+            yield return beginCallback;
+            yield return tryStatement.WithEndCallback();
 
             if (callback.ReturnValue.Type.GirName != "none")
             {
@@ -277,12 +278,33 @@ namespace GISharp.CodeGen.Syntax
             return QualifiedName(@namespace, name);
         }
 
+        // the first statement of an unmanaged callback function: exceptions of
+        // earlier callbacks of the same call must not be thrown in this one
+        internal static readonly StatementSyntax beginCallback = ParseStatement(
+            "var pendingExceptions_ = GISharp.Runtime.GMarshal.BeginCallback();\n"
+        );
+
+        // adds what puts them back
+        internal static TryStatementSyntax WithEndCallback(this TryStatementSyntax statement) =>
+            statement.WithFinally(
+                FinallyClause(
+                    Block(
+                        ExpressionStatement(
+                            ParseExpression(
+                                "GISharp.Runtime.GMarshal.EndCallback(pendingExceptions_)"
+                            )
+                        )
+                    )
+                )
+            );
+
         /// <summary>
         /// Gets the statements for implementing an unmanaged callback function
         /// </summary>
         static IEnumerable<StatementSyntax> GetCallbackStatements(this Callback callback)
         {
             var catchType = ParseTypeName("System.Exception");
+            yield return beginCallback;
             yield return TryStatement()
                 .WithBlock(callback.GetCallbackTryBlock())
                 .AddCatches(
@@ -297,7 +319,8 @@ namespace GISharp.CodeGen.Syntax
                                 )
                             )
                         )
-                );
+                )
+                .WithEndCallback();
 
             if (callback.ReturnValue.Type.GirName != "none")
             {
@@ -316,13 +339,15 @@ namespace GISharp.CodeGen.Syntax
             var catchStatement = ExpressionStatement(
                 ParseExpression("GISharp.Runtime.GMarshal.PushUnhandledException(ex)")
             );
+            yield return beginCallback;
             yield return TryStatement()
                 .WithBlock(callback.GetOldCallbackTryBlock())
                 .AddCatches(
                     CatchClause()
                         .WithDeclaration(CatchDeclaration(catchType, ParseToken("ex")))
                         .WithBlock(Block(catchStatement))
-                );
+                )
+                .WithEndCallback();
 
             if (callback.ReturnValue.Type.GirName != "none")
             {

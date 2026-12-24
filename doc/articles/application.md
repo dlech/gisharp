@@ -144,8 +144,7 @@ exception. That call is often not where the exception happened:
   `DoActivate()` comes out of `Run()` once the application stops.
 - Otherwise it is whichever binding call comes next on the thread, e.g.
   `Quit()` in a later callback. If that callback doesn't catch it, the
-  exception goes on to the next one, wrapped in another
-  `UnhandledException`.
+  exception goes on to the next one.
 - An exception after an `await` in an async method that the main loop
   resumes (an `async void` handler, for example) is kept the same way. If
   no binding call comes before, it comes out of `Run()` when the

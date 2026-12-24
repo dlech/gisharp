@@ -536,6 +536,7 @@ namespace GISharp.Lib.GObject
             Runtime.Boolean isLastRef_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 Object? obj = null;
@@ -555,6 +556,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 
@@ -732,6 +737,7 @@ namespace GISharp.Lib.GObject
             IntPtr userData_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var obj = GetInstance((IntPtr)gobject_, Transfer.None)!;
@@ -744,6 +750,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 
@@ -1813,6 +1823,7 @@ namespace GISharp.Lib.GObject
             IntPtr userData_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var userData = (BindDataUserData)((GCHandle)userData_).Target!;
@@ -1824,6 +1835,10 @@ namespace GISharp.Lib.GObject
                 GMarshal.PushUnhandledException(ex);
                 return default;
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -1834,6 +1849,7 @@ namespace GISharp.Lib.GObject
             IntPtr userData_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var userData = (BindDataUserData)((GCHandle)userData_).Target!;
@@ -1845,6 +1861,10 @@ namespace GISharp.Lib.GObject
                 GMarshal.PushUnhandledException(ex);
                 return default;
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -1855,6 +1875,7 @@ namespace GISharp.Lib.GObject
             IntPtr userData_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 ref var toValue = ref Unsafe.AsRef<Value>(toValue_);
@@ -1870,6 +1891,10 @@ namespace GISharp.Lib.GObject
                 GMarshal.PushUnhandledException(ex);
                 return default;
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -1880,6 +1905,7 @@ namespace GISharp.Lib.GObject
             IntPtr userData_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 ref var toValue = ref Unsafe.AsRef<Value>(toValue_);
@@ -1895,11 +1921,16 @@ namespace GISharp.Lib.GObject
                 GMarshal.PushUnhandledException(ex);
                 return default;
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static void BindPropertyNotify(IntPtr userData_)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var gcHandle = (GCHandle)userData_;
@@ -1911,6 +1942,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 

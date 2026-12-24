@@ -325,6 +325,7 @@ namespace GISharp.Lib.GObject
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ManagedInterfaceInit(TypeInterface.UnmanagedStruct* iface, IntPtr data)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var init = (Action<IntPtr>)GCHandle.FromIntPtr(data).Target!;
@@ -334,11 +335,16 @@ namespace GISharp.Lib.GObject
             {
                 GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void ManagedClassInit(TypeClass.UnmanagedStruct* class_, IntPtr data)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 SetManagedVirtualMethods((UnmanagedStruct*)class_);
@@ -348,6 +354,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 
@@ -554,6 +564,7 @@ namespace GISharp.Lib.GObject
             Object.UnmanagedStruct* handle_ = null;
             // (a floating reference stays floating, see Object.BeginNew())
             var outer = Object.BeginNew(type_);
+            var pending = GMarshal.BeginCallback();
             try
             {
                 // find the first unmanaged type ancestor (indicated by not having
@@ -612,6 +623,7 @@ namespace GISharp.Lib.GObject
             }
             finally
             {
+                GMarshal.EndCallback(pending);
                 Object.EndNew(outer);
             }
         }
@@ -635,6 +647,7 @@ namespace GISharp.Lib.GObject
             ParamSpec.UnmanagedStruct* pspec_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var obj = Object.GetInstance((IntPtr)obj_, Transfer.None)!;
@@ -652,6 +665,10 @@ namespace GISharp.Lib.GObject
             {
                 GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -662,6 +679,7 @@ namespace GISharp.Lib.GObject
             ParamSpec.UnmanagedStruct* pspec_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var obj = Object.GetInstance((IntPtr)obj_, Transfer.None)!;
@@ -678,6 +696,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
     }

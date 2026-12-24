@@ -40,6 +40,7 @@ namespace GISharp.Lib.GLib
                 {
                     return translation;
                 }
+                var pending = GMarshal.BeginCallback();
                 try
                 {
                     // (in the try too: e.g. a lone surrogate can't be converted)
@@ -53,6 +54,10 @@ namespace GISharp.Lib.GLib
 #pragma warning restore CA1031
                 {
                     GMarshal.PushUnhandledException(ex);
+                }
+                finally
+                {
+                    GMarshal.EndCallback(pending);
                 }
                 return untranslated.GetOrAdd(str, x => new Utf8(x));
             };

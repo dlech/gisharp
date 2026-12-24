@@ -197,6 +197,7 @@ namespace GISharp.Lib.GObject
             IntPtr marshalData
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var nParamValues = (int)nParamValues_;
@@ -244,6 +245,10 @@ namespace GISharp.Lib.GObject
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 

@@ -1250,6 +1250,7 @@ namespace GISharp.CodeGen.Syntax
 
             // outside of the try block, so that the catch block can complete
             // the task
+            yield return CallbackExtensions.beginCallback;
             var gcHandleExpression = $"var userData = ({typeof(GCHandle)})userData_";
             yield return ExpressionStatement(ParseExpression(gcHandleExpression));
 
@@ -1389,7 +1390,7 @@ namespace GISharp.CodeGen.Syntax
                     )
             );
 
-            yield return tryStatement;
+            yield return tryStatement.WithEndCallback();
         }
 
         /// <summary>
@@ -1436,13 +1437,15 @@ namespace GISharp.CodeGen.Syntax
             var catchStatement = ExpressionStatement(
                 ParseExpression("GISharp.Runtime.GMarshal.PushUnhandledException(ex)")
             );
+            yield return CallbackExtensions.beginCallback;
             yield return TryStatement()
                 .WithBlock(callable.GetCallbackTryBlock())
                 .AddCatches(
                     CatchClause()
                         .WithDeclaration(CatchDeclaration(catchType, ParseToken("ex")))
                         .WithBlock(Block(catchStatement))
-                );
+                )
+                .WithEndCallback();
 
             if (callable.ReturnValue.Type.GirName != "none")
             {

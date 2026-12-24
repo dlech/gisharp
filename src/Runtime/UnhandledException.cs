@@ -2,6 +2,7 @@
 // Copyright (c) 2021 David Lechner <david@lechnology.com>
 
 using System;
+using System.Collections.Generic;
 
 namespace GISharp.Runtime
 {
@@ -18,5 +19,22 @@ namespace GISharp.Runtime
         /// </param>
         public UnhandledException(Exception ex)
             : base("Unhandled exception", ex) { }
+
+        /// <summary>
+        /// Combines the exceptions of several callbacks into an
+        /// <see cref="AggregateException"/> of the original ones, also of
+        /// those that a call in a callback threw.
+        /// </summary>
+        /// <returns>
+        /// it, or the exception itself if there is only one
+        /// </returns>
+        internal static Exception Combine(List<Exception> exceptions) =>
+            exceptions.Count == 1
+                ? exceptions[0]
+                : new AggregateException(
+                    exceptions.ConvertAll(x =>
+                        x is UnhandledException { InnerException: { } inner } ? inner : x
+                    )
+                );
     }
 }

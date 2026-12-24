@@ -73,6 +73,7 @@ namespace GISharp.Lib.GLib
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static Runtime.Boolean FindPredicate(IntPtr key_, IntPtr value_, IntPtr userData_)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var userData = (FindUserData)GCHandle.FromIntPtr(userData_).Target!;
@@ -85,6 +86,10 @@ namespace GISharp.Lib.GLib
             {
                 GMarshal.PushUnhandledException(ex);
                 return default;
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 
@@ -107,6 +112,7 @@ namespace GISharp.Lib.GLib
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         private static void ForeachFunc(IntPtr key_, IntPtr value_, IntPtr userData_)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var userData = (ForeachUserData)GCHandle.FromIntPtr(userData_).Target!;
@@ -117,6 +123,10 @@ namespace GISharp.Lib.GLib
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 
@@ -148,6 +158,7 @@ namespace GISharp.Lib.GLib
             IntPtr userData_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var userData = (ForeachRemoveUserData)GCHandle.FromIntPtr(userData_).Target!;
@@ -160,6 +171,10 @@ namespace GISharp.Lib.GLib
             {
                 GMarshal.PushUnhandledException(ex);
                 return default;
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 

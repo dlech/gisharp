@@ -8,8 +8,10 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 
 namespace GISharp.Runtime
 {
@@ -334,6 +336,27 @@ namespace GISharp.Runtime
         [ThreadStatic]
         private static List<Exception>? unhandledExceptions;
 
+        // The number of threads that have such exceptions, so that callbacks
+        // don't have to look at the thread's own (which costs more than the
+        // rest of a small callback) in the usual case of none. A thread that
+        // ends with some stays counted, which only costs that speed. In a
+        // class without initializers, which would be checked for at each
+        // access.
+        private static class Pending
+        {
+            public static int Threads;
+        }
+
+        private static void SetUnhandledExceptions(List<Exception>? exceptions)
+        {
+            var hadAny = unhandledExceptions is not null;
+            unhandledExceptions = exceptions;
+            if (hadAny != exceptions is not null)
+            {
+                Interlocked.Add(ref Pending.Threads, hadAny ? -1 : 1);
+            }
+        }
+
         private const int maxUnhandledExceptions = 100;
 
         /// <summary>
@@ -345,7 +368,10 @@ namespace GISharp.Runtime
         /// </param>
         public static void PushUnhandledException(Exception ex)
         {
-            var list = unhandledExceptions ??= [];
+            if (unhandledExceptions is not { } list)
+            {
+                SetUnhandledExceptions(list = []);
+            }
             if (list.Count < maxUnhandledExceptions)
             {
                 list.Add(ex);
@@ -357,13 +383,57 @@ namespace GISharp.Runtime
         }
 
         /// <summary>
+        /// For the marshaller of a callback: sets the pending exceptions of
+        /// this thread aside, those of earlier callbacks of the same
+        /// unmanaged call, so that no member that the callback uses throws
+        /// them. To be passed to <see cref="EndCallback"/>.
+        /// </summary>
+        /// <returns>
+        /// the exceptions, or <c>null</c> for none
+        /// </returns>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static object? BeginCallback() =>
+            // (this thread always sees its own changes of the number)
+            Pending.Threads == 0
+                ? null
+                : SwapUnhandledExceptions(null);
+
+        /// <summary>
+        /// For the marshaller of a callback, in a finally block: puts the
+        /// exceptions back that <see cref="BeginCallback"/> set aside, before
+        /// those of the callback itself.
+        /// </summary>
+        /// <param name="pending">
+        /// what <see cref="BeginCallback"/> returned
+        /// </param>
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static void EndCallback(object? pending)
+        {
+            if (pending is not null)
+            {
+                RestoreUnhandledExceptions((List<Exception>)pending);
+            }
+        }
+
+        private static void RestoreUnhandledExceptions(List<Exception> pending)
+        {
+            var own = SwapUnhandledExceptions(pending);
+            foreach (var ex in own ?? [])
+            {
+                PushUnhandledException(ex);
+            }
+        }
+
+        /// <summary>
         /// Replaces the pending exceptions of this thread (e.g. to set them
         /// aside while running something else) and returns the old ones.
         /// </summary>
         internal static List<Exception>? SwapUnhandledExceptions(List<Exception>? exceptions)
         {
             var old = unhandledExceptions;
-            unhandledExceptions = exceptions;
+            SetUnhandledExceptions(exceptions);
             return old;
         }
 
@@ -378,8 +448,8 @@ namespace GISharp.Runtime
             {
                 return null;
             }
-            unhandledExceptions = null;
-            return list.Count == 1 ? list[0] : new AggregateException(list);
+            SetUnhandledExceptions(null);
+            return UnhandledException.Combine(list);
         }
 
         /// <summary>
@@ -390,6 +460,13 @@ namespace GISharp.Runtime
         {
             if (TakeUnhandledException() is Exception ex)
             {
+                if (ex is UnhandledException)
+                {
+                    // (thrown by a call in the callback, which didn't catch
+                    // it: not wrapped again, so that the inner exception is
+                    // the original one; keeps the stack trace)
+                    ExceptionDispatchInfo.Throw(ex);
+                }
                 throw new UnhandledException(ex);
             }
         }

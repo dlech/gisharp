@@ -232,6 +232,7 @@ namespace GISharp.Lib.GLib
             var unmanagedCompareFunc = new UnmanagedCompareFunc(
                 (a, b) =>
                 {
+                    var pending = GMarshal.BeginCallback();
                     try
                     {
                         var x = Marshal.ReadByte(a);
@@ -243,6 +244,10 @@ namespace GISharp.Lib.GLib
                     {
                         GMarshal.PushUnhandledException(ex);
                         return default;
+                    }
+                    finally
+                    {
+                        GMarshal.EndCallback(pending);
                     }
                 }
             );

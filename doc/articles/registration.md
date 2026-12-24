@@ -141,6 +141,7 @@ public static unsafe class NotifyHandlerCallback
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     static void ManagedNotifyHandler(IntPtr sender_, IntPtr pspec_, IntPtr userData_)
     {
+        var pending = GMarshal.BeginCallback();
         try
         {
             var sender = Opaque.GetInstance<Object>(sender_, Transfer.None);
@@ -151,6 +152,10 @@ public static unsafe class NotifyHandlerCallback
         catch (Exception ex)
         {
             GMarshal.PushUnhandledException(ex);
+        }
+        finally
+        {
+            GMarshal.EndCallback(pending);
         }
     }
 
@@ -172,5 +177,7 @@ Signal.Connect<NotifyHandler>(label, "notify::label", (sender, pspec) =>
 The callback catches every exception and passes it on with
 `GMarshal.PushUnhandledException()` (see [Exceptions in overrides and
 signal handlers](application.md#exceptions-in-overrides-and-signal-handlers)).
+`BeginCallback()` and `EndCallback()` keep an exception that an earlier
+callback left from being thrown by a member that this one uses.
 Without the registration, `Signal.Connect<T>()` fails with an error that
 gives the call.

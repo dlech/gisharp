@@ -38,6 +38,7 @@ namespace GISharp.Lib.GLib
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void FreeMemoryHandle(IntPtr userData_)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var gcHandle = GCHandle.FromIntPtr(userData_);
@@ -48,6 +49,10 @@ namespace GISharp.Lib.GLib
             catch (Exception ex)
             {
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
         }
 

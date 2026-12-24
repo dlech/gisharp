@@ -478,6 +478,7 @@ namespace GISharp.Lib.GLib
             var wrappedCallback = new UnmanagedOptionArgFunc(
                 (optionName_, value_, data_, error_) =>
                 {
+                    var pending = GMarshal.BeginCallback();
                     try
                     {
                         var optionName = new UnownedUtf8(optionName_);
@@ -492,6 +493,10 @@ namespace GISharp.Lib.GLib
                     catch (Exception ex)
                     {
                         GMarshal.PushUnhandledException(ex);
+                    }
+                    finally
+                    {
+                        GMarshal.EndCallback(pending);
                     }
 
                     return default;
@@ -518,6 +523,7 @@ namespace GISharp.Lib.GLib
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
         static void DestroyUserData(IntPtr data_)
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var gcHandle = (GCHandle)data_;
@@ -537,6 +543,10 @@ namespace GISharp.Lib.GLib
             {
                 GMarshal.PushUnhandledException(ex);
             }
+            finally
+            {
+                GMarshal.EndCallback(pending);
+            }
         }
 
         [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
@@ -547,6 +557,7 @@ namespace GISharp.Lib.GLib
             Error.UnmanagedStruct** error_
         )
         {
+            var pending = GMarshal.BeginCallback();
             try
             {
                 var userData = (UserData)GCHandle.FromIntPtr(data_).Target!;
@@ -564,6 +575,10 @@ namespace GISharp.Lib.GLib
             {
                 // FIXME: marshal Exception to Error
                 GMarshal.PushUnhandledException(ex);
+            }
+            finally
+            {
+                GMarshal.EndCallback(pending);
             }
             return default;
         }
