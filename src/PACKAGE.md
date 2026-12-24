@@ -10,6 +10,8 @@ come with it.
 
 The bindings cover a part of GTK and Gio, which grows. The article "What is
 bound" (`doc/articles/bound-types.md` in the source) lists the types.
+`API.txt` in each package lists its public API as C# signatures, e.g.
+`~/.nuget/packages/gisharp.lib.gtk.4.0/<version>/API.txt`.
 
 | Package | Library |
 |---|---|

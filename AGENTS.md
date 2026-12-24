@@ -17,6 +17,8 @@
   one test: `dotnet test test/Test.GObject-2.0 --filter Name=TestReferences`
 - Regenerate all bindings: `./update-generated.sh` (handles the dependency order; projects given as arguments run in the given order); one
   library: `./update-generated.sh GLib-2.0`
+- After a change of the public API: `dotnet run --project tools/ApiList doc/api` writes
+  the lists of signatures (`doc/api/*.txt`), which a test of `test/Test.CodeGen` compares.
 - NativeAOT check: `test/aot-smoke.sh [--cc gcc] [--allow-warnings] [--time]` publishes
   `test/AotSmoke` (not in the solution) with NativeAOT and runs its self-test; it fails on
   any IL2xxx/IL3xxx warning (`--allow-warnings` only prints them) and, with `--time`,

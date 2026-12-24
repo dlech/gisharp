@@ -57,6 +57,13 @@
       PackagePath="/"
       Visible="false"
     />
+    <!-- (the signatures of the public API, for those who don't have an IDE) -->
+    <None
+      Include="$(MSBuildThisFileDirectory)../doc/api/$(AssemblyName).txt"
+      Pack="true"
+      PackagePath="/API.txt"
+      Visible="false"
+    />
     <!-- (both licenses ask for their text in all copies) -->
     <None
       Include="$(MSBuildThisFileDirectory)../LICENSE.txt;$(MSBuildThisFileDirectory)../LGPL-2.1.txt;$(MSBuildThisFileDirectory)../NOTICE.md"

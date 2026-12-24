@@ -6,7 +6,10 @@ defining GObject classes in C#. A program that uses it can be published
 ahead of time (`PublishAot`).
 
 The bindings cover a part of GTK and Gio: [What is bound](bound-types.md) lists
-the types.
+the types. The signatures of the public members are in plain text files, one
+of each library, to search in: `doc/api/*.txt` in the source, and `API.txt` in
+each NuGet package
+(`~/.nuget/packages/gisharp.lib.gtk.4.0/<version>/API.txt`).
 
 Start here:
 
