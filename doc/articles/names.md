@@ -39,6 +39,11 @@ classes. `GISharp.Lib.GIRepository`, `GISharp.Lib.GdkPixbuf` and
 | `WrapMode` | `GISharp.Lib.Gtk`, `GISharp.Lib.Pango` |
 | `WrapModeExtensions` | `GISharp.Lib.Gtk`, `GISharp.Lib.Pango` |
 
+A program that uses `GISharp.Lib.Adw` (libadwaita) too gets these names twice:
+`Application`, `ApplicationWindow`, `HeaderBar`, `Initialize`.
+Give the one of libadwaita the alias, e.g.
+`using HeaderBar = GISharp.Lib.Adw.HeaderBar;`.
+
 Many of them are in `GISharp.Lib.GLib`, which a program needs few types of. So
 in practice, leave out `using GISharp.Lib.GLib;`, and give each type of it that
 you use an alias:

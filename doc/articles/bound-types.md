@@ -1,8 +1,8 @@
 # What is bound
 
-The bindings cover a part of GTK and of the libraries below it, which grows.
-These are the classes and interfaces of GTK, GDK, Gio, Pango and cairo that you
-can use, without the deprecated ones. Their enumerations, callbacks and plain
+The bindings cover a part of GTK and of the libraries below it, which grows,
+and a few classes of libadwaita. These are the classes and interfaces of GTK,
+libadwaita, GDK, Gio, Pango and cairo that you can use, without the deprecated ones. Their enumerations, callbacks and plain
 structs (e.g. `TextIter` and `Gdk.Rectangle`) are bound with them, but not
 listed, nor are the types of GLib, GObject and GdkPixbuf. A member that needs
 a type that isn't bound is left out, e.g. `Label.Attributes`, which is a
@@ -49,6 +49,15 @@ types with the runtime](registration.md).
 `StackPage`, `StringFilter`, `StringList`, `StringObject`, `Svg`,
 `TextBuffer`, `TextChildAnchor`, `TextMark`, `TextTag`, `TextTagTable`,
 `Tooltip`, `UriLauncher`, `WidgetPaintable`
+
+## libadwaita
+
+An experiment, in a package of its own (`GISharp.Lib.Adw.1`):
+
+`ActionRow`, `Application`, `ApplicationWindow`, `Bin`, `Clamp`, `EntryRow`,
+`HeaderBar`, `PreferencesGroup`, `PreferencesRow`, `StatusPage`,
+`StyleManager`, `Toast`, `ToastOverlay`, `Toggle`, `ToggleGroup`,
+`ToolbarView`, `WindowTitle`
 
 ## GDK
 

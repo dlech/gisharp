@@ -16,6 +16,7 @@ bound" (`doc/articles/bound-types.md` in the source) lists the types.
 | Package | Library |
 |---|---|
 | `GISharp.Lib.Gtk.4.0` | GTK 4 |
+| `GISharp.Lib.Adw.1` | libadwaita: only a few widgets, an experiment |
 | `GISharp.Lib.Gdk.4.0` | GDK 4 |
 | `GISharp.Lib.GdkPixbuf.2.0` | GdkPixbuf |
 | `GISharp.Lib.Pango.1.0` | Pango: only descriptions of fonts |
@@ -44,7 +45,8 @@ Linux distribution, on every machine that runs the program:
 | Alpine | `sudo apk add gtk4.0` |
 
 `GISharp.Lib.GIRepository.2.0` needs `libgirepository-1.0.so.1` as well
-(`libgirepository-1.0-1` on Debian and Ubuntu).
+(`libgirepository-1.0-1` on Debian and Ubuntu), and `GISharp.Lib.Adw.1` needs
+`libadwaita-1.so.0`, of libadwaita 1.9 (`libadwaita-1-0` there).
 
 The bindings are generated from GTK 4.22 and GLib 2.88, and tested on Linux
 with those. With an older version, a member that it doesn't have fails when it
