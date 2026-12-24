@@ -653,5 +653,27 @@ namespace GISharp.Test.GLib
             // the finalizer would free it again
             Assert.That(() => v.UnsafeHandle, Throws.TypeOf<ObjectDisposedException>());
         }
+
+        [Test]
+        public void TestBytestringArrayOfDisposedStrv()
+        {
+            var strv = new Strv<ByteString>(new[] { new byte[] { 1 }, new byte[] { 2 } });
+            UnownedZeroTerminatedCPtrArray<ByteString> array = strv;
+            using (var variant = new Variant(array))
+            {
+                Assert.That(variant.Type, Is.EqualTo(VariantType.ByteStringArray));
+            }
+            strv.Dispose();
+            var isThrown = false;
+            try
+            {
+                new Variant(array).Dispose();
+            }
+            catch (ObjectDisposedException)
+            {
+                isThrown = true;
+            }
+            Assert.That(isThrown, Is.True);
+        }
     }
 }

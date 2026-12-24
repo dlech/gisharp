@@ -636,11 +636,13 @@ namespace GISharp.Lib.GLib
 
         static UnmanagedStruct* NewBytestringArray(UnownedZeroTerminatedCPtrArray<ByteString> value)
         {
-            var strv_ = (byte**)value.UnsafeHandle;
-            var ret_ = g_variant_new_bytestring_array(strv_, -1);
-            GMarshal.PopUnhandledException();
-            GC.KeepAlive(value.Owner);
-            return ret_;
+            fixed (IntPtr* strv_ = value)
+            {
+                var ret_ = g_variant_new_bytestring_array((byte**)strv_, -1);
+                GMarshal.PopUnhandledException();
+                GC.KeepAlive(value.Owner);
+                return ret_;
+            }
         }
 
         /// <summary>
