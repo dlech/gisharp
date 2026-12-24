@@ -147,9 +147,8 @@ public class DialogTests
         Assert.Throws<ObjectDisposedException>(() => narrow.ToString());
         using var parsed = BreakpointCondition.Parse("max-width: 400px")!;
         Assert.That(parsed.ToString(), Is.EqualTo("max-width: 400px"));
-        GISharp.Test.Setup.ExpectLog(
-            "Unable to parse",
-            () => Assert.That(BreakpointCondition.Parse("wide"), Is.Null)
+        GISharp.Test.Setup.ExpectLog("Unable to parse", () =>
+            Assert.That(BreakpointCondition.Parse("wide"), Is.Null)
         );
     }
 
