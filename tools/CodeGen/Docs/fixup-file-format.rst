@@ -205,6 +205,16 @@ Attributes
     Values
         ``1`` (true), ``0`` (false)
 
+``gs:unusable``
+    Description
+        On a ``property`` that is added (``!add-element``) to a class which
+        inherits it but where setting it is an error (e.g. ``child`` of
+        ``AdwWindow``, which ends the program). The property hides the inherited
+        one, also in the ``ConstructProperties``, and code that uses it doesn't
+        compile.
+    Values
+        The text of the compiler error, e.g. ``Use Content.``
+
 ``gs:special-func``
     Description
         Indicates that a method performs a special function. These attributes

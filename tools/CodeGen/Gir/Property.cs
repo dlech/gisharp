@@ -43,6 +43,12 @@ namespace GISharp.CodeGen.Gir
         public bool IsMerged => Element.Attribute(gs + "merged").AsBool(false);
 
         /// <summary>
+        /// Gets the text of the error for code that uses the property, which a
+        /// class inherits but can't have, or <c>null</c> (<c>gs:unusable</c>).
+        /// </summary>
+        public string UnusableMessage => Element.Attribute(gs + "unusable")?.Value;
+
+        /// <summary>
         /// Gets the ownership transfer of the property
         /// </summary>
         public Transfer Ownership { get; }

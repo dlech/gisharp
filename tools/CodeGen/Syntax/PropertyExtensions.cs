@@ -28,8 +28,15 @@ namespace GISharp.CodeGen.Syntax
                 type = NullableType(type);
             }
 
+            var modifiers = property.GetCommonAccessModifiers();
+            if (property.UnusableMessage is not null)
+            {
+                // (it hides the one of an ancestor)
+                modifiers = modifiers.Add(Token(NewKeyword));
+            }
+
             var syntax = PropertyDeclaration(type, property.ManagedName)
-                .WithModifiers(property.GetCommonAccessModifiers())
+                .WithModifiers(modifiers)
                 .WithAttributeLists(property.GetAttributeLists())
                 .AddAttributeLists(property.GetGPropertyAttributeList())
                 .WithLeadingTrivia(property.Doc.GetDocCommentTrivia())

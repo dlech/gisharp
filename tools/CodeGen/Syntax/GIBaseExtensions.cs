@@ -61,6 +61,36 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
+            // a property that its class can't have is an error to use
+
+            if (member is Property { UnusableMessage: { } message })
+            {
+                list = list.Add(
+                    AttributeList()
+                        .AddAttributes(
+                            Attribute(ParseName(typeof(ObsoleteAttribute).FullName))
+                                .AddArgumentListArguments(
+                                    AttributeArgument(
+                                        LiteralExpression(StringLiteralExpression, Literal(message))
+                                    ),
+                                    AttributeArgument(LiteralExpression(TrueLiteralExpression))
+                                ),
+                            Attribute(
+                                    ParseName(
+                                        typeof(System.ComponentModel.EditorBrowsableAttribute).FullName!
+                                    )
+                                )
+                                .AddArgumentListArguments(
+                                    AttributeArgument(
+                                        ParseExpression(
+                                            $"{typeof(System.ComponentModel.EditorBrowsableState)}.{nameof(System.ComponentModel.EditorBrowsableState.Never)}"
+                                        )
+                                    )
+                                )
+                        )
+                );
+            }
+
             // If there is a "version" GIR annotation, convert it to a GISharp SinceAttribute
 
             if (member.Version is not null)

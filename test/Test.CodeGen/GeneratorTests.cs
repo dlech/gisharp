@@ -1076,6 +1076,37 @@ namespace GISharp.Test.CodeGen
         }
 
         [Test]
+        public void TestUnusableProperty()
+        {
+            XNamespace gs = "http://gisharp.org/introspection/gisharp/1.0";
+            var ns = NewNamespace();
+            var texture = ns.Classes.Single(x => x.GirName == "Texture");
+            var property = new Property(
+                new XElement(
+                    gi + "property",
+                    new XAttribute("name", "child"),
+                    new XAttribute(gs + "managed-name", "Child"),
+                    new XAttribute("writable", "1"),
+                    new XAttribute("transfer-ownership", "none"),
+                    new XAttribute(gs + "unusable", "Use Content."),
+                    new XElement(gi + "type", new XAttribute("name", "utf8"))
+                ),
+                texture
+            );
+            const string error = "[System.ObsoleteAttribute(\"Use Content.\", true)";
+            var declaration = property.GetDeclaration().NormalizeWhitespace().ToString();
+            Assert.That(declaration, Does.StartWith(error));
+            Assert.That(declaration, Does.Contain("public new string? Child"));
+            // (a member of ConstructProperties, a struct, hides nothing)
+            var member = property.GetPropertiesMemberDeclaration("Child", ns);
+            Assert.That(
+                member.AttributeLists.First().NormalizeWhitespace().ToString(),
+                Does.StartWith(error)
+            );
+            Assert.That(member.Modifiers.ToString(), Is.EqualTo("public"));
+        }
+
+        [Test]
         public void TestCustomTake()
         {
             var ns = NewNamespace();
