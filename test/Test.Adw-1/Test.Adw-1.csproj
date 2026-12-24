@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="$(MSBuildThisFileDirectory)../test.props" />
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Lib\Adw-1\Adw-1.csproj" />
+    <Compile Include="..\Test.Gtk-4.0\GtkDisplay.cs" Link="GtkDisplay.cs" />
+  </ItemGroup>
+</Project>

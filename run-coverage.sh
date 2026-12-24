@@ -10,6 +10,7 @@ dotnet test /p:CollectCoverage=true /maxcpucount:1
 cd .coverage
 
 lcov -o lcov.info \
+    -a Test.Adw-1.info -t Adw-1 \
     -a Test.Gdk-4.0.info -t Gdk-4.0 \
     -a Test.GdkPixbuf-2.0.info -t GdkPixbuf-2.0 \
     -a Test.Gio-2.0.info -t Gio-2.0 \

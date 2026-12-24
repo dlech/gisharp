@@ -24,6 +24,7 @@
     <Project Path="src/Lib/Pango-1.0/Pango-1.0.csproj" />
   </Folder>
   <Folder Name="/test/">
+    <Project Path="test/Test.Adw-1/Test.Adw-1.csproj" />
     <Project Path="test/Test.Analyzers/Test.Analyzers.csproj" />
     <Project Path="test/Test.CodeGen/Test.CodeGen.csproj" />
     <Project Path="test/Test.GIRepository-2.0/Test.GIRepository-2.0.csproj" />
