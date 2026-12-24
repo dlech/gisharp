@@ -502,7 +502,7 @@ namespace GISharp.CodeGen
                 .ToList();
             if (registrations.Count > 0)
             {
-                var ns = "GISharp.Lib." + Regex.Replace(repositoryName, @"-\d+\.\d+$", "");
+                var ns = "GISharp.Lib." + Regex.Replace(repositoryName, @"-\d+(\.\d+)*$", "");
                 var registryFilePath = Path.Combine(projectDirPath, "GTypeRegistry.Generated.cs");
                 File.WriteAllText(
                     registryFilePath,
@@ -534,7 +534,7 @@ namespace GISharp.CodeGen
             var sharedLibraries = girXml.GetSharedLibraries();
             if (sharedLibraries.Length > 0)
             {
-                var ns = "GISharp.Lib." + Regex.Replace(repositoryName, @"-\d+\.\d+$", "");
+                var ns = "GISharp.Lib." + Regex.Replace(repositoryName, @"-\d+(\.\d+)*$", "");
                 var entries = string.Join(
                     ",\n                ",
                     sharedLibraries.Select(f => $"(\"{Fixup.LogicalLibraryName(f)}\", \"{f}\")")
