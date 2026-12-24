@@ -3010,6 +3010,10 @@ namespace GISharp.Test.CodeGen
                 <namespace name="Low" version="1.0" shared-library="liblow.so.0" c:identifier-prefixes="Low" c:symbol-prefixes="low">
                   <class name="Row" parent="GObject.Object" c:type="LowRow" glib:type-name="LowRow" glib:get-type="low_row_get_type" glib:type-struct="RowClass">
                     {activate("Low", "Row")}
+                    <property name="label" writable="1" transfer-ownership="none">
+                      <doc xml:space="preserve">The label of a #LowRow, see [class@Row] and [property@Low.Row:label].</doc>
+                      <type name="utf8"/>
+                    </property>
                   </class>
                   <record name="RowClass" c:type="LowRowClass" glib:is-gtype-struct-for="Row">
                     <field name="parent_class"><type name="GObject.ObjectClass" c:type="GObjectClass"/></field>
@@ -3042,13 +3046,22 @@ namespace GISharp.Test.CodeGen
             const string Method = "protected internal {0} virtual void DoActivate()";
             const string Delegate = "public {0} unsafe delegate void UnmanagedActivate(";
             const string Marshal = "public {0} static unsafe class ActivateMarshal";
+            // the docs of the inherited property refer to the namespace of the
+            // parent, in the code of the class
+            const string Type = "The label of a <see cref=\"{0}Row\"/>, see <see cref=\"{0}Row\"/>";
+            const string Property = "and <see cref=\"{0}Row.Label\"/>";
             static string format(string format, string arg) =>
                 strip(string.Format(null, format, arg)).Replace("///", "");
-            foreach (var (x, modifier, _) in new[] { (parent, "", ""), (ns, "new", "Low.") })
+            foreach (
+                var (x, modifier, qualifier) in new[] { (parent, "", ""), (ns, "new", "Low.") }
+            )
             {
                 Assert.That(members(x), Does.Contain(format(Method, modifier)));
                 Assert.That(structMembers(x), Does.Contain(format(Delegate, modifier)));
                 Assert.That(structMembers(x), Does.Contain(format(Marshal, modifier)));
+                var docs = members(x).Replace("///", "");
+                Assert.That(docs, Does.Contain(format(Type, qualifier)));
+                Assert.That(docs, Does.Contain(format(Property, qualifier)));
             }
         }
     }

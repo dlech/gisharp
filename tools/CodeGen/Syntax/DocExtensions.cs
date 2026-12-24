@@ -26,13 +26,24 @@ namespace GISharp.CodeGen.Syntax
         /// <param name="doc">The GIR doc node</param>
         /// <param name="extraFixups">When <c>true</c>, will fix up some gtk-doc
         /// elements, like %NULL -> <c>null</c></param>
+        /// <param name="codeNamespace">The namespace of the generated code that
+        /// has the docs, which crefs are relative to, or <c>null</c> for the one
+        /// of <paramref name="doc"/>. It is another one for e.g. an inherited
+        /// property in the ConstructProperties of a class.</param>
         /// <returns>The documentation comment trivia list.</returns>
-        public static SyntaxTriviaList GetDocCommentTrivia(this Doc doc, bool extraFixups = true)
+        public static SyntaxTriviaList GetDocCommentTrivia(
+            this Doc doc,
+            bool extraFixups = true,
+            Namespace codeNamespace = null
+        )
         {
             if (doc is null)
             {
                 return default;
             }
+
+            var ns = (Namespace)doc.Ancestors.Single(x => x is Namespace);
+            codeNamespace ??= ns;
 
             var builder = new StringBuilder();
             string line;
@@ -105,12 +116,11 @@ namespace GISharp.CodeGen.Syntax
 
             if (extraFixups)
             {
-                var ns = (Namespace)doc.Ancestors.Single(x => x is Namespace);
-
                 // first, since the parameter references below would take
                 // the "@" in these links for a parameter
-                ConvertGiDocgenLinks(builder, ns);
+                ConvertGiDocgenLinks(builder, ns, codeNamespace);
 
+                var qualifier = GetQualifier(ns, codeNamespace);
                 var text = builder.ToString();
 
                 builder.Replace("%NULL", "<c>null</c>");
@@ -132,7 +142,7 @@ namespace GISharp.CodeGen.Syntax
                         var parent = (GIBase)member.ParentNode;
                         builder.Replace(
                             c.Value,
-                            $"<see cref=\"{parent.ManagedName}.{member.ManagedName}\"/>"
+                            $"<see cref=\"{qualifier}{parent.ManagedName}.{member.ManagedName}\"/>"
                         );
                     }
 
@@ -147,7 +157,7 @@ namespace GISharp.CodeGen.Syntax
                         {
                             continue;
                         }
-                        builder.Replace(t.Value, $"<see cref=\"{type.ManagedName}\"/>");
+                        builder.Replace(t.Value, $"<see cref=\"{qualifier}{type.ManagedName}\"/>");
                     }
                 }
 
@@ -324,7 +334,7 @@ namespace GISharp.CodeGen.Syntax
                         {
                             continue;
                         }
-                        var cref = TryResolve(() => GetCallableCref(callable, ns));
+                        var cref = TryResolve(() => GetCallableCref(callable, codeNamespace));
                         if (cref is null)
                         {
                             continue;
@@ -334,11 +344,15 @@ namespace GISharp.CodeGen.Syntax
                 }
             }
 
-            ReplaceDefaultValue(builder, doc);
+            ReplaceDefaultValue(builder, doc, codeNamespace);
 
             var trivia = ParseLeadingTrivia(builder.ToString());
             return trivia;
         }
+
+        // what crefs to types of a namespace start with, in the code of another
+        static string GetQualifier(Namespace ns, Namespace codeNamespace) =>
+            ns.Name == codeNamespace.Name ? "" : $"{ns.Name}.";
 
         /// <summary>
         /// Resolves something that docs refer to, or gets <c>null</c> if it
@@ -366,17 +380,16 @@ namespace GISharp.CodeGen.Syntax
 
         /// <summary>
         /// Gets the cref of the managed member of a callable (qualified with
-        /// its namespace if it is not <paramref name="current"/>), or
+        /// its namespace if it is not <paramref name="codeNamespace"/>), or
         /// <c>null</c> if it has none.
         /// </summary>
-        static string GetCallableCref(GICallable callable, Namespace current)
+        static string GetCallableCref(GICallable callable, Namespace codeNamespace)
         {
             if (callable.ParentNode is not GIBase parent || callable.IsNotGenerated())
             {
                 return null;
             }
-            var qualifier =
-                callable.Namespace.Name == current.Name ? "" : $"{callable.Namespace.Name}.";
+            var qualifier = GetQualifier(callable.Namespace, codeNamespace);
             // pinvoke-only callables have no managed member, and private
             // members of other assemblies can't be referred to
             var isAccessor =
@@ -482,22 +495,37 @@ namespace GISharp.CodeGen.Syntax
         /// Converts the links of gi-docgen in GIR docs to crefs, or to code
         /// text where the linked item has no managed member.
         /// </summary>
-        internal static void ConvertGiDocgenLinks(StringBuilder builder, Namespace ns)
+        internal static void ConvertGiDocgenLinks(
+            StringBuilder builder,
+            Namespace ns,
+            Namespace codeNamespace = null
+        )
         {
             var text = builder.ToString();
             var converted = giDocgenLink.Replace(text, m =>
             {
                 var target = m.Groups["target"].Value.Split('#')[0];
-                var cref = ResolveGiDocgenLink(m.Groups["kind"].Value, target, ns);
+                var cref = ResolveGiDocgenLink(
+                    m.Groups["kind"].Value,
+                    target,
+                    ns,
+                    codeNamespace ?? ns
+                );
                 return cref is null ? $"<c>{target}</c>" : $"<see cref=\"{cref}\"/>";
             });
             builder.Clear().Append(converted);
         }
 
         /// <summary>
-        /// Gets the cref of the item of a gi-docgen link, or <c>null</c>.
+        /// Gets the cref of the item of a gi-docgen link in docs of the
+        /// namespace <paramref name="current"/>, or <c>null</c>.
         /// </summary>
-        static string ResolveGiDocgenLink(string kind, string target, Namespace current)
+        static string ResolveGiDocgenLink(
+            string kind,
+            string target,
+            Namespace current,
+            Namespace codeNamespace
+        )
         {
             // links without namespace are to the current one
             if (kind != "id")
@@ -521,7 +549,7 @@ namespace GISharp.CodeGen.Syntax
                         var type = ResolveGiDocgenType(target, current);
                         if (parts.Length < 3)
                         {
-                            return GetTypeCref(type, current);
+                            return GetTypeCref(type, codeNamespace);
                         }
                         // by name, else by C identifier, since fixups may
                         // rename members (e.g. LogLevelFlags.FLAG_FATAL is
@@ -544,7 +572,7 @@ namespace GISharp.CodeGen.Syntax
                         var memberName = member?.Attribute(gs + "managed-name")?.Value;
                         return memberName is null || member.IsNotGenerated()
                             ? null
-                            : $"{GetTypeCref(type, current)}.{memberName}";
+                            : $"{GetTypeCref(type, codeNamespace)}.{memberName}";
                     }
                     case "signal":
                     {
@@ -557,7 +585,7 @@ namespace GISharp.CodeGen.Syntax
                         var eventName = signal?.Attribute(gs + "managed-name")?.Value;
                         return parts.Length != 2 || eventName is null || signal.IsNotGenerated()
                             ? null
-                            : $"{GetTypeCref(type, current)}.{eventName}";
+                            : $"{GetTypeCref(type, codeNamespace)}.{eventName}";
                     }
                     case "class":
                     case "iface":
@@ -566,7 +594,7 @@ namespace GISharp.CodeGen.Syntax
                     case "type":
                     case "alias":
                     case "boxed":
-                        return GetTypeCref(ResolveGiDocgenType(target, current), current);
+                        return GetTypeCref(ResolveGiDocgenType(target, current), codeNamespace);
                     case "method":
                     case "ctor":
                     case "func":
@@ -593,12 +621,12 @@ namespace GISharp.CodeGen.Syntax
                         // "g" and "gio")
                         return ns
                             .CSymbolPrefixes.Select(x =>
-                                GetCallableCrefByCIdentifier(ns, $"{x}_{name}", current)
+                                GetCallableCrefByCIdentifier(ns, $"{x}_{name}", codeNamespace)
                             )
                             .FirstOrDefault(x => x is not null);
                     }
                     case "id":
-                        return GetCallableCrefByCIdentifier(current, target, current);
+                        return GetCallableCrefByCIdentifier(current, target, codeNamespace);
                     case "property":
                     {
                         // Namespace.Type:name
@@ -626,14 +654,11 @@ namespace GISharp.CodeGen.Syntax
                             // an extension property of the static class of the
                             // interface (e.g. IEditable.Alignment of
                             // gtk_editable_get_alignment())
-                            var qualifier =
-                                type.Namespace.Name == current.Name
-                                    ? ""
-                                    : $"{type.Namespace.Name}.";
+                            var qualifier = GetQualifier(type.Namespace, codeNamespace);
                             var staticClass = type.GetDeclarationName(staticClass: true);
-                            return $"{qualifier}{staticClass}.extension({GetTypeCref(type, current)}).{managedName}";
+                            return $"{qualifier}{staticClass}.extension({GetTypeCref(type, codeNamespace)}).{managedName}";
                         }
-                        return $"{GetTypeCref(type, current)}.{managedName}";
+                        return $"{GetTypeCref(type, codeNamespace)}.{managedName}";
                     }
                     case "const":
                     {
@@ -649,7 +674,7 @@ namespace GISharp.CodeGen.Syntax
                                 ns.FindNodeByCIdentifier($"{x.ToUpperInvariant()}_{parts[1]}")
                             )
                             .FirstOrDefault(x => x is not null);
-                        return GetConstantCref(constant as GIBase, current);
+                        return GetConstantCref(constant as GIBase, codeNamespace);
                     }
                     default:
                         // e.g. signals and virtual methods
@@ -671,14 +696,13 @@ namespace GISharp.CodeGen.Syntax
         /// Gets the cref of a constant (a member of the type that it was
         /// moved to by the fixup), or <c>null</c>.
         /// </summary>
-        static string GetConstantCref(GIBase constant, Namespace current)
+        static string GetConstantCref(GIBase constant, Namespace codeNamespace)
         {
             if (constant is not { ParentNode: GIBase parent } || constant.IsNotGenerated())
             {
                 return null;
             }
-            var qualifier =
-                constant.Namespace.Name == current.Name ? "" : $"{constant.Namespace.Name}.";
+            var qualifier = GetQualifier(constant.Namespace, codeNamespace);
             return $"{qualifier}{parent.GetDeclarationName()}.{constant.ManagedName}";
         }
 
@@ -698,23 +722,23 @@ namespace GISharp.CodeGen.Syntax
             return ns?.AllTypes.SingleOrDefault(x => x.GirName == name);
         }
 
-        static string GetTypeCref(GIBase type, Namespace current)
+        static string GetTypeCref(GIBase type, Namespace codeNamespace)
         {
             if (type is null || type.IsNotGenerated())
             {
                 return null;
             }
-            var qualifier = type.Namespace.Name == current.Name ? "" : $"{type.Namespace.Name}.";
+            var qualifier = GetQualifier(type.Namespace, codeNamespace);
             return $"{qualifier}{type.GetDeclarationName()}";
         }
 
         static string GetCallableCrefByCIdentifier(
             Namespace ns,
             string identifier,
-            Namespace current
+            Namespace codeNamespace
         ) =>
             ns.FindNodeByCIdentifier(identifier) is GICallable callable
-                ? GetCallableCref(callable, current)
+                ? GetCallableCref(callable, codeNamespace)
                 : null;
 
         /// <summary>
@@ -734,12 +758,13 @@ namespace GISharp.CodeGen.Syntax
             {
                 return "";
             }
+            var ns = property.Namespace;
             var typeName = property.Element.Element(gi + "type")?.Attribute("name")?.Value;
             if (typeName is "utf8" or "filename" && value == "NULL")
             {
                 return "";
             }
-            if (GetDefaultValueXml(property) is not null)
+            if (GetDefaultValueXml(property, ns) is not null)
             {
                 // not GIR markup, so it is put in the docs after they are
                 // converted (see DefaultValuePlaceholder)
@@ -777,7 +802,6 @@ namespace GISharp.CodeGen.Syntax
                 double.TryParse(x, System.Globalization.NumberStyles.Float, invariant, out number);
             // not when it is the default of the C# type (null, false, 0 or an
             // enum value of 0), which goes without saying
-            var ns = (Namespace)doc.Ancestors.Single(x => x is Namespace);
             bool isZero(string x) =>
                 x is "NULL" or "FALSE"
                 || (isInteger(x, out var zero) ? zero : isDouble(x, out var number) && number == 0)
@@ -811,7 +835,7 @@ namespace GISharp.CodeGen.Syntax
         /// Replaces <see cref="DefaultValuePlaceholder"/> with
         /// <see cref="GetDefaultValueXml"/>.
         /// </summary>
-        static void ReplaceDefaultValue(StringBuilder builder, Doc doc)
+        static void ReplaceDefaultValue(StringBuilder builder, Doc doc, Namespace codeNamespace)
         {
             var property = doc.ParentNode switch
             {
@@ -819,7 +843,7 @@ namespace GISharp.CodeGen.Syntax
                 ManagedProperty m => m.GObjectProperty,
                 _ => null,
             };
-            if (property is not null && GetDefaultValueXml(property) is string xml)
+            if (property is not null && GetDefaultValueXml(property, codeNamespace) is string xml)
             {
                 builder.Replace(DefaultValuePlaceholder, xml);
             }
@@ -851,7 +875,7 @@ namespace GISharp.CodeGen.Syntax
         /// limits of numeric types (as C# constants, e.g. int.MaxValue), or
         /// <c>null</c> for other values.
         /// </summary>
-        static string GetDefaultValueXml(Property property)
+        static string GetDefaultValueXml(Property property, Namespace codeNamespace)
         {
             var value = property.Element.Attribute("default-value")?.Value;
             var typeName = property.Element.Element(gi + "type")?.Attribute("name")?.Value;
@@ -911,7 +935,7 @@ namespace GISharp.CodeGen.Syntax
                         // more than one with that C identifier
                         node = null;
                     }
-                    if (GetConstantCref(node as GIBase, ns) is string cref)
+                    if (GetConstantCref(node as GIBase, codeNamespace) is string cref)
                     {
                         return $"<see cref=\"{cref}\"/>";
                     }

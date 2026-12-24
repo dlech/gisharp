@@ -237,7 +237,9 @@ namespace GISharp.CodeGen.Syntax
                             .ManagedProperties.First(x => x.GObjectProperty == property)
                             .ManagedName
                         : property.ManagedName;
-                    members = members.Add(property.GetPropertiesMemberDeclaration(managedName));
+                    members = members.Add(
+                        property.GetPropertiesMemberDeclaration(managedName, @class.Namespace)
+                    );
                 }
                 catch (System.Exception)
                 {

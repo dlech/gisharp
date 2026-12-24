@@ -176,7 +176,8 @@ namespace GISharp.CodeGen.Syntax
         /// </summary>
         public static PropertyDeclarationSyntax GetPropertiesMemberDeclaration(
             this Property property,
-            string managedName
+            string managedName,
+            Namespace codeNamespace
         )
         {
             // (an array of strings is a string[], which Value.Set() takes for
@@ -188,7 +189,8 @@ namespace GISharp.CodeGen.Syntax
                 type = NullableType(type);
             }
 
-            var trivia = property.Doc.GetDocCommentTrivia();
+            // (docs of another namespace, for an inherited property of one)
+            var trivia = property.Doc.GetDocCommentTrivia(codeNamespace: codeNamespace);
             if (!trivia.Any(x => x.IsKind(SingleLineDocumentationCommentTrivia)))
             {
                 trivia = ParseLeadingTrivia(
