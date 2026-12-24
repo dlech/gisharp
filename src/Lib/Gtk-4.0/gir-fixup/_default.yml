@@ -279,6 +279,8 @@
     - MovementStep
     - MultiSelection
     - MultiSelectionClass
+    - MultiSorter
+    - MultiSorterClass
     - NamedAction
     - NamedActionClass
     - Native
