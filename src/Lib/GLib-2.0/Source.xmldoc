@@ -606,6 +606,11 @@ you must not call this function. Instead use functions specific
 to the type of source you are using, such as <see cref="Idle.Add(SourceFunc,int)"/> or <see cref="Timeout.Add"/>.
 </para>
 <para>
+If <paramref name="func"/> throws an exception, the source is destroyed, as if
+it had returned <c>false</c>, except for a timeout source, which calls it again
+after the next interval (see <see cref="MainLoop.UnhandledException"/>).
+</para>
+<para>
 It is safe to call this function multiple times on a source which has already
 been attached to a context. The changes will take effect for the next time
 the source is dispatched after this call returns.

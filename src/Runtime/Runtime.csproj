@@ -9,7 +9,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <!-- (IChangeableArray) -->
+    <!-- (IChangeableArray, GMarshal.ExceptionPushed) -->
     <InternalsVisibleTo Include="GISharp.Lib.GLib.2.0" />
     <!-- (MainContextFinalizer) -->
     <InternalsVisibleTo Include="GISharp.Lib.GObject.2.0" />

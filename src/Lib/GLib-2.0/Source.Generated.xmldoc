@@ -293,7 +293,7 @@ use <see cref="Source.Destroy()"/> for sources added to a non-default main conte
 The ID of a <see cref="Source"/> is given by <see cref="Source.Id"/>, or will be
 returned by the functions <see cref="Source.Attach(GISharp.Lib.GLib.MainContext)"/>, <c>GLib.idle_add</c>,
 <see cref="Idle.Add(GISharp.Lib.GLib.SourceFunc,int)"/>, <c>GLib.timeout_add</c>,
-<see cref="Timeout.Add(uint,GISharp.Lib.GLib.SourceFunc,int)"/>, <c>GLib.child_watch_add</c>,
+<c>GLib.timeout_add_full</c>, <c>GLib.child_watch_add</c>,
 <c>GLib.child_watch_add_full</c>, <c>GLib.io_add_watch</c>, and
 <c>GLib.io_add_watch_full</c>.
 </para>
@@ -504,7 +504,7 @@ the <see cref="MainContext"/> is running in.
 <para>
 If the source is currently attached to a <see cref="MainContext"/>,
 destroying it will effectively unset the callback similar to calling
-<see cref="Source.SetCallback(GISharp.Lib.GLib.SourceFunc)"/>. This can mean, that the data’s
+<c>GLib.Source.set_callback</c>. This can mean, that the data’s
 <c>GLib.DestroyNotify</c> gets called right away.
 </para>
 </remarks>
@@ -629,42 +629,6 @@ As the name suggests, this function is not available on Windows.
 </remarks>
 <param name="tag">
 the tag from <see cref="Source.AddUnixFd(int,GISharp.Lib.GLib.IOCondition)"/>
-</param>
-</member>
-
-<member name='Source.SetCallback(GISharp.Lib.GLib.SourceFunc)'>
-<summary>
-Sets the callback function for a source. The callback for a source is
-called from the source’s dispatch function.
-</summary>
-<remarks>
-<para>
-The exact type of <paramref name="func"/> depends on the type of source; ie. you
-should not count on <paramref name="func"/> being called with <c>data</c> as its first
-parameter. Cast <paramref name="func"/> with <c>GLib.SOURCE_FUNC</c> to avoid warnings about
-incompatible function types.
-</para>
-<para>
-See [main loop memory management](main-loop.html#memory-management-of-sources) for details
-on how to handle memory management of <c>data</c>.
-</para>
-<para>
-Typically, you won’t use this function. Instead use functions specific
-to the type of source you are using, such as <c>GLib.idle_add</c> or
-<c>GLib.timeout_add</c>.
-</para>
-<para>
-It is safe to call this function multiple times on a source which has already
-been attached to a context. The changes will take effect for the next time
-the source is dispatched after this call returns.
-</para>
-<para>
-Note that <see cref="Source.Destroy()"/> for a currently attached source has the effect
-of also unsetting the callback.
-</para>
-</remarks>
-<param name="func">
-a callback function
 </param>
 </member>
 

@@ -336,7 +336,8 @@ namespace GISharp.Runtime
         [ThreadStatic]
         private static List<Exception>? unhandledExceptions;
 
-        // The number of threads that have such exceptions, so that callbacks
+        // The number of threads that have such exceptions, and of loops that need
+        // the callbacks to be counted (CountCallbacks()), so that callbacks
         // don't have to look at the thread's own (which costs more than the
         // rest of a small callback) in the usual case of none. A thread that
         // ends with some stays counted, which only costs that speed. In a
@@ -344,7 +345,7 @@ namespace GISharp.Runtime
         // access.
         private static class Pending
         {
-            public static int Threads;
+            public static int Count;
         }
 
         private static void SetUnhandledExceptions(List<Exception>? exceptions)
@@ -353,7 +354,7 @@ namespace GISharp.Runtime
             unhandledExceptions = exceptions;
             if (hadAny != exceptions is not null)
             {
-                Interlocked.Add(ref Pending.Threads, hadAny ? -1 : 1);
+                Interlocked.Add(ref Pending.Count, hadAny ? -1 : 1);
             }
         }
 
@@ -380,7 +381,21 @@ namespace GISharp.Runtime
             {
                 Trace.TraceError("Too many unhandled exceptions, dropping: {0}", ex);
             }
+            ExceptionPushed?.Invoke();
         }
+
+        /// <summary>
+        /// Called on this thread when a callback left an exception: that of
+        /// the innermost loop that a managed method runs on it.
+        /// </summary>
+        internal static Action? ExceptionPushed
+        {
+            get => exceptionPushed;
+            set => exceptionPushed = value;
+        }
+
+        [ThreadStatic]
+        private static Action? exceptionPushed;
 
         /// <summary>
         /// For the marshaller of a callback: sets the pending exceptions of
@@ -395,9 +410,45 @@ namespace GISharp.Runtime
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public static object? BeginCallback() =>
             // (this thread always sees its own changes of the number)
-            Pending.Threads == 0
+            Pending.Count == 0
                 ? null
-                : SwapUnhandledExceptions(null);
+                : BeginCountedCallback();
+
+        // what BeginCallback() returns for a callback that is counted, when it
+        // has no exceptions to set aside
+        private static readonly object noExceptions = new();
+
+        [ThreadStatic]
+        private static int callbackDepth;
+
+        private static object BeginCountedCallback()
+        {
+            callbackDepth++;
+            return SwapUnhandledExceptions(null) ?? noExceptions;
+        }
+
+        private static void EndCountedCallback(object pending)
+        {
+            callbackDepth--;
+            if (pending is List<Exception> exceptions)
+            {
+                RestoreUnhandledExceptions(exceptions);
+            }
+        }
+
+        /// <summary>
+        /// The number of callbacks that are running on this thread, of those
+        /// that began while any thread had pending exceptions or while
+        /// <see cref="CountCallbacks"/> was on.
+        /// </summary>
+        internal static int CallbackDepth => callbackDepth;
+
+        /// <summary>
+        /// Counts all callbacks in <see cref="CallbackDepth"/>, until it is
+        /// called with <c>false</c> as often as with <c>true</c>.
+        /// </summary>
+        internal static void CountCallbacks(bool isOn) =>
+            Interlocked.Add(ref Pending.Count, isOn ? 1 : -1);
 
         /// <summary>
         /// For the marshaller of a callback, in a finally block: puts the
@@ -413,7 +464,7 @@ namespace GISharp.Runtime
         {
             if (pending is not null)
             {
-                RestoreUnhandledExceptions((List<Exception>)pending);
+                EndCountedCallback(pending);
             }
         }
 

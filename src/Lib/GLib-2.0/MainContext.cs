@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.ExceptionServices;
 using System.Threading;
 using GISharp.Runtime;
 
@@ -27,13 +28,34 @@ namespace GISharp.Lib.GLib
             /// <inheritdoc/>
             public override void Post(SendOrPostCallback d, object? state)
             {
+                // (.NET posts the exception of an async void method like this)
+                var exception =
+                    state is ExceptionDispatchInfo ? new PostedException(context, d, state) : null;
+                if (exception is not null)
+                {
+                    lock (postedExceptions)
+                    {
+                        postedExceptions.Add(exception);
+                    }
+                }
                 using var source = IdleSource.New();
                 source.SetCallback(() =>
                 {
-                    d.Invoke(state);
+                    if (exception is null || Take(exception))
+                    {
+                        d.Invoke(state);
+                    }
                     return Source.Remove;
                 });
                 source.Attach(context);
+            }
+
+            static bool Take(PostedException exception)
+            {
+                lock (postedExceptions)
+                {
+                    return postedExceptions.Remove(exception);
+                }
             }
 
             public override void Send(SendOrPostCallback d, object? state)
@@ -43,6 +65,53 @@ namespace GISharp.Lib.GLib
                     d.Invoke(state);
                     return Source.Remove;
                 });
+            }
+        }
+
+        // the exceptions of async void methods that no iteration has thrown yet
+        static readonly System.Collections.Generic.List<PostedException> postedExceptions = [];
+
+        sealed class PostedException(MainContext context, SendOrPostCallback d, object? state)
+        {
+            // (of its own, with a reference: another one can be disposed, and
+            // then the handle must not be that of a new context)
+            public MainContext Context { get; } =
+                GetInstance<MainContext>(context.UnsafeHandle, Transfer.None)!;
+
+            public void Throw() => d.Invoke(state);
+        }
+
+        /// <summary>
+        /// Leaves the exceptions of <c>async void</c> methods that wait for an
+        /// iteration of the context, as those of callbacks: for a loop that has
+        /// ended, e.g. because the same method quit it.
+        /// </summary>
+        internal static void PushPostedExceptions(MainContext context)
+        {
+            PostedException[] posted;
+            lock (postedExceptions)
+            {
+                if (postedExceptions.Count == 0)
+                {
+                    return;
+                }
+                var handle = context.UnsafeHandle;
+                posted = [.. postedExceptions.FindAll(x => x.Context.UnsafeHandle == handle)];
+                foreach (var exception in posted)
+                {
+                    postedExceptions.Remove(exception);
+                }
+            }
+            foreach (var exception in posted)
+            {
+                try
+                {
+                    exception.Throw();
+                }
+                catch (Exception ex)
+                {
+                    GMarshal.PushUnhandledException(ex);
+                }
             }
         }
 

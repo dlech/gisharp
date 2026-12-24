@@ -1434,21 +1434,6 @@ namespace GISharp.Lib.GLib
         /* <type name="DestroyNotify" type="GDestroyNotify" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:async direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, void> notify);
-        partial void CheckSetCallbackArgs(GISharp.Lib.GLib.SourceFunc func);
-
-        /// <include file="Source.xmldoc" path="declaration/member[@name='Source.SetCallback(GISharp.Lib.GLib.SourceFunc)']/*" />
-        public void SetCallback(GISharp.Lib.GLib.SourceFunc func)
-        {
-            CheckSetCallbackArgs(func);
-            var source_ = (GISharp.Lib.GLib.Source.UnmanagedStruct*)UnsafeHandle;
-            var func_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
-            var funcHandle = System.Runtime.InteropServices.GCHandle.Alloc((func ?? throw new System.ArgumentNullException(nameof(func)), GISharp.Runtime.CallbackScope.Notified));
-            var data_ = (System.IntPtr)funcHandle;
-            var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
-            g_source_set_callback(source_, func_, data_, notify_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            System.GC.KeepAlive(this);
-        }
 
         /// <summary>
         /// Sets the callback function storing the data as a reference counted callback

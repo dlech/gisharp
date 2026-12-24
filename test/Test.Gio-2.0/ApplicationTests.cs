@@ -319,5 +319,288 @@ namespace GISharp.Test.Gio
                 return CreateInstance<TestApplication>();
             }
         }
+
+        [Test]
+        public void TestExceptionStopsRun([Values] bool isHandled)
+        {
+            // (held, so that it would run on)
+            var reported = new System.Collections.Generic.List<string>();
+            void OnUnhandledException(object? sender, MainLoopUnhandledExceptionEventArgs e)
+            {
+                reported.Add(e.Exception.Message);
+                e.Handled = isHandled;
+            }
+            using var app = new Application((string?)null, ApplicationFlags.NonUnique);
+            var shutdowns = 0;
+            var isLater = false;
+            app.ActivateSignal += a =>
+            {
+                a.Hold();
+                if (isHandled)
+                {
+                    GISharp.Lib.GLib.Timeout.Add(50, () =>
+                    {
+                        isLater = true;
+                        a.Quit();
+                        return false;
+                    });
+                }
+                throw new InvalidOperationException("activate");
+            };
+            app.ShutdownSignal += _ => shutdowns++;
+            MainLoop.UnhandledException += OnUnhandledException;
+            try
+            {
+                if (isHandled)
+                {
+                    Assert.That(app.Run(), Is.Zero);
+                }
+                else
+                {
+                    var ex = Assert.Throws<UnhandledException>(() => app.Run())!;
+                    Assert.That(ex.InnerException, Has.Message.EqualTo("activate"));
+                }
+            }
+            finally
+            {
+                MainLoop.UnhandledException -= OnUnhandledException;
+            }
+            Assert.That(reported, Is.EqualTo(new[] { "activate" }));
+            Assert.That(isLater, Is.EqualTo(isHandled));
+            Assert.That(shutdowns, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TestHandledWithoutLoop()
+        {
+            // (Run() ends at once, as nothing holds it)
+            static void OnUnhandledException(
+                object? sender,
+                MainLoopUnhandledExceptionEventArgs e
+            ) => e.Handled = true;
+            using var app = new Application((string?)null, ApplicationFlags.NonUnique);
+            app.ActivateSignal += _ => throw new InvalidOperationException("activate");
+            MainLoop.UnhandledException += OnUnhandledException;
+            try
+            {
+                Assert.That(app.Run(), Is.Zero);
+            }
+            finally
+            {
+                MainLoop.UnhandledException -= OnUnhandledException;
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("gio-2.0")]
+        static extern void g_application_quit(IntPtr application);
+
+        // runs an application that is held, and returns the exception of Run()
+        static UnhandledException? RunHeld(Action<Application> connect)
+        {
+            using var app = new Application((string?)null, ApplicationFlags.NonUnique);
+            app.StartupSignal += a => a.Hold();
+            connect(app);
+            var handle = app.UnsafeHandle;
+            var isTimeout = false;
+            var isDone = false;
+            GISharp.Lib.GLib.Timeout.Add(10000, () =>
+            {
+                if (!isDone)
+                {
+                    isTimeout = true;
+                    // (not Quit(): it may be disposed)
+                    g_application_quit(handle);
+                }
+                return false;
+            });
+            try
+            {
+                app.Run();
+                return null;
+            }
+            catch (UnhandledException ex)
+            {
+                return ex;
+            }
+            finally
+            {
+                isDone = true;
+                Assert.That(isTimeout, Is.False);
+            }
+        }
+
+        [Test]
+        public void TestIterationBeforeLoop([Values] bool isLoop)
+        {
+            // (after a callback before the loop threw, another one iterates the
+            // context: the exception still stops the application)
+            var ex = RunHeld(app =>
+            {
+                app.StartupSignal += _ => throw new InvalidOperationException("startup");
+                app.ActivateSignal += _ =>
+                {
+                    if (isLoop)
+                    {
+                        using var loop = new MainLoop(null);
+                        Idle.Add(() =>
+                        {
+                            loop.Quit();
+                            return false;
+                        });
+                        loop.Run();
+                    }
+                    else
+                    {
+                        MainContext.Default.Iteration(false);
+                    }
+                };
+            });
+            Assert.That(ex?.InnerException, Has.Message.EqualTo("startup"));
+        }
+
+        [System.Runtime.InteropServices.DllImport("glib-2.0")]
+        static extern int g_main_context_iteration(IntPtr context, int mayBlock);
+
+        [Test]
+        public void TestCallBeforeLoopThatIterates([Values("startup", "activate")] string signal)
+        {
+            // (a call in a callback before the loop: an unmanaged
+            // function calls a callback that throws, and then iterates the
+            // context: the exception is of the call)
+            Exception? caught = null;
+            var reported = 0;
+            void OnUnhandledException(object? sender, MainLoopUnhandledExceptionEventArgs e) =>
+                reported++;
+            void Call()
+            {
+                // (before: Add() would throw it)
+                Idle.Add(() => false);
+                GMarshal.PushUnhandledException(new InvalidOperationException("call"));
+                _ = g_main_context_iteration(IntPtr.Zero, 0);
+                caught = Assert.Throws<UnhandledException>(GMarshal.PopUnhandledException);
+            }
+            MainLoop.UnhandledException += OnUnhandledException;
+            try
+            {
+                var ex = RunHeld(app =>
+                {
+                    app.StartupSignal += _ =>
+                    {
+                        if (signal == "startup")
+                        {
+                            Call();
+                        }
+                    };
+                    app.ActivateSignal += a =>
+                    {
+                        if (signal == "activate")
+                        {
+                            Call();
+                        }
+                        Idle.Add(() =>
+                        {
+                            a.Quit();
+                            return false;
+                        });
+                    };
+                });
+                Assert.That(ex, Is.Null);
+            }
+            finally
+            {
+                MainLoop.UnhandledException -= OnUnhandledException;
+            }
+            Assert.That(caught?.InnerException, Has.Message.EqualTo("call"));
+            Assert.That(reported, Is.Zero);
+        }
+
+        [Test]
+        public void TestExceptionInShutdown()
+        {
+            var ex = RunHeld(app =>
+            {
+                app.ActivateSignal += a =>
+                    Idle.Add(() =>
+                    {
+                        a.Quit();
+                        return false;
+                    });
+                app.ShutdownSignal += _ => throw new InvalidOperationException("shutdown");
+            });
+            Assert.That(ex?.InnerException, Has.Message.EqualTo("shutdown"));
+        }
+
+        [System.Runtime.InteropServices.DllImport("glib-2.0")]
+        static extern unsafe uint g_idle_add_full(
+            int priority,
+            delegate* unmanaged[Cdecl]<IntPtr, int> function,
+            IntPtr data,
+            delegate* unmanaged[Cdecl]<IntPtr, void> notify
+        );
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnly(
+            CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) }
+        )]
+        static int DoNothing(IntPtr data) => 0;
+
+        [System.Runtime.InteropServices.UnmanagedCallersOnly(
+            CallConvs = new[] { typeof(System.Runtime.CompilerServices.CallConvCdecl) }
+        )]
+        static void ThrowInDestroyNotify(IntPtr data)
+        {
+            var pending = GMarshal.BeginCallback();
+            GMarshal.PushUnhandledException(new InvalidOperationException("notify"));
+            GMarshal.EndCallback(pending);
+        }
+
+        [Test]
+        public unsafe void TestExceptionInDestroyNotify()
+        {
+            // (which GLib calls between the callbacks of sources, as those of
+            // startup and shutdown)
+            var ex = RunHeld(app =>
+                app.ActivateSignal += a =>
+                    Idle.Add(() =>
+                    {
+                        _ = g_idle_add_full(0, &DoNothing, IntPtr.Zero, &ThrowInDestroyNotify);
+                        return false;
+                    })
+            );
+            Assert.That(ex?.InnerException, Has.Message.EqualTo("notify"));
+        }
+
+        [Test]
+        public void TestAsyncVoidQuits()
+        {
+            var ex = RunHeld(app =>
+                app.ActivateSignal += async a =>
+                {
+                    try
+                    {
+                        await System.Threading.Tasks.Task.Delay(1);
+                        throw new InvalidOperationException("async");
+                    }
+                    finally
+                    {
+                        a.Quit();
+                    }
+                }
+            );
+            Assert.That(ex?.InnerException, Has.Message.EqualTo("async"));
+        }
+
+        [Test]
+        public void TestDisposedApplication()
+        {
+            var ex = RunHeld(app =>
+                app.ActivateSignal += a =>
+                    Idle.Add(() =>
+                    {
+                        a.Dispose();
+                        throw new InvalidOperationException("disposed");
+                    })
+            );
+            Assert.That(ex?.InnerException, Has.Message.EqualTo("disposed"));
+        }
     }
 }

@@ -16831,7 +16831,7 @@ As the name suggests, this function is not available on Windows.</doc>
           </parameter>
         </gs:managed-parameters>
       </method>
-      <method name="set_callback" c:identifier="g_source_set_callback" gs:dll-name="glib-2.0" gs:managed-name="SetCallback">
+      <method name="set_callback" c:identifier="g_source_set_callback" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="SetCallback">
         <doc xml:space="preserve" filename="glib/gmain.c" line="1844">Sets the callback function for a source. The callback for a source is
 called from the source’s dispatch function.
 
@@ -26052,7 +26052,7 @@ It is not used within GLib or GTK.</doc>
       </constant>
     </gs:static-class>
     <gs:static-class name="Timeout" gs:managed-name="Timeout">
-      <function name="add_full" c:identifier="g_timeout_add_full" shadows="add" gs:dll-name="glib-2.0" gs:managed-name="Add">
+      <function name="add_full" c:identifier="g_timeout_add_full" shadows="add" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="Add">
         <doc xml:space="preserve" filename="glib/gmain.c" line="5427">Sets a function to be called at regular intervals, with the given
 priority.
 
@@ -26127,7 +26127,7 @@ See [func@GLib.get_monotonic_time].</doc>
           </parameter>
         </gs:managed-parameters>
       </function>
-      <function name="add_seconds_full" c:identifier="g_timeout_add_seconds_full" shadows="add_seconds" version="2.14" gs:dll-name="glib-2.0" gs:managed-name="AddSeconds">
+      <function name="add_seconds_full" c:identifier="g_timeout_add_seconds_full" shadows="add_seconds" version="2.14" gs:pinvoke-only="1" gs:dll-name="glib-2.0" gs:managed-name="AddSeconds">
         <doc xml:space="preserve" filename="glib/gmain.c" line="5554">Sets a function to be called at regular intervals, with @priority.
 
 The function is called repeatedly until it returns [const@GLib.SOURCE_REMOVE],

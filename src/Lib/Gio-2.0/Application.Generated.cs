@@ -1755,26 +1755,6 @@ namespace GISharp.Lib.Gio
 * </array> */
         /* transfer-ownership:none nullable:1 allow-none:1 direction:in */
         byte** argv);
-        partial void CheckRunArgs(GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Filename> argv);
-
-        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Run(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Filename&gt;)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.28")]
-        public int Run(GISharp.Runtime.UnownedCPtrArray<GISharp.Runtime.Filename> argv)
-        {
-            fixed (System.IntPtr* argvData_ = argv)
-            {
-                CheckRunArgs(argv);
-                var application_ = (GISharp.Lib.Gio.Application.UnmanagedStruct*)UnsafeHandle;
-                var argv_ = (byte**)argvData_;
-                var argc_ = (int)argv.Length;
-                var ret_ = g_application_run(application_,argc_,argv_);
-                GISharp.Runtime.GMarshal.PopUnhandledException();
-                var ret = (int)ret_;
-                System.GC.KeepAlive(this);
-                System.GC.KeepAlive(argv.Owner);
-                return ret;
-            }
-        }
 
         /// <summary>
         /// This used to be how actions were associated with a #GApplication.

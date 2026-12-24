@@ -32,7 +32,7 @@ invoked on the primary instance when a command-line is
 <summary>
 invoked (locally). The virtual function has the chance
     to inspect (and possibly replace) command line arguments. See
-    <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> for more information. Also see the
+    g_application_run() for more information. Also see the
     <see cref="Application"/>::handle-local-options signal, which is a simpler
     alternative to handling some commandline options locally
 </summary>
@@ -72,7 +72,7 @@ Used to be invoked on the primary instance when the use
 <member name='UnmanagedStruct.RunMainloop'>
 <summary>
 Used to be invoked on the primary instance from
-    <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> if the use-count is non-zero. Since 2.32,
+    g_application_run() if the use-count is non-zero. Since 2.32,
     GApplication is iterating the main context directly and is not
     using <c>runMainloop</c> anymore
 </summary>

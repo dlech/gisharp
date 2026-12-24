@@ -36,5 +36,11 @@ namespace GISharp.Runtime
                         x is UnhandledException { InnerException: { } inner } ? inner : x
                     )
                 );
+
+        /// <summary>
+        /// Whether the application was asked (by
+        /// <c>MainLoop.UnhandledException</c>) and didn't handle it.
+        /// </summary>
+        internal bool WasReported { get; set; }
     }
 }

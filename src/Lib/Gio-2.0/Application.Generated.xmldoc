@@ -175,7 +175,7 @@ the instance on which the signal was invoked
 <member name='CommandLineSignalHandler'>
 <summary>
 The ::command-line signal is emitted on the primary instance when
-a commandline is not handled locally. See <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> and
+a commandline is not handled locally. See g_application_run() and
 the <see cref="ApplicationCommandLine"/> documentation for more information.
 </summary>
 <param name="application">
@@ -672,7 +672,7 @@ Immediately quits the application.
 </summary>
 <remarks>
 <para>
-Upon return to the mainloop, <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> will return,
+Upon return to the mainloop, g_application_run() will return,
 calling only the 'shutdown' function before doing so.
 </para>
 <para>
@@ -683,7 +683,7 @@ is therefore still expecting it to exist.
 through gtk_application_add_window().)
 </para>
 <para>
-The result of calling <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> again after it returns is
+The result of calling g_application_run() again after it returns is
 unspecified.
 </para>
 </remarks>
@@ -752,105 +752,6 @@ Never call this function except to cancel the effect of a previous
 call to <see cref="Application.Hold()"/>.
 </para>
 </remarks>
-</member>
-
-<member name='Application.Run(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Filename&gt;)'>
-<summary>
-Runs the application.
-</summary>
-<remarks>
-<para>
-This function is intended to be run from main() and its return value
-is intended to be returned by main(). Although you are expected to pass
-the the length of <paramref name="argv"/>, <paramref name="argv"/> parameters from main() to this function, it is possible
-to pass <c>null</c> if <paramref name="argv"/> is not available or commandline handling is not
-required.  Note that on Windows, the length of <paramref name="argv"/> and <paramref name="argv"/> are ignored, and
-g_win32_get_command_line() is called internally (for proper support
-of Unicode commandline arguments).
-</para>
-<para>
-<see cref="Application"/> will attempt to parse the commandline arguments.  You
-can add commandline flags to the list of recognised options by way of
-<see cref="Application.AddMainOptionEntries(GISharp.Runtime.UnownedZeroTerminatedCArray{GISharp.Lib.GLib.OptionEntry})"/>.  After this, the
-<see cref="Application"/>::handle-local-options signal is emitted, from which the
-application can inspect the values of its #GOptionEntrys.
-</para>
-<para>
-<see cref="Application"/>::handle-local-options is a good place to handle options
-such as `--version`, where an immediate reply from the local process is
-desired (instead of communicating with an already-running instance).
-A <see cref="Application"/>::handle-local-options handler can stop further processing
-by returning a non-negative value, which then becomes the exit status of
-the process.
-</para>
-<para>
-What happens next depends on the flags: if
-<see cref="ApplicationFlags.HandlesCommandLine"/> was specified then the remaining
-commandline arguments are sent to the primary instance, where a
-<see cref="Application"/>::command-line signal is emitted.  Otherwise, the
-remaining commandline arguments are assumed to be a list of files.
-If there are no files listed, the application is activated via the
-<see cref="Application"/>::activate signal.  If there are one or more files, and
-<see cref="ApplicationFlags.HandlesOpen"/> was specified then the files are opened
-via the <see cref="Application"/>::open signal.
-</para>
-<para>
-If you are interested in doing more complicated local handling of the
-commandline then you should implement your own <see cref="Application"/> subclass
-and override local_command_line(). In this case, you most likely want
-to return <c>true</c> from your local_command_line() implementation to
-suppress the default handling. See
-[gapplication-example-cmdline2.c](https://gitlab.gnome.org/GNOME/glib/-/blob/HEAD/gio/tests/gapplication-example-cmdline2.c)
-for an example.
-</para>
-<para>
-If, after the above is done, the use count of the application is zero
-then the exit status is returned immediately.  If the use count is
-non-zero then the default main context is iterated until the use count
-falls to zero, at which point 0 is returned.
-</para>
-<para>
-If the <see cref="ApplicationFlags.IsService"/> flag is set, then the service will
-run for as much as 10 seconds with a use count of zero while waiting
-for the message that caused the activation to arrive.  After that,
-if the use count falls to zero the application will exit immediately,
-except in the case that <see cref="Application.InactivityTimeout"/> is in
-use.
-</para>
-<para>
-This function sets the prgname (g_set_prgname()), if not already set,
-to the basename of argv[0].
-</para>
-<para>
-Much like g_main_loop_run(), this function will acquire the main context
-for the duration that the application is running.
-</para>
-<para>
-Since 2.40, applications that are not explicitly flagged as services
-or launchers (ie: neither <see cref="ApplicationFlags.IsService"/> or
-<see cref="ApplicationFlags.IsLauncher"/> are given as flags) will check (from the
-default handler for local_command_line) if "--gapplication-service"
-was given in the command line.  If this flag is present then normal
-commandline processing is interrupted and the
-<see cref="ApplicationFlags.IsService"/> flag is set.  This provides a "compromise"
-solution whereby running an application directly from the commandline
-will invoke it in the normal way (which can be useful for debugging)
-while still allowing applications to be D-Bus activated in service
-mode.  The D-Bus service file should invoke the executable with
-"--gapplication-service" as the sole commandline argument.  This
-approach is suitable for use by most graphical applications but
-should not be used from applications like editors that need precise
-control over when processes invoked via the commandline will exit and
-what their exit status will be.
-</para>
-</remarks>
-<param name="argv">
-
-    the argv from main(), or <c>null</c>
-</param>
-<returns>
-the exit status
-</returns>
 </member>
 
 <member name='Application.SetActionGroup(GISharp.Lib.Gio.IActionGroup?)'>
@@ -1045,10 +946,10 @@ arguments).
 <para>
 The last argument to local_command_line() is a pointer to the <c>status</c>
 variable which can used to set the exit status that is returned from
-<see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/>.
+g_application_run().
 </para>
 <para>
-See <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> for more details on <see cref="Application"/> startup.
+See g_application_run() for more details on <see cref="Application"/> startup.
 </para>
 </remarks>
 <param name="arguments">
@@ -1110,7 +1011,7 @@ Used to be invoked on the primary instance when the use
 <member name='Application.DoRunMainloop()'>
 <summary>
 Used to be invoked on the primary instance from
-    <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> if the use-count is non-zero. Since 2.32,
+    g_application_run() if the use-count is non-zero. Since 2.32,
     GApplication is iterating the main context directly and is not
     using <c>runMainloop</c> anymore
 </summary>
@@ -1170,11 +1071,11 @@ application is not expected to manually register itself and check
 if it is the primary instance. Instead, the main() function of a
 `GApplication` should do very little more than instantiating the
 application instance, possibly connecting signal handlers, then
-calling <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/>. All checks for uniqueness are done
+calling <c>Gio.Application.run</c>. All checks for uniqueness are done
 internally. If the application is the primary instance then the
 startup signal is emitted and the mainloop runs. If the application
 is not the primary instance then a signal is sent to the primary
-instance and <see cref="Application.Run(GISharp.Runtime.UnownedCPtrArray{GISharp.Runtime.Filename})"/> promptly returns. See the code
+instance and <c>Gio.Application.run</c> promptly returns. See the code
 examples below.
 </para>
 <para>

@@ -83,23 +83,6 @@ namespace GISharp.Lib.GLib
         /* <type name="DestroyNotify" type="GDestroyNotify" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:async direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, void> notify);
-        static partial void CheckAddArgs(uint interval, GISharp.Lib.GLib.SourceFunc function, int priority = GISharp.Lib.GLib.Priority.Default);
-
-        /// <include file="Timeout.xmldoc" path="declaration/member[@name='Timeout.Add(uint,GISharp.Lib.GLib.SourceFunc,int)']/*" />
-        public static uint Add(uint interval, GISharp.Lib.GLib.SourceFunc function, int priority = GISharp.Lib.GLib.Priority.Default)
-        {
-            CheckAddArgs(interval, function, priority);
-            var interval_ = (uint)interval;
-            var priority_ = (int)priority;
-            var function_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
-            var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function ?? throw new System.ArgumentNullException(nameof(function)), GISharp.Runtime.CallbackScope.Notified));
-            var data_ = (System.IntPtr)functionHandle;
-            var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
-            var ret_ = g_timeout_add_full(priority_,interval_,function_,data_,notify_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (uint)ret_;
-            return ret;
-        }
 
         /// <summary>
         /// Sets a function to be called at regular intervals, with @priority.
@@ -194,23 +177,5 @@ namespace GISharp.Lib.GLib
         /* <type name="DestroyNotify" type="GDestroyNotify" /> */
         /* transfer-ownership:none nullable:1 allow-none:1 scope:async direction:in */
         delegate* unmanaged[Cdecl]<System.IntPtr, void> notify);
-        static partial void CheckAddSecondsArgs(uint interval, GISharp.Lib.GLib.SourceFunc function, int priority = GISharp.Lib.GLib.Priority.Default);
-
-        /// <include file="Timeout.xmldoc" path="declaration/member[@name='Timeout.AddSeconds(uint,GISharp.Lib.GLib.SourceFunc,int)']/*" />
-        [GISharp.Runtime.SinceAttribute("2.14")]
-        public static uint AddSeconds(uint interval, GISharp.Lib.GLib.SourceFunc function, int priority = GISharp.Lib.GLib.Priority.Default)
-        {
-            CheckAddSecondsArgs(interval, function, priority);
-            var interval_ = (uint)interval;
-            var priority_ = (int)priority;
-            var function_ = (delegate* unmanaged[Cdecl]<System.IntPtr, GISharp.Runtime.Boolean>)&GISharp.Lib.GLib.SourceFuncMarshal.Callback;
-            var functionHandle = System.Runtime.InteropServices.GCHandle.Alloc((function ?? throw new System.ArgumentNullException(nameof(function)), GISharp.Runtime.CallbackScope.Notified));
-            var data_ = (System.IntPtr)functionHandle;
-            var notify_ = (delegate* unmanaged[Cdecl]<System.IntPtr, void>)&GISharp.Runtime.GMarshal.DestroyGCHandle;
-            var ret_ = g_timeout_add_seconds_full(priority_,interval_,function_,data_,notify_);
-            GISharp.Runtime.GMarshal.PopUnhandledException();
-            var ret = (uint)ret_;
-            return ret;
-        }
     }
 }

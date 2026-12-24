@@ -27,8 +27,8 @@
   value: 1
   xpath: gi:repository/gi:namespace/gi:class[@name='Application']/gi:method[@name='get_application_id']/gi:return-value
 
-# (written by hand)
+# needs special handling
 - !set-attribute
-  name: gs:string-array-overload
-  value: 0
+  name: gs:pinvoke-only
+  value: 1
   xpath: gi:repository/gi:namespace/gi:class[@name='Application']/gi:method[@name='run']

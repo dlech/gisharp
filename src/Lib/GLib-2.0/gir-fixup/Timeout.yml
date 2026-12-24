@@ -26,3 +26,9 @@
   name: gs:default
   value: GISharp.Lib.GLib.Priority.Default
   xpath: gi:repository/gi:namespace/gs:static-class[@name='Timeout']/gi:function/gi:parameters/gi:parameter[@name='priority']
+
+# a function that throws is called again (see Timeout.cs)
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gs:static-class[@name='Timeout']/gi:function

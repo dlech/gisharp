@@ -174,29 +174,4 @@ public class ApplicationGuideTests
             Does.StartWith("System.InvalidOperationException: from DoActivate")
         );
     }
-
-    [Test]
-    public void TestExceptionInLaterCallback()
-    {
-        // (it isn't thrown by a call in a later callback, and is wrapped once)
-        using var app = new FailingApplication { Flags = ApplicationFlags.NonUnique };
-        app.Hold();
-        Exception? fromQuit = null;
-        Idle.Add(() =>
-        {
-            try
-            {
-                app.Quit();
-            }
-            catch (UnhandledException ex)
-            {
-                fromQuit = ex;
-                app.Release();
-            }
-            return false;
-        });
-        var ex = Assert.Throws<UnhandledException>(() => app.Run())!;
-        Assert.That(fromQuit, Is.Null);
-        Assert.That(ex.InnerException, Has.Message.EqualTo("from DoActivate"));
-    }
 }

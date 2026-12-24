@@ -38,3 +38,9 @@
   name: gs:pinvoke-only
   value: 1
   xpath: gi:repository/gi:namespace/gi:record[@name='Source']/gi:method[@name='add_poll' or @name='remove_poll']
+
+# the function of a timeout that throws is called again (see Source.cs)
+- !set-attribute
+  name: gs:pinvoke-only
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='Source']/gi:method[@name='set_callback']

@@ -8,7 +8,7 @@ using GISharp.Runtime;
 
 namespace GISharp.Lib.Gio
 {
-    partial class Application
+    unsafe partial class Application
     {
         /// <summary>
         /// Runs the application with the command line arguments that
@@ -20,13 +20,10 @@ namespace GISharp.Lib.Gio
         /// the default <see cref="MainContext"/>, which g_application_run()
         /// iterates, as in <see cref="MainLoop.Run"/>: code after an
         /// <c>await</c> in a handler or override continues on this thread.
-        /// An exception that such code throws (out of an <c>async void</c>
-        /// handler or override) is kept, as one of a handler, and the next
-        /// call of the bindings on this thread that returns from C throws it
-        /// as an <see cref="UnhandledException"/>. If that call is in another
-        /// callback that doesn't catch it, the exception is kept again,
-        /// wrapped in another <see cref="UnhandledException"/>. If no call comes, this method
-        /// throws it when the application stops.
+        /// An exception that such code, or any callback, throws and nothing
+        /// catches stops the application, and this method throws it, unless a
+        /// handler of <see cref="MainLoop.UnhandledException"/> says to go on.
+        /// After that, the application can't be run again.
         /// </remarks>
         /// <param name="args">
         /// the command line arguments, without the name of the program
@@ -34,6 +31,10 @@ namespace GISharp.Lib.Gio
         /// <returns>
         /// the exit status
         /// </returns>
+        /// <exception cref="UnhandledException">
+        /// A callback threw an exception (the
+        /// <see cref="Exception.InnerException"/>), which nothing handled.
+        /// </exception>
         public int Run(params string[] args)
         {
             ArgumentNullException.ThrowIfNull(args);
@@ -60,6 +61,41 @@ namespace GISharp.Lib.Gio
             finally
             {
                 SynchronizationContext.SetSynchronizationContext(oldSyncContext);
+            }
+        }
+
+        [System.Runtime.InteropServices.DllImport("gobject-2.0")]
+        static extern UnmanagedStruct* g_object_ref(UnmanagedStruct* application);
+
+        [System.Runtime.InteropServices.DllImport("gobject-2.0")]
+        static extern void g_object_unref(UnmanagedStruct* application);
+
+        /// <include file="Application.xmldoc" path="declaration/member[@name='Application.Run(GISharp.Runtime.UnownedCPtrArray&lt;GISharp.Runtime.Filename&gt;)']/*" />
+        [Since("2.28")]
+        public int Run(UnownedCPtrArray<Filename> argv)
+        {
+            fixed (IntPtr* argvData_ = argv)
+            {
+                var application_ = (UnmanagedStruct*)UnsafeHandle;
+                // (a callback can dispose this)
+                g_object_ref(application_);
+                try
+                {
+                    using var runningLoop = new RunningLoop(
+                        MainContext.Default,
+                        () => g_application_quit(application_),
+                        isApplication: true
+                    );
+                    var ret = g_application_run(application_, argv.Length, (byte**)argvData_);
+                    runningLoop.ThrowUnhandled();
+                    GC.KeepAlive(argv.Owner);
+                    return ret;
+                }
+                finally
+                {
+                    g_object_unref(application_);
+                    GC.KeepAlive(this);
+                }
             }
         }
     }

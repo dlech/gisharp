@@ -4,6 +4,10 @@
   </ItemGroup>
   <Import Project="$(MSBuildThisFileDirectory)../Lib.props" />
   <ItemGroup>
+    <!-- (RunningLoop) -->
+    <InternalsVisibleTo Include="GISharp.Lib.Gio.2.0" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Logging" />
   </ItemGroup>
 </Project>

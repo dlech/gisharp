@@ -33,7 +33,7 @@ Called to dispatch the event source, after it has returned
     <c>true</c> in either its <c>prepare</c> or its <c>check</c> function, or if a ready time
     has been reached. The <c>dispatch</c> function receives a callback function and
     user data. The callback function may be <c>null</c> if the source was never
-    connected to a callback using <see cref="Source.SetCallback(GISharp.Lib.GLib.SourceFunc)"/>. The
+    connected to a callback using <c>GLib.Source.set_callback</c>. The
     <c>dispatch</c> function should call the callback function with <c>userData</c> and
     whatever additional parameters are needed for this type of event source.
     The return value of the <c>dispatch</c> function should be
