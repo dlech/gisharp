@@ -1,0 +1,9 @@
+# Initialize
+
+# static class for initialization
+- !add-element
+  xml: <gs:static-class name='Initialize' />
+  xpath: gi:repository/gi:namespace
+- !move-element
+  xpath: gi:repository/gi:namespace/gi:function[contains(@name,'init')]
+  new-parent-xpath: gi:repository/gi:namespace/gs:static-class[@name='Initialize']

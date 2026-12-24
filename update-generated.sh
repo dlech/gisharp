@@ -37,6 +37,7 @@ levels=(
     "Gdk-4.0"
     "Gsk-4.0"
     "Gtk-4.0"
+    "Adw-1"
 )
 
 for level in "${levels[@]}"; do

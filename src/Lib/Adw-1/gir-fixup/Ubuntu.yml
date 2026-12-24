@@ -1,0 +1,7 @@
+# Ubuntu
+
+# only in the libadwaita of Ubuntu, which it patches for its Yaru theme
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:class[@name='StyleManager']/gi:property[@name='yaru-accent']
+- !remove-element
+  xpath: gi:repository/gi:namespace/gi:enumeration[@name='AccentColor']/gi:member[@name='brown']

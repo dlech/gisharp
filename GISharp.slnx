@@ -10,6 +10,7 @@
     <Project Path="src/Runtime/Runtime.csproj" />
   </Folder>
   <Folder Name="/src/Lib/">
+    <Project Path="src/Lib/Adw-1/Adw-1.csproj" />
     <Project Path="src/Lib/GIRepository-2.0/GIRepository-2.0.csproj" />
     <Project Path="src/Lib/GLib-2.0/GLib-2.0.csproj" />
     <Project Path="src/Lib/GLibUnix-2.0/GLibUnix-2.0.csproj" />

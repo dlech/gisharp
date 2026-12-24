@@ -17,6 +17,7 @@ under the GNU Lesser General Public License, version 2.1 or any later version
 | GDK, GTK | the GTK authors | <https://gitlab.gnome.org/GNOME/gtk> |
 | GdkPixbuf | the GdkPixbuf authors | <https://gitlab.gnome.org/GNOME/gdk-pixbuf> |
 | Pango | the Pango authors | <https://gitlab.gnome.org/GNOME/pango> |
+| libadwaita | the libadwaita authors | <https://gitlab.gnome.org/GNOME/libadwaita> |
 
 (Parts of them are under version 2 or any later version, which allows 2.1.)
 

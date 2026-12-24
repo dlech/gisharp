@@ -8,7 +8,8 @@
   `libglib2.0-dev-bin` on Debian/Ubuntu, which `libgtk-4-dev` pulls in).
 - The GIR XML files (`/usr/share/gir-1.0/*.gir`) of all libraries in `src/Lib` (and
   their includes) for regenerating bindings. They are in the `-dev` packages (e.g.
-  `gir1.2-glib-2.0-dev`, `libgtk-4-dev` on Debian/Ubuntu); typelibs alone are not enough.
+  `gir1.2-glib-2.0-dev`, `libgtk-4-dev`, `libadwaita-1-dev` on Debian/Ubuntu); typelibs
+  alone are not enough.
 
 ## Commands
 

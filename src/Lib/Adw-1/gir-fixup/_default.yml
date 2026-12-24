@@ -1,0 +1,52 @@
+# Top-level GIR elements to generate. Everything else is implicitly
+# introspectable="0", so new upstream API is not generated until it is
+# added here.
+#
+# This is only what a first small application needs. Members with other types
+# are left out (the generator warns of them): Breakpoint and Dialog of
+# ApplicationWindow, PangoAttrList of EntryRow, and GtkListBoxCreateWidgetFunc
+# of PreferencesGroup.
+- !generate
+  names:
+    - AccentColor
+    - ActionRow
+    - ActionRowClass
+    - Application
+    - ApplicationClass
+    - ApplicationWindow
+    - ApplicationWindowClass
+    - Bin
+    - BinClass
+    - CenteringPolicy
+    - Clamp
+    - ClampClass
+    - ColorScheme
+    - EntryRow
+    - EntryRowClass
+    - HeaderBar
+    - HeaderBarClass
+    - init
+    - is_initialized
+    - LengthUnit
+    - PreferencesGroup
+    - PreferencesGroupClass
+    - PreferencesRow
+    - PreferencesRowClass
+    - StatusPage
+    - StatusPageClass
+    - StyleManager
+    - StyleManagerClass
+    - Toast
+    - ToastClass
+    - ToastOverlay
+    - ToastOverlayClass
+    - ToastPriority
+    - Toggle
+    - ToggleClass
+    - ToggleGroup
+    - ToggleGroupClass
+    - ToolbarStyle
+    - ToolbarView
+    - ToolbarViewClass
+    - WindowTitle
+    - WindowTitleClass
