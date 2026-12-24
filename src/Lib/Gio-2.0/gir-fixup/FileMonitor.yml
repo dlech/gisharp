@@ -1,0 +1,11 @@
+### FileMonitor ###
+
+# NULL for all events but the moves, as the signal says
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:class[@name='FileMonitor']/gi:virtual-method[@name='changed']/gi:parameters/gi:parameter[@name='other_file']
+- !set-attribute
+  name: nullable
+  value: 1
+  xpath: gi:repository/gi:namespace/gi:record[@name='FileMonitorClass']/gi:field[@name='changed']/gi:callback/gi:parameters/gi:parameter[@name='other_file']

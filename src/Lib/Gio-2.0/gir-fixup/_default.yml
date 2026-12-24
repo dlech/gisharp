@@ -161,6 +161,9 @@
     - FileIOStreamClass
     - FileMeasureFlags
     - FileMeasureProgressCallback
+    - FileMonitor
+    - FileMonitorClass
+    - FileMonitorEvent
     - FileMonitorFlags
     - FileOutputStream
     - FileOutputStreamClass
