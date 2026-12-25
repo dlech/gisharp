@@ -11,6 +11,9 @@ namespace GISharp.Test.GLib
 {
     public class TimeZoneTests
     {
+        // a zone with several intervals (the local one may be UTC, which has one)
+        const string DstRule = "EST5EDT,M3.2.0,M11.1.0";
+
         [Test]
         [Obsolete("g_time_zone_new() is deprecated upstream")]
         public void TestNew()
@@ -54,7 +57,7 @@ namespace GISharp.Test.GLib
         [Obsolete("g_time_zone_new() is deprecated upstream")]
         public void TestFindInterval()
         {
-            using var tz = new TimeZone(Utf8.Null);
+            using var tz = new TimeZone(DstRule);
             Assert.That(tz.FindInterval(TimeType.Universal, 1), Is.GreaterThan(0));
         }
 
@@ -62,7 +65,7 @@ namespace GISharp.Test.GLib
         [Obsolete("g_time_zone_new() is deprecated upstream")]
         public void TestAdjustTime()
         {
-            using var tz = new TimeZone(Utf8.Null);
+            using var tz = new TimeZone(DstRule);
             long time = 1;
             Assert.That(tz.AdjustTime(TimeType.Universal, ref time), Is.GreaterThan(0));
         }
@@ -71,7 +74,7 @@ namespace GISharp.Test.GLib
         [Obsolete("g_time_zone_new() is deprecated upstream")]
         public void TestGetAbbreviation()
         {
-            using var tz = new TimeZone(Utf8.Null);
+            using var tz = new TimeZone(DstRule);
             Assert.That<string>(tz.GetAbbreviation(1), Is.Not.Null);
         }
 
