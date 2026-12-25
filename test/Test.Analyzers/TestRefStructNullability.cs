@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Immutable;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using GISharp.Analyzers;
 using Microsoft.CodeAnalysis;
@@ -22,21 +20,11 @@ namespace GISharp.Test.Analyzers
 {
     public class Tests
     {
-        static string SourceDirectory([CallerFilePath] string? path = null)
-        {
-            return Path.GetDirectoryName(path)!;
-        }
-
-        static string NugetConfig =>
-            Path.GetFullPath(Path.Combine(SourceDirectory(), "..", "nuget.config"));
-
         static readonly ReferenceAssemblies refAsm = new ReferenceAssemblies(
             "net11.0",
             new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
             Path.Combine("ref", "net11.0")
-        )
-            .AddPackages(ImmutableArray.Create(new PackageIdentity("GISharp.Runtime", "1.0.0")))
-            .WithNuGetConfigFilePath(NugetConfig);
+        );
 
         // the parameter names of GI0001 of the source, and its errors (and
         // the analyzer's exceptions, AD0001)
@@ -720,7 +708,11 @@ public static class Test
                 .WithArguments("s");
             await new CSharpAnalyzerTest<GISharp.Analyzers.RefStructNullability, DefaultVerifier>
             {
-                TestCode = testCode,
+                TestState =
+                {
+                    Sources = { testCode },
+                    AdditionalReferences = { typeof(GISharp.Runtime.Utf8).Assembly },
+                },
                 ExpectedDiagnostics = { expected1, expected2, expected3 },
                 ReferenceAssemblies = refAsm,
             }.RunAsync();
